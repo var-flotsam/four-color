@@ -73,6 +73,70 @@ def main() -> None:
                 assert union == (len(row) == 1 and bool(M[row[0], mi]))
     assert greedy_cover(np.array([[1, 1, 0], [0, 0, 1], [1, 0, 1]], dtype=bool)) == 2
     assert greedy_cover(np.array([[1, 1, 0], [1, 0, 0]], dtype=bool)) is None
+    # Stage 3: families. Needs the round tables (python -m src.stage3_grouping 7).
+    from itertools import combinations
+    from .certificate import _arcs, _blocks, canon, change_edges, swap
+    from .reducibility import CACHE, _raw_table
+    from .stage3_families import stretch_cover, tables
+    from .stage3_grouping import grouped_lines, rounds_for_ring
+    from .stage3_shared_steps import steps_for
+    for index, r in ((1, 6), (2, 7)):
+        rounds_for_ring(r)
+        rnd = np.load(CACHE / f"rounds_r{r}.npz")[str(index)]
+        cols = canonical_colorings(r)
+        idx = {c: i for i, c in enumerate(cols)}
+        perm, pre, emask = tables(r)
+        for i, c in enumerate(cols):            # rotation table and change-edge masks
+            assert all(perm[a][i] == idx[canon(c[a:] + c[:a])] for a in range(r))
+            assert all(sorted(change_edges(c, s)) == [j for j in range(r) if emask[i, s] >> j & 1]
+                       for s in range(3))
+        # a stretch cover is valid: no family holds a survivor, every good colouring
+        # is among the latest members of a chosen family
+        *_, keys = stretch_cover(rnd, perm, pre, r, want_keys=True)
+        covered = np.zeros(len(cols), dtype=bool)
+        for key in keys:
+            a, L = divmod(key >> 32, r + 1)
+            code = key & 0xFFFFFFFF
+            if a == r:
+                covered[code] = True
+                continue
+            rep = next(i for i in range(len(cols)) if pre[L][perm[a][i]] == code)
+            pat = canon((cols[rep][a:] + cols[rep][:a])[:L])
+            members = [i for i, c in enumerate(cols) if canon((c[a:] + c[:a])[:L]) == pat]
+            assert rnd[members].min() >= 0
+            covered[[i for i in members if rnd[i] == rnd[members].max()]] = True
+        assert (covered == (rnd >= 0)).all()
+        # a step and its reach, recomputed on tuples from the definitions
+        ucodes, ukeys = _raw_table(r)
+        rd = lambda col: rnd[idx[canon(col)]]
+        for i in np.flatnonzero(rnd > 0):
+            x, t = cols[i], rnd[i]
+            for s in range(3):
+                res = steps_for(x, s, rnd, ucodes, ukeys)
+                g = grouped_lines(x, s, (rnd >= 0) & (rnd < t), ucodes, ukeys)
+                assert (res is None) == (g is None)
+                if res is None:
+                    continue
+                assert res[0][0] == g
+                ch = change_edges(x, s)
+                arcs = _arcs(r, ch)
+                arcset = lambda u: {a for a in range(1, len(ch)) if u >> (a - 1) & 1}
+                verts = lambda u: {v for a in arcset(u) for v in arcs[a]}
+                for lines, reach_t, reach_any, picks in res:
+                    for m in noncrossing_matchings(len(ch) // 2):
+                        blocks = [set(b) for b in _blocks(len(ch), m)]
+                        assert any(all(b <= arcset(u) or not (b & arcset(u)) for b in blocks)
+                                   for u in picks)
+                    fam_t, fam_any = set(), set()
+                    for size in range(len(ch)):
+                        for A in combinations(range(1, len(ch)), size):
+                            y = swap(x, s, {v for a in A for v in arcs[a]})
+                            if all(0 <= rd(swap(y, s, verts(u))) < t for u in picks):
+                                if rd(y) == t:
+                                    fam_t.add(canon(y))
+                                if rd(y) >= 1:
+                                    fam_any.add(canon(y))
+                    assert (len(fam_t), len(fam_any)) == (reach_t, reach_any)
     print("ok")
 
 

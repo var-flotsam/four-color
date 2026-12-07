@@ -3,6 +3,47 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-07 — Families measured: reorganising Kempe certificates is a dead end
+
+Full note: `notes/stage3-certificate-limits.md`. Scripts:
+`src/stage3_families.py`, `src/stage3_shared_steps.py`.
+
+**Question.** After grouping, the cost is one step per removed colouring (30
+million). Can one statement settle many colourings?
+
+**Three kinds of sharing, all 633 configurations.**
+
+| Kind | Result |
+|---|---|
+| The same step reused for other colourings with the same change edges | A step settles 2.0 colourings of its round on average; 52% settle only their own. Lines drop from 161.6 to about 116.5 million (1.4×). Estimate from samples. |
+| Stretch families: all colourings agreeing on a stretch of the ring | 10.7 to 14.2 million statements for the removed colourings: a gain of 2.1×, at most 2.8×, at every ring size. |
+| Swap families: all colourings with the same change edges, one statement for the whole family | 133,000 to 279,000 statements. A thought experiment only: nobody knows how to settle a swap family in one statement. |
+
+**Conclusion.** No way of grouping, sharing or indexing Kempe-chain steps that
+we could define comes within a factor of a hundred of something a person could
+check, and the two realistic ones stay above 100 million lines. Together with
+the literature check (a different list cannot have rings below 12), this closes
+the plan of Stage 3 as first written: **the reducibility half cannot be made
+human-checkable by reorganising the known proof.**
+
+**Dead ends recorded here so nobody repeats them.**
+- Stretch families. Knowing part of the ring does not decide when a colouring
+  becomes good.
+- Choosing swaps to maximise sharing: reach goes from 2.0 to 2.2, lines double.
+- Hoping that the first rounds are special: no, half the steps are one-offs at
+  every ring size.
+
+**Left open.**
+- A step is typically valid for about 22 colourings if earlier rounds are
+  counted. A different order of removal might exploit this (ceiling about 20×).
+- Arguments of another kind, such as counting identities for the outside graph
+  (Birkhoff–Lewis, Tutte). Not looked at yet.
+- Lemmas across configurations of one shape (at most 633 / 140 = 4.5×).
+
+**Checks.** Covers and reaches re-derived from the definitions on small
+configurations (1, 2, 3, 4, 6); now part of the tests for configurations 1 and
+2. Large rings use the same code and were not checked separately.
+
 ## 2026-12-07 — Literature check: smaller rings are not a way out
 
 Full note with sources: `notes/literature-ring-size.md`.

@@ -72,10 +72,18 @@ Covered so far: configurations 1 and 2 (lemmas L002 and L003). These are the two
 smallest, and both are classical; what is new is the pipeline that writes and checks
 their proofs. Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.
 
-Grouping chain patterns that share a swap shortens the certificates about 8 times
-overall (9 times at ring size 14). That is not enough: 30 million ring colourings
-still have to be dealt with one at a time, at two lines or more each. See the log entry "Grouped lines measured".
+**Where things stand (2026-12-07).** The measurements say that the known reducibility
+proofs cannot be turned into a human-checkable text by reorganising them:
 
-A different unavoidable set with smaller rings would not rescue this: none is known
-with rings below 14, every such set must reach ring size 12, and a ring-12
-configuration still costs tens of thousands of lines. See `notes/literature-ring-size.md`.
+| Organisation of the proof | Size for all 633 |
+|---|---|
+| One line per colouring and chain pattern | 1.28 billion lines |
+| Lines grouped by swap | about 162 million lines |
+| Identical steps shared between colourings | about 117 million lines |
+| One statement per family of colourings agreeing on a stretch of the ring (optimistic) | at least 10.7 million statements |
+| One statement per family of colourings with the same chain structure (very optimistic) | at least 133,000 statements |
+
+A different unavoidable set would not rescue this either: none is known with rings
+below 14, and every such set must reach ring size 12. See
+`notes/stage3-certificate-limits.md` and `notes/literature-ring-size.md`. Progress
+now needs a different kind of reducibility argument.
