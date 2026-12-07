@@ -3,6 +3,68 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-07 — Counting identities tested: a second kind of proof, working for a quarter of the small cases
+
+Lemma and results: `lemmas/L004-counting-relations.md`. Code: `src/counting.py`,
+`src/stage3_identities.py`, `src/check_lemma_L004.py`.
+
+**Idea.** Let H be the graph outside a configuration and n(κ) the number of
+4-colourings of H that show ring colouring κ. The vector n satisfies linear
+relations that hold for every planar H (the Birkhoff–Lewis equations, 1946).
+With n ≥ 0 and n = 0 on colourings that extend into the configuration, these
+can force n = 0, which is impossible. The proof is then one integer vector y
+(one identity). No Kempe chains, no rounds.
+
+**Done.**
+- Theorem A (the relations, in the form n = B c with B indexed by proper
+  non-crossing partitions of the ring) stated and proved by deletion and
+  contraction. The count vector of a ring of size r has 31, 91, 274, 820, 2461
+  entries for r = 6..10 but only 15, 36, 91, 232, 603 degrees of freedom.
+- Checked on 46 free completions and 12 contracted ones: exact. Control graphs
+  with crossing chords violate the relations.
+- Theorem B: the criterion, alone or with an RSST contract.
+- Survey of the 127 configurations with ring size at most 11.
+
+**Result.** Exact certificates for 30 of 127: 18 alone, 5 with RSST's own
+contract, 7 with a contract found by a (shallow) search. By kind: 25 of 78
+D-reducible, 5 of 49 C-reducible. For the other 97 the solver reports no
+certificate of the kinds tried (floating point, not a proof).
+
+**But the certificates are huge.** Non-zero on almost every colouring, with
+entries of up to 3 digits at ring size 8, 8 digits at ring size 9, 27 digits at
+ring size 10 and 100 digits at ring size 11. Not hand-checkable, so coverage is
+unchanged. Whether small certificates exist is open: these are just the ones
+the solver returned.
+
+**The Birkhoff diamond is the interesting case.** No certificate alone, none
+with any RSST-admissible contract up to 4 edges. With the classical reducer
+(delete the diamond, identify ring vertices 2~6 and 3~5) there is a certificate
+with six entries ±1. This reproduces Proposition 4 of Marcotte's essay *On the
+Birkhoff-Lewis Equations*, found the same day. A six-term identity is shorter
+than our 22-line chain proof (L002). The catch: that reducer is not an RSST
+contract and needs its own justification, which we have not checked.
+
+**Mistakes made and fixed during the session.**
+- First version of the contracted counts treated every collapsed edge as a
+  loop and returned nothing, so an early "works with RSST's contract for
+  configurations 4 and 26" was vacuous. Fixed; the corrected answer for those
+  two is no.
+- First survey rounded floating-point solutions and missed every certificate
+  with large entries (it found 0 at ring sizes 10 and 11). Replaced by an exact
+  rational solve at the solver's corner (python-flint); the survey above is the
+  second run.
+
+**Open.**
+- Reducers beyond RSST contracts (identifying ring vertices), and looking for
+  the *smallest* certificate instead of whatever the solver returns. The
+  diamond suggests the size depends heavily on the reducer.
+- Adding Kempe-chain information to the linear programme (counts are constant
+  along chain swaps). That would be at least as strong as D-reducibility.
+- Ring sizes 12 to 14: the matrices get large (4,213 by 22,144 at ring size 12).
+
+**New dependencies.** scipy (linear programming) and python-flint (exact
+rational arithmetic), both in `requirements.txt`.
+
 ## 2026-12-07 — Families measured: reorganising Kempe certificates is a dead end
 
 Full note: `notes/stage3-certificate-limits.md`. Scripts:

@@ -87,3 +87,9 @@ A different unavoidable set would not rescue this either: none is known with rin
 below 14, and every such set must reach ring size 12. See
 `notes/stage3-certificate-limits.md` and `notes/literature-ring-size.md`. Progress
 now needs a different kind of reducibility argument.
+
+**A first different kind of argument (L004).** Counting identities (the Birkhoff–Lewis
+equations) prove reducibility with no Kempe chains: one integer vector per
+configuration. Verified for 30 of the 127 configurations with ring size at most 11.
+The vectors found so far are far too large to check by hand, except for the Birkhoff
+diamond, which gets a six-term identity. See `lemmas/L004-counting-relations.md`.

@@ -158,7 +158,9 @@ Not ruled out:
   by ring colouring, satisfy linear relations (Birkhoff and Lewis; Tutte), and
   a configuration might be reducible "because of one identity". Whether such
   identities exist in a short, structured form for these configurations is
-  unknown to me. This is recollection, not checked against sources.
+  unknown to me. *Tested the same day: see `lemmas/L004-counting-relations.md`.
+  It works for 30 of the 127 configurations with ring size at most 11, with
+  large certificates, and gives a six-term proof for the Birkhoff diamond.*
 - **Families that cut across both ring position and chain structure** in some
   way we did not think of.
 - **A different order of removal** that lets steps reach further (§2). The

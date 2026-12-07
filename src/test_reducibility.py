@@ -2,7 +2,7 @@
 import copy
 
 from .certificate import generate, verify
-from .reducibility import (canonical_colorings, contract_problems, extendable_ids,
+from .reducibility import (canonical_colorings, contract_extends, contract_problems, extendable_ids,
                            kempe_orbits, maximal_consistent)
 from .free_completion import build, interior_rotation, sub_configurations
 from .rsst_format import parse, validate
@@ -137,6 +137,35 @@ def main() -> None:
                                 if rd(y) >= 1:
                                     fam_any.add(canon(y))
                     assert (len(fam_t), len(fam_any)) == (reach_t, reach_any)
+    # L004: counting relations and certificates (full check: python -m src.check_lemma_L004)
+    from .check_lemma_L004 import in_span
+    from .counting import check_certificate, extension_counts, find_certificate, relation_matrix
+    for index in (1, 2, 4):
+        c = cfgs[index - 1]
+        B = relation_matrix(c.r)
+        counts = extension_counts(c)
+        rnd = np.load(CACHE / f"rounds_r{c.r}.npz")[str(index)] if c.r <= 7 else None
+        assert in_span(B, counts)
+        if rnd is not None:
+            assert ((counts > 0) == (rnd == 0)).all()
+        if c.contract:
+            m = extension_counts(c, contract=True)
+            assert in_span(B, m)
+            assert all((m[i] > 0) == (contract_extends(c.n, c.r, c.adj, c.contract, k) is True)
+                       for i, k in enumerate(canonical_colorings(c.r)))
+    cols6 = canonical_colorings(6)
+    assert not in_span(relation_matrix(6), np.array([int(k[0] != k[2] and k[1] != k[3]) for k in cols6]))
+    c8 = cfgs[7]                                 # configuration 8: reducible by one identity
+    B = relation_matrix(8)
+    ext = extension_counts(c8) > 0
+    y, status = find_certificate(B, ext, ~ext)
+    assert status == "found" and check_certificate(B, ext, ~ext, y)
+    bad = y.copy()
+    bad[int(np.flatnonzero(~ext)[0])] += 1       # breaks B^T y = 0
+    assert not check_certificate(B, ext, ~ext, bad)
+    assert not check_certificate(B, ext, ~ext, np.zeros(len(y), dtype=object))
+    ext1 = extension_counts(cfgs[0]) > 0         # the Birkhoff diamond is not
+    assert find_certificate(relation_matrix(6), ext1, ~ext1)[1] == "none"
     print("ok")
 
 
