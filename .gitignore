@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store
+# Lean / Rocq build output
+formal/**/.lake/
+formal/**/*.vo
+formal/**/*.glob
