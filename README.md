@@ -42,8 +42,9 @@ in 1890), so no argument counts until it has been checked.
 
 - [x] **Stage 1 — Baseline.** Get the RSST data and write our own reducibility checker
       that confirms all 633 configurations independently. Done 2026-12-07: all 633
-      confirmed (249 D-reducible, 384 C-reducible), with counts matching RSST exactly.
-      Open item: the side conditions on contracts. See `notes/log.md`.
+      confirmed (249 D-reducible, 384 C-reducible), with counts matching RSST exactly,
+      and all 384 contracts meet the paper's side conditions. Lemma L001 proves that
+      our vertex-colouring computation is the one RSST define. See `notes/log.md`.
 - [ ] **Stage 2 — Structure.** Classify the configurations by boundary size, by the
       Kempe-chain argument each one needs, and by shared smaller pieces. Look for families.
 - [ ] **Stage 3 — Lemmas.** For each family, write one parametric lemma and its proof.

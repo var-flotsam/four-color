@@ -3,6 +3,48 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-07 — Stage 1 open items closed
+
+**1. Contract side conditions: all 384 contracts pass.**
+The exact definitions are in RSST's paper (JCTB 70, 1997; authors' copy at
+`https://thomas.math.gatech.edu/PAP/fc.pdf`, not stored in this repository):
+- p. 9: a contract X is a nonempty subset of E(S) − E(R), sparse in S, such that no
+  colouring in C′ is the restriction of a tri-colouring of S modulo X;
+- p. 6: sparse means every region has at most one edge of X, and the infinite
+  region has none;
+- theorem (3.2): 1 ≤ |X| ≤ 4;
+- (3.6), p. 11: if |X| = 4 there is a *triad* (an interior vertex with at least
+  three neighbours touching X; if its degree is 5, not every edge of X faces it).
+
+`contract_problems` in `src/reducibility.py` checks all of these, and
+`src/run_stage1.py` now includes them in the verdict. A contract is present
+exactly when b > 0. The tests confirm that broken contracts (two edges on one
+triangle, a ring edge, no triad) are rejected.
+
+One more point is now settled. RSST's coloring condition is about edge
+tri-colourings of S modulo X. We test vertex 4-colourings of S with the ends of
+each X-edge forced equal. These agree: S is a disc, so an edge-colouring whose
+values sum to zero around every triangle (counting X-edges as zero) comes from a
+vertex colouring, and conversely.
+
+**2. Lemma L001 written and checked.** See
+`lemmas/L001-consistency-in-vertex-language.md`. It proves that our Kempe orbits
+on vertex colourings are exactly RSST's sets of edge-colourings fitting a signed
+matching, so `maximal_consistent` computes their C′(K). The earlier worry about
+a Hex-type lemma is gone: correctness of the program needs only L001, and the
+geometric input stays RSST's theorem (3.1). `src/check_lemma_L001.py` implements
+their definition literally and agrees with ours, as sets, on all 302
+configurations with ring size at most 12. For ring sizes 13 and 14 the literal
+check is too large as written; there we have the proof plus the matching counts.
+
+**Still relied on, not re-proved here.** RSST (2.1) to (2.5) and (3.1) to (3.7)
+as mathematics: the hand-written part of the reducibility half. And the whole
+unavoidability half.
+
+**Observation for Stage 2.** Of the 44 four-edge contracts, 34 have four triads,
+2 have three and 8 have two. In every case each vertex meeting condition (ii)
+is a triad, so condition (iii) never excludes anything in the data.
+
 ## 2026-12-07 — Stage 1: independent reducibility check
 
 **Result.** Our own checker confirms all 633 RSST configurations: 249 are
@@ -30,7 +72,8 @@ Full table: `results/stage1.csv`. To reproduce: `python -m src.run_stage1`
 - Survivors `b` for C-reducible configurations: from 81 up to 138,557
   (median about 18,000).
 
-**Not yet checked (open items).**
+**Not yet checked (open items).** Items 1 and 2 were closed later the same
+day; see the entry above.
 1. The side conditions in RSST's definition of a *contract* (the ones that make
    the collapsed graph a legitimate smaller graph: sparseness and the extra
    condition when |X| = 4). We checked only the coloring condition, plus the

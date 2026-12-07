@@ -22,9 +22,11 @@ Kempe structure.  Split the four colors into two pairs P | Q (three ways).
        likewise Q-chains. Around the ring, maximal runs of same-pair vertices
        alternate P, Q, P, Q, ... (2k runs). Which runs are joined by chains is
        a non-crossing pattern: equivalently a non-crossing perfect matching of
-       the 2k places where the pair changes. (In a triangulated disk the
-       P-pattern and Q-pattern determine each other, as in the game of Hex.)
+       the 2k places where the pair changes.
        Swapping the two colors on any chain gives another valid coloring.
+       This picture is motivation. What the code relies on is lemma L001
+       (lemmas/L001-consistency-in-vertex-language.md): the orbits below are
+       exactly RSST's sets of edge-colorings that fit a signed matching.
 Orbit  a pattern together with all the ring colorings reachable by swapping
        chains.
 Consistent set.  A set B of ring colorings such that for every coloring in B
@@ -401,3 +403,61 @@ def contract_extends(n: int, r: int, adj: list[list[int]],
         return False
 
     return rec(0)
+
+
+def finite_triangles(n: int, r: int, adj: list[list[int]]) -> set[frozenset[int]]:
+    """The finite regions of the free completion, read off the rotation system."""
+    tris: set[frozenset[int]] = set()
+    for i in range(1, n + 1):
+        d = len(adj[i])
+        for j in range(d - 1 if i <= r else d):       # ring vertices: no wrap-around
+            tris.add(frozenset((i, adj[i][j], adj[i][(j + 1) % d])))
+    assert len(tris) == 2 * n - r - 2, "Euler count of finite regions"
+    return tris
+
+
+def contract_problems(n: int, r: int, adj: list[list[int]],
+                      contract: list[tuple[int, int]]) -> list[str]:
+    """Check the side conditions RSST put on a contract X (JCTB 70, 1997).
+
+    p. 9   X is a nonempty subset of E(S) - E(R), sparse in S.
+    p. 6   sparse: every region is incident with at most one edge of X, and
+           the infinite region with none.
+    (3.2)  1 <= |X| <= 4.
+    (3.6)  if |X| = 4 there is a triad for X: a vertex v of the configuration
+           such that (ii) at least three neighbours of v are incident with a
+           member of X, and (iii) if v has degree 5, not every member of X
+           faces v.  (An edge e faces v if e is not incident with v and some
+           finite triangle is incident with both.)
+    The coloring condition is checked separately. Empty list means all hold.
+    """
+    bad: list[str] = []
+    X = [frozenset(e) for e in contract]
+    if not (1 <= len(X) <= 4):
+        bad.append("need 1 <= |X| <= 4")
+    if len(set(X)) != len(X) or any(len(e) != 2 for e in X):
+        bad.append("repeated or degenerate edge")
+    for x, y in contract:
+        if y not in adj[x] or x not in adj[y]:
+            bad.append(f"{x}-{y} is not an edge")
+        if x <= r and y <= r:
+            bad.append(f"{x}-{y} is a ring edge")
+    tris = finite_triangles(n, r, adj)
+    for t in tris:
+        if sum(1 for e in X if e <= t) > 1:
+            bad.append(f"not sparse: triangle {sorted(t)} has two edges of X")
+    if len(X) == 4:
+        touched = set().union(*X)
+
+        def is_triad(v: int) -> bool:
+            if sum(1 for u in adj[v] if u in touched) < 3:
+                return False
+            if len(adj[v]) == 5:
+                faces = [v not in e and (e | {v}) in tris for e in X]
+                if all(faces):
+                    return False
+            return True
+
+        if not any(is_triad(v) for v in range(r + 1, n + 1)):
+            bad.append("|X| = 4 but no triad")
+    return bad

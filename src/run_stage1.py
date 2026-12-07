@@ -7,7 +7,9 @@ For each configuration we compute
     a   number of ring colorings (up to renaming colors) that extend into it
     b   size of the maximal consistent set C' (survivors of the Kempe argument)
 and, when b > 0, check that no coloring in C' extends once the contract edges
-are collapsed. Both a and b are compared with the values in unavoidable.conf.
+are collapsed, and that the contract meets the side conditions of the paper
+(sparse, no ring edge, at most 4 edges, a triad when there are 4). Both a and b
+are compared with the values in unavoidable.conf.
 """
 from __future__ import annotations
 
@@ -19,8 +21,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .reducibility import (canonical_colorings, contract_extends, extendable_ids,
-                           kempe_orbits, maximal_consistent)
+from .reducibility import (canonical_colorings, contract_extends, contract_problems,
+                           extendable_ids, kempe_orbits, maximal_consistent)
 from .rsst_format import Config, parse, validate
 
 OUT = Path(__file__).resolve().parent.parent / "results" / "stage1.csv"
@@ -58,9 +60,10 @@ def main(max_ring: int = 99) -> int:
                         loop = True
                         break
                     survivors_extending += bool(res)
+            side = contract_problems(c.n, c.r, c.adj, c.contract) if c.contract else []
             if b == 0:
-                verdict = "D-reducible"
-            elif c.contract and not loop and survivors_extending == 0:
+                verdict = "D-reducible" if not c.contract else "NOT VERIFIED"
+            elif c.contract and not loop and survivors_extending == 0 and not side:
                 verdict = "C-reducible"
             else:
                 verdict = "NOT VERIFIED"
@@ -70,6 +73,7 @@ def main(max_ring: int = 99) -> int:
                              contract_ring_edges=ring_edges_in_x,
                              contract_makes_loop=loop,
                              survivors_extending=survivors_extending,
+                             contract_side_conditions="ok" if not side else "; ".join(side),
                              valid_matrix=c.index not in invalid,
                              counts_match=(a == c.a and b == c.b),
                              verdict=verdict))
