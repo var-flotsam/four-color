@@ -22,6 +22,9 @@ We do this in stages and keep score:
 
 > **Coverage** = number of the 633 RSST configurations whose reducibility follows from a
 > human-readable lemma in this repository.
+>
+> **Certificate lines** = the number of individual Kempe-chain steps a person would have
+> to check for the configurations not yet covered (defined in `notes/stage2-structure.md`).
 
 Every lemma must also be **checked mechanically**: against every configuration it claims
 to cover, and, where practical, in a proof assistant. The history of this theorem is
@@ -45,8 +48,10 @@ in 1890), so no argument counts until it has been checked.
       confirmed (249 D-reducible, 384 C-reducible), with counts matching RSST exactly,
       and all 384 contracts meet the paper's side conditions. Lemma L001 proves that
       our vertex-colouring computation is the one RSST define. See `notes/log.md`.
-- [ ] **Stage 2 — Structure.** Classify the configurations by boundary size, by the
+- [x] **Stage 2 — Structure.** Classify the configurations by boundary size, by the
       Kempe-chain argument each one needs, and by shared smaller pieces. Look for families.
+      Done 2026-12-07: see `notes/stage2-structure.md`. Main result: a line-by-line
+      certificate has about 1.28 billion lines, 94.5% of them from ring sizes 13 and 14.
 - [ ] **Stage 3 — Lemmas.** For each family, write one parametric lemma and its proof.
       Check it by computer against every member of the family. Update coverage.
 - [ ] **Stage 4 — Formalize** the lemmas with the best payoff.
@@ -56,4 +61,9 @@ in 1890), so no argument counts until it has been checked.
 
 ## Status
 
-Coverage: **0 / 633**. Stage 1 baseline is complete. See `notes/log.md` for the research log.
+| Measure | Now | Goal |
+|---|---|---|
+| Coverage (configurations with a human-readable reducibility proof) | 0 / 633 | 633 / 633 |
+| Certificate lines (what a person would check, line by line) | 1,275,265,015 | small enough to read |
+
+Stages 1 and 2 are complete. See `notes/log.md` for the research log.

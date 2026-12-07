@@ -3,6 +3,36 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-07 — Stage 2: structure
+
+Full write-up: `notes/stage2-structure.md`. Summary:
+
+- **Distance to a human proof, measured.** A line-by-line Kempe certificate for
+  all 633 configurations has 1,275,265,015 lines; no reordering can bring it
+  below 314,639,184. Ring sizes 13 and 14 account for 94.5% of it, and each
+  extra ring vertex multiplies the work by about 4.5. The Birkhoff diamond
+  (configuration 1) needs only 45 lines.
+- **No redundancy.** No configuration appears in another. None of the 1,718
+  sub-configurations with ring size at most 12 is D-reducible or C-reducible
+  with one edge.
+- **140 shapes**; within a shape the members differ by degrees.
+- **Lowering one degree** of a list member gives a covered configuration in
+  2,267 of 2,273 cases; 6 are open.
+- **Contracts** fall into a few types (single interior edge: 264; star at one
+  vertex: 62; ...).
+- Kempe closures are deep: 4 to 20 rounds for D-reducible configurations.
+
+**Dead ends recorded.** (1) Replacing configurations by smaller pieces of
+themselves: nothing reducible found. (2) Shortening Kempe certificates by a
+better choice of splits: at most a factor of 4.
+
+**Not done.** Sub-configurations with ring size 13 and above; 2-to-4-edge
+contracts for sub-configurations; 4-edge contracts for the 6 open
+degree-lowering cases; a literature check on unavoidable sets with smaller rings.
+
+**Next.** Stage 3, starting with L002: a written, checked hand proof for the
+Birkhoff diamond generated from its certificate.
+
 ## 2026-12-07 — Stage 1 open items closed
 
 **1. Contract side conditions: all 384 contracts pass.**

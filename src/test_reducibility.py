@@ -1,7 +1,9 @@
 """Quick checks. Run with:  python -m src.test_reducibility"""
 from .reducibility import (canonical_colorings, contract_problems, extendable_ids,
                            kempe_orbits, maximal_consistent)
+from .free_completion import build, interior_rotation, sub_configurations
 from .rsst_format import parse, validate
+from .stage2_features import appears_in, config_code
 
 
 def main() -> None:
@@ -25,6 +27,14 @@ def main() -> None:
     # four sparse non-ring edges of configuration 15 with no triad (found by random search)
     c = cfgs[14]
     assert contract_problems(c.n, c.r, c.adj, [(2, 13), (8, 15), (12, 13), (12, 15)]) == ["|X| = 4 but no triad"]
+    # Stage 2 tools: the builder reproduces known free completions, and a
+    # configuration with one vertex deleted is found inside its parent
+    for c in cfgs[::40]:
+        d = build(*interior_rotation(c))
+        assert d is not None and (d.n, d.r) == (c.n, c.r) and config_code(d) == config_code(c)
+        assert appears_in(c, c)
+        subs = list(sub_configurations(c))
+        assert subs and all(appears_in(sub, c) and not appears_in(c, sub) for _, sub in subs[:5])
     print("ok")
 
 
