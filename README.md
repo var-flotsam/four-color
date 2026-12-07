@@ -75,3 +75,7 @@ their proofs. Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.m
 Grouping chain patterns that share a swap shortens the certificates about 8 times
 overall (9 times at ring size 14). That is not enough: 30 million ring colourings
 still have to be dealt with one at a time, at two lines or more each. See the log entry "Grouped lines measured".
+
+A different unavoidable set with smaller rings would not rescue this: none is known
+with rings below 14, every such set must reach ring size 12, and a ring-12
+configuration still costs tens of thousands of lines. See `notes/literature-ring-size.md`.

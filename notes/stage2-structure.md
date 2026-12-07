@@ -163,6 +163,8 @@ In order of how promising they look.
    know of a published unavoidable set of reducible configurations with maximum
    ring size below 14; this should be checked in the literature before any work
    starts.
+   *Checked 2026-12-07: none is known, every such set must reach ring size 12,
+   and ring size 12 is still far too costly. See `notes/literature-ring-size.md`.*
 
 ## Tools added in this stage
 

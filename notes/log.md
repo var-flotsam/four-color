@@ -3,6 +3,45 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-07 — Literature check: smaller rings are not a way out
+
+Full note with sources: `notes/literature-ring-size.md`.
+
+**Question.** Is there an unavoidable set of reducible configurations with
+largest ring size below 14? (Stage 2 named this the largest possible saving.)
+
+**Found.**
+- None is published. Appel–Haken and RSST stop at 14; Steinberger (2010, 2,822
+  D-reducible configurations) goes to 16 and says he could not find a
+  D-reducible set within 14; Inoue, Kawarabayashi, Miyashita, Mohar, Thomassen
+  and Thorup (2026, 8,202 D-reducible configurations) go to 18. The literature
+  has moved to larger rings, not smaller.
+- A lower bound exists: a map of E. F. Moore has no reducible configuration of
+  ring size 11 or less, so every unavoidable set reaches ring size 12. One
+  secondary source only (Wilson's history); primary source not traced.
+- Whether 12 or 13 can be reached appears to be open.
+
+**Consequence.** At ring size 12 the cheapest RSST configuration needs about
+28,000 grouped certificate lines, and at least 12,000 however lines are grouped.
+So even the best case for this lever leaves certificates that nobody can check
+by hand. **Dead end for our purpose: do not spend time looking for an
+unavoidable set with smaller rings.** What remains is to change the kind of
+reducibility argument, so that one statement settles many colourings.
+
+**Also noted** (details in the note): block-count reducibility and RSST's
+alternative list of 591; Baldridge–McCarty's reducibility proof for the Birkhoff
+diamond without Kempe chains (still by computer); a 2025 computer-free proof of
+a weaker 5-colouring statement with 10 families and 5 rules; RSST's 2014 note on
+their reducibility lemma.
+
+**Own data point.** Every unavoidable set must contain a configuration with at
+most one vertex of degree 5 and the rest of degree 6 (think of a triangulation
+with twelve far-apart 5s in a sea of 6s). The RSST list has exactly one:
+configuration 21, ring size 11.
+
+**Not done.** Appel and Haken's papers were not read directly; Moore's map was
+not seen; the second half of Wilson's article was not read word for word.
+
 ## 2026-12-07 — Grouped lines measured: 8 times shorter, still far too long
 
 `src/stage3_grouping.py` → `results/stage3_grouping.csv`
