@@ -40,8 +40,10 @@ in 1890), so no argument counts until it has been checked.
 
 ## Roadmap
 
-- [ ] **Stage 1 — Baseline.** Get the RSST data and write our own reducibility checker
-      that confirms all 633 configurations independently.
+- [x] **Stage 1 — Baseline.** Get the RSST data and write our own reducibility checker
+      that confirms all 633 configurations independently. Done 2026-12-07: all 633
+      confirmed (249 D-reducible, 384 C-reducible), with counts matching RSST exactly.
+      Open item: the side conditions on contracts. See `notes/log.md`.
 - [ ] **Stage 2 — Structure.** Classify the configurations by boundary size, by the
       Kempe-chain argument each one needs, and by shared smaller pieces. Look for families.
 - [ ] **Stage 3 — Lemmas.** For each family, write one parametric lemma and its proof.
@@ -53,4 +55,4 @@ in 1890), so no argument counts until it has been checked.
 
 ## Status
 
-Coverage: **0 / 633**. See `notes/log.md` for the research log.
+Coverage: **0 / 633**. Stage 1 baseline is complete. See `notes/log.md` for the research log.
