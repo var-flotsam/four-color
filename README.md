@@ -54,6 +54,7 @@ in 1890), so no argument counts until it has been checked.
       certificate has about 1.28 billion lines, 94.5% of them from ring sizes 13 and 14.
 - [ ] **Stage 3 — Lemmas.** For each family, write one parametric lemma and its proof.
       Check it by computer against every member of the family. Update coverage.
+      Started 2026-12-07 with written certificates for configurations 1 and 2.
 - [ ] **Stage 4 — Formalize** the lemmas with the best payoff.
 - [ ] **Side track — Reformulations.** Tait edge-coloring, Kauffman's vector cross
       product, Penrose's formula, Bar-Natan's Lie-algebra approach, Tutte's golden
@@ -63,7 +64,9 @@ in 1890), so no argument counts until it has been checked.
 
 | Measure | Now | Goal |
 |---|---|---|
-| Coverage (configurations with a human-readable reducibility proof) | 0 / 633 | 633 / 633 |
-| Certificate lines (what a person would check, line by line) | 1,275,265,015 | small enough to read |
+| Coverage (configurations with a human-readable reducibility proof) | 2 / 633 | 633 / 633 |
+| Certificate lines still unread (configurations not yet covered) | 1,275,264,779 | 0 |
 
-Stages 1 and 2 are complete. See `notes/log.md` for the research log.
+Covered so far: configurations 1 and 2 (lemmas L002 and L003). These are the two
+smallest, and both are classical; what is new is the pipeline that writes and checks
+their proofs. Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.

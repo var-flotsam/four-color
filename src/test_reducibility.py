@@ -1,4 +1,7 @@
 """Quick checks. Run with:  python -m src.test_reducibility"""
+import copy
+
+from .certificate import generate, verify
 from .reducibility import (canonical_colorings, contract_problems, extendable_ids,
                            kempe_orbits, maximal_consistent)
 from .free_completion import build, interior_rotation, sub_configurations
@@ -35,6 +38,19 @@ def main() -> None:
         assert appears_in(c, c)
         subs = list(sub_configurations(c))
         assert subs and all(appears_in(sub, c) and not appears_in(c, sub) for _, sub in subs[:5])
+    # Stage 3: certificates. A generated certificate verifies; corrupted ones do not.
+    cert = generate(cfgs[0])
+    assert verify(cert) == []
+    for damage in (lambda t: t["steps"][0]["lines"].pop(),
+                   lambda t: t["steps"].pop(0),
+                   lambda t: t["steps"][-1]["lines"][0].update(swap=[0]),
+                   lambda t: t["steps"][2]["lines"][0].update(result=[0, 1, 0, 1, 0, 1]),
+                   lambda t: t["extendable"][0].update(interior={k: 0 for k in t["extendable"][0]["interior"]}),
+                   lambda t: t["symmetries"].__setitem__(1, t["symmetries"][1][:2] + t["symmetries"][1][2:][::-1])):
+        t = copy.deepcopy(cert)
+        damage(t)
+        assert verify(t), "a corrupted certificate was accepted"
+    assert generate(cfgs[3]) is None            # configuration 4 is not D-reducible
     print("ok")
 
 

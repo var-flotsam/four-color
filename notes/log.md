@@ -3,6 +3,45 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-07 — Stage 3 started: first two hand proofs
+
+**Coverage is now 2 / 633.** Configurations 1 (Birkhoff diamond) and 2 (a
+6-vertex with three consecutive 5-neighbours) have complete written
+certificates: lemmas L002 and L003.
+
+| Lemma | Configuration | Ring | Extension lines | Kempe steps | Swap lines |
+|---|---|---|---|---|---|
+| L002 | 1 | 6 | 16 | 8 | 22 |
+| L003 | 2 | 7 | 39 | 28 | 89 |
+
+Both results are classical. What is new is the pipeline:
+- `src/certificate.py` generates a certificate (`generate`), checks one from
+  scratch (`verify`), and prints it for people (`render`). It uses three rules,
+  E (extension), K (Kempe step) and S (symmetry), whose soundness is proved in
+  L002 on top of L001.
+- `src/lemma_certificates.py` builds the lemma files and checks that the printed
+  tables are exactly the verified certificate.
+- Tests confirm that six kinds of corrupted certificate are rejected.
+
+**What symmetry and ordering buy.** For the diamond: 45 lines by rounds, 36 with
+a better order, 22 with its four symmetries. For the four D-reducible
+configurations of ring size 8 (numbers 3, 5, 8, 24) the same method gives 215 to
+398 swap lines plus about 100 extension lines each. Those certificates verify,
+but they are not written up as lemmas and not counted: at that length "checkable
+by hand" starts to be a stretch.
+
+**Stage 2 follow-up finished.** `results/stage2_degrees_followup.csv`: of the 15
+hard degree-lowering cases, 9 have a contract of 2 or 3 edges and 6 remain open
+(configurations 23, 83, 203, 207, 216, 297).
+
+**Idea to test next: grouped lines.** In the tables, several patterns are often
+handled by the same swap. For example, every pattern containing the chord e1-e2
+makes {v2} a block. A line could be stated as "whenever U is a union of blocks,
+swap U", covering many patterns at once. Every non-crossing pattern has at least
+two chords joining adjacent change edges, so single-arc swaps alone may cover
+all Cat(k) patterns with at most about 2k lines. For ring size 14 that could
+replace up to 429 lines per colouring by around a dozen. This needs measuring.
+
 ## 2026-12-07 — Stage 2: structure
 
 Full write-up: `notes/stage2-structure.md`. Summary:
