@@ -3,6 +3,148 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-07 — Smallest identities: short where they exist, once ring vertices may be merged
+
+Lemma: `lemmas/L004-counting-relations.md` (new part (c) of Theorem B and
+Lemma C). Code: `src/stage3_small_identities.py` (search),
+`src/check_small_identities.py` (independent re-check). Results:
+`results/stage3_small_identities.csv`, `.json` (the vectors) and `.md`
+(readable form).
+
+**Question.** The identity certificates found earlier today were whatever the
+solver returned, and huge. How small can they be, and how much does the choice
+of the smaller graph ("reducer") matter?
+
+**What was done.**
+- A search for the certificate with the fewest non-zero entries (a
+  mixed-integer programme, entries bounded by 12 in absolute value, time
+  limits of 1 to 5 minutes per reducer), for all 15 configurations with ring
+  size at most 9.
+- Three kinds of reducer: none; an RSST contract (all admissible ones up to 4
+  edges at ring sizes 6 and 7, 3 at ring size 8, 2 at ring size 9); and a new
+  kind, *merging ring vertices* after deleting the configuration, which is
+  what the classical proof for the Birkhoff diamond does.
+- The new kind needed a proof that it is legitimate: merged vertices must not
+  be adjacent outside the configuration. Theorem B(c) and Lemma C in L004 do
+  this with short circuits. The first version of the test assumed that the
+  ring of the free completion sits one-to-one in the triangulation, which is
+  not true in general; the final version (C1 to C4) does not assume it. The
+  two facts it takes from RSST, the definition of a short circuit with (2.1)
+  and the definition of a projection with (3.3), were re-read in the paper
+  today rather than quoted from memory.
+- Every certificate is re-checked from scratch by a second program that
+  shares only the vector with the search: it recounts which colourings extend,
+  rebuilds the reducer's set of colourings, re-tests safety, and checks the
+  three conditions straight from the definitions. 20 certificates pass.
+
+**Result** (entries = non-zero entries of the certificate; witnesses =
+colourings for which an extension into the configuration must be exhibited;
+"chain lines" = grouped swap lines of the Kempe-chain proof, from
+`results/stage3_grouping.csv`):
+
+| Config. | Ring | Chain lines | Merge: entries / witnesses | Contract: entries / witnesses | No reducer |
+|---|---|---|---|---|---|
+| 1 | 6 | 35 | 6 / 6 | none exists | none exists |
+| 2 | 7 | 137 | 19 / 14 | 21 / 16 | none exists |
+| 3 | 8 | 476 | none exists | none exists | none exists |
+| 4 | 8 | 110 | none exists | none exists | none exists |
+| 5 | 8 | 518 | 22 / 22 | 109 / 44 | none exists |
+| 8 | 8 | 503 | 28 / 25 | 56 / 52 | 231 / 104 |
+| 24 | 8 | 548 | 47 / 27 | 80 / 40 | none exists |
+| 6 | 9 | 1,858 | none exists | none exists | none exists |
+| 7 | 9 | 2,028 | 206 / 103 | exists, not found with small entries | none exists |
+| 12 | 9 | 1,911 | 39 / 42 | 234 / 181 | exists, not found with small entries |
+| 25 | 9 | 1,838 | none exists | none exists | none exists |
+| 26 | 9 | 1,833 | 200 / 99 | none exists | none exists |
+| 27 | 9 | 1,960 | 114 / 52 | 313 / 136 | none exists |
+| 38 | 9 | 1,817 | 31 / 36 | 226 / 157 | exists, not found with small entries |
+| 324 | 9 | 1,942 | 178 / 89 | 254 / 161 | exists, not found with small entries |
+
+"None exists" is the linear-programming solver's verdict over the reducers
+tried (floating point, not a proof), and for contracts only up to the sizes
+listed above.
+
+- **The reducer decides the size.** Configuration 8: 231 entries with no
+  reducer, 56 with the best contract found, 28 with a merge. Merging ring
+  vertices beats contracts in every case where both exist.
+- **Where a small identity exists it is far shorter than the chain proof.**
+  Configuration 5: 22 entries, all ±1, and 22 extension checks, against 518
+  grouped chain lines. Configuration 38 (ring size 9): 31 entries and 36
+  extension checks against 1,817.
+- **It does not always exist, and sizes are uneven.** 4 of the 15 have no
+  certificate with any reducer tried (3, 4, 6, 25). At ring size 9 the best
+  found range from 31 to 206 entries.
+- **How sure are the minima.** Ring sizes 6 and 7: the solver proved them
+  smallest (6 for the diamond; 19 for configuration 2 over all safe merges).
+  Configuration 5: 22 is proved smallest for its reducer. Elsewhere the
+  searches hit their time limits, so the numbers are upper bounds; the
+  solver's lower bounds for the reported reducers are 15 (configuration 8),
+  28 (configuration 24), 10 (configuration 38). Two runs do not find the same
+  certificates: the 39 for configuration 12 came from the first run and was
+  carried over (`adopt` mode).
+- **Checking cost has a second part.** Verifying an identity means one sum
+  for each proper non-crossing partition of the ring: 15, 36, 91, 232 sums at
+  ring sizes 6 to 9 (and 30,537 at ring size 14), though most are short. The
+  certificates above need 36 to 6,526 terms in total; 274 for configuration 5.
+- **The diamond is written out in full in L004**: one six-term identity, six
+  extension checks, four short circuits for the reducer.
+
+**Coverage: 4 / 633.** Configurations 5 and 8 are written out as lemma L005
+(`src/lemma_identities.py build` and `check`): the merge with explicit
+evidence that it is safe, the identity with its table of sums (65 and 83
+lines), and 22 and 25 extensions. No Kempe chains. Their size is that of
+L003. Configurations 12, 24 and 38 have certificates of 31 to 47 entries and
+could follow.
+
+**How Lemma C was checked**, since L005 rests on it.
+- An independent reviewer (a second AI session, given the lemma and the code
+  and asked to find errors) found no error in the proof or the code and three
+  gaps in the wording, now fixed.
+- Its test on real triangulations is now `src/check_lemma_C.py`: 4,142
+  internally 6-connected triangulations, 357,193 appearances of
+  configurations with ring size at most 11, 91,163 adjacent pairs of
+  non-neighbouring ring vertices and 134 coinciding pairs among them; no pair
+  the program calls safe was adjacent and none it calls distinct coincided.
+  The reviewer reported that the test catches wrong thresholds but not wrong
+  rules for counting ring vertices, so those rest on the written proof.
+- The definitions of short circuit and projection were read in the RSST paper
+  (pages 4 and 10 of the copy at `https://thomas.math.gatech.edu/PAP/fc.pdf`).
+
+**Dead end: one identity for two configurations.** If one vector y and one
+merge worked for several configurations, that identity would be a general
+lemma. Tested for all pairs among the ring-size-8 configurations that have a
+certificate (5, 8, 24), allowing every rotation and reflection of the ring:
+no pair shares an identity with any safe merge. Same answer for all 15 pairs
+among the six ring-size-9 configurations that have one (7, 12, 26, 27, 38,
+324). Control: a configuration paired with itself is reported as sharing, and
+the probe finds its mirror symmetry. So each identity found so far is
+specific to one configuration. (`python -m src.stage3_shared_identities 8`,
+and `9`; linear-programming verdicts.) Not tested: identities shared between
+configurations of different ring sizes, or only on part of the ring.
+
+**Mistakes made and fixed during the session.**
+- First safety test for merges assumed the ring embeds one-to-one. Replaced
+  by C1 to C4. All certificates found under the first test also pass the
+  final one.
+- Second version of the test did not ask that vertices in *different* merged
+  blocks be distinct. Without that, merging two blocks could chain them into
+  one and create a loop. Now required (second condition of "safe").
+- A unit test asserted that merging ring vertices 1 and 4 of the diamond is
+  unsafe. It is safe (the path 1, 7, 9, 4 gives a 4-circuit with vertices on
+  both sides); the test was wrong, not the code.
+
+**Open.**
+- Lemmas for configurations 12, 24 and 38 from their certificates.
+- Whether the four configurations without a certificate get one from richer
+  reducers (merging ring vertices *and* keeping part of the configuration, or
+  replacing it by a smaller configuration).
+- Ring sizes 10 and 11 (46 and 81 more configurations): the search is
+  feasible there but slow; ring size 12 and up needs a different method than
+  one linear programme over all colourings.
+- A structural reason for the small identities. They are found by search; a
+  rule that predicts them from the shape of the configuration would be the
+  real prize, because it would not need the search at all.
+
 ## 2026-12-07 — Counting identities tested: a second kind of proof, working for a quarter of the small cases
 
 Lemma and results: `lemmas/L004-counting-relations.md`. Code: `src/counting.py`,

@@ -1,0 +1,562 @@
+{
+ "configuration": 5,
+ "ring": 8,
+ "merge": [
+  [
+   1,
+   7
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "entries": {
+  "ababcdbc": 1,
+  "ababcdbd": -1,
+  "ababcdcb": 1,
+  "abacabdc": -1,
+  "abacacac": -1,
+  "abacacad": 1,
+  "abacadcd": 1,
+  "abacbcdb": 1,
+  "abacbdcb": -1,
+  "abacdcbc": 1,
+  "abacdcbd": -1,
+  "abacdcdb": -1,
+  "abcacbab": 1,
+  "abcacbad": -1,
+  "abcacdcb": 1,
+  "abcacdcd": -1,
+  "abcbcdac": -1,
+  "abcbcdad": 1,
+  "abcbcdcb": -1,
+  "abcdcbab": -1,
+  "abcdcbac": 1,
+  "abcdcbcd": 1
+ },
+ "allowed": [
+  "abababab",
+  "abababac",
+  "abacabab",
+  "abacabac",
+  "abacabad",
+  "abcacbab",
+  "abcacbac",
+  "abcacbad",
+  "abcbcbab",
+  "abcbcbac",
+  "abcbcbad",
+  "abcdcbab",
+  "abcdcbac",
+  "abcdcbad"
+ ],
+ "extensions": {
+  "abababab": "bcdcd",
+  "abababac": "bcdcd",
+  "ababcdbd": "bcdac",
+  "abacabab": "bcdcd",
+  "abacabac": "bcdcd",
+  "abacabad": "cdbdb",
+  "abacabdc": "dcbcb",
+  "abacacac": "cdbdb",
+  "abacbdcb": "bcdad",
+  "abacdcbd": "dcbac",
+  "abacdcdb": "dcbac",
+  "abcacbac": "cdbdb",
+  "abcacbad": "cdbdb",
+  "abcacdcd": "cdbab",
+  "abcbcbab": "bdadc",
+  "abcbcbac": "cdadb",
+  "abcbcbad": "bdadc",
+  "abcbcdac": "cdabd",
+  "abcbcdcb": "cdabd",
+  "abcdcbab": "bdadc",
+  "abcdcbac": "cdadb",
+  "abcdcbad": "bdadc"
+ },
+ "safety": [
+  {
+   "pair": [
+    1,
+    7
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     1,
+     9,
+     12,
+     7
+    ],
+    "closed": false,
+    "need": 1,
+    "sides": [
+     {
+      "K": [
+       10
+      ],
+      "ring": []
+     },
+     {
+      "K": [
+       13
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    2,
+    6
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     2,
+     10,
+     9,
+     12,
+     6
+    ],
+    "closed": false,
+    "need": 2,
+    "sides": [
+     {
+      "K": [
+       11
+      ],
+      "ring": [
+       {
+        "vertex": 3,
+        "joined_to": 10,
+        "differs": [
+         {
+          "from_": 2,
+          "rule": "C1",
+          "via": 10
+         },
+         {
+          "from_": 6,
+          "rule": "C3",
+          "evidence": {
+           "path": [
+            3,
+            11,
+            12,
+            6
+           ],
+           "closed": true,
+           "need": 1,
+           "sides": [
+            {
+             "K": [],
+             "ring": [
+              {
+               "vertex": 4,
+               "joined_to": 11,
+               "differs": [
+                {
+                 "from_": 3,
+                 "rule": "C1",
+                 "via": 11
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "K": [
+              9
+             ],
+             "ring": []
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "K": [
+       13
+      ],
+      "ring": [
+       {
+        "vertex": 1,
+        "joined_to": 10,
+        "differs": [
+         {
+          "from_": 2,
+          "rule": "C1",
+          "via": 10
+         },
+         {
+          "from_": 6,
+          "rule": "C3",
+          "evidence": {
+           "path": [
+            1,
+            9,
+            12,
+            6
+           ],
+           "closed": true,
+           "need": 1,
+           "sides": [
+            {
+             "K": [
+              10
+             ],
+             "ring": []
+            },
+            {
+             "K": [
+              13
+             ],
+             "ring": []
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    3,
+    5
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     3,
+     11,
+     5
+    ],
+    "closed": false,
+    "need": 1,
+    "sides": [
+     {
+      "K": [],
+      "ring": [
+       {
+        "vertex": 4,
+        "joined_to": 11,
+        "differs": [
+         {
+          "from_": 3,
+          "rule": "C1",
+          "via": 11
+         },
+         {
+          "from_": 5,
+          "rule": "C1",
+          "via": 11
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "K": [
+       9
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    1,
+    2
+   ],
+   "kind": "different blocks",
+   "rule": "C1",
+   "via": 10
+  },
+  {
+   "pair": [
+    1,
+    6
+   ],
+   "kind": "different blocks",
+   "rule": "C3",
+   "evidence": {
+    "path": [
+     1,
+     9,
+     12,
+     6
+    ],
+    "closed": true,
+    "need": 1,
+    "sides": [
+     {
+      "K": [
+       10
+      ],
+      "ring": []
+     },
+     {
+      "K": [
+       13
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    7,
+    2
+   ],
+   "kind": "different blocks",
+   "rule": "C3",
+   "evidence": {
+    "path": [
+     7,
+     12,
+     9,
+     10,
+     2
+    ],
+    "closed": true,
+    "need": 1,
+    "sides": [
+     {
+      "K": [
+       11
+      ],
+      "ring": []
+     },
+     {
+      "K": [
+       13
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    7,
+    6
+   ],
+   "kind": "different blocks",
+   "rule": "C1",
+   "via": 12
+  },
+  {
+   "pair": [
+    1,
+    3
+   ],
+   "kind": "different blocks",
+   "rule": "C1",
+   "via": 10
+  },
+  {
+   "pair": [
+    1,
+    5
+   ],
+   "kind": "different blocks",
+   "rule": "C3",
+   "evidence": {
+    "path": [
+     1,
+     9,
+     11,
+     5
+    ],
+    "closed": true,
+    "need": 1,
+    "sides": [
+     {
+      "K": [
+       10
+      ],
+      "ring": []
+     },
+     {
+      "K": [
+       12
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    7,
+    3
+   ],
+   "kind": "different blocks",
+   "rule": "C3",
+   "evidence": {
+    "path": [
+     7,
+     12,
+     11,
+     3
+    ],
+    "closed": true,
+    "need": 1,
+    "sides": [
+     {
+      "K": [],
+      "ring": [
+       {
+        "vertex": 4,
+        "joined_to": 11,
+        "differs": [
+         {
+          "from_": 3,
+          "rule": "C1",
+          "via": 11
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "K": [
+       9
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    7,
+    5
+   ],
+   "kind": "different blocks",
+   "rule": "C1",
+   "via": 12
+  },
+  {
+   "pair": [
+    2,
+    3
+   ],
+   "kind": "different blocks",
+   "rule": "C1",
+   "via": 10
+  },
+  {
+   "pair": [
+    2,
+    5
+   ],
+   "kind": "different blocks",
+   "rule": "C3",
+   "evidence": {
+    "path": [
+     2,
+     10,
+     11,
+     5
+    ],
+    "closed": true,
+    "need": 1,
+    "sides": [
+     {
+      "K": [],
+      "ring": [
+       {
+        "vertex": 3,
+        "joined_to": 10,
+        "differs": [
+         {
+          "from_": 2,
+          "rule": "C1",
+          "via": 10
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "K": [
+       9
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    6,
+    3
+   ],
+   "kind": "different blocks",
+   "rule": "C3",
+   "evidence": {
+    "path": [
+     6,
+     12,
+     11,
+     3
+    ],
+    "closed": true,
+    "need": 1,
+    "sides": [
+     {
+      "K": [],
+      "ring": [
+       {
+        "vertex": 4,
+        "joined_to": 11,
+        "differs": [
+         {
+          "from_": 3,
+          "rule": "C1",
+          "via": 11
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "K": [
+       9
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    6,
+    5
+   ],
+   "kind": "different blocks",
+   "rule": "C1",
+   "via": 12
+  }
+ ]
+}

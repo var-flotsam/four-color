@@ -64,13 +64,14 @@ in 1890), so no argument counts until it has been checked.
 
 | Measure | Now | Goal |
 |---|---|---|
-| Coverage (configurations with a human-readable reducibility proof) | 2 / 633 | 633 / 633 |
-| Certificate lines still unread (configurations not yet covered) | 1,275,264,779 | 0 |
+| Coverage (configurations with a human-readable reducibility proof) | 4 / 633 | 633 / 633 |
+| Certificate lines still unread (configurations not yet covered) | 1,275,262,951 | 0 |
 | The same with grouped lines (measured estimate, not yet a verified certificate format) | about 161.6 million | 0 |
 
-Covered so far: configurations 1 and 2 (lemmas L002 and L003). These are the two
-smallest, and both are classical; what is new is the pipeline that writes and checks
-their proofs. Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.
+Covered so far: configurations 1 and 2 by Kempe-chain proofs (lemmas L002 and L003),
+and configurations 5 and 8 by counting identities (lemma L005, which rests on L004).
+All four are small; what is new is the pipeline that writes and checks their proofs,
+and for 5 and 8 the kind of proof. Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.
 
 **Where things stand (2026-12-07).** The measurements say that the known reducibility
 proofs cannot be turned into a human-checkable text by reorganising them:
@@ -88,8 +89,14 @@ below 14, and every such set must reach ring size 12. See
 `notes/stage3-certificate-limits.md` and `notes/literature-ring-size.md`. Progress
 now needs a different kind of reducibility argument.
 
-**A first different kind of argument (L004).** Counting identities (the Birkhoff–Lewis
-equations) prove reducibility with no Kempe chains: one integer vector per
-configuration. Verified for 30 of the 127 configurations with ring size at most 11.
-The vectors found so far are far too large to check by hand, except for the Birkhoff
-diamond, which gets a six-term identity. See `lemmas/L004-counting-relations.md`.
+**A first different kind of argument (L004, L005).** Counting identities (the
+Birkhoff–Lewis equations) prove reducibility with no Kempe chains: one integer vector
+per configuration, plus a smaller graph to compare with. With the right smaller graph
+(the configuration deleted and some ring vertices merged) the vectors are short for
+small configurations: 6 non-zero entries for the Birkhoff diamond, 19 at ring size 7,
+22 to 47 at ring size 8, 31 to 206 at ring size 9, against 35 to about 2,000 grouped
+lines for the chain proofs. Configurations 5 and 8 are written out this way in L005.
+Limits seen so far: 4 of the 15 configurations with ring size at most 9 have no such
+identity with the reducers tried; no identity is shared between two configurations;
+and the method has only been run up to ring size 11 (without merges) and 9 (with).
+See `lemmas/L004-counting-relations.md`.

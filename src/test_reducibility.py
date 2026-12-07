@@ -166,6 +166,56 @@ def main() -> None:
     assert not check_certificate(B, ext, ~ext, np.zeros(len(y), dtype=object))
     ext1 = extension_counts(cfgs[0]) > 0         # the Birkhoff diamond is not
     assert find_certificate(relation_matrix(6), ext1, ~ext1)[1] == "none"
+
+    # smallest certificates, and reducers that merge ring vertices
+    from .check_small_identities import allowed_set, check_one
+    from .stage3_small_identities import (fewest_nonzero, lp_size, merge_is_safe, partition_is_safe,
+                                          separated, surely_distinct, surely_distinct_simple)
+    d1 = cfgs[0]
+    assert merge_is_safe(d1, 2, 6) and merge_is_safe(d1, 3, 5)
+    assert not merge_is_safe(d1, 1, 2)           # neighbours on the ring
+    assert merge_is_safe(d1, 1, 4)               # 1-7-9-4 plus an outside edge would be a short circuit
+    # configuration 3: ring vertex 1 has three interior neighbours, so 2 and 8 may be adjacent
+    # outside (ring vertex 1 would then be a 5-vertex of the triangulation)
+    assert sum(1 for v in cfgs[2].adj[1] if v > cfgs[2].r) == 3 and not merge_is_safe(cfgs[2], 2, 8)
+    # the worked example of Lemma C: merging 2~6 and 3~5 in the diamond
+    assert surely_distinct_simple(d1, 2, 3) and not surely_distinct_simple(d1, 3, 6)
+    assert surely_distinct(d1, 3, 6) and surely_distinct(d1, 2, 5)
+    assert partition_is_safe(d1, ((0,), (1, 5), (2, 4), (3,)))
+    assert not partition_is_safe(d1, tuple((v,) for v in range(6)))         # nothing merged
+    assert not partition_is_safe(cfgs[2], ((0,), (1, 7), (2,), (3,), (4,), (5,), (6,)))
+    assert not separated(cfgs[2], 2, 8, closed=False)
+    B6 = relation_matrix(6)
+    allowed = allowed_set(d1, "merge", "2~6 3~5")
+    assert int(allowed.sum()) == 5 and int((allowed & ~ext1).sum()) == 1
+    assert lp_size(B6, ext1, ~ext1) is None      # agrees with find_certificate
+    y, optimal = fewest_nonzero(B6, ext1, allowed & ~ext1, 30)
+    assert optimal and sum(1 for v in y if v) == 6 and max(abs(int(v)) for v in y) == 1
+    assert check_one(d1, "merge", "2~6 3~5", y)["nonzero"] == 6
+    try:                                         # a merge of two ring neighbours must be refused
+        allowed_set(d1, "merge", "1~2")
+        raise SystemExit("merge of neighbours accepted")
+    except AssertionError:
+        pass
+    # L005: the written certificates verify, and a corrupted one does not
+    import json
+    from .lemma_identities import cert_path, verify_certificate
+    cert = json.loads(cert_path(5).read_text(encoding="utf-8"))
+    verify_certificate(cert)
+    for damage in ("entry", "extension", "safety"):
+        bad = copy.deepcopy(cert)
+        if damage == "entry":
+            bad["entries"][next(iter(bad["entries"]))] += 1
+        elif damage == "extension":
+            key = next(iter(bad["extensions"]))
+            bad["extensions"][key] = bad["extensions"][key][::-1] + "a"
+        else:
+            bad["safety"][0]["evidence"]["path"][1] = 11        # 1, 11 is not an edge
+        try:
+            verify_certificate(bad)
+            raise SystemExit(f"corrupted certificate accepted ({damage})")
+        except (AssertionError, KeyError, ValueError):
+            pass
     print("ok")
 
 
