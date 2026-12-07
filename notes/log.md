@@ -3,6 +3,85 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-07 — Grouped lines measured: 8 times shorter, still far too long
+
+`src/stage3_grouping.py` → `results/stage3_grouping.csv`
+
+**Question.** In a plain certificate, a colouring whose chosen split has 2k
+change edges costs Cat(k) lines, one per chain pattern. A *grouped line* is one
+swap set U (a union of arcs whose swap gives a good colouring) together with
+every pattern for which U is a union of blocks. How many grouped lines are
+needed in place of the Cat(k) plain ones?
+
+**Method.** Keep the order of the Stage 2 certificate (a colouring removed in
+round t may use anything removed earlier). For each removed colouring and each
+split, list the swap sets that give a good colouring, and cover all Cat(k)
+patterns with as few of them as a greedy choice finds. Take the best split.
+Configurations with at most 3,000 removed colourings (51 of them: all of ring
+size up to 10 and five of size 11) are computed in full. For the other 582, 400
+removed colourings are drawn at random and the total is scaled up.
+
+**Result.**
+
+| Ring size | Configurations | Plain lines | Grouped lines | Shorter by | Grouped lines per colouring |
+|---|---|---|---|---|---|
+| 6 | 1 | 45 | 35 | 1.3× | 2.33 |
+| 7 | 1 | 191 | 137 | 1.4× | 2.63 |
+| 8 | 5 | 3,805 | 2,155 | 1.8× | 2.97 |
+| 9 | 8 | 33,072 | 15,187 | 2.2× | 3.35 |
+| 10 | 31 | 570,620 | 197,888 | 2.9× | 3.76 |
+| 11 | 81 | 6,543,933 | 1,774,960 | 3.7× | 4.18 |
+| 12 | 175 | 63,008,775 | 12,801,001 | 4.9× | 4.64 |
+| 13 | 194 | 288,976,664 | 43,627,431 | 6.6× | 5.13 |
+| 14 | 137 | 916,127,910 | 103,134,085 | 8.9× | 5.65 |
+| **all** | **633** | **1,275,265,015** | **about 161.6 million** | **7.9×** | |
+
+Plain lines are the exact Stage 2 figures. Grouped lines are exact for ring
+sizes 6 to 10 and estimates for 11 to 14; the standard error of the grouped
+total is about 0.17 million (0.1%).
+
+**Reading.**
+- Grouping works, and works better as rings grow. Each extra ring vertex adds
+  about half a grouped line per colouring, where the plain count per colouring
+  multiplies by about 1.5. At ring size 14 a colouring needs 5.65 grouped lines
+  on average in place of about 50.
+- It does not make the proof human-checkable. 162 million lines is still
+  hopeless, and grouping cannot go much further, because every colouring needs
+  at least 2 grouped lines. Reason: compare the pattern joining change edges
+  1-2, 3-4, ... with the pattern joining 2-3, 4-5, ..., 2k-1. The only swap set
+  that is a union of blocks for both is "every arc of one colour pair", and
+  that swap only renames two colours, so it leads back to the same colouring.
+  (In the tabulated cases, ring sizes 6 to 11, the best was indeed always 2.)
+- **The bottleneck has moved.** 29,991,189 colourings have to be removed across
+  the 633 configurations, 18.2 million of them at ring size 14. At the minimum
+  of two lines each that is 60 million lines. The cost is now the number of
+  colourings, not the number of chain patterns. The next gain has to come from settling many
+  colourings with one statement, or from smaller rings.
+- The guess in the previous entry (single-arc swaps would give at most about 2k
+  lines) was in the right range: the mean k at ring size 14 is 4.7 and the mean
+  line count 5.65. The worst single colouring in the sample needed 31 lines.
+
+**Checks.**
+- For the 51 configurations computed in full, the plain line count equals the
+  Stage 2 count, configuration by configuration.
+- For the sampled ones, the plain count estimated from the same sample is within
+  0.6% of the exact Stage 2 total for every ring size (0.04% overall), so the
+  sampling is not visibly biased.
+- The table "swap set U settles pattern m" was compared with the direct
+  definition (U is constant on any two arcs that no chord separates) for k ≤ 5:
+  no disagreement. Now part of `src/test_reducibility.py` for k ≤ 4.
+- Every removed colouring had a split that works under the grouped rule, as it
+  must.
+- Greedy against the true minimum cover, ring sizes 6 to 9, computed in full:
+  35 / 35, 137 / 133, 2,155 / 2,096, 15,187 / 14,575. Greedy is at most about 4%
+  above the best possible there. Not checked for larger rings.
+
+**Limits.** The figures are upper bounds for this order of removal; another
+order might do better (for plain lines the best order gains at most a factor
+of 4, see Stage 2). Symmetry is not used. No grouped certificate has been
+written out or passed through `verify` yet: this was a count only, so coverage
+and the official certificate-line figure are unchanged.
+
 ## 2026-12-07 — Stage 3 started: first two hand proofs
 
 **Coverage is now 2 / 633.** Configurations 1 (Birkhoff diamond) and 2 (a

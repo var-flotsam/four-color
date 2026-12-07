@@ -66,7 +66,12 @@ in 1890), so no argument counts until it has been checked.
 |---|---|---|
 | Coverage (configurations with a human-readable reducibility proof) | 2 / 633 | 633 / 633 |
 | Certificate lines still unread (configurations not yet covered) | 1,275,264,779 | 0 |
+| The same with grouped lines (measured estimate, not yet a verified certificate format) | about 161.6 million | 0 |
 
 Covered so far: configurations 1 and 2 (lemmas L002 and L003). These are the two
 smallest, and both are classical; what is new is the pipeline that writes and checks
 their proofs. Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.
+
+Grouping chain patterns that share a swap shortens the certificates about 8 times
+overall (9 times at ring size 14). That is not enough: 30 million ring colourings
+still have to be dealt with one at a time, at two lines or more each. See the log entry "Grouped lines measured".

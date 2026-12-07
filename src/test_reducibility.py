@@ -51,6 +51,28 @@ def main() -> None:
         damage(t)
         assert verify(t), "a corrupted certificate was accepted"
     assert generate(cfgs[3]) is None            # configuration 4 is not D-reducible
+    # Stage 3: grouped lines. The table "swap set U settles pattern m" agrees with
+    # the direct definition: U is a union of blocks of m exactly when U takes the
+    # same value on any two arcs that no chord of m separates.
+    from .stage3_grouping import cover_table, greedy_cover
+    from .reducibility import noncrossing_matchings
+    import numpy as np
+
+    def separated(m, a, b):                     # chord (p, q) cuts off arcs p+1..q
+        return any((min(p, q) < a <= max(p, q)) != (min(p, q) < b <= max(p, q)) for p, q in m)
+
+    for k in range(1, 5):
+        U, M = cover_table(k)
+        assert M.shape[1] == len(noncrossing_matchings(k)) and M.any(axis=0).all()
+        for mi, m in enumerate(noncrossing_matchings(k)):
+            for u in range(2, 1 << (2 * k), 2):
+                bits = [(u >> a) & 1 for a in range(2 * k)]
+                union = all(bits[a] == bits[b] for a in range(2 * k) for b in range(a)
+                            if not separated(m, a, b))
+                row = np.flatnonzero((U == bits).all(axis=1))
+                assert union == (len(row) == 1 and bool(M[row[0], mi]))
+    assert greedy_cover(np.array([[1, 1, 0], [0, 0, 1], [1, 0, 1]], dtype=bool)) == 2
+    assert greedy_cover(np.array([[1, 1, 0], [1, 0, 0]], dtype=bool)) is None
     print("ok")
 
 
