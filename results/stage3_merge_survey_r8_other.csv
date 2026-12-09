@@ -1,0 +1,6 @@
+index,ring,nonextending,forced_zero,outside,in_both,in_neither,agree,solver_slack,seconds
+3,8,163,30,133,0,0,yes,0.0e+00,6
+4,8,193,20,173,0,0,yes,0.0e+00,6
+5,8,174,99,75,0,0,yes,0.0e+00,5
+8,8,170,170,0,0,0,yes,0.0e+00,6
+24,8,179,143,36,0,0,yes,0.0e+00,5

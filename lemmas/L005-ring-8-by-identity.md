@@ -49,20 +49,20 @@ Ring vertices 1, …, 8 in order around the ring; K = {9, …, 13}. Numbering as
 *τ is safe* (Lemma C of L004). For two ring vertices in one block, C4 is applied; for two in
 different blocks, C1 or C3.
 
-- 1 and 7 (same block), C4: path 1, 9, 12, 7 (3 edges, so a circuit of length 4, 1 needed on each side); one side has vertex 10 of K; the other has vertex 13 of K.
-- 2 and 6 (same block), C4: path 2, 10, 9, 12, 6 (4 edges, so a circuit of length 5, 2 needed on each side); one side has vertex 11 of K, and ring vertex 3 (joined to 10; different from 2 by C1 through 10; different from 6 by C3: path 3, 11, 12, 6 (3 edges, so a circuit of length 3, 1 needed on each side); one side has ring vertex 4 (joined to 11; different from 3 by C1 through 11); the other has vertex 9 of K); the other has vertex 13 of K, and ring vertex 1 (joined to 10; different from 2 by C1 through 10; different from 6 by C3: path 1, 9, 12, 6 (3 edges, so a circuit of length 3, 1 needed on each side); one side has vertex 10 of K; the other has vertex 13 of K).
-- 3 and 5 (same block), C4: path 3, 11, 5 (2 edges, so a circuit of length 3, 1 needed on each side); one side has ring vertex 4 (joined to 11; different from 3 by C1 through 11; different from 5 by C1 through 11); the other has vertex 9 of K.
+- 1 and 7 (same block), C4: path 1, 9, 12, 7 (3 edges, so a circuit of length 4, 1 needed on each side); one side contains vertex 10 of K; the other contains vertex 13 of K.
+- 2 and 6 (same block), C4: path 2, 10, 9, 12, 6 (4 edges, so a circuit of length 5, 2 needed on each side); one side contains vertex 11 of K, and ring vertex 3 (joined to 10; different from 2 by C1 through 10; different from 6 by C3: [path 3, 11, 12, 6 (3 edges, so a circuit of length 3, 1 needed on each side); one side contains ring vertex 4 (joined to 11; different from 3 by C1 through 11); the other contains vertex 9 of K]); the other contains vertex 13 of K, and ring vertex 1 (joined to 10; different from 2 by C1 through 10; different from 6 by C3: [path 1, 9, 12, 6 (3 edges, so a circuit of length 3, 1 needed on each side); one side contains vertex 10 of K; the other contains vertex 13 of K]).
+- 3 and 5 (same block), C4: path 3, 11, 5 (2 edges, so a circuit of length 3, 1 needed on each side); one side contains ring vertex 4 (joined to 11; different from 3 by C1 through 11; different from 5 by C1 through 11); the other contains vertex 9 of K.
 - 1 and 2 (different blocks): C1 through 10.
-- 1 and 6 (different blocks), C3: path 1, 9, 12, 6 (3 edges, so a circuit of length 3, 1 needed on each side); one side has vertex 10 of K; the other has vertex 13 of K.
-- 7 and 2 (different blocks), C3: path 7, 12, 9, 10, 2 (4 edges, so a circuit of length 4, 1 needed on each side); one side has vertex 11 of K; the other has vertex 13 of K.
+- 1 and 6 (different blocks), C3: path 1, 9, 12, 6 (3 edges, so a circuit of length 3, 1 needed on each side); one side contains vertex 10 of K; the other contains vertex 13 of K.
+- 7 and 2 (different blocks), C3: path 7, 12, 9, 10, 2 (4 edges, so a circuit of length 4, 1 needed on each side); one side contains vertex 11 of K; the other contains vertex 13 of K.
 - 7 and 6 (different blocks): C1 through 12.
 - 1 and 3 (different blocks): C1 through 10.
-- 1 and 5 (different blocks), C3: path 1, 9, 11, 5 (3 edges, so a circuit of length 3, 1 needed on each side); one side has vertex 10 of K; the other has vertex 12 of K.
-- 7 and 3 (different blocks), C3: path 7, 12, 11, 3 (3 edges, so a circuit of length 3, 1 needed on each side); one side has ring vertex 4 (joined to 11; different from 3 by C1 through 11); the other has vertex 9 of K.
+- 1 and 5 (different blocks), C3: path 1, 9, 11, 5 (3 edges, so a circuit of length 3, 1 needed on each side); one side contains vertex 10 of K; the other contains vertex 12 of K.
+- 7 and 3 (different blocks), C3: path 7, 12, 11, 3 (3 edges, so a circuit of length 3, 1 needed on each side); one side contains ring vertex 4 (joined to 11; different from 3 by C1 through 11); the other contains vertex 9 of K.
 - 7 and 5 (different blocks): C1 through 12.
 - 2 and 3 (different blocks): C1 through 10.
-- 2 and 5 (different blocks), C3: path 2, 10, 11, 5 (3 edges, so a circuit of length 3, 1 needed on each side); one side has ring vertex 3 (joined to 10; different from 2 by C1 through 10); the other has vertex 9 of K.
-- 6 and 3 (different blocks), C3: path 6, 12, 11, 3 (3 edges, so a circuit of length 3, 1 needed on each side); one side has ring vertex 4 (joined to 11; different from 3 by C1 through 11); the other has vertex 9 of K.
+- 2 and 5 (different blocks), C3: path 2, 10, 11, 5 (3 edges, so a circuit of length 3, 1 needed on each side); one side contains ring vertex 3 (joined to 10; different from 2 by C1 through 10); the other contains vertex 9 of K.
+- 6 and 3 (different blocks), C3: path 6, 12, 11, 3 (3 edges, so a circuit of length 3, 1 needed on each side); one side contains ring vertex 4 (joined to 11; different from 3 by C1 through 11); the other contains vertex 9 of K.
 - 6 and 5 (different blocks): C1 through 12.
 
 **The identity.** For every disc-planar (H, ℓ) with r = 8, the sum of n over the 11 colourings
@@ -186,12 +186,12 @@ Ring vertices 1, …, 8 in order around the ring; K = {9, …, 14}. Numbering as
 *τ is safe* (Lemma C of L004). For two ring vertices in one block, C4 is applied; for two in
 different blocks, C1 or C3.
 
-- 1 and 3 (same block), C4: path 1, 10, 11, 3 (3 edges, so a circuit of length 4, 1 needed on each side); one side has ring vertex 2 (joined to 10; different from 1 by C1 through 10; different from 3 by C1 through 11); the other has vertex 9 of K.
-- 1 and 5 (same block), C4: path 1, 14, 13, 5 (3 edges, so a circuit of length 4, 1 needed on each side); one side has vertex 9 of K; the other has ring vertex 8 (joined to 14; different from 1 by C1 through 14; different from 5 by C3: path 8, 14, 13, 5 (3 edges, so a circuit of length 3, 1 needed on each side); one side has ring vertex 6 (joined to 13; different from 5 by C1 through 13); the other has vertex 9 of K).
-- 1 and 7 (same block), C4: path 1, 14, 7 (2 edges, so a circuit of length 3, 1 needed on each side); one side has vertex 9 of K; the other has ring vertex 8 (joined to 14; different from 1 by C1 through 14; different from 7 by C1 through 14).
-- 3 and 5 (same block), C4: path 3, 12, 5 (2 edges, so a circuit of length 3, 1 needed on each side); one side has ring vertex 4 (joined to 12; different from 3 by C1 through 12; different from 5 by C1 through 12); the other has vertex 9 of K.
-- 3 and 7 (same block), C4: path 3, 11, 9, 13, 7 (4 edges, so a circuit of length 5, 2 needed on each side); one side has vertex 12 of K, and ring vertex 5 (joined to 13; different from 3 by C1 through 12; different from 7 by C1 through 13); the other has vertices 10 and 14 of K.
-- 5 and 7 (same block), C4: path 5, 13, 7 (2 edges, so a circuit of length 3, 1 needed on each side); one side has ring vertex 6 (joined to 13; different from 5 by C1 through 13; different from 7 by C1 through 13); the other has vertex 9 of K.
+- 1 and 3 (same block), C4: path 1, 10, 11, 3 (3 edges, so a circuit of length 4, 1 needed on each side); one side contains ring vertex 2 (joined to 10; different from 1 by C1 through 10; different from 3 by C1 through 11); the other contains vertex 9 of K.
+- 1 and 5 (same block), C4: path 1, 14, 13, 5 (3 edges, so a circuit of length 4, 1 needed on each side); one side contains vertex 9 of K; the other contains ring vertex 7 (joined to 14; different from 1 by C1 through 14; different from 5 by C1 through 13).
+- 1 and 7 (same block), C4: path 1, 14, 7 (2 edges, so a circuit of length 3, 1 needed on each side); one side contains vertex 9 of K; the other contains ring vertex 8 (joined to 14; different from 1 by C1 through 14; different from 7 by C1 through 14).
+- 3 and 5 (same block), C4: path 3, 12, 5 (2 edges, so a circuit of length 3, 1 needed on each side); one side contains ring vertex 4 (joined to 12; different from 3 by C1 through 12; different from 5 by C1 through 12); the other contains vertex 9 of K.
+- 3 and 7 (same block), C4: path 3, 12, 13, 7 (3 edges, so a circuit of length 4, 1 needed on each side); one side contains ring vertex 5 (joined to 12; different from 3 by C1 through 12; different from 7 by C1 through 13); the other contains vertex 9 of K.
+- 5 and 7 (same block), C4: path 5, 13, 7 (2 edges, so a circuit of length 3, 1 needed on each side); one side contains ring vertex 6 (joined to 13; different from 5 by C1 through 13; different from 7 by C1 through 13); the other contains vertex 9 of K.
 
 **The identity.** For every disc-planar (H, ℓ) with r = 8, the sum of n over the 14 colourings
 
@@ -316,7 +316,7 @@ Size of this proof: 25 extensions to check, 83 lines of the table, 6 pairs for t
 ## Check
 
 `python -m src.lemma_identities check` re-verifies, from the JSON certificates in
-`lemmas/certificates/` alone: every sum of each identity; every extension written above;
+`lemmas/certificates/` and the configurations in `data/rsst/unavoidable.conf`: every sum of each identity; every extension written above;
 that each colouring constant on τ either has a written extension or is on the left side;
 every path, side and reason in the safety evidence; and that this file is exactly the
 text generated from the certificates. `python -m src.check_small_identities` re-checks

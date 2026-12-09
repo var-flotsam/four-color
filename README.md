@@ -64,14 +64,16 @@ in 1890), so no argument counts until it has been checked.
 
 | Measure | Now | Goal |
 |---|---|---|
-| Coverage (configurations with a human-readable reducibility proof) | 4 / 633 | 633 / 633 |
-| Certificate lines still unread (configurations not yet covered) | 1,275,262,951 | 0 |
-| The same with grouped lines (measured estimate, not yet a verified certificate format) | about 161.6 million | 0 |
+| Coverage (configurations with a human-readable reducibility proof) | 7 / 633 | 633 / 633 |
+| Certificate lines still unread (configurations not yet covered) | 1,274,780,385 | 0 |
+| The same with grouped lines (measured estimate, not yet a verified certificate format) | about 161.4 million | 0 |
 
 Covered so far: configurations 1 and 2 by Kempe-chain proofs (lemmas L002 and L003),
-and configurations 5 and 8 by counting identities (lemma L005, which rests on L004).
-All four are small; what is new is the pipeline that writes and checks their proofs,
-and for 5 and 8 the kind of proof. Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.
+configurations 5 and 8 by counting identities (lemma L005, which rests on L004), and
+configurations 19, 77 and 99 by merging ring vertices alone (lemma L006, which rests on
+L004 too). The first four are small; 19 and 77 have ring size 10 and 99 has ring size 12,
+with chain proofs of about 20,000 and 440,000 lines against tables of 41 and 122 lines
+here. Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.
 
 **Where things stand (2026-12-07).** The measurements say that the known reducibility
 proofs cannot be turned into a human-checkable text by reorganising them:
@@ -96,7 +98,10 @@ per configuration, plus a smaller graph to compare with. With the right smaller 
 small configurations: 6 non-zero entries for the Birkhoff diamond, 19 at ring size 7,
 22 to 47 at ring size 8, 31 to 206 at ring size 9, against 35 to about 2,000 grouped
 lines for the chain proofs. Configurations 5 and 8 are written out this way in L005.
-Limits seen so far: 4 of the 15 configurations with ring size at most 9 have no such
-identity with the reducers tried; no identity is shared between two configurations;
-and the method has only been run up to ring size 11 (without merges) and 9 (with).
+A survey of all 127 configurations with ring size at most 11 (2026-12-09) finds that 77
+have an identity of this kind with some safe merge, against 30 without merges; these
+are real-valued certificates reported by a solver, not yet short integer ones. Limits
+seen so far: 50 of the 127 have no such identity with any merge; no identity is shared
+between two configurations; small integer certificates have only been searched up to
+ring size 9; and nothing has been run beyond ring size 11.
 See `lemmas/L004-counting-relations.md`.

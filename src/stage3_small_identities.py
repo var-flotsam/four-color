@@ -189,7 +189,8 @@ def separations(c: Config, u: int, w: int, closed: bool):
             if off:
                 count += 2 if pair else 1
             ok = ok and count >= need
-            evidence.append(dict(K=sorted(v for v in side if v > r), ring=list(pair or off[:1]), count=count))
+            evidence.append(dict(K=sorted(v for v in side if v > r), ring=list(pair or off[:1]), count=count,
+                                 candidates=sorted(off)))
         if ok:
             yield dict(path=path, length=length, need=need, sides=evidence)
 

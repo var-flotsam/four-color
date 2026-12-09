@@ -11,8 +11,9 @@ check_small_identities.check_one, and writes
   lemmas/certificates/L005-config-NNN.json   the complete certificate
   lemmas/L005-ring-8-by-identity.md          the proof text, generated from it
 
-`check` reads only the JSON certificates and verifies, without using the search
-code: the identity (every sum, straight from the definition), every extension
+`check` reads only the JSON certificates (and the configurations in
+data/rsst/unavoidable.conf) and verifies, without using the search code except
+for `_sides`, which splits the free completion along a path: the identity (every sum, straight from the definition), every extension
 written in the certificate, that every colouring allowed by the reducer either
 has a written extension or a positive entry, and every piece of evidence that
 the merge is safe (each path is a path through K, each vertex counted on a
@@ -74,16 +75,24 @@ def dress(c: Config, ev, u: int, w: int, closed: bool):
         K = side["K"][:need]
         rec = dict(K=K, ring=[])
         if len(K) < need:
-            for y in side["ring"][:need - len(K)]:
+            def counted(y):
                 x = next(x for x in inner if y in c.adj[x])
-                item = dict(vertex=y, joined_to=x, differs=[])
+                item, extra_cost = dict(vertex=y, joined_to=x, differs=[]), 0
                 for z in (u, w):
                     reason, extra = ring_reason(c, y, z, allow_c3=not closed)
                     if reason:
                         item["differs"].append(dict(from_=z, **reason))
-                        cost += extra
+                        extra_cost += extra
                         if closed:
                             break
+                return item, extra_cost
+
+            chosen = side["ring"][:need - len(K)]
+            if len(chosen) == 1:          # one ring vertex is needed: take the one with the simplest reasons
+                chosen = [min(side.get("candidates", chosen), key=lambda y: (counted(y)[1], y))]
+            for y in chosen:
+                item, extra = counted(y)
+                cost += extra
                 rec["ring"].append(item)
             if len(rec["ring"]) == 2:
                 a, b = (i["vertex"] for i in rec["ring"])
@@ -148,7 +157,7 @@ def verify_evidence(c: Config, u: int, w: int, ev, closed: bool) -> None:
             count += 1
         if len(rec["ring"]) == 2:
             a, b = (i["vertex"] for i in rec["ring"])
-            assert rec["pair_via"] > r and {a, b} <= adj[rec["pair_via"]]
+            assert a != b and rec["pair_via"] > r and {a, b} <= adj[rec["pair_via"]]
         assert len(rec["ring"]) <= 2 and count >= need
 
 
@@ -215,7 +224,7 @@ def side_text(rec) -> str:
             if reason["rule"] == "C1":
                 why.append(f"different from {reason['from_']} by C1 through {reason['via']}")
             else:
-                why.append(f"different from {reason['from_']} by C3: {evidence_text(reason['evidence'])}")
+                why.append(f"different from {reason['from_']} by C3: [{evidence_text(reason['evidence'])}]")
         parts.append(f"ring vertex {item['vertex']} (joined to {item['joined_to']}; " + "; ".join(why) + ")")
     text = ", and ".join(parts)
     if len(rec["ring"]) == 2:
@@ -227,8 +236,8 @@ def evidence_text(ev) -> str:
     path = ", ".join(map(str, ev["path"]))
     d = len(ev["path"]) - 1
     return (f"path {path} ({d} edges, so a circuit of length {d if ev['closed'] else d + 1}, "
-            f"{ev['need']} needed on each side); one side has {side_text(ev['sides'][0])}; "
-            f"the other has {side_text(ev['sides'][1])}")
+            f"{ev['need']} needed on each side); one side contains {side_text(ev['sides'][0])}; "
+            f"the other contains {side_text(ev['sides'][1])}")
 
 
 def entry(k, v) -> str:
@@ -332,7 +341,7 @@ def lemma_text(certs) -> str:
         out += config_section(cert, verify_certificate(cert))
     out += ["## Check", "",
             "`python -m src.lemma_identities check` re-verifies, from the JSON certificates in",
-            "`lemmas/certificates/` alone: every sum of each identity; every extension written above;",
+            "`lemmas/certificates/` and the configurations in `data/rsst/unavoidable.conf`: every sum of each identity; every extension written above;",
             "that each colouring constant on τ either has a written extension or is on the left side;",
             "every path, side and reason in the safety evidence; and that this file is exactly the",
             "text generated from the certificates. `python -m src.check_small_identities` re-checks",
@@ -368,6 +377,7 @@ def build() -> None:
 
 def check() -> None:
     certs = [json.loads(cert_path(i).read_text(encoding="utf-8")) for i in COVERED]
+    assert [cert["configuration"] for cert in certs] == COVERED
     for cert in certs:
         d = verify_certificate(cert)
         print(f"configuration {cert['configuration']}: identity with {len(d['y'])} entries, "

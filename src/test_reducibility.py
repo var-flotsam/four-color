@@ -216,6 +216,70 @@ def main() -> None:
             raise SystemExit(f"corrupted certificate accepted ({damage})")
         except (AssertionError, KeyError, ValueError):
             pass
+    # forced-zero sets: one programme decides every merge (stage3_merge_survey)
+    from .stage3_merge_survey import forced_zero, safe_partitions
+    from .counting import proper_noncrossing
+    Z, slack = forced_zero(B6, ext1)
+    assert slack < 1e-6 and not (Z & ext1).any()
+    taus6 = proper_noncrossing(6)
+    safe6 = safe_partitions(d1)
+    assert safe6 == [j for j, tau in enumerate(taus6) if partition_is_safe(d1, tau)]
+    for j in safe6:                                  # a merge has a certificate iff its target lies in Z
+        target = B6[:, j].astype(bool) & ~ext1
+        assert (lp_size(B6, ext1, target) is not None) == (not (target & ~Z).any())
+    assert (~ext1 & ~Z).any()                        # the diamond has no certificate without a reducer
+    from .stage3_merge_survey import outside_zero     # the opposite programme finds the complement of Z
+    out, slack = outside_zero(B6, ext1)
+    assert slack < 1e-6 and not (out & (Z | ext1)).any() and ((out | Z) == ~ext1).all()
+    # L006: merges that work alone
+    from .lemma_merge_only import cert_path as cert_path6, constant_colourings, verify_certificate as verify6
+    from .stage3_merge_only import merges_alone
+    assert merges_alone(d1, ext1)[1] == []           # the diamond needs its identity
+    cols6 = canonical_colorings(6)
+    assert constant_colourings(6, [[2, 6], [3, 5]]) == [k for k in cols6 if k[1] == k[5] and k[2] == k[4]]
+    assert constant_colourings(6, []) == list(cols6)
+    cert = json.loads(cert_path6(19).read_text(encoding="utf-8"))
+    verify6(cert)
+    for damage in ("extension", "missing", "merge", "safety"):
+        bad = copy.deepcopy(cert)
+        key = next(iter(bad["extensions"]))
+        if damage == "extension":
+            bad["extensions"][key] = "a" * len(bad["extensions"][key])     # all of K in one colour
+        elif damage == "missing":
+            del bad["extensions"][key]
+        elif damage == "merge":
+            bad["merge"] = [[1, 3, 5, 7]]            # fewer vertices merged: more colourings must extend
+        else:
+            bad["safety"][0]["evidence"]["sides"][0]["K"] = [11, 11]
+        try:
+            verify6(bad)
+            raise SystemExit(f"corrupted L006 certificate accepted ({damage})")
+        except (AssertionError, KeyError, ValueError, IndexError):
+            pass
+    # found by the review of 2026-12-09: evidence that lists one ring vertex twice must be refused.
+    # Configuration 3, pair (2, 8), path 2, 10, 9, 13, 8: one side holds ring vertex 1 only.
+    from .lemma_identities import common_K, verify_evidence
+    from .stage3_small_identities import _sides
+    c3 = cfgs[2]
+    path = [2, 10, 9, 13, 8]
+    forged = []
+    for side in _sides(c3, path):
+        K = sorted(v for v in side if v > c3.r)[:2]
+        rec = dict(K=K, ring=[])
+        if len(K) < 2:
+            y = next(v for v in sorted(side) if v <= c3.r and common_K(c3, v, 2) and common_K(c3, v, 8))
+            x = next(x for x in path[1:-1] if y in c3.adj[x])
+            item = dict(vertex=y, joined_to=x, differs=[dict(from_=2, rule="C1", via=common_K(c3, y, 2)),
+                                                       dict(from_=8, rule="C1", via=common_K(c3, y, 8))])
+            rec["ring"] = [item, copy.deepcopy(item)][:2 - len(K)]
+            rec["pair_via"] = x
+        forged.append(rec)
+    assert any(len(rec["ring"]) == 2 for rec in forged)
+    try:
+        verify_evidence(c3, 2, 8, dict(path=path, closed=False, need=2, sides=forged), closed=False)
+        raise SystemExit("evidence counting one ring vertex twice was accepted")
+    except AssertionError:
+        pass
     print("ok")
 
 

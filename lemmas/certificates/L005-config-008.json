@@ -157,7 +157,7 @@
       "K": [],
       "ring": [
        {
-        "vertex": 8,
+        "vertex": 7,
         "joined_to": 14,
         "differs": [
          {
@@ -167,41 +167,8 @@
          },
          {
           "from_": 5,
-          "rule": "C3",
-          "evidence": {
-           "path": [
-            8,
-            14,
-            13,
-            5
-           ],
-           "closed": true,
-           "need": 1,
-           "sides": [
-            {
-             "K": [],
-             "ring": [
-              {
-               "vertex": 6,
-               "joined_to": 13,
-               "differs": [
-                {
-                 "from_": 5,
-                 "rule": "C1",
-                 "via": 13
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "K": [
-              9
-             ],
-             "ring": []
-            }
-           ]
-          }
+          "rule": "C1",
+          "via": 13
          }
         ]
        }
@@ -312,22 +279,19 @@
    "evidence": {
     "path": [
      3,
-     11,
-     9,
+     12,
      13,
      7
     ],
     "closed": false,
-    "need": 2,
+    "need": 1,
     "sides": [
      {
-      "K": [
-       12
-      ],
+      "K": [],
       "ring": [
        {
         "vertex": 5,
-        "joined_to": 13,
+        "joined_to": 12,
         "differs": [
          {
           "from_": 3,
@@ -345,8 +309,7 @@
      },
      {
       "K": [
-       10,
-       14
+       9
       ],
       "ring": []
      }

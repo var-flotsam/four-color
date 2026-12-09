@@ -468,6 +468,68 @@ that extend).
   sizes 8 and 9; solver verdicts). Each identity found is specific to one
   configuration.
 
+**Which configurations have a merge certificate at all** (`python -m
+src.stage3_merge_survey zero RING` → `results/stage3_merge_survey_r{RING}_zero.csv`,
+`.json`), all 127 configurations with ring size at most 11 and every merge
+that passes Lemma C. This asks only whether a *real-valued* certificate
+exists; an integer one of readable size is a further question (next table).
+
+*How it is decided.* For a configuration K let Z be the set of non-extending
+ring colourings κ for which some y has Bᵀy = 0, y ≥ 0 off Ext and y(κ) ≥ 1
+(Theorem B with target {κ}: "the count of κ is forced to be zero"). If y₁
+does this for κ₁ and y₂ for κ₂, then y₁ + y₂ does it for both; and a
+certificate for a set of colourings does it for each of them. So a merge τ
+admits a certificate exactly if all non-extending colourings constant on τ
+lie in Z. One linear programme per configuration finds Z, and every merge is
+then decided by comparing two sets. Two further remarks follow from the
+definition. If τ′ refines τ (merges less), the colourings constant on τ are
+among those constant on τ′; so the certificates with the smallest targets
+belong to the *coarsest* safe merges. And Z contains every non-extending
+colouring exactly if type (a) works with no reducer.
+
+| Ring size | Configurations | Some safe merge has a certificate | of these, no reducer needed | D-reducible | C-reducible | No merge has one |
+|---|---|---|---|---|---|---|
+| 6 | 1 | 1 | 0 | 1 of 1 | – | 0 |
+| 7 | 1 | 1 | 0 | 1 of 1 | – | 0 |
+| 8 | 5 | 3 | 1 | 3 of 4 | 0 of 1 | 2 |
+| 9 | 8 | 6 | 3 | 5 of 7 | 1 of 1 | 2 |
+| 10 | 31 | 18 | 5 | 16 of 21 | 2 of 10 | 13 |
+| 11 | 81 | 48 | 9 | 35 of 44 | 13 of 37 | 33 |
+| **all** | **127** | **77** | **18** | **61 of 78** | **16 of 49** | **50** |
+
+- Merging ring vertices raises the number of configurations with an identity
+  certificate from 30 (types (a) and (b), first table) to 77 of 127. Every
+  configuration that has a certificate with a contract also has one with a
+  merge.
+- No merge has a certificate for: 3, 4 (ring size 8); 6, 25 (9); 11, 29, 30,
+  31, 32, 34, 36, 45, 46, 112, 326, 327, 328 (10); 15, 16, 39, 40, 42, 43, 44,
+  47, 52, 54, 58, 60, 114, 115, 116, 120, 123, 124, 126, 134, 330, 332, 333,
+  334, 336, 339, 342, 355, 403, 404, 425, 427, 569 (11).
+- These are solver verdicts in floating point, in both directions. Three
+  cross-checks were made. (1) At ring sizes 8 and 9 the answer for every
+  single merge equals that of a separate linear programme per merge (the
+  `survey` mode, with and without pruning); at ring size 10 that slower run
+  was stopped after 15 of the 31 configurations, all in agreement. (2) The
+  "no reducer needed" column equals the "(a) alone" column of the first
+  table, which came from different code, at every ring size. (3) A second
+  linear programme (`other` mode, `outside_zero`) looks for a vector x over
+  NCP(r) with Bx = 0 on Ext and Bx ≥ 0 elsewhere; wherever Bx > 0 no
+  certificate can be positive, so such an x shows colourings to be *outside*
+  Z. For all 46 configurations with ring size at most 10 and for 76 of the 81
+  with ring size 11, the two answers split the non-extending colourings
+  exactly: no colouring in both, none in neither
+  (`results/stage3_merge_survey_r{RING}_other.csv`, ring sizes 6 to 10). The
+  other five (349, 350, 568, 570, 571) are not yet cross-checked: the solver
+  wrongly called one of these programmes unbounded, and the rerun was
+  interrupted. The 76 ring-11 agreements were printed by an interrupted run
+  and are not in a results file yet.
+- Not done at ring size 11: the size of the smallest real certificate per
+  merge (the linear programmes take minutes each).
+- Three configurations need no identity at all: for 19, 77 (ring size 10) and
+  99 (ring size 12) there is a safe merge all of whose constant colourings
+  extend (y = 0 in Theorem B(c)). They are written out in
+  [L006](L006-merge-alone.md).
+
 Configurations 5 and 8 are written out as complete proofs in
 [L005](L005-ring-8-by-identity.md). Configurations 12, 24 and 38 have
 certificates of 31 to 47 entries and could be written out the same way.
@@ -527,7 +589,10 @@ configuration 1 is already covered by L002.
 `python -m src.check_lemma_L004` (Theorem A), `python -m src.test_reducibility`
 (quick), `python -m src.stage3_identities` (survey),
 `python -m src.check_small_identities` (smallest certificates) and
-`python -m src.check_lemma_C` (Lemma C). Run 2026-12-07.
+`python -m src.check_lemma_C` (Lemma C). Run 2026-12-07. The merge survey
+(`python -m src.stage3_merge_survey zero RING`, then `other RING` for the
+second opinion) was run 2026-12-09; its cross-checks are listed with its
+table under "Covers".
 
 - **Theorem A on real graphs.** For all 46 configurations with ring size at most
   10, the vector of extension counts of the free completion (which is a

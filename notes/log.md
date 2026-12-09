@@ -3,6 +3,125 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-09 — Merges at ring sizes 10 and 11: 77 of 127 have an identity; three need none (L006)
+
+Lemmas: `lemmas/L006-merge-alone.md` (new; covers 19, 77, 99),
+`lemmas/L004-counting-relations.md` (Covers extended). Code:
+`src/stage3_merge_survey.py` (new), `src/stage3_merge_only.py` (new),
+`src/lemma_merge_only.py` (new). Results:
+`results/stage3_merge_survey_r{6..11}_zero.csv/.json`, `..._other.csv`,
+`results/stage3_merge_only.csv`, `results/stage3_small_identities.*` (extended).
+
+**Question.** On 2026-12-07 merging ring vertices gave the shortest identity
+proofs, but only ring sizes up to 9 had been tried. What happens at ring
+sizes 10 and 11 (112 of the 633 configurations)?
+
+**What was done.**
+- *One linear programme per configuration instead of one per merge.* For a
+  configuration, let Z be the set of non-extending ring colourings whose count
+  some identity forces to zero. Certificates can be added, so a merge has a
+  certificate exactly if its non-extending constant colourings all lie in Z.
+  Finding Z is one programme; after that each of the up to 1,584 safe merges
+  is a set comparison. (The first attempt, one programme per merge with
+  pruning, would have taken many hours at ring size 10 and was abandoned
+  after 15 of 31 configurations; all 15 agree with the new method.)
+- *A second opinion.* A different programme finds vectors x over the
+  non-crossing partitions with Bx = 0 on the extending colourings and Bx ≥ 0
+  elsewhere; where Bx > 0, no identity can force a zero. Its answer must be
+  exactly the complement of Z among the non-extending colourings.
+  It is, for all 46 configurations up to ring size 10 and for 76 of the 81
+  at ring size 11; the last five (349, 350, 568, 570, 571) are unfinished.
+- *Merges that need no identity.* If every ring colouring constant on a safe
+  merge extends into the configuration, Theorem B(c) applies with y = 0 and
+  the proof is a table of extensions. All 633 configurations and all their
+  safe merges were scanned (202 s).
+- *Small integer certificates at ring size 10: started, not finished.* The
+  search (72 runs of up to 5 minutes) was stopped after a few minutes because
+  the machine had to be restarted. Nothing was written; the file of small
+  certificates is unchanged.
+
+**Results.**
+
+| Ring size | Configurations | Some safe merge has a certificate | No reducer needed | No merge has one |
+|---|---|---|---|---|
+| 6 | 1 | 1 | 0 | 0 |
+| 7 | 1 | 1 | 0 | 0 |
+| 8 | 5 | 3 | 1 | 2 |
+| 9 | 8 | 6 | 3 | 2 |
+| 10 | 31 | 18 | 5 | 13 |
+| 11 | 81 | 48 | 9 | 33 |
+| all | 127 | 77 | 18 | 50 |
+
+- Before merges were allowed the count was 30 of 127. By RSST's own
+  classification: 61 of the 78 D-reducible configurations in this range have a
+  merge certificate, and 16 of the 49 C-reducible ones.
+- These are real-valued certificates and solver verdicts. Whether a short
+  integer certificate exists is a separate question:
+
+  not yet searched at ring sizes 10 and 11. The most promising cases are the
+  merges with the fewest non-extending colourings to dispose of. Ring size
+  10: configuration 77 (1 of 41 constant colourings, with merge
+  1~3~5 6~10 7~9; smallest real certificate has total size 12), 19 (5 of
+  41), 48 (6 of 41), 344 (7 of 41). Ring size 11: 21 and 105 (3 of 81), 82
+  (5 of 81), 349 and 350 (9 of 81).
+
+- **Three configurations are reducible by a merge alone**: 19 and 77 (ring
+  size 10, merge 1~3~5~7~9, 41 colourings to extend) and 99 (ring size 12,
+  merge 1~3~5~7~9~11, 122 colourings). No other configuration of the 633 has
+  such a merge. Written out as L006 with certificates the checker reads
+  (`python -m src.lemma_merge_only check`). For configuration 19 there is
+  also a proof with no table: the hub takes the merged colour, and the six
+  vertices around it form an even circuit in which each vertex has two
+  colours left, which can always be coloured. **Coverage is now 7 of 633**
+  (1, 2, 5, 8, 19, 77, 99).
+
+**Review.** L006 and its checker were read by an independent reviewer (a
+second AI session without my reasoning), asked to find errors. No
+mathematical error; it re-derived all extensions and safety evidence with its
+own code. It did find a real bug in the checker shared with L005: evidence
+for "two ring vertices on this side of a short circuit" was accepted if it
+named the *same* ring vertex twice. No stored certificate used that, but a
+forged one would have passed. Fixed (`verify_evidence` now requires two
+different vertices; a test forges such evidence and checks it is rejected).
+Also fixed: `check()` now ties the certificate files to the list of covered
+configurations; the lemma states how many colourings the table must contain
+and why; wording.
+
+**Failures and dead ends.**
+- Per-merge linear programmes do not scale to ring size 10 (see above).
+- At ring size 11 the default (simplex) solver stalled for over two hours on
+  13 of the 81 programmes, and once returned "solve error". The
+  interior-point method solves each in about a minute. Two runs were lost
+  to this before results were cached per configuration.
+- The same solver called the second programme "unbounded" for one ring-11
+  configuration, which it cannot be (the objective is at most the number of
+  colourings). The code now retries with a box on x
+  (which can only lose witnesses, never invent them) and records a failure
+  instead of stopping; that retry was interrupted by the restart.
+- Sizing the smallest real certificate per merge at ring size 11 was too slow
+  (minutes per merge) and was skipped.
+- I could not confirm in a source that "merge alone" is what Heesch called
+  A-reducibility; L006 says so rather than citing it.
+- The random-triangulation test of Lemma C is uninformative for
+  configuration 19: in 15 appearances it never saw two non-neighbouring ring
+  vertices adjacent at all. Safety of its merge rests on the proof of Lemma C
+  and the checked evidence only.
+
+**Reading.** Merging ring vertices is the right reducer far more often than
+contracting edges, and it reaches well into ring size 11. But "a certificate
+exists" is cheap to learn and "a certificate a person can read exists" is
+not: the search for small integer certificates at these sizes has
+not been done yet, and at ring sizes 8 and 9 they already ran to 22 to 206
+entries. The count 77 of 127 is an upper bound on what this method can cover
+in this range, not coverage.
+
+**Next.** (1) Finish the cross-check: `python -m src.stage3_merge_survey
+other 11` (cached, only five programmes left). (2) `python -m
+src.stage3_merge_survey search 10 300 4 zero`, then `python -m
+src.check_small_identities`. (3) The same search at ring size 11 for the few
+merges with tiny targets. (4) Write out whatever comes out short, in the
+style of L005.
+
 ## 2026-12-07 — Smallest identities: short where they exist, once ring vertices may be merged
 
 Lemma: `lemmas/L004-counting-relations.md` (new part (c) of Theorem B and

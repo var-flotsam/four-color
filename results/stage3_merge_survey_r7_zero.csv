@@ -1,0 +1,2 @@
+index,ring,nonextending,forced_zero,alone,safe_merges,outright,with_certificate,maximal_with_certificate,best_real_size,best_merge,solver_slack,lp_seconds,seconds
+2,7,52,24,no,35,0,8,7,24.0,1~3 4~7,0.0e+00,3,3

@@ -1,0 +1,452 @@
+{
+ "configuration": 19,
+ "ring": 10,
+ "merge": [
+  [
+   1,
+   3,
+   5,
+   7,
+   9
+  ]
+ ],
+ "extensions": {
+  "ababababab": "acdcdcd",
+  "ababababac": "acdcdcb",
+  "abababacab": "acdcdbd",
+  "abababacac": "acdcdbd",
+  "abababacad": "adcdcbc",
+  "ababacabab": "acdcbcd",
+  "ababacabac": "acdcbcb",
+  "ababacabad": "acdcbcb",
+  "ababacacab": "acdcdbd",
+  "ababacacac": "acdcbdb",
+  "ababacacad": "acdcbdb",
+  "ababacadab": "acdcbcd",
+  "ababacadac": "acdcbcb",
+  "ababacadad": "acdcbcb",
+  "abacababab": "acdbdcd",
+  "abacababac": "acdbcdb",
+  "abacababad": "acdbcdb",
+  "abacabacab": "acdbcbd",
+  "abacabacac": "acdbcbd",
+  "abacabacad": "acdbcdb",
+  "abacabadab": "acdbcbd",
+  "abacabadac": "acdbcbd",
+  "abacabadad": "acdbdcb",
+  "abacacabab": "acdbdcd",
+  "abacacabac": "acdbdcb",
+  "abacacabad": "acdbdcb",
+  "abacacacab": "acdbdbd",
+  "abacacacac": "acdbdbd",
+  "abacacacad": "adcbdbc",
+  "abacacadab": "acdbdbd",
+  "abacacadac": "acdbdbd",
+  "abacacadad": "acdbdcb",
+  "abacadabab": "adcbcdc",
+  "abacadabac": "acdbcdb",
+  "abacadabad": "acdbcdb",
+  "abacadacab": "acdbcbd",
+  "abacadacac": "acdbcbd",
+  "abacadacad": "acdbcdb",
+  "abacadadab": "acdbcbd",
+  "abacadadac": "acdbcbd",
+  "abacadadad": "adcbcbc"
+ },
+ "safety": [
+  {
+   "pair": [
+    1,
+    3
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     1,
+     17,
+     11,
+     14,
+     3
+    ],
+    "closed": false,
+    "need": 2,
+    "sides": [
+     {
+      "K": [
+       12,
+       13
+      ],
+      "ring": []
+     },
+     {
+      "K": [
+       15,
+       16
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    1,
+    5
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     1,
+     17,
+     11,
+     14,
+     5
+    ],
+    "closed": false,
+    "need": 2,
+    "sides": [
+     {
+      "K": [
+       12,
+       13
+      ],
+      "ring": []
+     },
+     {
+      "K": [
+       15,
+       16
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    1,
+    7
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     1,
+     12,
+     11,
+     15,
+     7
+    ],
+    "closed": false,
+    "need": 2,
+    "sides": [
+     {
+      "K": [
+       13,
+       14
+      ],
+      "ring": []
+     },
+     {
+      "K": [
+       16,
+       17
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    1,
+    9
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     1,
+     17,
+     9
+    ],
+    "closed": false,
+    "need": 1,
+    "sides": [
+     {
+      "K": [
+       11
+      ],
+      "ring": []
+     },
+     {
+      "K": [],
+      "ring": [
+       {
+        "vertex": 10,
+        "joined_to": 17,
+        "differs": [
+         {
+          "from_": 1,
+          "rule": "C1",
+          "via": 17
+         },
+         {
+          "from_": 9,
+          "rule": "C1",
+          "via": 17
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    3,
+    5
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     3,
+     14,
+     5
+    ],
+    "closed": false,
+    "need": 1,
+    "sides": [
+     {
+      "K": [],
+      "ring": [
+       {
+        "vertex": 4,
+        "joined_to": 14,
+        "differs": [
+         {
+          "from_": 3,
+          "rule": "C1",
+          "via": 14
+         },
+         {
+          "from_": 5,
+          "rule": "C1",
+          "via": 14
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "K": [
+       11
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    3,
+    7
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     3,
+     13,
+     11,
+     16,
+     7
+    ],
+    "closed": false,
+    "need": 2,
+    "sides": [
+     {
+      "K": [
+       14,
+       15
+      ],
+      "ring": []
+     },
+     {
+      "K": [
+       12,
+       17
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    3,
+    9
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     3,
+     13,
+     11,
+     16,
+     9
+    ],
+    "closed": false,
+    "need": 2,
+    "sides": [
+     {
+      "K": [
+       14,
+       15
+      ],
+      "ring": []
+     },
+     {
+      "K": [
+       12,
+       17
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    5,
+    7
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     5,
+     15,
+     7
+    ],
+    "closed": false,
+    "need": 1,
+    "sides": [
+     {
+      "K": [],
+      "ring": [
+       {
+        "vertex": 6,
+        "joined_to": 15,
+        "differs": [
+         {
+          "from_": 5,
+          "rule": "C1",
+          "via": 15
+         },
+         {
+          "from_": 7,
+          "rule": "C1",
+          "via": 15
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "K": [
+       11
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    5,
+    9
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     5,
+     14,
+     11,
+     17,
+     9
+    ],
+    "closed": false,
+    "need": 2,
+    "sides": [
+     {
+      "K": [
+       15,
+       16
+      ],
+      "ring": []
+     },
+     {
+      "K": [
+       12,
+       13
+      ],
+      "ring": []
+     }
+    ]
+   }
+  },
+  {
+   "pair": [
+    7,
+    9
+   ],
+   "kind": "same block",
+   "rule": "C4",
+   "evidence": {
+    "path": [
+     7,
+     16,
+     9
+    ],
+    "closed": false,
+    "need": 1,
+    "sides": [
+     {
+      "K": [],
+      "ring": [
+       {
+        "vertex": 8,
+        "joined_to": 16,
+        "differs": [
+         {
+          "from_": 7,
+          "rule": "C1",
+          "via": 16
+         },
+         {
+          "from_": 9,
+          "rule": "C1",
+          "via": 16
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "K": [
+       11
+      ],
+      "ring": []
+     }
+    ]
+   }
+  }
+ ]
+}
