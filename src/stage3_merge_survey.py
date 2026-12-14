@@ -3,8 +3,8 @@ once ring vertices may be merged?
 
 Usage:  python -m src.stage3_merge_survey survey RING [full|maximal]
         python -m src.stage3_merge_survey zero RING [sizes]
-        python -m src.stage3_merge_survey other RING
-        python -m src.stage3_merge_survey search RING [seconds] [top] [full|maximal|zero]
+        python -m src.stage3_merge_survey other RING [workers]
+        python -m src.stage3_merge_survey search RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...]
 
 Setting: lemmas/L004-counting-relations.md, Theorem B(c). A *merge* is a
 partition tau in NCP(r) that passes `partition_is_safe` (Lemma C). It admits a
@@ -208,11 +208,13 @@ def outside_zero(B, ext):
     # A box on x can only shrink the answer, and every u = 1 found is still a valid witness,
     # so the box is tried as a fallback; `other` then reports whether the answer is complete.
     res = None
-    for box in (None, 1e6, 1e4):
+    # Configuration 350 gave "solve error" with every method until the solver's presolve
+    # step was switched off; that is tried second.
+    for box, presolve in ((None, True), (None, False), (1e6, True), (1e4, True)):
         bounds = [(None, None) if box is None else (-box, box)] * m + [(0, 1)] * len(non)
-        for method in ("highs-ipm", "highs", "highs-ds"):
+        for method in ("highs-ipm", "highs", "highs-ds") if presolve else ("highs-ipm",):
             res = linprog(cost, A_eq=A_eq, b_eq=np.zeros(len(fr)), A_ub=A_ub, b_ub=np.zeros(len(non)),
-                          bounds=bounds, method=method, options=dict(time_limit=900))
+                          bounds=bounds, method=method, options=dict(time_limit=900, presolve=presolve))
             if res.status == 0:
                 break
         if res.status == 0:
@@ -249,13 +251,14 @@ def _other_one(index):
     return row
 
 
-def other(ring: int) -> None:
+def other(ring: int, workers: int = 10) -> None:
     """Second opinion on the sets Z stored by `zero`: solve the opposite programme
     and require that the two answers split the non-extending colourings exactly."""
     t0 = time.time()
     indices = [c.index for c in parse() if c.r == ring]
     rows = []
-    with Pool(min(10, len(indices))) as pool:
+    todo = sum(1 for i in indices if not (CACHE / f"outside_zero_r{ring}" / f"{i}.json").exists())
+    with Pool(max(1, min(workers, todo))) as pool:           # each worker holds about 1 GB at ring size 11
         for row in pool.imap_unordered(_other_one, indices, chunksize=1):
             rows.append(row)
             print(f"configuration {row['index']:>3}: Z has {row['forced_zero']:>5}, outside {str(row['outside']):>5}, "
@@ -266,9 +269,11 @@ def other(ring: int) -> None:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    bad = [d["index"] for d in rows if d["agree"] != "yes"]
-    print(f"ring size {ring}: the two programmes agree for {len(rows) - len(bad)} of {len(rows)} configurations"
-          + (f"; DISAGREE for {bad}" if bad else "") + f". total time {time.time() - t0:.0f}s")
+    bad = [d["index"] for d in rows if d["agree"] == "NO"]
+    failed = [d["index"] for d in rows if d["agree"] not in ("yes", "NO")]
+    print(f"ring size {ring}: the two programmes agree for {len(rows) - len(bad) - len(failed)} of {len(rows)} "
+          f"configurations" + (f"; DISAGREE for {bad}" if bad else "")
+          + (f"; no answer from the solver for {failed}" if failed else "") + f". total time {time.time() - t0:.0f}s")
 
 
 def _zero_one(job):
@@ -371,7 +376,7 @@ def survey(ring: int, mode: str = "") -> None:
           f"total time {time.time() - t0:.0f}s")
 
 
-def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "") -> None:
+def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: int = 0, only=()) -> None:
     t0 = time.time()
     detail = json.loads((RES / f"stage3_merge_survey_r{ring}{tag}.json").read_text())
     survey_rows = {d["index"]: d for d in csv.DictReader((RES / f"stage3_merge_survey_r{ring}{tag}.csv").open())}
@@ -382,10 +387,12 @@ def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "") -> None:
     # where `zero` did not size the merges, take those with the fewest colourings to cover
     for d in detail.values():
         d["feasible"] = d["feasible"] or [(None, desc) for desc in d.get("not_sized", [])]
+    if only:                                                  # a chosen few configurations
+        detail = {i: d for i, d in detail.items() if int(i) in only}
     jobs = [(int(i), "merge", desc, seconds, MAX_ENTRY)
             for i, d in detail.items() for _, desc in d["feasible"][:top]]
     print(f"{len(jobs)} searches of up to {seconds}s", flush=True)
-    with Pool() as pool:
+    with Pool(workers or None) as pool:
         results = pool.map(_deep_job, jobs, chunksize=1)
     for i, d in detail.items():
         if not d["feasible"]:
@@ -428,8 +435,9 @@ if __name__ == "__main__":
     elif mode == "zero":
         zero(ring, *(int(v) for v in sys.argv[3:4]))
     elif mode == "other":
-        other(ring)
+        other(ring, *(int(v) for v in sys.argv[3:4]))
     elif mode == "search":
-        search(ring, *(int(v) for v in sys.argv[3:5]), *("_" + v for v in sys.argv[5:6]))
+        search(ring, *(int(v) for v in sys.argv[3:5]), *("_" + v for v in sys.argv[5:6]),
+               *(int(v) for v in sys.argv[6:7]), only=[int(v) for v in sys.argv[7:]])
     else:
         raise SystemExit(__doc__)

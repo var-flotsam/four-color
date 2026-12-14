@@ -451,6 +451,31 @@ that extend).
 | 38 | 9 | 31 / 36 | 226 / 157 | exists, not found |
 | 324 | 9 | 178 / 89 | 254 / 161 | exists, not found |
 
+*Ring sizes 10 and 11, merges only* (`python -m src.stage3_merge_survey
+search`, run 2026-12-14; same search, same bound of 12 on the entries). At
+ring size 10, for each of the 18 configurations that have a real-valued merge
+certificate, the up to four merges with the fewest colourings to dispose of
+were tried for 5 minutes each (67 searches). At ring size 11 only seven of
+the 48 such configurations were tried (21, 51, 82, 105, 202, 349, 350: the
+ones with the fewest colourings to dispose of), one merge each, 10 minutes
+each.
+
+| Config. | Ring | Merge | Entries | Largest | Witnesses | Sums / terms | Lower bound on entries |
+|---|---|---|---|---|---|---|---|
+| 77 | 10 | 1~3~5 6~10 7~9 | 12 | 1 | 44 | 176 / 620 | 5 |
+| 82 | 11 | 2~4~6~8 9~11 | 58 | 1 | 96 | 662 / 6,042 | 19 |
+| 105 | 11 | 1~3~5~7 9~11 | 78 | 1 | 110 | 908 / 6,492 | 18 |
+
+All three were re-checked from scratch by `src/check_small_identities.py`.
+None is known to be smallest (the search hit its time limit). For the other
+17 configurations at ring size 10 and the other 5 at ring size 11 the search
+found no integer certificate with entries up to 12 within its time limit;
+that is a failure to find one, not a proof that none exists. Configuration 77
+is already covered by [L006](L006-merge-alone.md) with a different merge, 41
+extensions and no identity, so its certificate here is not an improvement.
+The two ring-11 certificates need several hundred sums each: longer than a
+person would want to check by hand.
+
 - "None" is the linear-programming solver's verdict that no certificate exists
   for any reducer of that kind that was tried: floating point, not a proof.
   "Exists, not found" means a real-valued certificate exists but the search
@@ -515,16 +540,19 @@ colouring exactly if type (a) works with no reducer.
   linear programme (`other` mode, `outside_zero`) looks for a vector x over
   NCP(r) with Bx = 0 on Ext and Bx ≥ 0 elsewhere; wherever Bx > 0 no
   certificate can be positive, so such an x shows colourings to be *outside*
-  Z. For all 46 configurations with ring size at most 10 and for 76 of the 81
-  with ring size 11, the two answers split the non-extending colourings
-  exactly: no colouring in both, none in neither
-  (`results/stage3_merge_survey_r{RING}_other.csv`, ring sizes 6 to 10). The
-  other five (349, 350, 568, 570, 571) are not yet cross-checked: the solver
-  wrongly called one of these programmes unbounded, and the rerun was
-  interrupted. The 76 ring-11 agreements were printed by an interrupted run
-  and are not in a results file yet.
+  Z. For all 127 configurations with ring size at most 11 the two answers
+  split the non-extending colourings exactly: no colouring in both, none in
+  neither (`results/stage3_merge_survey_r{RING}_other.csv`, ring sizes 6 to
+  11; ring size 11 finished 2026-12-14). One solver problem is on record:
+  for configuration 350 the second programme failed with "Solve error" until
+  the solver's presolve step was switched off, and for one ring-11
+  configuration the solver first wrongly reported "unbounded"; the code now
+  retries with other settings and reports a failure instead of an answer if
+  all of them fail.
 - Not done at ring size 11: the size of the smallest real certificate per
-  merge (the linear programmes take minutes each).
+  merge (the linear programmes take minutes each). Small integer certificates
+  were searched for 7 of the 48 configurations only; see "Smallest
+  certificates found" above.
 - Three configurations need no identity at all: for 19, 77 (ring size 10) and
   99 (ring size 12) there is a safe merge all of whose constant colourings
   extend (y = 0 in Theorem B(c)). They are written out in

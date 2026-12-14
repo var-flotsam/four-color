@@ -102,6 +102,8 @@ A survey of all 127 configurations with ring size at most 11 (2026-12-09) finds 
 have an identity of this kind with some safe merge, against 30 without merges; these
 are real-valued certificates reported by a solver, not yet short integer ones. Limits
 seen so far: 50 of the 127 have no such identity with any merge; no identity is shared
-between two configurations; small integer certificates have only been searched up to
-ring size 9; and nothing has been run beyond ring size 11.
+between two configurations; at ring sizes 10 and 11 a search for small integer
+certificates (2026-12-14) found only three (12 entries for configuration 77, 58 and 78
+for configurations 82 and 105, the last two needing several hundred sums each) and
+nothing for 22 others; and nothing has been run beyond ring size 11.
 See `lemmas/L004-counting-relations.md`.

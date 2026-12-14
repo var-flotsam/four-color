@@ -835,6 +835,217 @@ Sums (blocks of the partition: colourings with their entries; partitions not lis
 
 The reducer allows 27 ring colourings. Of these, 24 extend into the configuration: abababcbc, abababcdc, ababcbcac, ababcbcbc, ababcbcdc, ababcbdad, ababcbdcd, abcbabcac, abcbabcbc, abcbabcdc, abcbabdad, abcbabdbd, abcbabdcd, abcbcbcbc, abcbcbcdc, abcbcbdad, abcbcbdbd, abcbcbdcd, abcbdbcac, abcbdbcbc, abcbdbcdc, abcbdbdad, abcbdbdbd, abcbdbdcd. The other 3 all have a positive entry: abababcac, ababcbdbd, abcbcbcac.
 
+## Configuration 77 (ring size 10): merge ring vertices 1~3~5 6~10 7~9
+
+12 non-zero entries, largest 1; 44 extension witnesses; 176 non-empty sums with 620 terms.
+
+Positive entries: abacabadab, abacacdadc, abacdbdadc, abacdcadab, abcbabacab, abcbadcacd
+
+Negative entries (each must extend into the configuration): abababacab, ababacdadc, abacdbadac, abacdcdadb, abcdabcacb, abcdadacad
+
+Extensions (colours of vertices 11 to 18): ababababab by acdcdbcd; abababacab by abcdcdbc; abababcacb by abdcdcbd; abababcbcb by abdcdcad; abababcdcb by abdcdcad; ababacabac by acdcbdcb; ababacacac by abdcdcbd; ababacadac by abdcdcbd; ababacbabc by acdcdbcd; ababacbcbc by abdcdcad; ababacbdbc by abdcdcad; ababacdadc by acdcbdcb; ababacdbdc by acdcbdab; ababacdcdc by acdcbdab; abacababab by acdbdbcd; abacabacab by abcbcdbc; abacabadab by abcbcdbc; abacabcacb by abcbdcbd; abacabcbcb by abcbdcad; abacabcdcb by abcbdcad; abacabdadb by abcbcdbc; abacabdbdb by abcbcdac; abacabdcdb by abcbcdac; abacacabac by acdbdbcd; abacacacac by abcbdcbd; abacacadac by abcbdcbd; abacacbabc by acdbdbcd; abacacbcbc by abcbdcad; abacacbdbc by abcbdcad; abacacdbdc by adcdbcab; abacacdcdc by adcdbcab; abacadabad by adcbcbdc; abacadacad by abcbcdbc; abacadadad by abcbcdbc; abacadbabd by adcbcbdc; abacadbcbd by abcbcdac; abacadbdbd by abcbcdac; abacadcacd by adcdbcdb; abacadcbcd by adcdbcab; abacadcdcd by adcdbcab; abacdbadac by dbcbcabd; abacdcdadb by cbdbadbc; abcdabcacb by abdbdcbd; abcdadacad by abdbcdbc.
+
+Sums (blocks of the partition: colourings with their entries; partitions not listed have none):
+
+- nothing merged: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc -1·abacdbadac +1·abacdbdadc +1·abacdcadab -1·abacdcdadb +1·abcbabacab +1·abcbadcacd -1·abcdabcacb -1·abcdadacad
+- {7,9}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc -1·abacdbadac +1·abacdbdadc +1·abacdcadab -1·abacdcdadb +1·abcbabacab +1·abcbadcacd -1·abcdabcacb -1·abcdadacad
+- {6,10}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc +1·abcbabacab +1·abcbadcacd -1·abcdabcacb -1·abcdadacad
+- {6,10} {7,9}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc +1·abcbabacab +1·abcbadcacd -1·abcdabcacb -1·abcdadacad
+- {5,7}: -1·abababacab +1·abacabadab +1·abacdbdadc -1·abacdcdadb +1·abcbabacab -1·abcdadacad
+- {5,7,9}: -1·abababacab +1·abacabadab +1·abacdbdadc -1·abacdcdadb +1·abcbabacab -1·abcdadacad
+- {5,8}: -1·ababacdadc +1·abacacdadc -1·abacdbadac +1·abacdcadab +1·abcbadcacd -1·abcdabcacb
+- {5,9}: -1·abababacab +1·abacabadab +1·abacdbdadc -1·abacdcdadb +1·abcbabacab -1·abcdadacad
+- {4,6}: -1·abababacab +1·abacacdadc +1·abacdcadab -1·abacdcdadb +1·abcbabacab -1·abcdadacad
+- {4,6} {7,9}: -1·abababacab +1·abacacdadc +1·abacdcadab -1·abacdcdadb +1·abcbabacab -1·abcdadacad
+- {4,6,10}: -1·abababacab +1·abacacdadc +1·abcbabacab -1·abcdadacad
+- {4,6,10} {7,9}: -1·abababacab +1·abacacdadc +1·abcbabacab -1·abcdadacad
+- {4,10}: -1·abababacab +1·abacacdadc -1·abacdbadac +1·abacdbdadc +1·abcbabacab -1·abcdadacad
+- {4,10} {7,9}: -1·abababacab +1·abacacdadc -1·abacdbadac +1·abacdbdadc +1·abcbabacab -1·abcdadacad
+- {4,10} {5,7}: -1·abababacab +1·abacdbdadc +1·abcbabacab -1·abcdadacad
+- {4,10} {5,7,9}: -1·abababacab +1·abacdbdadc +1·abcbabacab -1·abcdadacad
+- {4,10} {5,8}: +1·abacacdadc -1·abacdbadac
+- {4,10} {5,9}: -1·abababacab +1·abacdbdadc +1·abcbabacab -1·abcdadacad
+- {3,5}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc
+- {3,5} {7,9}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc
+- {3,5} {6,10}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc
+- {3,5} {6,10} {7,9}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc
+- {3,5,7}: -1·abababacab +1·abacabadab
+- {3,5,7,9}: -1·abababacab +1·abacabadab
+- {3,5,8}: -1·ababacdadc +1·abacacdadc
+- {3,5,9}: -1·abababacab +1·abacabadab
+- {3,7}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdcadab +1·abcbadcacd -1·abcdabcacb
+- {3,7} {4,6}: -1·abababacab +1·abacdcadab
+- {3,7,9}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdcadab +1·abcbadcacd -1·abcdabcacb
+- {3,7,9} {4,6}: -1·abababacab +1·abacdcadab
+- {3,8}: -1·ababacdadc +1·abacacdadc +1·abacdbdadc -1·abacdcdadb +1·abcbabacab -1·abcdadacad
+- {3,8} {5,7}: +1·abacdbdadc -1·abacdcdadb +1·abcbabacab -1·abcdadacad
+- {3,8} {4,6}: +1·abacacdadc -1·abacdcdadb +1·abcbabacab -1·abcdadacad
+- {3,9}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdcadab +1·abcbadcacd -1·abcdabcacb
+- {3,9} {5,7}: -1·abababacab +1·abacabadab
+- {3,9} {5,8}: -1·abacdbadac +1·abacdcadab +1·abcbadcacd -1·abcdabcacb
+- {3,9} {4,6}: -1·abababacab +1·abacdcadab
+- {2,4}: -1·abababacab -1·ababacdadc +1·abcbabacab +1·abcbadcacd
+- {2,4} {7,9}: -1·abababacab -1·ababacdadc +1·abcbabacab +1·abcbadcacd
+- {2,4} {6,10}: -1·abababacab -1·ababacdadc +1·abcbabacab +1·abcbadcacd
+- {2,4} {6,10} {7,9}: -1·abababacab -1·ababacdadc +1·abcbabacab +1·abcbadcacd
+- {2,4} {5,7}: -1·abababacab +1·abcbabacab
+- {2,4} {5,7,9}: -1·abababacab +1·abcbabacab
+- {2,4} {5,8}: -1·ababacdadc +1·abcbadcacd
+- {2,4} {5,9}: -1·abababacab +1·abcbabacab
+- {2,4,6}: -1·abababacab +1·abcbabacab
+- {2,4,6} {7,9}: -1·abababacab +1·abcbabacab
+- {2,4,6,10}: -1·abababacab +1·abcbabacab
+- {2,4,6,10} {7,9}: -1·abababacab +1·abcbabacab
+- {2,4,10}: -1·abababacab +1·abcbabacab
+- {2,4,10} {7,9}: -1·abababacab +1·abcbabacab
+- {2,4,10} {5,7}: -1·abababacab +1·abcbabacab
+- {2,4,10} {5,7,9}: -1·abababacab +1·abcbabacab
+- {2,4,10} {5,9}: -1·abababacab +1·abcbabacab
+- {2,6}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdbdadc +1·abcbabacab -1·abcdabcacb
+- {2,6} {7,9}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdbdadc +1·abcbabacab -1·abcdabcacb
+- {2,6} {3,5}: -1·abababacab +1·abacabadab
+- {2,6} {3,5} {7,9}: -1·abababacab +1·abacabadab
+- {2,6,10}: -1·abababacab +1·abacabadab +1·abcbabacab -1·abcdabcacb
+- {2,6,10} {7,9}: -1·abababacab +1·abacabadab +1·abcbabacab -1·abcdabcacb
+- {2,6,10} {3,5}: -1·abababacab +1·abacabadab
+- {2,6,10} {3,5} {7,9}: -1·abababacab +1·abacabadab
+- {2,10}: -1·abababacab +1·abacabadab +1·abacdcadab -1·abacdcdadb +1·abcbabacab -1·abcdabcacb
+- {2,10} {7,9}: -1·abababacab +1·abacabadab +1·abacdcadab -1·abacdcdadb +1·abcbabacab -1·abcdabcacb
+- {2,10} {5,7}: -1·abababacab +1·abacabadab -1·abacdcdadb +1·abcbabacab
+- {2,10} {5,7,9}: -1·abababacab +1·abacabadab -1·abacdcdadb +1·abcbabacab
+- {2,10} {5,8}: +1·abacdcadab -1·abcdabcacb
+- {2,10} {5,9}: -1·abababacab +1·abacabadab -1·abacdcdadb +1·abcbabacab
+- {2,10} {4,6}: -1·abababacab +1·abacdcadab -1·abacdcdadb +1·abcbabacab
+- {2,10} {4,6} {7,9}: -1·abababacab +1·abacdcadab -1·abacdcdadb +1·abcbabacab
+- {2,10} {3,5}: -1·abababacab +1·abacabadab
+- {2,10} {3,5} {7,9}: -1·abababacab +1·abacabadab
+- {2,10} {3,5,7}: -1·abababacab +1·abacabadab
+- {2,10} {3,5,7,9}: -1·abababacab +1·abacabadab
+- {2,10} {3,5,9}: -1·abababacab +1·abacabadab
+- {2,10} {3,7}: -1·abababacab +1·abacabadab +1·abacdcadab -1·abcdabcacb
+- {2,10} {3,7} {4,6}: -1·abababacab +1·abacdcadab
+- {2,10} {3,7,9}: -1·abababacab +1·abacabadab +1·abacdcadab -1·abcdabcacb
+- {2,10} {3,7,9} {4,6}: -1·abababacab +1·abacdcadab
+- {2,10} {3,8}: -1·abacdcdadb +1·abcbabacab
+- {2,10} {3,8} {5,7}: -1·abacdcdadb +1·abcbabacab
+- {2,10} {3,8} {4,6}: -1·abacdcdadb +1·abcbabacab
+- {2,10} {3,9}: -1·abababacab +1·abacabadab +1·abacdcadab -1·abcdabcacb
+- {2,10} {3,9} {5,7}: -1·abababacab +1·abacabadab
+- {2,10} {3,9} {5,8}: +1·abacdcadab -1·abcdabcacb
+- {2,10} {3,9} {4,6}: -1·abababacab +1·abacdcadab
+- {1,3}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc -1·abacdbadac +1·abacdbdadc +1·abacdcadab -1·abacdcdadb
+- {1,3} {7,9}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc -1·abacdbadac +1·abacdbdadc +1·abacdcadab -1·abacdcdadb
+- {1,3} {6,10}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc
+- {1,3} {6,10} {7,9}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc
+- {1,3} {5,7}: -1·abababacab +1·abacabadab +1·abacdbdadc -1·abacdcdadb
+- {1,3} {5,7,9}: -1·abababacab +1·abacabadab +1·abacdbdadc -1·abacdcdadb
+- {1,3} {5,8}: -1·ababacdadc +1·abacacdadc -1·abacdbadac +1·abacdcadab
+- {1,3} {5,9}: -1·abababacab +1·abacabadab +1·abacdbdadc -1·abacdcdadb
+- {1,3} {4,6}: -1·abababacab +1·abacacdadc +1·abacdcadab -1·abacdcdadb
+- {1,3} {4,6} {7,9}: -1·abababacab +1·abacacdadc +1·abacdcadab -1·abacdcdadb
+- {1,3} {4,6,10}: -1·abababacab +1·abacacdadc
+- {1,3} {4,6,10} {7,9}: -1·abababacab +1·abacacdadc
+- {1,3} {4,10}: -1·abababacab +1·abacacdadc -1·abacdbadac +1·abacdbdadc
+- {1,3} {4,10} {7,9}: -1·abababacab +1·abacacdadc -1·abacdbadac +1·abacdbdadc
+- {1,3} {4,10} {5,7}: -1·abababacab +1·abacdbdadc
+- {1,3} {4,10} {5,7,9}: -1·abababacab +1·abacdbdadc
+- {1,3} {4,10} {5,8}: +1·abacacdadc -1·abacdbadac
+- {1,3} {4,10} {5,9}: -1·abababacab +1·abacdbdadc
+- {1,3,5}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc
+- {1,3,5} {7,9}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc
+- {1,3,5} {6,10}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc
+- {1,3,5} {6,10} {7,9}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc
+- {1,3,5,7}: -1·abababacab +1·abacabadab
+- {1,3,5,7,9}: -1·abababacab +1·abacabadab
+- {1,3,5,8}: -1·ababacdadc +1·abacacdadc
+- {1,3,5,9}: -1·abababacab +1·abacabadab
+- {1,3,7}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdcadab
+- {1,3,7} {4,6}: -1·abababacab +1·abacdcadab
+- {1,3,7,9}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdcadab
+- {1,3,7,9} {4,6}: -1·abababacab +1·abacdcadab
+- {1,3,8}: -1·ababacdadc +1·abacacdadc +1·abacdbdadc -1·abacdcdadb
+- {1,3,8} {5,7}: +1·abacdbdadc -1·abacdcdadb
+- {1,3,8} {4,6}: +1·abacacdadc -1·abacdcdadb
+- {1,3,9}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdcadab
+- {1,3,9} {5,7}: -1·abababacab +1·abacabadab
+- {1,3,9} {5,8}: -1·abacdbadac +1·abacdcadab
+- {1,3,9} {4,6}: -1·abababacab +1·abacdcadab
+- {1,5}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc +1·abcbabacab +1·abcbadcacd -1·abcdabcacb -1·abcdadacad
+- {1,5} {7,9}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc +1·abcbabacab +1·abcbadcacd -1·abcdabcacb -1·abcdadacad
+- {1,5} {6,10}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc +1·abcbabacab +1·abcbadcacd -1·abcdabcacb -1·abcdadacad
+- {1,5} {6,10} {7,9}: -1·abababacab -1·ababacdadc +1·abacabadab +1·abacacdadc +1·abcbabacab +1·abcbadcacd -1·abcdabcacb -1·abcdadacad
+- {1,5} {2,4}: -1·abababacab -1·ababacdadc +1·abcbabacab +1·abcbadcacd
+- {1,5} {2,4} {7,9}: -1·abababacab -1·ababacdadc +1·abcbabacab +1·abcbadcacd
+- {1,5} {2,4} {6,10}: -1·abababacab -1·ababacdadc +1·abcbabacab +1·abcbadcacd
+- {1,5} {2,4} {6,10} {7,9}: -1·abababacab -1·ababacdadc +1·abcbabacab +1·abcbadcacd
+- {1,5,7}: -1·abababacab +1·abacabadab +1·abcbabacab -1·abcdadacad
+- {1,5,7} {2,4}: -1·abababacab +1·abcbabacab
+- {1,5,7,9}: -1·abababacab +1·abacabadab +1·abcbabacab -1·abcdadacad
+- {1,5,7,9} {2,4}: -1·abababacab +1·abcbabacab
+- {1,5,8}: -1·ababacdadc +1·abacacdadc +1·abcbadcacd -1·abcdabcacb
+- {1,5,8} {2,4}: -1·ababacdadc +1·abcbadcacd
+- {1,5,9}: -1·abababacab +1·abacabadab +1·abcbabacab -1·abcdadacad
+- {1,5,9} {2,4}: -1·abababacab +1·abcbabacab
+- {1,7}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdcadab +1·abcbabacab -1·abcdadacad
+- {1,7} {4,6}: -1·abababacab +1·abacdcadab +1·abcbabacab -1·abcdadacad
+- {1,7} {3,5}: -1·abababacab +1·abacabadab
+- {1,7} {2,4}: -1·abababacab +1·abcbabacab
+- {1,7} {2,4,6}: -1·abababacab +1·abcbabacab
+- {1,7} {2,6}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abcbabacab
+- {1,7} {2,6} {3,5}: -1·abababacab +1·abacabadab
+- {1,7,9}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdcadab +1·abcbabacab -1·abcdadacad
+- {1,7,9} {4,6}: -1·abababacab +1·abacdcadab +1·abcbabacab -1·abcdadacad
+- {1,7,9} {3,5}: -1·abababacab +1·abacabadab
+- {1,7,9} {2,4}: -1·abababacab +1·abcbabacab
+- {1,7,9} {2,4,6}: -1·abababacab +1·abcbabacab
+- {1,7,9} {2,6}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abcbabacab
+- {1,7,9} {2,6} {3,5}: -1·abababacab +1·abacabadab
+- {1,8}: -1·ababacdadc +1·abacacdadc +1·abacdbdadc -1·abacdcdadb +1·abcbadcacd -1·abcdabcacb
+- {1,8} {5,7}: +1·abacdbdadc -1·abacdcdadb
+- {1,8} {4,6}: +1·abacacdadc -1·abacdcdadb
+- {1,8} {3,5}: -1·ababacdadc +1·abacacdadc
+- {1,8} {3,7}: +1·abcbadcacd -1·abcdabcacb
+- {1,8} {2,4}: -1·ababacdadc +1·abcbadcacd
+- {1,8} {2,6}: +1·abacdbdadc -1·abcdabcacb
+- {1,9}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdcadab +1·abcbabacab -1·abcdadacad
+- {1,9} {5,7}: -1·abababacab +1·abacabadab +1·abcbabacab -1·abcdadacad
+- {1,9} {5,8}: -1·abacdbadac +1·abacdcadab
+- {1,9} {4,6}: -1·abababacab +1·abacdcadab +1·abcbabacab -1·abcdadacad
+- {1,9} {3,5}: -1·abababacab +1·abacabadab
+- {1,9} {3,5,7}: -1·abababacab +1·abacabadab
+- {1,9} {3,7}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abacdcadab
+- {1,9} {3,7} {4,6}: -1·abababacab +1·abacdcadab
+- {1,9} {3,8}: +1·abcbabacab -1·abcdadacad
+- {1,9} {3,8} {5,7}: +1·abcbabacab -1·abcdadacad
+- {1,9} {3,8} {4,6}: +1·abcbabacab -1·abcdadacad
+- {1,9} {2,4}: -1·abababacab +1·abcbabacab
+- {1,9} {2,4} {5,7}: -1·abababacab +1·abcbabacab
+- {1,9} {2,4,6}: -1·abababacab +1·abcbabacab
+- {1,9} {2,6}: -1·abababacab +1·abacabadab -1·abacdbadac +1·abcbabacab
+- {1,9} {2,6} {3,5}: -1·abababacab +1·abacabadab
+
+The reducer allows 41 ring colourings. Of these, 40 extend into the configuration: ababababab, abababacab, abababcacb, abababcbcb, abababcdcb, ababacabac, ababacacac, ababacadac, ababacbabc, ababacbcbc, ababacbdbc, ababacdadc, ababacdbdc, ababacdcdc, abacababab, abacabacab, abacabadab, abacabcacb, abacabcbcb, abacabcdcb, abacabdadb, abacabdbdb, abacabdcdb, abacacabac, abacacacac, abacacadac, abacacbabc, abacacbcbc, abacacbdbc, abacacdbdc, abacacdcdc, abacadabad, abacadacad, abacadadad, abacadbabd, abacadbcbd, abacadbdbd, abacadcacd, abacadcbcd, abacadcdcd. The other 1 all have a positive entry: abacacdadc.
+
+## Configuration 82 (ring size 11): merge ring vertices 2~4~6~8 9~11
+
+58 non-zero entries, largest 1; 96 extension witnesses; 662 non-empty sums with 6042 terms.
+
+Positive entries: abababcacad, abababcbcbc, abababcbdac, ababcacacad, ababcadacad, ababcbcbdad, ababcbcbdbc, ababcbdbdad, ababcbdbdbc, abcacabadac, abcacacacad, abcadabadac, abcadadacad, abcbcacadac, abcbcbabcac, abcbcbabcbd, abcbcbcacad, abcbcbcbcbc, abcbcbcbdac, abcbcbdadac, abcbcbdbcad, abcbcbdbdbd, abcbdacacad, abcbdbabcac, abcbdbabcbd, abcbdbcbcbc, abcbdbcbdac, abcbdbdbcbc, abcbdbdbdac
+
+Negative entries (each must extend into the configuration): abababcadac, abababcbcac, abababcbcbd, ababcacadac, ababcadadac, ababcbcbcad, ababcbcbdbd, ababcbdbcad, ababcbdbdbd, abcacabacad, abcacacadac, abcadabacad, abcadadadac, abcbcacacad, abcbcbabcbc, abcbcbabdac, abcbcbcadac, abcbcbcbcac, abcbcbcbcbd, abcbcbdacad, abcbcbdbdad, abcbcbdbdbc, abcbdacadac, abcbdbabcbc, abcbdbabdac, abcbdbcbcac, abcbdbcbcbd, abcbdbdbcac, abcbdbdbcbd
+
+The reducer allows 81 ring colourings. Of these, 76 extend into the configuration: ababababcac, ababababcbc, ababababcdc, abababcbcac, abababcbcdc, abababcbdad, abababcbdbd, abababcbdcd, ababcbabcac, ababcbabcbc, ababcbabcdc, ababcbabdad, ababcbabdbd, ababcbabdcd, ababcbcbcac, ababcbcbcbc, ababcbcbcdc, ababcbcbdad, ababcbcbdbd, ababcbcbdcd, ababcbdbcac, ababcbdbcbc, ababcbdbcdc, ababcbdbdbd, ababcbdbdcd, abcbababcac, abcbababcbc, abcbababcdc, abcbababdad, abcbababdbd, abcbababdcd, abcbabcbcac, abcbabcbcbc, abcbabcbcdc, abcbabcbdad, abcbabcbdbd, abcbabcbdcd, abcbabdbcac, abcbabdbcbc, abcbabdbcdc, abcbabdbdad, abcbabdbdbd, abcbabdbdcd, abcbcbabcac, abcbcbabcbc, abcbcbabcdc, abcbcbabdad, abcbcbabdbd, abcbcbabdcd, abcbcbcbcac, abcbcbcbcdc, abcbcbcbdad, abcbcbcbdbd, abcbcbcbdcd, abcbcbdbcac, abcbcbdbcbc, abcbcbdbcdc, abcbcbdbdad, abcbcbdbdbd, abcbcbdbdcd, abcbdbabcbc, abcbdbabcdc, abcbdbabdad, abcbdbabdbd, abcbdbabdcd, abcbdbcbcac, abcbdbcbcbc, abcbdbcbcdc, abcbdbcbdad, abcbdbcbdbd, abcbdbcbdcd, abcbdbdbcac, abcbdbdbcdc, abcbdbdbdad, abcbdbdbdbd, abcbdbdbdcd. The other 5 all have a positive entry: abababcbcbc, ababcbdbdad, abcbcbcbcbc, abcbdbabcac, abcbdbdbcbc.
+
+## Configuration 105 (ring size 11): merge ring vertices 1~3~5~7 9~11
+
+78 non-zero entries, largest 1; 110 extension witnesses; 908 non-empty sums with 6492 terms.
+
+Positive entries: abababacbab, abababacdcb, abababcabcd, ababacabdbd, ababacadbdc, ababacadcac, ababacbacbc, ababacdacdb, ababcacbdcd, abacabadbab, abacabadcdb, abacacabdcd, abacacacbab, abacacacdcb, abacacadabd, abacacbcabd, abacacbdbac, abacacdacdb, abacadabcdc, abacadacabc, abacadacbad, abacbabacdc, abacbabcabd, abacbabcbac, abacbcdacdc, abacbdbdabc, abacbdbdbac, abacdadacbc, abacdadcadb, abacdadcdac, abacdbdabdc, abacdcbacbc, abcacacabcd, abcacacdbcb, abcbcacbcad, abcbcacdacd, abcbcbcabcd, abcdacabcad, abcdcacdbcb
+
+Negative entries (each must extend into the configuration): abababacbad, abababacbcb, abababcadcb, ababacabcac, ababacabcbd, ababacadcdc, ababacbadbd, ababacdabdc, ababcbcabcd, abacabacbad, abacabadbdb, abacabdacdb, abacacacbcb, abacacadabc, abacacadbab, abacacadbcd, abacadacbab, abacadacbdc, abacadadabc, abacadbcabd, abacadbdbac, abacbabcadc, abacbabdbac, abacbadacdc, abacbcbacbc, abacbcbcabd, abacbcbcbad, abacdabacbc, abacdadbcdc, abacdadbdac, abacdadcabc, abacdcdacdc, abcacacadcb, abcacacbdcd, abcbcacbdcd, abcbcacdacb, abcbcacdcad, abcdacadcab, abcdcdcadcb
+
+The reducer allows 81 ring colourings. Of these, 78 extend into the configuration: ababababcac, ababababcbc, ababababcdc, abababacbcb, abababacbdb, abababacdad, abababacdbd, abababacdcd, ababacabcac, ababacabcbc, ababacabcdc, ababacabdad, ababacabdbd, ababacabdcd, ababacacbab, ababacacbcb, ababacacbdb, ababacacdad, ababacacdbd, ababacacdcd, ababacadbab, ababacadbcb, ababacadbdb, ababacadcbc, ababacadcdc, abacababcac, abacababcbc, abacababcdc, abacababdad, abacababdbd, abacababdcd, abacabacbab, abacabacbcb, abacabacbdb, abacabacdad, abacabacdbd, abacabacdcd, abacabadbab, abacabadbcb, abacabadbdb, abacabadcac, abacabadcbc, abacabadcdc, abacacabcac, abacacabcbc, abacacabcdc, abacacabdad, abacacabdbd, abacacabdcd, abacacacbcb, abacacacbdb, abacacacdad, abacacacdbd, abacacacdcd, abacacadbab, abacacadbcb, abacacadbdb, abacacadcac, abacacadcbc, abacacadcdc, abacadabcac, abacadabcbc, abacadabcdc, abacadabdad, abacadabdbd, abacadabdcd, abacadacbab, abacadacbcb, abacadacbdb, abacadacdad, abacadacdbd, abacadacdcd, abacadadbab, abacadadbcb, abacadadbdb, abacadadcac, abacadadcbc, abacadadcdc. The other 3 all have a positive entry: abababacbab, ababacadcac, abacacacbab.
+
 ## Configuration 324 (ring size 9): contract [(3, 11), (5, 11)]
 
 254 non-zero entries, largest 12; 161 extension witnesses; 230 non-empty sums with 5239 terms.

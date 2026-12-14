@@ -3,6 +3,59 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-14 — Ring 10 and 11: cross-check complete; small integer certificates are rare
+
+Lemma: `lemmas/L004-counting-relations.md` (Covers extended). Code:
+`src/stage3_merge_survey.py` (`search`, `other`, `outside_zero` changed).
+Results: `results/stage3_merge_survey_r11_other.csv` (new),
+`results/stage3_small_identities.*` (25 rows added). No new configuration is
+covered; coverage stays at 7 of 633.
+
+**What was done.**
+- *Cross-check at ring size 11 finished.* The second programme
+  (`outside_zero`) now agrees with the forced-zero set Z for all 81
+  configurations, so for all 127 with ring size at most 11.
+- *Small integer certificates, ring size 10.* 67 searches of up to 5 minutes
+  (18 configurations, up to four merges each, entries bounded by 12).
+- *Small integer certificates, ring size 11.* Seven configurations with the
+  fewest colourings to dispose of (21, 51, 82, 105, 202, 349, 350), one merge
+  each, up to 10 minutes.
+
+**Results.**
+- Found: configuration 77 (ring 10), 12 non-zero entries, 44 witnesses, 176
+  sums; configuration 82 (ring 11), 58 entries, 96 witnesses, 662 sums;
+  configuration 105 (ring 11), 78 entries, 110 witnesses, 908 sums. All
+  entries are 0 or ±1. All three pass `src/check_small_identities.py` (23
+  certificates re-checked from scratch). None is proved smallest (lower
+  bounds 5, 19, 18).
+- Not found within the time limit: the other 17 at ring size 10 (9, 10, 13,
+  14, 19, 28, 33, 35, 37, 48, 111, 113, 117, 325, 329, 344, 567) and 21, 51,
+  202, 349, 350 at ring size 11. This is not a proof that none exists.
+- Configuration 77's certificate is no better than L006, which covers 77
+  with 41 extensions and no identity.
+
+**Failures and dead ends.**
+- *Too many processes.* Running the search (14 workers) and the cross-check
+  (10 workers) together needed about 22 GB on a machine with 15.5 GB; the
+  machine paged heavily and had to be restarted, twice interrupting the
+  ring-10 search. Runs now use 2 to 4 workers (the ring-10 search then took
+  80 minutes, the ring-11 one 40).
+- *Solver failures in the second programme.* Configuration 350 gave "Solve
+  error" with every method and bound until presolve was switched off (then
+  32 s by interior point). `outside_zero` now retries with presolve off and
+  with bounds, caches each answer, and reports "no answer" rather than
+  "disagree" when everything fails.
+- *The trend is against hand-checkable identities at ring size 11.* Even the
+  two best cases need 662 and 908 sums. Merge identities shorten proofs up to
+  ring size 9 or so; beyond that they look no shorter than chain proofs.
+
+**Next steps.**
+- Longer searches with a larger entry bound for the ring-10 configurations
+  with tiny targets (48, 344, 14, 28), one at a time.
+- Look for structure instead of size: do the 0/±1 certificates of 77, 82 and
+  105 (all merging alternate ring vertices) follow one pattern that could be
+  stated as a lemma?
+
 ## 2026-12-09 — Merges at ring sizes 10 and 11: 77 of 127 have an identity; three need none (L006)
 
 Lemmas: `lemmas/L006-merge-alone.md` (new; covers 19, 77, 99),
