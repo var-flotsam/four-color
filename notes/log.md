@@ -3,6 +3,93 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-14 (later) — Is there a common pattern in the short certificates? Not in the certificates; one in the space of identities
+
+Code: `src/stage3_identity_generators.py` (new). Results:
+`results/stage3_identity_generators.csv` (new). No lemma, no new coverage.
+Everything here is experiment; nothing is proved.
+
+**Question.** The three certificates found at ring sizes 10 and 11
+(configurations 77, 82, 105) have entries 0 and ±1 only and all merge alternate
+ring vertices. Do they follow one pattern that could be stated as a lemma?
+
+**What was tried.**
+- *Looking at the certificates themselves* (scratch script, not in the
+  repository). The Birkhoff diamond's certificate (configuration 1) is a
+  hexagon: its six colourings form a cycle in which neighbours differ at one
+  ring vertex (vertices 4, 5, 6, 1, 2, 3 in turn) and signs alternate. The
+  certificate of 77 has no such shape: two chains of four colourings and four
+  isolated ones. Those of 82 and 105 are irregular as well. Restricted to its
+  own non-zero positions, the certificate of 77 is the only identity (so it
+  cannot be shortened by dropping entries); for 82 there is a 4-dimensional
+  space of identities on its support and for 105 a 2-dimensional one, so those
+  two might be shortened. **No common pattern between the three was found.**
+- *Looking at where identities come from.* An identity at ring size m can be
+  lifted to any larger ring: pick m of the ring vertices, join them by chords
+  outside the ring, and apply the small identity to the cycle they form
+  ("chord lift"; the argument is in the docstring of the new module, and the
+  code checks every lift exactly instead of relying on it).
+
+**Results** (`python -m src.stage3_identity_generators 9`, 40 s).
+
+| Ring size | Identities (dimension) | Rank of chord lifts from smaller rings | New |
+|---|---|---|---|
+| 4 | 1 | 0 | 1 |
+| 5 | 4 | 4 | 0 |
+| 6 | 16 | 15 | 1 |
+| 7 | 55 | 55 | 0 |
+| 8 | 183 | 182 | 1 |
+| 9 | 588 | 587 | 1 |
+
+- At ring size 4 there is exactly one identity:
+  n(abab) + n(abcd) = n(abac) + n(abcb). (This is probably classical, in the
+  line of Birkhoff and Lewis; **not checked against the literature**.)
+- The lifts used are those of three four-term identities only, one each at
+  ring sizes 4, 6 and 8 (listed in `PRIM` in the module). They span every
+  identity at ring sizes 5 and 7 and all but one dimension at 6, 8 and 9.
+- The missing dimension is always filled by a four-term identity of the same
+  kind: k − k′ − k″ + k‴, where k′ and k″ each change the colour of one ring
+  vertex and k‴ makes both changes. There are 1, 5, 12, 21, 32, 45 of these
+  at ring sizes 4 to 9. At sizes 4, 6, 8 and 9 every one of them lies outside
+  the lifts; at 5 and 7 every one lies inside.
+- So, up to ring size 9: **every identity is a combination of chord lifts of
+  four four-term identities** (one new one at each of the sizes 4, 6, 8, 9).
+- Caveats. Ranks are floating point (the gap between the last non-zero and
+  first zero singular value is at least 12 orders of magnitude; printed in
+  the csv). "Each lift is an identity" is checked in exact integers. Ring
+  sizes 10 and 11 were not run. Other ways of inheriting identities (a new
+  outer vertex joined to several ring vertices) were tried in a scratch
+  script up to ring size 8 and did not remove the new dimension at sizes 6
+  and 8.
+
+**Dead ends.**
+- "All identities are spanned by lifts of the ring-4 identity alone": false
+  (15 of 16 at ring size 6, 35 of 55 at ring size 7 without extra chords).
+- "All identities are spanned by four-term identities of the same ring
+  size": false (12 of 16 at ring size 6, 45 of 588 at ring size 9), also when
+  whole colour classes are switched instead of single vertices.
+- A first version of the lift forgot the factor w for unused colours and
+  produced vectors that are not identities; the exact check caught it.
+- The pattern "one new identity at each even ring size, none at odd sizes"
+  held up to 8 and broke at 9.
+
+**What this is good for, and what not.** It does not shorten any certificate
+yet: a certificate with 12 entries may need many lifts to write down. What it
+offers is a possible replacement for the 232 (ring 9) to several thousand
+(ring 11) sums that have to be checked to see that a vector is an identity:
+if a certificate is given as an explicit combination of a few lifts of
+four-term identities, each of which has a three-line proof, the check
+B^T y = 0 becomes unnecessary.
+
+**Next steps.**
+- Express the certificates of configurations 1, 5, 8 and 77 as combinations
+  of chord lifts with as few terms as possible, and see whether that is
+  shorter than the list of sums.
+- Run ring sizes 10 and 11 (one process; the rank computation at ring 11
+  needs care with memory).
+- Prove the chord-lift statement and the four four-term identities by hand,
+  and look the ring-4 identity up in Birkhoff–Lewis (1946).
+
 ## 2026-12-14 — Ring 10 and 11: cross-check complete; small integer certificates are rare
 
 Lemma: `lemmas/L004-counting-relations.md` (Covers extended). Code:
