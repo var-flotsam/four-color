@@ -62,13 +62,19 @@ search  For the `top` most promising merges of every configuration that has
         `bound=N` (anywhere after RING) sets the bound on the absolute value
         of the entries for this run; the default is MAX_ENTRY. Every finished
         search is kept in .cache/small_search_r{RING}/, so an interrupted run
-        can be repeated without losing the searches that finished; searches
-        are started in the order the configurations are given.
+        can be repeated without losing the searches that finished (a search
+        is kept under configuration, merge, time limit and bound; one that was
+        cut off by its time limit is not repeated with the same four, so give
+        a different limit to try again); searches are started in the order
+        the configurations are given. The csv column `max_entry` is the bound
+        of the search behind a row; `optimal` and `lower_bound` are relative
+        to it.
 """
 from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
 import time
 from itertools import combinations
@@ -386,12 +392,17 @@ def _search_job(job):
     index, kind, desc, seconds, max_entry = job
     keep = CACHE / f"small_search_r{parse()[index - 1].r}" / f"{index}_{desc.replace(' ', '_')}_{seconds}s_{max_entry}.json"
     if keep.exists():
-        return json.loads(keep.read_text())
+        try:
+            return dict(json.loads(keep.read_text()), cached=True)
+        except ValueError:                      # a file cut short by a crash: search again
+            pass
     t0 = time.time()
     out = _deep_job(job)
     out.update(seconds=seconds, max_entry=max_entry, took=round(time.time() - t0))
     keep.parent.mkdir(parents=True, exist_ok=True)
-    keep.write_text(json.dumps(out))
+    tmp = keep.with_suffix(f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(out))
+    os.replace(tmp, keep)                       # never leave half a file behind
     return out
 
 
@@ -404,6 +415,8 @@ def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: 
     with path_csv.open(newline="") as f:
         rows = list(csv.DictReader(f))
     vectors = json.loads(path_json.read_text())
+    for rw in rows:                             # the bound on the entries used by the search behind each row
+        rw.setdefault("max_entry", "")
     # where `zero` did not size the merges, take those with the fewest colourings to cover
     for d in detail.values():
         d["feasible"] = d["feasible"] or [(None, desc) for desc in d.get("not_sized", [])]
@@ -419,7 +432,8 @@ def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: 
             results.append(x)
             print(f"  configuration {x['index']} with {x['reducer']}: "
                   + (f"{x['nonzero']} non-zero, largest entry {x['largest']}" if x["y"] else "nothing found")
-                  + f" (solver lower bound {x['lower_bound']}, {x.get('took', '?')}s)", flush=True)
+                  + f" (solver lower bound {x['lower_bound']}, {x.get('took', '?')}s"
+                  + (", from the cache of an earlier run)" if x.get("cached") else ")"), flush=True)
     for i, d in detail.items():
         if not d["feasible"]:
             continue
@@ -432,8 +446,13 @@ def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: 
             rows.append(row)
         if not found:
             if not row["nonzero"]:
-                row.update(reducer=d["feasible"][0][1],
-                           note=f"a real certificate exists but none with entries up to {max_entry} was found")
+                tried = f"entries up to {max_entry} ({seconds}s, {min(top, len(d['feasible']))} merge(s))"
+                old = row["note"] if row["note"].startswith("a real certificate exists but none was found with") else ""
+                if old and tried not in old:
+                    note = f"{old}; {tried}"
+                else:
+                    note = old or f"a real certificate exists but none was found with {tried}"
+                row.update(reducer=d["feasible"][0][1], note=note, seconds=seconds, max_entry=max_entry)
             print(f"configuration {i}: nothing found")
             continue
         best = min(found, key=lambda x: (x["nonzero"], x["terms"]))
@@ -442,13 +461,14 @@ def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: 
             continue
         vectors[f"{i}:merge"] = dict(reducer=best["reducer"], y=best["y"])
         row.update({k: best[k] for k in ("reducer", "nonzero", "largest", "witnesses", "sums", "terms",
-                                         "optimal", "lower_bound")}, note="", seconds=seconds)
+                                         "optimal", "lower_bound")}, note="", seconds=seconds,
+                   max_entry=max_entry)
         print(f"configuration {i}: {best['nonzero']} non-zero, {best['witnesses']} witnesses "
               f"(lower bound {best['lower_bound']}, optimal {best['optimal']}) with {best['reducer']}", flush=True)
     rows.sort(key=lambda d: (int(d["index"]), d["kind"]))
     path_json.write_text(json.dumps(vectors))
     with path_csv.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     print(f"total time {time.time() - t0:.0f}s")
@@ -464,6 +484,8 @@ if __name__ == "__main__":
         other(ring, *(int(v) for v in sys.argv[3:4]))
     elif mode == "search":
         bound = [int(v[6:]) for v in sys.argv if v.startswith("bound=")]
+        if len(bound) > 1 or any(b < 1 for b in bound):
+            raise SystemExit("bound=N must be given once, with N >= 1")
         sys.argv = [v for v in sys.argv if not v.startswith("bound=")]
         search(ring, *(int(v) for v in sys.argv[3:5]), *("_" + v for v in sys.argv[5:6]),
                *(int(v) for v in sys.argv[6:7]), only=[int(v) for v in sys.argv[7:]],
