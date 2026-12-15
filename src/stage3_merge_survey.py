@@ -4,7 +4,7 @@ once ring vertices may be merged?
 Usage:  python -m src.stage3_merge_survey survey RING [full|maximal]
         python -m src.stage3_merge_survey zero RING [sizes]
         python -m src.stage3_merge_survey other RING [workers]
-        python -m src.stage3_merge_survey search RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...]
+        python -m src.stage3_merge_survey search RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...] [bound=N]
 
 Setting: lemmas/L004-counting-relations.md, Theorem B(c). A *merge* is a
 partition tau in NCP(r) that passes `partition_is_safe` (Lemma C). It admits a
@@ -59,6 +59,11 @@ search  For the `top` most promising merges of every configuration that has
         (`fewest_nonzero`, time limit `seconds` each), and add the best to
         results/stage3_small_identities.csv / .json, where
         `python -m src.check_small_identities` re-checks it from scratch.
+        `bound=N` (anywhere after RING) sets the bound on the absolute value
+        of the entries for this run; the default is MAX_ENTRY. Every finished
+        search is kept in .cache/small_search_r{RING}/, so an interrupted run
+        can be repeated without losing the searches that finished; searches
+        are started in the order the configurations are given.
 """
 from __future__ import annotations
 
@@ -376,7 +381,22 @@ def survey(ring: int, mode: str = "") -> None:
           f"total time {time.time() - t0:.0f}s")
 
 
-def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: int = 0, only=()) -> None:
+def _search_job(job):
+    """One search, kept on disk (certificate or not) so that finished searches survive a failed run."""
+    index, kind, desc, seconds, max_entry = job
+    keep = CACHE / f"small_search_r{parse()[index - 1].r}" / f"{index}_{desc.replace(' ', '_')}_{seconds}s_{max_entry}.json"
+    if keep.exists():
+        return json.loads(keep.read_text())
+    t0 = time.time()
+    out = _deep_job(job)
+    out.update(seconds=seconds, max_entry=max_entry, took=round(time.time() - t0))
+    keep.parent.mkdir(parents=True, exist_ok=True)
+    keep.write_text(json.dumps(out))
+    return out
+
+
+def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: int = 0, only=(),
+           max_entry: int = MAX_ENTRY) -> None:
     t0 = time.time()
     detail = json.loads((RES / f"stage3_merge_survey_r{ring}{tag}.json").read_text())
     survey_rows = {d["index"]: d for d in csv.DictReader((RES / f"stage3_merge_survey_r{ring}{tag}.csv").open())}
@@ -389,11 +409,17 @@ def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: 
         d["feasible"] = d["feasible"] or [(None, desc) for desc in d.get("not_sized", [])]
     if only:                                                  # a chosen few configurations
         detail = {i: d for i, d in detail.items() if int(i) in only}
-    jobs = [(int(i), "merge", desc, seconds, MAX_ENTRY)
+        detail = {str(i): detail[str(i)] for i in only if str(i) in detail}       # in the order given
+    jobs = [(int(i), "merge", desc, seconds, max_entry)
             for i, d in detail.items() for _, desc in d["feasible"][:top]]
-    print(f"{len(jobs)} searches of up to {seconds}s", flush=True)
+    print(f"{len(jobs)} searches of up to {seconds}s, entries up to {max_entry}", flush=True)
+    results = []
     with Pool(workers or None) as pool:
-        results = pool.map(_deep_job, jobs, chunksize=1)
+        for x in pool.imap(_search_job, jobs, chunksize=1):
+            results.append(x)
+            print(f"  configuration {x['index']} with {x['reducer']}: "
+                  + (f"{x['nonzero']} non-zero, largest entry {x['largest']}" if x["y"] else "nothing found")
+                  + f" (solver lower bound {x['lower_bound']}, {x.get('took', '?')}s)", flush=True)
     for i, d in detail.items():
         if not d["feasible"]:
             continue
@@ -407,7 +433,7 @@ def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: 
         if not found:
             if not row["nonzero"]:
                 row.update(reducer=d["feasible"][0][1],
-                           note=f"a real certificate exists but none with entries up to {MAX_ENTRY} was found")
+                           note=f"a real certificate exists but none with entries up to {max_entry} was found")
             print(f"configuration {i}: nothing found")
             continue
         best = min(found, key=lambda x: (x["nonzero"], x["terms"]))
@@ -437,7 +463,10 @@ if __name__ == "__main__":
     elif mode == "other":
         other(ring, *(int(v) for v in sys.argv[3:4]))
     elif mode == "search":
+        bound = [int(v[6:]) for v in sys.argv if v.startswith("bound=")]
+        sys.argv = [v for v in sys.argv if not v.startswith("bound=")]
         search(ring, *(int(v) for v in sys.argv[3:5]), *("_" + v for v in sys.argv[5:6]),
-               *(int(v) for v in sys.argv[6:7]), only=[int(v) for v in sys.argv[7:]])
+               *(int(v) for v in sys.argv[6:7]), only=[int(v) for v in sys.argv[7:]],
+               **({"max_entry": bound[0]} if bound else {}))
     else:
         raise SystemExit(__doc__)
