@@ -1,8 +1,10 @@
 # Briefs for cloud sessions (written 2026-12-15)
 
-Four self-contained compute jobs. To start one: New session → Cloud, pick the
-repository `var-flotsam/four-color`, and type for example
-"Do brief 1 in `notes/cloud-briefs.md`".
+Four self-contained compute jobs for a cloud session that has **no access to
+GitHub**. The session gets the repository as the file `four-color.bundle`
+(made with `git bundle create four-color.bundle main`); unpack it with
+`git clone four-color.bundle four-color` and work in that folder. Results
+come back as patch files, one per brief.
 
 ## Rules for every brief
 
@@ -19,9 +21,16 @@ repository `var-flotsam/four-color`, and type for example
 - Other sessions work in parallel on other files. Touch only the files named
   in your brief. Do not edit `notes/log.md`, `README.md` or anything in
   `lemmas/`.
-- Put the work on a new branch, push it, and open a pull request against
-  `main`. Commit messages end with
-  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`.
+- Do not push anywhere and do not try to reach GitHub. Put each brief's work
+  on its own branch cut from `main` (`brief-1` … `brief-4`), commit it there
+  (commit messages end with
+  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`), and deliver it
+  as one patch file made with
+  `git format-patch main..brief-N --stdout > brief-N.patch`.
+  The patch must contain everything the brief asks for (code, results files,
+  the note). Do not put files from `.cache/` in it.
+- Before making the patch, check that it applies: in a fresh
+  `git clone four-color.bundle check`, run `git am ../brief-N.patch`.
 - `python -m src.test_reducibility` must still print `ok`.
 - Check the machine's cores and memory first and choose worker counts that fit.
 
@@ -50,7 +59,7 @@ Files: `src/stage3_merge_survey.py`, `src/stage3_small_identities.py`
 (parameters only), `results/stage3_small_identities.csv/.json/.md`, new note
 `notes/cloud-cert-search.md`.
 
-Done: pull request with the results and the note, which lists what was run
+Done: `brief-1.patch` with the results and the note, which lists what was run
 (commands, limits, bounds, workers, machine size), which configurations got a
 certificate (entries, largest entry, witnesses, sums), which did not, and what
 failed.
@@ -83,7 +92,7 @@ Files: `src/stage3_identity_generators.py`,
 `results/stage3_identity_generators.csv`, new note
 `notes/cloud-identity-generators.md`.
 
-Done: pull request with module, csv and the note (table for sizes 4–11, what
+Done: `brief-2.patch` with module, csv and the note (table for sizes 4–11, what
 is exact, run times, memory, failed approaches).
 
 ## Brief 3 — Merge survey at ring size 12 (and an estimate for 13)
@@ -110,7 +119,7 @@ Files: `src/stage3_merge_survey.py`, `src/counting.py` (sparse variant only),
 new `results/stage3_merge_survey_r12_*.csv/.json`, new note
 `notes/cloud-merge-survey-r12.md`.
 
-Done: pull request with results and the note (how many configurations run,
+Done: `brief-3.patch` with results and the note (how many configurations run,
 how many have a merge certificate, need no reducer, have none, agree in the
 cross-check; solver failures; run times; machine size; what was not done).
 
@@ -138,7 +147,7 @@ Files: `src/stage3_identity_rewrite_r10.py`,
 `notes/cloud-rewrite-77.md`. Do not touch
 `results/stage3_identity_rewrite.json/.md`.
 
-Done: pull request; the note gives the number of generators, whether a
+Done: `brief-4.patch`; the note gives the number of generators, whether a
 combination exists, the fewest generators found (proved minimal or not), the
 comparison with the 176 sums the certificate needs otherwise, run times,
 memory, and failed approaches.
