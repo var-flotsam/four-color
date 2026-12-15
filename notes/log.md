@@ -3,6 +3,95 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-15 (later) — Cloud results for briefs 2, 4, 5: identity generators to ring 11; rewriting as lifts does not shorten proofs
+
+Patches `brief-2`, `brief-4`, `brief-5` from the cloud session, applied on a
+review branch, re-checked, merged. Notes by the cloud session:
+`notes/cloud-identity-generators.md`, `notes/cloud-rewrite-77.md`,
+`notes/cloud-rewrite-158.md`. Code: `src/stage3_identity_generators.py`
+(reworked), `src/stage3_identity_rewrite.py` (rewritten),
+`src/stage3_identity_rewrite_r10.py` (new), `src/check_identity_rewrite.py`
+(new, written locally). Results: `results/stage3_identity_generators.csv`,
+`results/stage3_identity_rewrite*.json/.md`. Experiments; no lemma, no new
+coverage (still 7 of 633). Briefs 1 and 3 are still out.
+
+**Brief 2 — where identities come from, ring sizes 4 to 11 (now exact).**
+
+| Ring size | Identities (dimension) | Rank of chord lifts from smaller sizes | New dimensions |
+|---|---|---|---|
+| 4 | 1 | 0 | 1 |
+| 5 | 4 | 4 | 0 |
+| 6 | 16 | 15 | 1 |
+| 7 | 55 | 55 | 0 |
+| 8 | 183 | 182 | 1 |
+| 9 | 588 | 587 | 1 |
+| 10 | 1,858 | 1,857 | 1 |
+| 11 | 5,796 | 5,796 | 0 |
+
+- For every ring size from 4 to 11, every identity is a rational combination
+  of chord lifts of five four-term identities (one each of sizes 4, 6, 8, 9,
+  10) and those identities themselves. Wherever a dimension is missing, any
+  four-term identity of that size fills it.
+- Exactness: ranks are computed modulo a prime; the cloud note explains why
+  the table is nevertheless exact (matching upper and lower bounds, and for
+  "miss exactly one dimension" an explicit integer vector that vanishes on
+  every lift). The floating-point table of 2026-12-14 is confirmed.
+- No rule for the "new" column (1, 0, 1, 0, 1, 1, 1, 0) is claimed.
+
+**Brief 5 — certificates of 1, 5, 8 as combinations of lifts.**
+- Configuration 1 (Birkhoff diamond): 6 lifts with coefficients ±1, 1/2, or 7
+  with integer coefficients, against 12 sums. Both numbers are proved
+  smallest by exhaustive exact search.
+- Configurations 5 and 8: 110 and 123 lifts, against 65 and 83 sums. Found by
+  a weak local search; not proved smallest (proved: at least 4).
+- Exact (Smith normal form): at ring sizes 6 and 8 every integer identity is
+  an integer combination of the generators.
+
+**Brief 4 — certificate of 77 (ring size 10) as a combination of lifts.**
+- 85,040 generators; they span all 1,858 identities (exact, modulo a prime
+  with matching bounds).
+- Best found: 58 lifts with coefficients ±1/8, ±1/4, ±1/2, touching 3,244
+  positions, against 176 sums over 12 entries. Not proved smallest. No
+  integer combination found.
+
+**Local re-check (light, a few seconds).**
+`python -m src.check_identity_rewrite` rebuilds every term of every stored
+combination from its written description, without the cloud modules' own
+generator code, checks each is an identity, and checks the sum against the
+stored certificate in exact fractions: 7 combinations, all ok (1: 6 and 7
+terms, twice; 5: 110; 8: 123; 77: 58). Also run: the cloud module's own
+`--verify` (ok), `stage3_identity_generators 8` (reproduces the rows for ring
+sizes 4 to 8), `test_reducibility` (ok). **Not re-checked locally**: the ranks
+at ring sizes 9 to 11, the Smith normal forms, the exhaustive minimality
+search for configuration 1, and every solver verdict; those rest on the cloud
+runs alone.
+
+**Conclusion, and a dead end.** The idea of 2026-12-14, "replace the list of
+sums by a few lifts of four-term identities", works only for the Birkhoff
+diamond. At ring sizes 8 and 10 the combinations found are longer than the
+sums they would replace and need fractions. The searches were weak, so short
+combinations are not excluded, but nothing points to them: the cloud note
+reports that the rewriting is not local (generators near a certificate's own
+entries do not span it). Treat this line as closed unless a structural reason
+for short combinations turns up.
+
+**Housekeeping.**
+- `src/stage3_identity_rewrite_r10.py` imports `resource`, which exists only
+  on Unix; it cannot be imported on the Windows machine. It is only meant to
+  run in the cloud.
+- The cloud note for brief 5 says the claims "lifts of the one ring-4
+  identity have rank 15 at size 6" and "rank 182 at size 8" were not
+  re-verified in that form by brief 5; brief 2 does verify them (rows 6 and 8
+  of the table).
+
+**Next steps.**
+- Wait for briefs 1 (longer certificate searches) and 3 (merge survey at ring
+  size 12).
+- Prove the chord-lift statement and the four-term identities by hand, and
+  look for the ring-4 identity in Birkhoff–Lewis (1946): the generation
+  result is the one finding of this line that might be worth a lemma of its
+  own, independent of proof length.
+
 ## 2026-12-15 — Work moves to the cloud; rewriting certificates as lifts not finished
 
 Code: `src/stage3_identity_rewrite.py` (new, unfinished). Notes:
