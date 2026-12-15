@@ -2,8 +2,8 @@
 once ring vertices may be merged?
 
 Usage:  python -m src.stage3_merge_survey survey RING [full|maximal]
-        python -m src.stage3_merge_survey zero RING [sizes]
-        python -m src.stage3_merge_survey other RING [workers]
+        python -m src.stage3_merge_survey zero RING [sizes] [workers] [configurations ...]
+        python -m src.stage3_merge_survey other RING [workers] [configurations ...]
         python -m src.stage3_merge_survey search RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...]
 
 Setting: lemmas/L004-counting-relations.md, Theorem B(c). A *merge* is a
@@ -46,7 +46,12 @@ zero    The same question answered with one linear programme per configuration.
         ring size 11: `sizes` = 0 skips it).
 
         Writes results/stage3_merge_survey_r{RING}_zero.csv / .json and
-        .cache/forced_zero_r{RING}.npz (the sets Z).
+        .cache/forced_zero_r{RING}.npz (the sets Z). Finished programmes are
+        kept per configuration in .cache/forced_zero_r{RING}/, so a run can be
+        stopped and repeated. `workers` (default: all cores) and a list of
+        configurations restrict the run; the files then hold exactly the
+        configurations asked for. From ring size 12 on the programme is
+        handed to the solver as a sparse matrix (`SPARSE_FROM`).
 
 other   A second opinion on `zero`. A different linear programme (see
         `outside_zero`) finds the non-extending colourings that are provably
@@ -79,6 +84,26 @@ from .stage3_small_identities import (MAX_ENTRY, _deep_job, lp_size, merge_is_sa
                                       partition_is_safe, surely_distinct)
 
 RES = Path(__file__).resolve().parent.parent / "results"
+# From this many ring colourings on, `forced_zero` builds its constraint matrix sparse:
+# dense, the ring-12 matrix alone (4,213 x 44,288 numbers) is 1.5 GB before the solver copies it.
+SPARSE_FROM = 10000
+# From the same size on, both programmes are first tried with the interior-point method alone.
+# Measured at ring size 12 (configuration 392): the step that turns the interior-point answer
+# into a vertex ("crossover") took as long again as the solve, ended "imprecise" and was
+# followed by a simplex clean-up. It is not needed here: in both programmes the optimal values
+# of the 0/1 variables are unique (a colouring is in Z or it is not), so the interior-point
+# answer converges to them, and its distance from 0/1 is returned and recorded.
+NO_CROSSOVER = dict(run_crossover="off")
+
+
+def _linprog(*args, **kwargs):
+    """`scipy.optimize.linprog`; scipy warns about options it does not know itself
+    (`run_crossover`) but hands them to the solver."""
+    import warnings
+    from scipy.optimize import OptimizeWarning, linprog
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", OptimizeWarning)
+        return linprog(*args, **kwargs)
 
 
 def describe(tau) -> str:
@@ -156,23 +181,32 @@ def _survey_one(job):
     return row, dict(feasible=feasible, outright=outright)
 
 
-def forced_zero(B, ext):
+def forced_zero(B, ext, sparse=None):
     """Z as a boolean vector over ring colourings, and how far the solver's
     answer was from being 0/1 (it should be 0 up to rounding)."""
-    from scipy.optimize import linprog
     non, fr = np.flatnonzero(~ext), np.flatnonzero(ext)
-    Bn, Bf = B[non].T.astype(float), B[fr].T.astype(float)
     # y = t + s on the non-extending colourings (0 <= t <= 1, s >= 0), y = p - q on the others
-    A = np.hstack([Bn, Bn, Bf, -Bf])
+    if sparse is None:
+        sparse = len(ext) >= SPARSE_FROM
+    if sparse:                                                # the same matrix, stored sparse
+        from scipy import sparse as sp
+        Bn, Bf = sp.csc_matrix(B[non].T).astype(float), sp.csc_matrix(B[fr].T).astype(float)
+        A = sp.hstack([Bn, Bn, Bf, -Bf], format="csc")
+    else:
+        Bn, Bf = B[non].T.astype(float), B[fr].T.astype(float)
+        A = np.hstack([Bn, Bn, Bf, -Bf])
     cost = np.concatenate([-np.ones(len(non)), np.zeros(len(non) + 2 * len(fr))])
     bounds = [(0, 1)] * len(non) + [(0, None)] * (len(non) + 2 * len(fr))
     # The default (simplex) choice sometimes reports a solve error, and at ring size 11 it
     # stalled for hours on 13 programmes that the interior-point method solves in a minute.
     methods = ("highs", "highs-ipm", "highs-ds") if len(ext) < 5000 else ("highs-ipm", "highs", "highs-ds")
+    attempts = [(method, {}) for method in methods]
+    if sparse:
+        attempts.insert(0, ("highs-ipm", NO_CROSSOVER))
     res = None
-    for method in methods:
-        res = linprog(cost, A_eq=A, b_eq=np.zeros(B.shape[1]), bounds=bounds, method=method,
-                      options=dict(time_limit=1800))
+    for method, extra in attempts:
+        res = _linprog(cost, A_eq=A, b_eq=np.zeros(B.shape[1]), bounds=bounds, method=method,
+                       options=dict(time_limit=1800, **extra))
         if res.status == 0:
             break
     assert res.status == 0, res.message
@@ -197,10 +231,10 @@ def outside_zero(B, ext):
     Returns that set as a boolean vector, and the solver's distance from 0/1;
     or (None, the solver's message) if every attempt failed."""
     from scipy import sparse
-    from scipy.optimize import linprog
     non, fr = np.flatnonzero(~ext), np.flatnonzero(ext)
     m = B.shape[1]
-    Bn, Bf = sparse.csr_matrix(B[non].astype(float)), sparse.csr_matrix(B[fr].astype(float))
+    # converted to sparse before to float: the dense float copy is 0.7 GB at ring size 12
+    Bn, Bf = sparse.csr_matrix(B[non]).astype(float), sparse.csr_matrix(B[fr]).astype(float)
     A_eq = sparse.hstack([Bf, sparse.csr_matrix((len(fr), len(non)))], format="csr")
     A_ub = sparse.hstack([-Bn, sparse.identity(len(non))], format="csr")
     cost = np.concatenate([np.zeros(m), -np.ones(len(non))])
@@ -210,11 +244,16 @@ def outside_zero(B, ext):
     res = None
     # Configuration 350 gave "solve error" with every method until the solver's presolve
     # step was switched off; that is tried second.
+    big = len(ext) >= SPARSE_FROM
     for box, presolve in ((None, True), (None, False), (1e6, True), (1e4, True)):
         bounds = [(None, None) if box is None else (-box, box)] * m + [(0, 1)] * len(non)
-        for method in ("highs-ipm", "highs", "highs-ds") if presolve else ("highs-ipm",):
-            res = linprog(cost, A_eq=A_eq, b_eq=np.zeros(len(fr)), A_ub=A_ub, b_ub=np.zeros(len(non)),
-                          bounds=bounds, method=method, options=dict(time_limit=900, presolve=presolve))
+        attempts = [(method, {}) for method in (("highs-ipm", "highs", "highs-ds") if presolve else ("highs-ipm",))]
+        if big and box is None and presolve:
+            attempts.insert(0, ("highs-ipm", NO_CROSSOVER))
+        for method, extra in attempts:
+            res = _linprog(cost, A_eq=A_eq, b_eq=np.zeros(len(fr)), A_ub=A_ub, b_ub=np.zeros(len(non)),
+                           bounds=bounds, method=method,
+                           options=dict(time_limit=1800 if big else 900, presolve=presolve, **extra))
             if res.status == 0:
                 break
         if res.status == 0:
@@ -232,7 +271,8 @@ def _other_one(index):
     c = parse()[index - 1]
     B = relation_matrix(c.r)
     ext = np.load(CACHE / f"rounds_r{c.r}.npz")[str(index)] == 0
-    Z = np.load(CACHE / f"forced_zero_r{c.r}.npz")[str(index)]
+    one = CACHE / f"forced_zero_r{c.r}" / f"{index}.npz"     # written by `zero` per configuration
+    Z = np.load(one)["Z"] if one.exists() else np.load(CACHE / f"forced_zero_r{c.r}.npz")[str(index)]
     keep = CACHE / f"outside_zero_r{c.r}" / f"{index}.json"   # finished programmes survive a failed run
     if keep.exists():
         return json.loads(keep.read_text())
@@ -251,11 +291,11 @@ def _other_one(index):
     return row
 
 
-def other(ring: int, workers: int = 10) -> None:
+def other(ring: int, workers: int = 10, only=()) -> None:
     """Second opinion on the sets Z stored by `zero`: solve the opposite programme
     and require that the two answers split the non-extending colourings exactly."""
     t0 = time.time()
-    indices = [c.index for c in parse() if c.r == ring]
+    indices = [c.index for c in parse() if c.r == ring and (not only or c.index in only)]
     rows = []
     todo = sum(1 for i in indices if not (CACHE / f"outside_zero_r{ring}" / f"{i}.json").exists())
     with Pool(max(1, min(workers, todo))) as pool:           # each worker holds about 1 GB at ring size 11
@@ -288,11 +328,12 @@ def _zero_one(job):
     if keep.exists():
         saved = np.load(keep)
         Z, slack = saved["Z"], float(saved["slack"])
+        t_lp = float(saved["seconds"]) if "seconds" in saved.files else time.time() - t0
     else:
         Z, slack = forced_zero(B, ext)
+        t_lp = time.time() - t0
         keep.parent.mkdir(exist_ok=True)
-        np.savez_compressed(keep, Z=Z, slack=slack)
-    t_lp = time.time() - t0
+        np.savez_compressed(keep, Z=Z, slack=slack, seconds=t_lp)
     safe = safe_partitions(c)
     for j in safe[:: max(1, len(safe) // 5)]:
         assert partition_is_safe(c, taus[j])
@@ -325,11 +366,13 @@ def _zero_one(job):
                      all_with_certificate=[describe(taus[j]) for j in good]), Z
 
 
-def zero(ring: int, sizes: int = 24) -> None:
+def zero(ring: int, sizes: int = 24, workers: int = 0, only=()) -> None:
     t0 = time.time()
     indices = [c.index for c in parse() if c.r == ring]
+    if only:                                                  # a chosen few, in the order given
+        indices = [i for i in only if i in indices]
     rows, detail, sets = [], {}, {}
-    with Pool() as pool:
+    with Pool(workers or None) as pool:
         for row, d, Z in pool.imap_unordered(_zero_one, [(i, sizes) for i in indices], chunksize=1):
             rows.append(row)
             detail[str(row["index"])] = d
@@ -433,9 +476,9 @@ if __name__ == "__main__":
     if mode == "survey":
         survey(ring, sys.argv[3] if len(sys.argv) > 3 else "")
     elif mode == "zero":
-        zero(ring, *(int(v) for v in sys.argv[3:4]))
+        zero(ring, *(int(v) for v in sys.argv[3:5]), only=[int(v) for v in sys.argv[5:]])
     elif mode == "other":
-        other(ring, *(int(v) for v in sys.argv[3:4]))
+        other(ring, *(int(v) for v in sys.argv[3:4]), only=[int(v) for v in sys.argv[4:]])
     elif mode == "search":
         search(ring, *(int(v) for v in sys.argv[3:5]), *("_" + v for v in sys.argv[5:6]),
                *(int(v) for v in sys.argv[6:7]), only=[int(v) for v in sys.argv[7:]])
