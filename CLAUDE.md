@@ -17,3 +17,8 @@ Research project: shrink the computer-checked part of the Four Color Theorem
 - Data in `data/` must say where it came from (a URL and the date it was retrieved).
   Never edit downloaded originals; put derived files next to them.
 - Python is the default language for `src/`.
+- **No computation on the local machine** (decided 2026-12-15: it has too little
+  memory). Searches, surveys and solver runs are written up as briefs in
+  `notes/cloud-briefs.md` and run in a cloud session, which has no GitHub access:
+  it receives the repository as a git bundle and returns `git format-patch` files.
+  Patches are applied on a branch and checked before they are merged.

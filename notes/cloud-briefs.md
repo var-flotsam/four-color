@@ -1,6 +1,6 @@
 # Briefs for cloud sessions (written 2026-12-15)
 
-Four self-contained compute jobs for a cloud session that has **no access to
+Five self-contained compute jobs for a cloud session that has **no access to
 GitHub**. The session gets the repository as the file `four-color.bundle`
 (made with `git bundle create four-color.bundle main`); unpack it with
 `git clone four-color.bundle four-color` and work in that folder. Results
@@ -22,7 +22,7 @@ come back as patch files, one per brief.
   in your brief. Do not edit `notes/log.md`, `README.md` or anything in
   `lemmas/`.
 - Do not push anywhere and do not try to reach GitHub. Put each brief's work
-  on its own branch cut from `main` (`brief-1` … `brief-4`), commit it there
+  on its own branch cut from `main` (`brief-1` … `brief-5`), commit it there
   (commit messages end with
   `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`), and deliver it
   as one patch file made with
@@ -128,8 +128,8 @@ cross-check; solver failures; run times; machine size; what was not done).
 `src/stage3_identity_rewrite.py` builds all generators at a ring size (the
 four-term identities of that size plus every chord lift of every four-term
 identity of every smaller size) and looks for integer coefficients c with
-Σ cᵢ gᵢ = y and small Σ|cᵢ|, then verifies exactly. A local session is using
-it on ring sizes 6 and 8 and may change it. Whether the generators span all
+Σ cᵢ gᵢ = y and small Σ|cᵢ|, then verifies exactly. Brief 5 uses it on
+ring sizes 6 and 8 and may change it. Whether the generators span all
 identities at ring size 10 is not known.
 
 1. Copy the module to `src/stage3_identity_rewrite_r10.py` and make it work at
@@ -151,3 +151,30 @@ Done: `brief-4.patch`; the note gives the number of generators, whether a
 combination exists, the fewest generators found (proved minimal or not), the
 comparison with the 176 sums the certificate needs otherwise, run times,
 memory, and failed approaches.
+
+## Brief 5 — The certificates of configurations 1, 5 and 8 as combinations of lifts
+
+Same module as brief 4, at ring sizes 6 and 8 (69 and 2,534 generators):
+`python -m src.stage3_identity_rewrite 1:merge 5:merge 8:merge`. This has
+never completed. A first version with a linear programme returned
+coefficients that were not small fractions (for example 17/90 for `1:merge`);
+the committed version uses an integer programme (y scaled by 1, 2 or 6,
+coefficients bounded) and was interrupted before producing anything.
+
+1. Get an exactly verified combination for `1:merge` (the Birkhoff diamond,
+   6 entries, 12 sums). Then `5:merge` (22 entries) and `8:merge` (28
+   entries).
+2. Aim for few generators: after a feasible combination exists, minimise the
+   number of generators used (binary indicators), within a time limit, and
+   say whether the minimum is proved.
+3. If no integer combination exists even after scaling, find the exact
+   rational one (solve exactly, for example over fractions or modulo primes
+   with reconstruction) and report its denominators.
+
+Files: `src/stage3_identity_rewrite.py`,
+`results/stage3_identity_rewrite.json/.md`, new note
+`notes/cloud-rewrite-158.md`.
+
+Done: `brief-5.patch`; the note gives, per certificate, the number of
+generators against the number of sums it replaces, the coefficients, whether
+minimal, run times, and failed approaches.

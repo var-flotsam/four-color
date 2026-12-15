@@ -3,6 +3,28 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-15 — Work moves to the cloud; rewriting certificates as lifts not finished
+
+Code: `src/stage3_identity_rewrite.py` (new, unfinished). Notes:
+`notes/cloud-briefs.md` (new). No results.
+
+- *Rewriting certificates as combinations of chord lifts.* The module builds
+  the generators (69 at ring size 6, 2,534 at ring size 8) and checks each
+  exactly. A linear programme for the certificates of 1, 5 and 8 returned
+  coefficients that are not small fractions (17/90 for configuration 1), so
+  nothing was accepted. An integer-programme version was started twice and
+  interrupted both times (a restart, then the decision below) before it
+  printed anything. **No certificate has been rewritten.**
+- *Decision.* The local machine is too small for this project's runs. From
+  now on computations go to a cloud session. It has no access to GitHub, so
+  it gets the repository as a git bundle and returns patch files. Five briefs
+  are in `notes/cloud-briefs.md`: longer certificate searches (rings 10–11),
+  identity generators at rings 10–11, the merge survey at ring 12, and the
+  rewriting of the certificates of 77 and of 1, 5, 8.
+- *Failure on record.* An attempt to start the cloud sessions from the local
+  session was refused by the app (the conversation was opened on the parent
+  folder, which has no GitHub remote).
+
 ## 2026-12-14 (later) — Is there a common pattern in the short certificates? Not in the certificates; one in the space of identities
 
 Code: `src/stage3_identity_generators.py` (new). Results:
