@@ -1,7 +1,5 @@
 """Where do the identities of L004 come from?  An experiment, not a lemma.
 
-Usage:  python -m src.stage3_identity_generators [TOP]      (default TOP = 9)
-
 An *identity* at ring size r is a vector y over the ring colourings (up to
 renaming colours) with B^T y = 0: by Theorem A of L004, sum_k y(k) n(k) = 0 for
 the colouring counts n of every planar graph inside the ring.
@@ -22,8 +20,26 @@ does not rely on this argument: it checks B^T y = 0 for every lift it builds.
 
 What is measured: for each ring size r, the dimension of the space of
 identities, and the rank of the chord lifts of the four-term identities PRIM
-of ring sizes 4, 6, 8.  Ranks are floating point (singular values, with the
-gap printed); membership of each lift in the identity space is exact.
+of the smaller ring sizes.
+
+Two ways of computing ranks.
+  float  (ring sizes up to FLOAT_TOP = 9) singular values, with the gap printed.
+  exact  elimination modulo a prime (`Echelon`; default prime 1,048,573, and a
+         second run with `prime=P` gives an independent opinion). The lifts
+         are built in batches and only an independent subset is kept, so no
+         dense matrix of all lifts is ever stored.
+What the modular ranks prove.  Every lift is checked to satisfy B^T y = 0 in
+exact integer arithmetic, so (rank over Q of any set of lifts) <= dim, where
+dim = N - rank_Q(B) <= N - rank_p(B); and rank_Q >= rank_p always. Hence
+  * "rank_p(lifts) = N - rank_p(B)" proves that the lifts span every identity
+    and that dim = N - rank_p(B): an exact statement.
+  * "rank_p(lifts) = N - rank_p(B) - g" with g > 0 proves only rank_Q >= that
+    number. That the rank over Q is really smaller than dim is then proved by
+    a *separating vector* (`separating_vector`): an integer vector u, found by
+    exact rational solving, with (lift) . u = 0 for every lift (checked in
+    exact integers, lift by lift) and t . u != 0 for one identity t.
+
+Usage:  python -m src.stage3_identity_generators [TOP] [prime=P] [noseparate]
 
 Writes results/stage3_identity_generators.csv.
 """
@@ -32,6 +48,7 @@ from __future__ import annotations
 import csv
 import itertools
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -42,10 +59,16 @@ from .reducibility import canonical_colorings
 RES = Path(__file__).resolve().parent.parent / "results"
 FACT = [1, 1, 2, 6, 24]
 
-# one four-term identity at each of the ring sizes 4, 6, 8 (words: colour of ring vertex 1, 2, ...)
+FLOAT_TOP = 9                 # largest ring size at which the floating-point ranks are also computed
+PRIME = 1_048_573             # below 2^20, so that sums of 8192 products stay below 2^53 (exact in float64)
+BATCH = 256
+
+# one four-term identity at each of the ring sizes 4, 6, 8, 9, 10 (words: colour of ring vertex 1, 2, ...)
 PRIM = {4: {"abab": 1, "abac": -1, "abcb": -1, "abcd": 1},
         6: {"abacab": 1, "abacad": -1, "abcacb": -1, "abcacd": 1},
-        8: {"ababacac": 1, "ababacad": -1, "ababacbc": -1, "ababacbd": 1}}
+        8: {"ababacac": 1, "ababacad": -1, "ababacbc": -1, "ababacbd": 1},
+        9: {"abababcac": 1, "abababcad": -1, "abababcbc": -1, "abababcbd": 1},
+        10: {"abababacac": 1, "abababacad": -1, "abababacbc": -1, "abababacbd": 1}}
 
 
 def canon(k):
@@ -119,29 +142,125 @@ def chord_sets(r: int, S):
         yield [d for part in combo for d in part]
 
 
-def lifts(r: int, cols, m: int, z_words: dict) -> np.ndarray:
+def lift_batches(r: int, cols, m: int, z_words: dict, batch: int = 4096):
+    """The chord lifts of the identity z_words (ring size m) to ring size r, in batches (int64 arrays)."""
     cm = colourings(m)
     idx = {k: i for i, k in enumerate(cm)}
     z = np.zeros(len(cm), dtype=np.int64)
     for s, v in z_words.items():
         z[idx[word(s)]] = v
+    C = np.array(cols, dtype=np.int8)
+    ncol = np.array([len(set(k)) for k in cols])
+    fact = np.array(FACT, dtype=np.int64)
     rows = []
     for S in itertools.combinations(range(r), m):
-        base = np.zeros(len(cols), dtype=np.int64)
-        for i, k in enumerate(cols):
-            sub = tuple(k[v] for v in S)
-            if all(sub[j] != sub[j - 1] for j in range(m)):
-                zi = z[idx[canon(sub)]]
-                if zi:
-                    base[i] = zi * FACT[4 - len(set(sub))] // FACT[4 - len(set(k))]
+        sub = C[:, list(S)]
+        uniq, inv = np.unique(sub, axis=0, return_inverse=True)
+        val = np.zeros(len(uniq), dtype=np.int64)
+        for j, u in enumerate(uniq):
+            u = tuple(int(v) for v in u)
+            if all(u[t] != u[t - 1] for t in range(m)):
+                val[j] = z[idx[canon(u)]] * FACT[4 - len(set(u))]
+        base = val[inv.ravel()] // fact[4 - ncol]
         nz = np.flatnonzero(base)
         for D in chord_sets(r, S):
             y = np.zeros(len(cols), dtype=np.int64)
-            for i in nz:
-                if all(cols[i][u] != cols[i][v] for u, v in D):
-                    y[i] = base[i]
+            keep = nz
+            for u, v in D:
+                keep = keep[C[keep, u] != C[keep, v]]
+            y[keep] = base[keep]
             rows.append(y)
-    return np.array(rows).reshape(len(rows), len(cols))
+            if len(rows) == batch:
+                yield np.array(rows)
+                rows = []
+    if rows:
+        yield np.array(rows)
+
+
+def lifts(r: int, cols, m: int, z_words: dict) -> np.ndarray:
+    return np.vstack(list(lift_batches(r, cols, m, z_words)) + [np.zeros((0, len(cols)), dtype=np.int64)])
+
+
+def is_identity(Y: np.ndarray, Bf: np.ndarray) -> bool:
+    """Exact check of Y B = 0 for integer rows Y. The product is taken in float64,
+    which is exact because every partial sum is an integer below 2^53."""
+    assert np.abs(Y).max(initial=0) * Bf.shape[0] < 2 ** 52
+    return not (Y.astype(np.float64) @ Bf).any()
+
+
+class Echelon:
+    """Reduced row echelon basis modulo a prime p < 2^20 of the rows added so far.
+
+    Entries are kept as float64 integers in [0, p). Products of two entries are
+    below 2^40 and at most 8192 of them are added in one matrix product, so all
+    arithmetic is exact."""
+
+    def __init__(self, n: int, p: int = PRIME):
+        assert p < 2 ** 20 and n < 2 ** 15
+        self.n, self.p = n, p
+        self.rows = np.zeros((0, n))
+        self.piv: list[int] = []
+
+    @property
+    def rank(self) -> int:
+        return len(self.piv)
+
+    def _times(self, X, Y):
+        """X @ Y mod p, at most 8192 terms per sum."""
+        out = np.zeros((X.shape[0], Y.shape[1]))
+        for a in range(0, X.shape[1], 8192):
+            out = np.mod(out + X[:, a:a + 8192] @ Y[a:a + 8192], self.p)
+        return out
+
+    def reduce(self, X: np.ndarray) -> np.ndarray:
+        """The rows of X (integers) modulo the basis."""
+        X = np.mod(X, self.p).astype(np.float64)
+        if self.rank:
+            X = np.mod(X - self._times(X[:, self.piv], self.rows), self.p)
+        return X
+
+    def add(self, X: np.ndarray) -> int:
+        """Add integer rows; returns the number by which the rank went up.
+        `self.kept` then lists the rows of X that raised the rank."""
+        before = self.rank
+        self.kept = []
+        for a in range(0, len(X), BATCH):
+            Y = self.reduce(X[a:a + BATCH])
+            alive = np.flatnonzero(Y.any(axis=1))
+            new, piv = [], []
+            for i in alive:                               # Gauss-Jordan inside the batch
+                y = Y[i]
+                for q, row in zip(piv, new):
+                    if y[q]:
+                        y = np.mod(y - y[q] * row, self.p)
+                nzs = np.flatnonzero(y)
+                if not len(nzs):
+                    continue
+                q = int(nzs[0])
+                y = np.mod(y * pow(int(y[q]), self.p - 2, self.p), self.p)
+                for j, row in enumerate(new):
+                    if row[q]:
+                        new[j] = np.mod(row - row[q] * y, self.p)
+                new.append(y)
+                piv.append(q)
+                self.kept.append(a + int(i))
+            if not new:
+                continue
+            Y = np.array(new)
+            if self.rank:
+                self.rows = np.mod(self.rows - self._times(self.rows[:, piv], Y), self.p)
+            self.rows = np.vstack([self.rows, Y])
+            self.piv += piv
+        return self.rank - before
+
+    def contains(self, X: np.ndarray) -> np.ndarray:
+        return ~self.reduce(X).any(axis=1)
+
+
+def rank_mod(M: np.ndarray, p: int = PRIME) -> int:
+    e = Echelon(M.shape[1], p)
+    e.add(M)
+    return e.rank
 
 
 def four_term(r: int, cols, B) -> np.ndarray:
@@ -181,37 +300,113 @@ def rank_and_gap(M: np.ndarray):
     return rk, gap
 
 
-def main(top: int = 9) -> None:
+def separating_vector(G: np.ndarray, piv: list[int]):
+    """G: integer rows, independent modulo the prime, with pivot columns piv (one per row,
+    so G[:, piv] is invertible). Returns the integer vector u, zero outside piv, with
+    G u = (0, ..., 0, c) for some integer c != 0, by exact rational solving."""
+    from flint import fmpz_mat
+    d = len(G)
+    A = fmpz_mat(d, d, [int(v) for v in G[:, piv].ravel()])
+    sol = A.solve(fmpz_mat(d, 1, [0] * (d - 1) + [1]))
+    den = 1
+    for j in range(d):
+        den = den * int(sol[j, 0].denom()) // np.gcd.reduce([den, int(sol[j, 0].denom())], dtype=object)
+    u = np.zeros(G.shape[1], dtype=object)
+    for j, q in enumerate(piv):
+        u[q] = int(sol[j, 0].numer()) * (den // int(sol[j, 0].denom()))
+    return u
+
+
+def dot_exact(Y: np.ndarray, u) -> list[int]:
+    """Y u in Python integers (u may hold large integers)."""
+    out = []
+    for y in Y:
+        nz = np.flatnonzero(y)
+        out.append(sum(int(y[i]) * u[i] for i in nz))
+    return out
+
+
+def main(top: int = 11, prime: int = PRIME, separate: bool = True) -> None:
     out = []
     for r in range(4, top + 1):
+        t0 = time.time()
         cols = colourings(r)
+        N = len(cols)
         B = relations(r, cols)
-        dim = len(cols) - int(np.linalg.matrix_rank(B.astype(float)))
-        L = np.vstack([lifts(r, cols, m, PRIM[m]) for m in PRIM if m < r] + [np.zeros((0, len(cols)), dtype=np.int64)])
-        assert not (L @ B).any(), "a chord lift is not an identity"
-        rk, gap = rank_and_gap(L)
+        Bf = B.astype(np.float64)
+        rank_B = rank_mod(B, prime)
+        dim = N - rank_B                      # an upper bound for the dimension until the lifts reach it
+        sizes = [m for m in PRIM if m < r]
+
+        # exact: lifts in batches, keeping an independent subset
+        E = Echelon(N, prime)
+        basis, count, by_size = [], 0, []
+        for m in sizes:
+            for Y in lift_batches(r, cols, m, PRIM[m]):
+                assert is_identity(Y, Bf), "a chord lift is not an identity"
+                count += len(Y)
+                E.add(Y)
+                basis += [Y[i] for i in E.kept]
+            by_size.append(f"{m}:{E.rank}")
+        rk = E.rank
         T = four_term(r, cols, B)
-        assert not (T @ B).any()
-        rk4, _ = rank_and_gap(T)
-        rk_all, gap_all = rank_and_gap(np.vstack([L, T]))
-        outside = 0
-        if rk < dim and len(L):
-            Q = np.linalg.svd(L.astype(float), full_matrices=False)[2][:rk]
-            outside = int(sum(np.abs(t - Q.T @ (Q @ t)).max() > 1e-6 for t in T))
-        elif not len(L):
-            outside = len(T)
-        print(f"ring {r}: {len(cols)} colourings, {B.shape[1]} sums, {dim} identities; "
-              f"{len(L)} chord lifts from sizes 4, 6, 8 below {r} have rank {rk} (gap {gap}); "
-              f"{len(T)} four-term identities, rank {rk4}, {outside} outside the lifts; together rank {rk_all}", flush=True)
-        out.append(dict(ring=r, colourings=len(cols), sums=B.shape[1], identities=dim, chord_lifts=len(L),
-                        rank_of_lifts=rk, singular_value_gap=gap, four_term_identities=len(T),
-                        rank_of_four_term=rk4, four_term_outside_lifts=outside, rank_together=rk_all,
-                        gap_together=gap_all))
-    with open(RES / "stage3_identity_generators.csv", "w", newline="") as f:
+        assert is_identity(T, Bf)
+        rk4 = rank_mod(T, prime)
+        out_mask = ~E.contains(T) if len(T) else np.zeros(0, dtype=bool)
+        outside = int(out_mask.sum())
+        lift_piv = list(E.piv)
+        E.add(T)
+        added = [T[i] for i in E.kept]
+        rk_all = E.rank
+        spans = rk_all == dim                 # exact: see the module docstring
+
+        # exact proof that the lifts alone do not span: a separating vector
+        sep = ""
+        if separate and rk < dim and added and count:
+            t1 = time.time()
+            t = added[0]
+            G = np.array(basis + [t])
+            u = separating_vector(G, lift_piv + [E.piv[rk]])
+            bad = 0
+            for m in sizes:
+                for Y in lift_batches(r, cols, m, PRIM[m]):
+                    bad += sum(1 for v in dot_exact(Y, u) if v != 0)
+            tu = dot_exact(t[None], u)[0]
+            digits = max(len(str(abs(int(v)))) for v in u)
+            ok = bad == 0 and tu != 0
+            sep = (f"{'yes' if ok else 'FAILED'}: u with up to {digits} digits, zero on all {count} lifts, "
+                   f"non-zero on a four-term identity ({time.time() - t1:.0f}s)")
+            assert ok, sep
+
+        # floating point, as in the first version of this module (small rings only)
+        fl = dict(float_rank_of_lifts="", singular_value_gap="", float_rank_together="", gap_together="")
+        if r <= FLOAT_TOP:
+            L = np.vstack([lifts(r, cols, m, PRIM[m]) for m in sizes] + [np.zeros((0, N), dtype=np.int64)])
+            frk, gap = rank_and_gap(L)
+            frk_all, gap_all = rank_and_gap(np.vstack([L, T]))
+            fdim = N - int(np.linalg.matrix_rank(Bf))
+            fl = dict(float_rank_of_lifts=frk, singular_value_gap=gap, float_rank_together=frk_all, gap_together=gap_all)
+            assert (fdim, frk, frk_all) == (dim, rk, rk_all), "floating-point and modular ranks differ"
+
+        secs = round(time.time() - t0)
+        print(f"ring {r}: {N} colourings, {B.shape[1]} sums (rank {rank_B} mod {prime}), {dim} identities; "
+              f"{count} chord lifts from sizes {sizes} have rank {rk} (after each size {' '.join(by_size)}); "
+              f"{len(T)} four-term identities, rank {rk4}, {outside} outside the lifts; together rank {rk_all}"
+              f"{' = all identities (exact)' if spans else ' < dimension'}; separating vector: {sep or '-'}; {secs}s",
+              flush=True)
+        out.append(dict(ring=r, colourings=N, sums=B.shape[1], identities=dim, chord_lifts=count,
+                        rank_of_lifts=rk, new_dimensions=dim - rk, rank_after_each_size=" ".join(by_size),
+                        four_term_identities=len(T), rank_of_four_term=rk4, four_term_outside_lifts=outside,
+                        rank_together=rk_all, lifts_and_four_term_span_all="yes" if spans else "no",
+                        four_term_needed=len(added), separating_vector=sep, prime=prime, **fl, seconds=secs))
+    tag = "" if prime == PRIME else f"_p{prime}"
+    with open(RES / f"stage3_identity_generators{tag}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
         w.writeheader()
         w.writerows(out)
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 9)
+    args = [a for a in sys.argv[1:] if a.isdigit()]
+    prime = [int(a[6:]) for a in sys.argv[1:] if a.startswith("prime=")]
+    main(int(args[0]) if args else 11, prime[0] if prime else PRIME, "noseparate" not in sys.argv)
