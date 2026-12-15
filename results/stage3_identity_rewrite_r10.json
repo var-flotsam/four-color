@@ -1,0 +1,2217 @@
+{
+ "1:merge": {
+  "ring": 6,
+  "reducer": "2~6 3~5",
+  "entries": 6,
+  "prime": 1048573,
+  "colourings": 31,
+  "sums": 15,
+  "generators": 69,
+  "nonzeros": 732,
+  "generators_by_size": {
+   "4": 27,
+   "5": 30,
+   "6": 12
+  },
+  "build_seconds": 0.0,
+  "rank_B_mod_p": 15,
+  "identity_dimension_mod_p": 16,
+  "rank_generators_mod_p": 16,
+  "generators_span_all_identities": true,
+  "rank_seconds": 0.0,
+  "sums_direct": 12,
+  "limits_seconds": {
+   "lp": 900.0,
+   "reweight": 400.0,
+   "integer": 300.0,
+   "count": 300.0
+  },
+  "weights": "Euclidean length of the generator",
+  "sparse_only": [
+   {
+    "positions_at_most": 8,
+    "generators": 42,
+    "rank_mod_p": 15,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "seconds": 0.0
+   },
+   {
+    "positions_at_most": 16,
+    "generators": 63,
+    "rank_mod_p": 15,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "seconds": 0.0
+   }
+  ],
+  "lp_value": 11.602188,
+  "lp_generators": 15,
+  "lp_optimal_over_all_generators": true,
+  "lp_stopped": "",
+  "lp_rounds": 1,
+  "lp_seconds": 0.0,
+  "lp_working_columns": 69,
+  "steps": [
+   {
+    "step": "linear programme, sum |c|",
+    "columns": 69,
+    "set": "working set of the column generation",
+    "solver": "value 11.602188",
+    "generators": 15,
+    "exact": true,
+    "how": "rounded to denominators at most 720",
+    "seconds": 0.0
+   },
+   {
+    "step": "reweighted linear programme, round 1",
+    "columns": 69,
+    "set": "columns the column generation ended with",
+    "solver": "",
+    "generators": 15,
+    "exact": true,
+    "how": "rounded to denominators at most 720",
+    "seconds": 0.0
+   },
+   {
+    "step": "reweighted linear programme, round 2",
+    "columns": 69,
+    "set": "columns the column generation ended with",
+    "solver": "",
+    "generators": 15,
+    "exact": true,
+    "how": "rounded to denominators at most 720",
+    "seconds": 0.0
+   },
+   {
+    "step": "reweighted linear programme, round 3",
+    "columns": 69,
+    "set": "columns the column generation ended with",
+    "solver": "",
+    "generators": 15,
+    "exact": true,
+    "how": "rounded to denominators at most 720",
+    "seconds": 0.0
+   },
+   {
+    "step": "integer, sum |c|",
+    "set": "the generators used by the rational combinations found above",
+    "columns": 15,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "exact": false,
+    "sum_abs": null,
+    "generators": null,
+    "solver_bound": null,
+    "seconds": 0.0
+   },
+   {
+    "step": "integer, sum |c|",
+    "set": "those, and the generators with |dual.g| >= (1 - 1e-6) w in the last linear programme",
+    "columns": 22,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "exact": false,
+    "sum_abs": null,
+    "generators": null,
+    "solver_bound": null,
+    "seconds": 0.0
+   },
+   {
+    "step": "integer, sum |c|",
+    "set": "the working set of the column generation",
+    "columns": 69,
+    "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "exact": true,
+    "sum_abs": 8.0,
+    "generators": 8,
+    "solver_bound": 8.000000000000012,
+    "seconds": 2.1
+   },
+   {
+    "step": "integer, number of generators (|c| <= 6)",
+    "set": "the generators used by the combinations found above",
+    "columns": 20,
+    "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "exact": true,
+    "generators": 8,
+    "solver_bound": 7.999999999999971,
+    "seconds": 0.2
+   },
+   {
+    "step": "integer, number of generators (|c| <= 6)",
+    "set": "all generators",
+    "columns": 69,
+    "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "exact": true,
+    "generators": 7,
+    "solver_bound": 6.99999999999906,
+    "seconds": 64.0
+   },
+   {
+    "step": "neighbourhood: integer, sum w |c|",
+    "set": "generators with at most 0 positions outside the 25 positions touched by the certificate and the 7-generator combination",
+    "columns": 22,
+    "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "exact": true,
+    "generators": 7,
+    "sum_abs": 9.0,
+    "solver_bound": 22.65937901959149,
+    "seconds": 0.0
+   },
+   {
+    "step": "neighbourhood: fewest generators, real |c| <= 2",
+    "set": "generators with at most 0 positions outside the 25 positions touched by the certificate and the 7-generator combination",
+    "columns": 22,
+    "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "exact": true,
+    "how": "rounded to denominators at most 720",
+    "generators": 6,
+    "solver_bound": 6.0,
+    "seconds": 0.3
+   },
+   {
+    "step": "neighbourhood: integer, sum w |c|",
+    "set": "generators with at most 4 positions outside the 25 positions touched by the certificate and the 7-generator combination",
+    "columns": 65,
+    "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "exact": true,
+    "generators": 7,
+    "sum_abs": 9.0,
+    "solver_bound": 22.65937901959122,
+    "seconds": 1.2
+   }
+  ],
+  "peak_mb": 154,
+  "found": true,
+  "combinations": [
+   {
+    "kind": "integer",
+    "how": "integer programme for the number of generators on all generators",
+    "generators_used": 7,
+    "sum_abs": "12",
+    "denominators": [
+     1
+    ],
+    "used_by_size": {
+     "4": 1,
+     "5": 3,
+     "6": 3
+    },
+    "exact": true,
+    "terms": [
+     {
+      "coefficient": "-2",
+      "column": 0,
+      "support": 4,
+      "m": 6,
+      "identity": {
+       "ababac": 1,
+       "abacad": -1,
+       "abcbac": -1,
+       "abcdac": 1
+      },
+      "S": null,
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-2",
+      "column": 1,
+      "support": 4,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": null,
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "3",
+      "column": 10,
+      "support": 4,
+      "m": 6,
+      "identity": {
+       "abcbab": 1,
+       "abcbac": -1,
+       "abcbdb": -1,
+       "abcbdc": 1
+      },
+      "S": null,
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1",
+      "column": 13,
+      "support": 8,
+      "m": 5,
+      "identity": {
+       "ababc": 1,
+       "abacd": -1,
+       "abcbc": -1,
+       "abcdc": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1",
+      "column": 31,
+      "support": 8,
+      "m": 5,
+      "identity": {
+       "abcac": 1,
+       "abcad": -1,
+       "abcbc": -1,
+       "abcbd": 1
+      },
+      "S": [
+       1,
+       2,
+       4,
+       5,
+       6
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-2",
+      "column": 35,
+      "support": 8,
+      "m": 5,
+      "identity": {
+       "abcab": 1,
+       "abcac": -1,
+       "abcdb": -1,
+       "abcdc": 1
+      },
+      "S": [
+       1,
+       3,
+       4,
+       5,
+       6
+      ],
+      "D": [],
+      "sign": -1
+     },
+     {
+      "coefficient": "1",
+      "column": 42,
+      "support": 25,
+      "m": 4,
+      "identity": {
+       "abab": 1,
+       "abac": -1,
+       "abcb": -1,
+       "abcd": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "D": [],
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "kind": "rational",
+    "how": "programme for the number of generators on the 22 generators with at most 0 positions outside the 25 positions touched by the certificate and the 7-generator combination; rounded to denominators at most 720",
+    "generators_used": 6,
+    "sum_abs": "9/2",
+    "denominators": [
+     1,
+     2
+    ],
+    "used_by_size": {
+     "4": 2,
+     "5": 3,
+     "6": 1
+    },
+    "exact": true,
+    "terms": [
+     {
+      "coefficient": "-1",
+      "column": 4,
+      "support": 4,
+      "m": 6,
+      "identity": {
+       "abacac": 1,
+       "abacad": -1,
+       "abacbc": -1,
+       "abacbd": 1
+      },
+      "S": null,
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/2",
+      "column": 17,
+      "support": 8,
+      "m": 5,
+      "identity": {
+       "ababc": 1,
+       "abacb": -1,
+       "abcbd": -1,
+       "abcdb": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       6
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/2",
+      "column": 30,
+      "support": 8,
+      "m": 5,
+      "identity": {
+       "abcab": 1,
+       "abcac": -1,
+       "abcdb": -1,
+       "abcdc": 1
+      },
+      "S": [
+       1,
+       2,
+       4,
+       5,
+       6
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/2",
+      "column": 38,
+      "support": 8,
+      "m": 5,
+      "identity": {
+       "ababc": 1,
+       "abacd": -1,
+       "abcbc": -1,
+       "abcdc": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1",
+      "column": 57,
+      "support": 25,
+      "m": 4,
+      "identity": {
+       "abab": 1,
+       "abac": -1,
+       "abcb": -1,
+       "abcd": 1
+      },
+      "S": [
+       1,
+       4,
+       5,
+       6
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1",
+      "column": 58,
+      "support": 14,
+      "m": 4,
+      "identity": {
+       "abab": 1,
+       "abac": -1,
+       "abcb": -1,
+       "abcd": 1
+      },
+      "S": [
+       1,
+       4,
+       5,
+       6
+      ],
+      "D": [
+       [
+        1,
+        3
+       ]
+      ],
+      "sign": 1
+     }
+    ]
+   }
+  ]
+ },
+ "77:merge": {
+  "ring": 10,
+  "reducer": "1~3~5 6~10 7~9",
+  "entries": 12,
+  "prime": 1048573,
+  "colourings": 2461,
+  "sums": 603,
+  "generators": 85040,
+  "nonzeros": 21699620,
+  "generators_by_size": {
+   "4": 24650,
+   "5": 32060,
+   "6": 18600,
+   "7": 7140,
+   "8": 2080,
+   "9": 450,
+   "10": 60
+  },
+  "build_seconds": 9.9,
+  "rank_B_mod_p": 603,
+  "identity_dimension_mod_p": 1858,
+  "rank_generators_mod_p": 1858,
+  "generators_span_all_identities": true,
+  "rank_seconds": 289.1,
+  "sums_direct": 176,
+  "limits_seconds": {
+   "lp": 900.0,
+   "reweight": 400.0,
+   "integer": 300.0,
+   "count": 300.0,
+   "refine_integer": 420.0,
+   "refine_count": 780.0
+  },
+  "weights": "Euclidean length of the generator",
+  "sparse_only": [
+   {
+    "positions_at_most": 8,
+    "generators": 510,
+    "rank_mod_p": 390,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "seconds": 0.0
+   },
+   {
+    "positions_at_most": 16,
+    "generators": 2270,
+    "rank_mod_p": 1302,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "seconds": 0.0
+   },
+   {
+    "positions_at_most": 32,
+    "generators": 7210,
+    "rank_mod_p": 1811,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "seconds": 0.1
+   },
+   {
+    "positions_at_most": 64,
+    "generators": 18100,
+    "rank_mod_p": 1856,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "seconds": 3.8
+   }
+  ],
+  "lp_value": 89.88466,
+  "lp_generators": 95,
+  "lp_optimal_over_all_generators": false,
+  "lp_stopped": "solver: Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Feasible)",
+  "lp_rounds": 4,
+  "lp_seconds": 901.9,
+  "lp_working_columns": 16257,
+  "steps": [
+   {
+    "step": "linear programme, sum |c|",
+    "columns": 16257,
+    "set": "working set of the column generation",
+    "solver": "value 89.884660",
+    "generators": 95,
+    "exact": true,
+    "how": "rounded to denominators at most 720",
+    "seconds": 901.9
+   },
+   {
+    "step": "reweighted linear programme, round 1",
+    "columns": 8000,
+    "set": "columns the column generation ended with",
+    "solver": "",
+    "generators": 82,
+    "exact": true,
+    "how": "rounded to denominators at most 720",
+    "seconds": 87.5
+   },
+   {
+    "step": "reweighted linear programme, round 2",
+    "columns": 8000,
+    "set": "columns the column generation ended with",
+    "solver": "",
+    "generators": 80,
+    "exact": true,
+    "how": "rounded to denominators at most 720",
+    "seconds": 79.2
+   },
+   {
+    "step": "reweighted linear programme, round 3",
+    "columns": 8000,
+    "set": "columns the column generation ended with",
+    "solver": "",
+    "generators": 80,
+    "exact": true,
+    "how": "rounded to denominators at most 720",
+    "seconds": 68.5
+   },
+   {
+    "step": "integer, sum |c|",
+    "set": "the generators used by the rational combinations found above",
+    "columns": 100,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "exact": false,
+    "sum_abs": null,
+    "generators": null,
+    "solver_bound": null,
+    "seconds": 0.0
+   },
+   {
+    "step": "integer, sum |c|",
+    "set": "those, and the generators with |dual.g| >= (1 - 1e-6) w in the last linear programme",
+    "columns": 4783,
+    "solver": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+    "exact": false,
+    "sum_abs": null,
+    "generators": null,
+    "solver_bound": null,
+    "seconds": 300.2
+   },
+   {
+    "step": "integer, sum |c|",
+    "set": "the working set of the column generation",
+    "columns": 16257,
+    "solver": "skipped (size)"
+   },
+   {
+    "step": "neighbourhood: integer, sum w |c|",
+    "set": "generators with at most 0 positions outside the 716 positions touched by the certificate and the 80-generator combination",
+    "columns": 691,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "exact": false,
+    "generators": null,
+    "sum_abs": null,
+    "solver_bound": null,
+    "seconds": 0.2
+   },
+   {
+    "step": "neighbourhood: fewest generators, real |c| <= 2",
+    "set": "generators with at most 0 positions outside the 716 positions touched by the certificate and the 80-generator combination",
+    "columns": 691,
+    "solver": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "exact": true,
+    "how": "rounded to denominators at most 720",
+    "generators": 58,
+    "solver_bound": 18.0,
+    "seconds": 780.0
+   },
+   {
+    "step": "neighbourhood: integer, sum w |c|",
+    "set": "generators with at most 4 positions outside the 716 positions touched by the certificate and the 80-generator combination",
+    "columns": 936,
+    "solver": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "exact": false,
+    "generators": null,
+    "sum_abs": null,
+    "solver_bound": null,
+    "seconds": 0.6
+   }
+  ],
+  "peak_mb": 1459,
+  "found": true,
+  "combinations": [
+   {
+    "kind": "rational",
+    "how": "programme for the number of generators on the 691 generators with at most 0 positions outside the 716 positions touched by the certificate and the 80-generator combination; rounded to denominators at most 720",
+    "generators_used": 58,
+    "sum_abs": "15",
+    "denominators": [
+     2,
+     4,
+     8
+    ],
+    "used_by_size": {
+     "6": 18,
+     "7": 11,
+     "8": 18,
+     "9": 7,
+     "10": 4
+    },
+    "exact": true,
+    "terms": [
+     {
+      "coefficient": "-1/4",
+      "column": 14,
+      "support": 4,
+      "m": 10,
+      "identity": {
+       "ababcbadad": 1,
+       "abacbcadad": -1,
+       "abcbdbacac": -1,
+       "abcdbdacac": 1
+      },
+      "S": null,
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 24,
+      "support": 4,
+      "m": 10,
+      "identity": {
+       "abacacabab": 1,
+       "abacadabab": -1,
+       "abacbcabab": -1,
+       "abacbdabab": 1
+      },
+      "S": null,
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 26,
+      "support": 4,
+      "m": 10,
+      "identity": {
+       "abacacacab": 1,
+       "abacacacad": -1,
+       "abcacacacb": -1,
+       "abcacacacd": 1
+      },
+      "S": null,
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 43,
+      "support": 4,
+      "m": 10,
+      "identity": {
+       "abcacdcdcb": 1,
+       "abcadcdcdb": -1,
+       "abcbcdcdcb": -1,
+       "abcbdcdcdb": 1
+      },
+      "S": null,
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 318,
+      "support": 8,
+      "m": 9,
+      "identity": {
+       "abcadadab": 1,
+       "abcadadac": -1,
+       "abcdadadb": -1,
+       "abcdadadc": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 347,
+      "support": 8,
+      "m": 9,
+      "identity": {
+       "abacacacb": 1,
+       "abacacacd": -1,
+       "abcacacab": -1,
+       "abcacacad": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 396,
+      "support": 8,
+      "m": 9,
+      "identity": {
+       "abacacdcb": 1,
+       "abacadcdb": -1,
+       "abacbcdcb": -1,
+       "abacbdcdb": 1
+      },
+      "S": [
+       1,
+       2,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 412,
+      "support": 8,
+      "m": 9,
+      "identity": {
+       "abcbcadab": 1,
+       "abcbcadac": -1,
+       "abcbcdadb": -1,
+       "abcbcdadc": 1
+      },
+      "S": [
+       1,
+       2,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 447,
+      "support": 8,
+      "m": 9,
+      "identity": {
+       "abcabadad": 1,
+       "abcacadad": -1,
+       "abcdbadad": -1,
+       "abcdcadad": 1
+      },
+      "S": [
+       1,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 486,
+      "support": 8,
+      "m": 9,
+      "identity": {
+       "abacacdcb": 1,
+       "abacadcdb": -1,
+       "abacbcdcb": -1,
+       "abacbdcdb": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/2",
+      "column": 493,
+      "support": 8,
+      "m": 9,
+      "identity": {
+       "abcacabab": 1,
+       "abcadabab": -1,
+       "abcbcabab": -1,
+       "abcbdabab": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 543,
+      "support": 28,
+      "m": 8,
+      "identity": {
+       "abacacab": 1,
+       "abacadab": -1,
+       "abacbcab": -1,
+       "abacbdab": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 545,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "abacacab": 1,
+       "abacadab": -1,
+       "abacbcab": -1,
+       "abacbdab": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "D": [
+       [
+        1,
+        9
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 1053,
+      "support": 28,
+      "m": 8,
+      "identity": {
+       "abcacdcb": 1,
+       "abcadcdb": -1,
+       "abcbcdcb": -1,
+       "abcbdcdb": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 1054,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "abcacdcb": 1,
+       "abcadcdb": -1,
+       "abcbcdcb": -1,
+       "abcbdcdb": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        5,
+        7
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 1094,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "ababcdad": 1,
+       "abacbdad": -1,
+       "abcbdcac": -1,
+       "abcdbcac": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 1214,
+      "support": 28,
+      "m": 8,
+      "identity": {
+       "ababacac": 1,
+       "abacadad": -1,
+       "abcbacac": -1,
+       "abcdacac": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 1215,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "ababacac": 1,
+       "abacadad": -1,
+       "abcbacac": -1,
+       "abcdacac": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        4,
+        6
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/2",
+      "column": 1244,
+      "support": 28,
+      "m": 8,
+      "identity": {
+       "abacacab": 1,
+       "abacacad": -1,
+       "abcacacb": -1,
+       "abcacacd": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/2",
+      "column": 1245,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "abacacab": 1,
+       "abacacad": -1,
+       "abcacacb": -1,
+       "abcacacd": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        4,
+        6
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 1246,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "abacacab": 1,
+       "abacacad": -1,
+       "abcacacb": -1,
+       "abcacacd": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       4,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        5,
+        7
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 1501,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "abacacab": 1,
+       "abacacad": -1,
+       "abcacacb": -1,
+       "abcacacd": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        3,
+        5
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 2078,
+      "support": 28,
+      "m": 8,
+      "identity": {
+       "ababacac": 1,
+       "abacadad": -1,
+       "abcbacac": -1,
+       "abcdacac": 1
+      },
+      "S": [
+       1,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/2",
+      "column": 2079,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "ababacac": 1,
+       "abacadad": -1,
+       "abcbacac": -1,
+       "abcdacac": 1
+      },
+      "S": [
+       1,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        1,
+        3
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 2189,
+      "support": 28,
+      "m": 8,
+      "identity": {
+       "ababcbcb": 1,
+       "abacbcbc": -1,
+       "abcbdbdb": -1,
+       "abcdbdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 2191,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "ababcbcb": 1,
+       "abacbcbc": -1,
+       "abcbdbdb": -1,
+       "abcdbdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        2,
+        10
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 2201,
+      "support": 28,
+      "m": 8,
+      "identity": {
+       "abacabdb": 1,
+       "abacadbd": -1,
+       "abcacbdb": -1,
+       "abcacdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 2202,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "abacabdb": 1,
+       "abacadbd": -1,
+       "abcacbdb": -1,
+       "abcacdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        1,
+        9
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 2372,
+      "support": 16,
+      "m": 8,
+      "identity": {
+       "ababcbcd": 1,
+       "abacbcbd": -1,
+       "abcbdbdc": -1,
+       "abcdbdbc": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 5050,
+      "support": 80,
+      "m": 7,
+      "identity": {
+       "abacacb": 1,
+       "abacacd": -1,
+       "abcacab": -1,
+       "abcacad": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 5055,
+      "support": 32,
+      "m": 7,
+      "identity": {
+       "abacacb": 1,
+       "abacacd": -1,
+       "abcacab": -1,
+       "abcacad": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        6
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 5159,
+      "support": 32,
+      "m": 7,
+      "identity": {
+       "abcadab": 1,
+       "abcadac": -1,
+       "abcdadb": -1,
+       "abcdadc": 1
+      },
+      "S": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        7
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 5722,
+      "support": 56,
+      "m": 7,
+      "identity": {
+       "abcadab": 1,
+       "abcadac": -1,
+       "abcdadb": -1,
+       "abcdadc": 1
+      },
+      "S": [
+       1,
+       2,
+       4,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 6130,
+      "support": 32,
+      "m": 7,
+      "identity": {
+       "abacacb": 1,
+       "abacacd": -1,
+       "abcacab": -1,
+       "abcacad": 1
+      },
+      "S": [
+       1,
+       2,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        6
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 8890,
+      "support": 80,
+      "m": 7,
+      "identity": {
+       "ababcac": 1,
+       "abacdad": -1,
+       "abcbcac": -1,
+       "abcdcac": 1
+      },
+      "S": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 8893,
+      "support": 32,
+      "m": 7,
+      "identity": {
+       "ababcac": 1,
+       "abacdad": -1,
+       "abcbcac": -1,
+       "abcdcac": 1
+      },
+      "S": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        1,
+        9
+       ],
+       [
+        2,
+        9
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 8895,
+      "support": 32,
+      "m": 7,
+      "identity": {
+       "ababcac": 1,
+       "abacdad": -1,
+       "abcbcac": -1,
+       "abcdcac": 1
+      },
+      "S": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        2,
+        9
+       ],
+       [
+        2,
+        10
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 8897,
+      "support": 32,
+      "m": 7,
+      "identity": {
+       "ababcac": 1,
+       "abacdad": -1,
+       "abcbcac": -1,
+       "abcdcac": 1
+      },
+      "S": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        2,
+        10
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 9546,
+      "support": 32,
+      "m": 7,
+      "identity": {
+       "ababcbd": 1,
+       "abacbcd": -1,
+       "abcbdbc": -1,
+       "abcdbdc": 1
+      },
+      "S": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        2,
+        10
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 9551,
+      "support": 56,
+      "m": 7,
+      "identity": {
+       "ababcbd": 1,
+       "abacbcd": -1,
+       "abcbdbc": -1,
+       "abcdbdc": 1
+      },
+      "S": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        2,
+        4
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 16893,
+      "support": 160,
+      "m": 6,
+      "identity": {
+       "abacab": 1,
+       "abacad": -1,
+       "abcacb": -1,
+       "abcacd": 1
+      },
+      "S": [
+       1,
+       2,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        3,
+        5
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 16913,
+      "support": 196,
+      "m": 6,
+      "identity": {
+       "abacab": 1,
+       "abacad": -1,
+       "abcacb": -1,
+       "abcacd": 1
+      },
+      "S": [
+       1,
+       2,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        4,
+        7
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 16916,
+      "support": 112,
+      "m": 6,
+      "identity": {
+       "abacab": 1,
+       "abacad": -1,
+       "abcacb": -1,
+       "abcacd": 1
+      },
+      "S": [
+       1,
+       2,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        7
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 16918,
+      "support": 64,
+      "m": 6,
+      "identity": {
+       "abacab": 1,
+       "abacad": -1,
+       "abcacb": -1,
+       "abcacd": 1
+      },
+      "S": [
+       1,
+       2,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        7
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 16926,
+      "support": 64,
+      "m": 6,
+      "identity": {
+       "abacab": 1,
+       "abacad": -1,
+       "abcacb": -1,
+       "abcacd": 1
+      },
+      "S": [
+       1,
+       2,
+       7,
+       8,
+       9,
+       10
+      ],
+      "D": [
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        5,
+        7
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 22015,
+      "support": 196,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       5,
+       8,
+       9
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 22018,
+      "support": 112,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       5,
+       8,
+       9
+      ],
+      "D": [
+       [
+        5,
+        7
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 22581,
+      "support": 112,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        2,
+        10
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/4",
+      "column": 22587,
+      "support": 64,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       4,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        5,
+        7
+       ],
+       [
+        2,
+        10
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 23275,
+      "support": 196,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 23276,
+      "support": 112,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        1,
+        9
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 23281,
+      "support": 112,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        4,
+        6
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 23282,
+      "support": 64,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       2,
+       3,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        4,
+        6
+       ],
+       [
+        1,
+        9
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/8",
+      "column": 26636,
+      "support": 160,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        1,
+        9
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/8",
+      "column": 26639,
+      "support": 160,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        3,
+        9
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "coefficient": "-1/4",
+      "column": 26647,
+      "support": 196,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        3,
+        10
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "1/8",
+      "column": 26655,
+      "support": 160,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        1,
+        3
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "coefficient": "-1/8",
+      "column": 26658,
+      "support": 64,
+      "m": 6,
+      "identity": {
+       "ababcb": 1,
+       "abacbc": -1,
+       "abcbdb": -1,
+       "abcdbd": 1
+      },
+      "S": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "D": [
+       [
+        1,
+        9
+       ],
+       [
+        3,
+        9
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "sign": 1
+     }
+    ]
+   }
+  ]
+ }
+}
