@@ -41,7 +41,11 @@ dim = N - rank_Q(B) <= N - rank_p(B); and rank_Q >= rank_p always. Hence
 
 Usage:  python -m src.stage3_identity_generators [TOP] [prime=P] [noseparate]
 
-Writes results/stage3_identity_generators.csv.
+Writes results/stage3_identity_generators.csv (with another prime:
+..._p<P>.csv), rewritten after every ring size. Columns: `identities` is
+N - rank_p(B); `rank_of_lifts`, `new_dimensions` (= identities - rank_of_lifts),
+`four_term_outside_lifts` and `four_term_needed` are computed modulo the prime;
+the column `proved` says what the row establishes over the rationals.
 """
 from __future__ import annotations
 
@@ -197,6 +201,7 @@ class Echelon:
 
     def __init__(self, n: int, p: int = PRIME):
         assert p < 2 ** 20 and n < 2 ** 15
+        assert p >= 2 and all(p % q for q in range(2, int(p ** 0.5) + 1)), "p must be prime"
         self.n, self.p = n, p
         self.rows = np.zeros((0, n))
         self.piv: list[int] = []
@@ -361,7 +366,7 @@ def main(top: int = 11, prime: int = PRIME, separate: bool = True) -> None:
         spans = rk_all == dim                 # exact: see the module docstring
 
         # exact proof that the lifts alone do not span: a separating vector
-        sep = ""
+        sep, sep_ok = "", False
         if separate and rk < dim and added and count:
             t1 = time.time()
             t = added[0]
@@ -373,37 +378,57 @@ def main(top: int = 11, prime: int = PRIME, separate: bool = True) -> None:
                     bad += sum(1 for v in dot_exact(Y, u) if v != 0)
             tu = dot_exact(t[None], u)[0]
             digits = max(len(str(abs(int(v)))) for v in u)
-            ok = bad == 0 and tu != 0
-            sep = (f"{'yes' if ok else 'FAILED'}: u with up to {digits} digits, zero on all {count} lifts, "
-                   f"non-zero on a four-term identity ({time.time() - t1:.0f}s)")
-            assert ok, sep
+            sep_ok = bad == 0 and tu != 0
+            if sep_ok:
+                sep = (f"yes: u with up to {digits} digits, zero on all {count} lifts, "
+                       f"non-zero on a four-term identity ({time.time() - t1:.0f}s)")
+            else:       # possible when the rank of the lifts modulo the prime is below their rank over Q
+                sep = (f"not confirmed: u is non-zero on {bad} of {count} lifts"
+                       f"{'' if tu else ' and zero on the four-term identity'}; try another prime")
 
         # floating point, as in the first version of this module (small rings only)
-        fl = dict(float_rank_of_lifts="", singular_value_gap="", float_rank_together="", gap_together="")
+        fl = dict(float_rank_of_lifts="", singular_value_gap="", float_rank_together="", gap_together="",
+                  float_agrees="")
         if r <= FLOAT_TOP:
             L = np.vstack([lifts(r, cols, m, PRIM[m]) for m in sizes] + [np.zeros((0, N), dtype=np.int64)])
             frk, gap = rank_and_gap(L)
             frk_all, gap_all = rank_and_gap(np.vstack([L, T]))
             fdim = N - int(np.linalg.matrix_rank(Bf))
             fl = dict(float_rank_of_lifts=frk, singular_value_gap=gap, float_rank_together=frk_all, gap_together=gap_all)
-            assert (fdim, frk, frk_all) == (dim, rk, rk_all), "floating-point and modular ranks differ"
+            fl["float_agrees"] = "yes" if (fdim, frk, frk_all) == (dim, rk, rk_all) else (
+                f"NO: floating point gives dimension {fdim}, lifts {frk}, together {frk_all}")
 
+        # what the row proves about the rank of the lifts over Q (module docstring)
+        if rk == dim:
+            status = "exact: the lifts span every identity"
+        elif spans and count == 0:
+            status = "exact: there are no lifts"
+        elif spans and dim - rk == 1 and sep_ok:
+            status = "exact: the lifts miss exactly one dimension"
+        elif spans and sep_ok:
+            status = f"dimension exact; the lifts miss between 1 and {dim - rk} dimensions"
+        elif spans:
+            status = f"dimension exact; rank of the lifts at least {rk} (modular bound only)"
+        else:
+            status = "modular bounds only"
         secs = round(time.time() - t0)
         print(f"ring {r}: {N} colourings, {B.shape[1]} sums (rank {rank_B} mod {prime}), {dim} identities; "
               f"{count} chord lifts from sizes {sizes} have rank {rk} (after each size {' '.join(by_size)}); "
               f"{len(T)} four-term identities, rank {rk4}, {outside} outside the lifts; together rank {rk_all}"
-              f"{' = all identities (exact)' if spans else ' < dimension'}; separating vector: {sep or '-'}; {secs}s",
+              f"{' = all identities (exact)' if spans else f' < {dim} = N - rank of B mod p (dimension not determined)'}; "
+              f"separating vector: {sep or '-'}; {status}; {secs}s",
               flush=True)
         out.append(dict(ring=r, colourings=N, sums=B.shape[1], identities=dim, chord_lifts=count,
                         rank_of_lifts=rk, new_dimensions=dim - rk, rank_after_each_size=" ".join(by_size),
                         four_term_identities=len(T), rank_of_four_term=rk4, four_term_outside_lifts=outside,
                         rank_together=rk_all, lifts_and_four_term_span_all="yes" if spans else "no",
-                        four_term_needed=len(added), separating_vector=sep, prime=prime, **fl, seconds=secs))
-    tag = "" if prime == PRIME else f"_p{prime}"
-    with open(RES / f"stage3_identity_generators{tag}.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(out[0]))
-        w.writeheader()
-        w.writerows(out)
+                        four_term_needed=len(added), separating_vector=sep, proved=status, prime=prime, **fl,
+                        seconds=secs))
+        tag = "" if prime == PRIME else f"_p{prime}"
+        with open(RES / f"stage3_identity_generators{tag}.csv", "w", newline="") as f:      # after every ring
+            w = csv.DictWriter(f, fieldnames=list(out[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(out)
 
 
 if __name__ == "__main__":
