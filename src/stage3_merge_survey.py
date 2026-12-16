@@ -2,8 +2,8 @@
 once ring vertices may be merged?
 
 Usage:  python -m src.stage3_merge_survey survey RING [full|maximal]
-        python -m src.stage3_merge_survey zero RING [sizes] [workers] [configurations ...]
-        python -m src.stage3_merge_survey other RING [workers] [configurations ...]
+        python -m src.stage3_merge_survey zero RING [sizes] [workers] [configurations ...] [limit=SECONDS] [attempts=N]
+        python -m src.stage3_merge_survey other RING [workers] [configurations ...] [limit=SECONDS] [attempts=N]
         python -m src.stage3_merge_survey search RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...] [bound=N]
         python -m src.stage3_merge_survey vertex RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...] [bound=N]
 
@@ -302,11 +302,26 @@ def _survey_one(job):
 
 
 def forced_zero(B, ext, sparse=None):
-    """Z as a boolean vector over ring colourings, and how far the solver's
-    answer was from being 0/1 (it should be 0 up to rounding; an answer further
-    than `MAX_SLACK` away is not accepted). If no attempt gave an answer: (None,
-    what the solver said at each attempt). An attempt stops after 1800 seconds,
-    so "no answer" says nothing about Z."""
+    """See `forced_zero_detail`; this returns its first two values."""
+    return forced_zero_detail(B, ext, sparse)[:2]
+
+
+def forced_zero_detail(B, ext, sparse=None, limit=None, attempts=None):
+    """Z as a boolean vector over ring colourings, how far the solver's answer
+    was from being 0/1 (it should be 0 up to rounding; an answer further than
+    `MAX_SLACK` away is not accepted), and what the accepted vector y looks
+    like: a dict with
+
+    attempt          which solver attempt answered
+    eq_residual      the largest |(B^T y)_j|; it would be 0 for an exact y
+    largest_y        the largest |y|
+    most_negative_y  the most negative y on a non-extending colouring (0 if none)
+    y                the vector itself, indexed by ring colouring
+
+    If no attempt gave an answer: (None, what the solver said at each attempt,
+    {}). An attempt stops after `limit` seconds (default 1800) and only the
+    first `attempts` attempts are made (default: all), so "no answer" says
+    nothing about Z."""
     non, fr = np.flatnonzero(~ext), np.flatnonzero(ext)
     # y = t + s on the non-extending colourings (0 <= t <= 1, s >= 0), y = p - q on the others
     if sparse is None:
@@ -323,13 +338,13 @@ def forced_zero(B, ext, sparse=None):
     # The default (simplex) choice sometimes reports a solve error, and at ring size 11 it
     # stalled for hours on 13 programmes that the interior-point method solves in a minute.
     methods = ("highs", "highs-ipm", "highs-ds") if len(ext) < 5000 else ("highs-ipm", "highs", "highs-ds")
-    attempts = [(method, {}) for method in methods]
-    if sparse:
-        attempts.insert(0, ("highs-ipm", NO_CROSSOVER))
     said = []
-    for method, extra in attempts:
+    todo = [(method, {}) for method in methods]
+    if sparse:
+        todo.insert(0, ("highs-ipm", NO_CROSSOVER))
+    for method, extra in todo[:attempts]:
         res = _linprog(cost, A_eq=A, b_eq=np.zeros(B.shape[1]), bounds=bounds, method=method,
-                       options=dict(time_limit=1800, **extra))
+                       options=dict(time_limit=limit or 1800, **extra))
         name = method + (" without crossover" if extra else "")
         if res.status != 0:
             said.append(f"{name}: {' '.join(str(res.message).split())}")
@@ -341,8 +356,15 @@ def forced_zero(B, ext, sparse=None):
             continue
         Z = np.zeros(len(ext), dtype=bool)
         Z[non[t > 0.5]] = True
-        return Z, slack
-    return None, "; ".join(said)
+        k, f = len(non), len(fr)
+        y = np.zeros(len(ext))
+        y[non] = t + res.x[k:2 * k]
+        y[fr] = res.x[2 * k:2 * k + f] - res.x[2 * k + f:]
+        left = np.asarray(Bn @ y[non] + Bf @ y[fr]).ravel()   # B^T y, one number per partition
+        return Z, slack, dict(attempt=name, eq_residual=float(np.abs(left).max()) if len(left) else 0.0,
+                              largest_y=float(np.abs(y).max()) if len(y) else 0.0,
+                              most_negative_y=float(min(0.0, y[non].min())) if k else 0.0, y=y)
+    return None, "; ".join(said), {}
 
 
 def outside_zero(B, ext):
@@ -350,7 +372,7 @@ def outside_zero(B, ext):
     return outside_zero_attempt(B, ext)[:2]
 
 
-def outside_zero_attempt(B, ext):
+def outside_zero_attempt(B, ext, limit=None, attempts=None, only=None):
     """The non-extending colourings that are NOT in Z, found from the other side.
 
     If x (one number per partition in NCP(r)) has (Bx) = 0 on Ext and (Bx) >= 0
@@ -362,19 +384,37 @@ def outside_zero_attempt(B, ext):
     So the programme "maximise the sum of u, u <= Bx off Ext, 0 <= u <= 1,
     Bx = 0 on Ext" has u = 1 exactly on the non-extending colourings outside Z.
 
-    Returns that set as a boolean vector, the solver's distance from 0/1, and
+    Returns that set as a boolean vector, the solver's distance from 0/1,
     which attempt gave the answer (method; "box N" if x had to be bounded by N,
-    and then the set may be incomplete); or (None, the solver's messages, "")
-    if every attempt failed. An attempt stops after its time limit, so a
-    failure says nothing about the set."""
+    and then the set may be incomplete), and what the accepted vector x looks
+    like: a dict with
+
+    eq_residual       the largest |(Bx)| on Ext; it would be 0 for an exact x
+    most_negative_bx  the most negative (Bx) off Ext (0 if none)
+    largest_x         the largest |x|
+    x                 the vector itself, indexed by partition
+
+    or (None, the solver's messages, "", {}) if every attempt failed. An
+    attempt stops after `limit` seconds (default 900, 1800 from ring size 12
+    on) and only the first `attempts` attempts are made (default: all), so a
+    failure says nothing about the set.
+
+    With `only` (a boolean vector over ring colourings) u exists only for
+    those non-extending colourings: the constraints on x are the same, and the
+    programme asks only whether these colourings are outside Z. The set
+    returned is then the part of `only` found outside Z."""
     from scipy import sparse
     non, fr = np.flatnonzero(~ext), np.flatnonzero(ext)
     m = B.shape[1]
     # converted to sparse before to float: the dense float copy is 0.7 GB at ring size 12
     Bn, Bf = sparse.csr_matrix(B[non]).astype(float), sparse.csr_matrix(B[fr]).astype(float)
-    A_eq = sparse.hstack([Bf, sparse.csr_matrix((len(fr), len(non)))], format="csr")
-    A_ub = sparse.hstack([-Bn, sparse.identity(len(non))], format="csr")
-    cost = np.concatenate([np.zeros(m), -np.ones(len(non))])
+    # u for every non-extending colouring, or for the chosen ones; Bx >= 0 for all of them either way
+    asked = np.arange(len(non)) if only is None else np.flatnonzero(np.asarray(only, dtype=bool)[non])
+    k = len(asked)
+    pick = sparse.csr_matrix((np.ones(k), (asked, np.arange(k))), shape=(len(non), k))
+    A_eq = sparse.hstack([Bf, sparse.csr_matrix((len(fr), k))], format="csr")
+    A_ub = sparse.hstack([-Bn, pick], format="csr")
+    cost = np.concatenate([np.zeros(m), -np.ones(k)])
     # x is free, and the solver has wrongly called the programme unbounded (u <= 1 bounds it).
     # A box on x can only shrink the answer, and every u = 1 found is still a valid witness,
     # so the box is tried as a fallback; `other` then calls a shortfall "incomplete (box)".
@@ -382,29 +422,34 @@ def outside_zero_attempt(B, ext):
     # Configuration 350 gave "solve error" with every method until the solver's presolve
     # step was switched off; that is tried second.
     big = len(ext) >= SPARSE_FROM
+    todo = []
     for box, presolve in ((None, True), (None, False), (1e6, True), (1e4, True)):
-        bounds = [(None, None) if box is None else (-box, box)] * m + [(0, 1)] * len(non)
-        attempts = [(method, {}) for method in (("highs-ipm", "highs", "highs-ds") if presolve else ("highs-ipm",))]
+        some = [(method, {}) for method in (("highs-ipm", "highs", "highs-ds") if presolve else ("highs-ipm",))]
         if big and box is None and presolve:
-            attempts.insert(0, ("highs-ipm", NO_CROSSOVER))
-        for method, extra in attempts:
-            res = _linprog(cost, A_eq=A_eq, b_eq=np.zeros(len(fr)), A_ub=A_ub, b_ub=np.zeros(len(non)),
-                           bounds=bounds, method=method,
-                           options=dict(time_limit=1800 if big else 900, presolve=presolve, **extra))
-            name = (method + (" without crossover" if extra else "") + ("" if presolve else " without presolve")
-                    + ("" if box is None else f" box {box:g}"))
-            if res.status != 0:
-                said.append(f"{name}: {' '.join(str(res.message).split())}")
-                continue
-            u = res.x[m:]
-            slack = float(np.minimum(np.abs(u), np.abs(1 - u)).max()) if len(u) else 0.0
-            if slack > MAX_SLACK:                             # not a 0/1 answer: not accepted
-                said.append(f"{name}: answer {slack:.1e} away from 0/1")
-                continue
-            out = np.zeros(len(ext), dtype=bool)
-            out[non[u > 0.5]] = True
-            return out, slack, name
-    return None, "; ".join(said), ""
+            some.insert(0, ("highs-ipm", NO_CROSSOVER))
+        todo += [(box, presolve, method, extra) for method, extra in some]
+    for box, presolve, method, extra in todo[:attempts]:
+        bounds = [(None, None) if box is None else (-box, box)] * m + [(0, 1)] * k
+        res = _linprog(cost, A_eq=A_eq, b_eq=np.zeros(len(fr)), A_ub=A_ub, b_ub=np.zeros(len(non)),
+                       bounds=bounds, method=method,
+                       options=dict(time_limit=limit or (1800 if big else 900), presolve=presolve, **extra))
+        name = (method + (" without crossover" if extra else "") + ("" if presolve else " without presolve")
+                + ("" if box is None else f" box {box:g}"))
+        if res.status != 0:
+            said.append(f"{name}: {' '.join(str(res.message).split())}")
+            continue
+        x, u = res.x[:m], res.x[m:]
+        slack = float(np.minimum(np.abs(u), np.abs(1 - u)).max()) if len(u) else 0.0
+        if slack > MAX_SLACK:                                 # not a 0/1 answer: not accepted
+            said.append(f"{name}: answer {slack:.1e} away from 0/1")
+            continue
+        out = np.zeros(len(ext), dtype=bool)
+        out[non[asked[u > 0.5]]] = True
+        on, off = np.asarray(Bf @ x).ravel(), np.asarray(Bn @ x).ravel()
+        return out, slack, name, dict(eq_residual=float(np.abs(on).max()) if len(on) else 0.0,
+                                      most_negative_bx=float(min(0.0, off.min())) if len(off) else 0.0,
+                                      largest_x=float(np.abs(x).max()) if m else 0.0, x=x)
+    return None, "; ".join(said), "", {}
 
 
 def _stored_z(ring: int, index: int):
@@ -418,7 +463,13 @@ def _stored_z(ring: int, index: int):
         return None
 
 
-def _other_one(index):
+def _limits_text(limit, attempts) -> str:
+    return (f"limit {limit} s per attempt" if limit else "") + (", " if limit and attempts else "") + (
+        f"first {attempts} attempt(s) only" if attempts else "")
+
+
+def _other_one(job):
+    index, limit, attempts = job if isinstance(job, tuple) else (job, None, None)
     t0 = time.time()
     c = parse()[index - 1]
     B = relation_matrix(c.r)
@@ -426,36 +477,58 @@ def _other_one(index):
     Z = _stored_z(c.r, index)
     mark = hashlib.sha1(np.packbits(Z).tobytes()).hexdigest()[:16]
     keep = CACHE / f"outside_zero_r{c.r}" / f"{index}.json"   # finished programmes survive a failed run
+    gave_up = keep.with_name(f"{index}.failed.json")         # so do failures: delete the file to try again
     if keep.exists():
-        # A stored answer is used only if it was compared with the same Z. (Rows stored before
-        # the Z mark existed are recognised by the size of Z.) Failures are never stored.
+        # A stored answer is used only if it was compared with the same Z and has the residuals
+        # of its vector x (answers stored before those were recorded are solved again).
         try:
             row = json.loads(keep.read_text())
         except ValueError:
             row = {}
         if (row.get("agree") in ("yes", "NO", "incomplete (box)") and row.get("forced_zero") == int(Z.sum())
-                and row.get("z_mark", mark) == mark and float(row.get("solver_slack") or 0) <= MAX_SLACK):
-            row.setdefault("attempt", "")                     # not recorded for the old rows,
-            row.setdefault("z_mark", "")                      # and nothing but the size of Z was compared
+                and row.get("z_mark") == mark and "eq_residual" in row
+                and float(row.get("solver_slack") or 0) <= MAX_SLACK):
             return row
-    out, slack, attempt = outside_zero_attempt(B, ext)
     row = dict(index=index, ring=c.r, nonextending=int((~ext).sum()), forced_zero=int(Z.sum()))
+    blank = dict(outside="", in_both="", in_neither="", solver_slack="")
+    if gave_up.exists():
+        try:
+            said = json.loads(gave_up.read_text())
+        except ValueError:
+            said = {}
+        if said.get("z_mark") == mark:                        # a failure on record, for this Z
+            row.update(blank, agree="no answer: " + said["message"], seconds=said["seconds"], attempt="",
+                       z_mark=mark, eq_residual="", most_negative_bx="", largest_x="", check="all")
+            return row
+    out, slack, attempt, info = outside_zero_attempt(B, ext, limit, attempts)
     if out is None:
-        row.update(outside="", in_both="", in_neither="", agree="solver failed: " + str(slack), solver_slack="")
+        said = (f"({_limits_text(limit, attempts)}) " if limit or attempts else "") + str(slack)
+        row.update(blank, agree="no answer: " + said)
     else:
         both, neither = int((Z & out).sum()), int((~ext & ~Z & ~out).sum())
         # with a box the second programme may miss colourings; only a colouring in both sets is a contradiction
         agree = "yes" if not both and not neither else "incomplete (box)" if "box" in attempt and not both else "NO"
         row.update(outside=int(out.sum()), in_both=both, in_neither=neither, agree=agree,
                    solver_slack=f"{slack:.1e}")
-    row.update(seconds=round(time.time() - t0), attempt=attempt, z_mark=mark)
-    if out is not None:
-        keep.parent.mkdir(exist_ok=True)
+    row.update(seconds=round(time.time() - t0), attempt=attempt, z_mark=mark,
+               eq_residual=f"{info['eq_residual']:.1e}" if info else "",
+               most_negative_bx=f"{info['most_negative_bx']:.1e}" if info else "",
+               largest_x=f"{info['largest_x']:.3g}" if info else "", check="all")
+    keep.parent.mkdir(exist_ok=True)
+    if out is None:
+        _replace(gave_up, lambda tmp: tmp.write_text(json.dumps(dict(message=said, seconds=row["seconds"],
+                                                                     z_mark=mark))))
+    else:
+        def write(tmp):
+            with tmp.open("wb") as f:
+                np.savez_compressed(f, x=info["x"], outside=out)
+        _replace(keep.with_name(f"{index}.x.npz"), write)    # the vector, for whoever wants to check it
         _replace(keep, lambda tmp: tmp.write_text(json.dumps(row)))
+        gave_up.unlink(missing_ok=True)
     return row
 
 
-def other(ring: int, workers: int = 10, only=()) -> None:
+def other(ring: int, workers: int = 10, only=(), limit=None, attempts=None) -> None:
     """Second opinion on the sets Z stored by `zero`: solve the opposite programme
     and require that the two answers split the non-extending colourings exactly.
     Configurations without a stored Z are skipped and listed. With a list of
@@ -475,7 +548,7 @@ def other(ring: int, workers: int = 10, only=()) -> None:
     rows = []
     todo = sum(1 for i in indices if not (CACHE / f"outside_zero_r{ring}" / f"{i}.json").exists())
     with Pool(max(1, min(workers, todo))) as pool:           # each worker holds about 1 GB at ring size 11
-        for row in pool.imap_unordered(_other_one, indices, chunksize=1):
+        for row in pool.imap_unordered(_other_one, [(i, limit, attempts) for i in indices], chunksize=1):
             rows.append(row)
             print(f"configuration {row['index']:>3}: Z has {row['forced_zero']:>5}, outside {str(row['outside']):>5}, "
                   f"of {row['nonextending']:>5}; agree: {row['agree']}, slack {row['solver_slack']}, "
@@ -491,7 +564,7 @@ def other(ring: int, workers: int = 10, only=()) -> None:
 
 
 def _zero_one(job):
-    index, sizes = job
+    index, sizes, limit, attempts = (*job, None, None)[:4]
     t0 = time.time()
     c = parse()[index - 1]
     r = c.r
@@ -500,34 +573,41 @@ def _zero_one(job):
     ext = np.load(CACHE / f"rounds_r{r}.npz")[str(index)] == 0
     keep = CACHE / f"forced_zero_r{r}" / f"{index}.npz"     # finished programmes survive a failed run
     gave_up = keep.with_name(f"{index}.failed.json")         # so do failures: delete the file to try again
-    Z = None
+    Z, info = None, {}
     if keep.exists():
         try:
             saved = np.load(keep)
             Z, slack = saved["Z"], float(saved["slack"])
             t_lp = float(saved["seconds"]) if "seconds" in saved.files else time.time() - t0
-            if not slack <= MAX_SLACK:                        # stored before that rule existed: solved again
+            # stored before the 1e-6 rule existed, or before the residuals of y were recorded: solved again
+            if not slack <= MAX_SLACK or "eq_residual" not in saved.files:
                 Z = None
+            else:
+                info = dict(attempt=str(saved["attempt"]), eq_residual=float(saved["eq_residual"]),
+                            largest_y=float(saved["largest_y"]), most_negative_y=float(saved["most_negative_y"]))
         except Exception:                                     # a broken file counts as no file
             Z = None
     if Z is None and gave_up.exists():
         said = json.loads(gave_up.read_text())
         slack, t_lp = said["message"], said["seconds"]
     elif Z is None:
-        Z, slack = forced_zero(B, ext)
+        Z, slack, info = forced_zero_detail(B, ext, None, limit, attempts)
         t_lp = time.time() - t0
         keep.parent.mkdir(exist_ok=True)
         if Z is None:
+            if limit or attempts:
+                slack = f"({_limits_text(limit, attempts)}) {slack}"
             _replace(gave_up, lambda tmp: tmp.write_text(json.dumps(dict(message=slack, seconds=round(t_lp)))))
         else:
             def write(tmp):
                 with tmp.open("wb") as f:
-                    np.savez_compressed(f, Z=Z, slack=slack, seconds=t_lp)
+                    np.savez_compressed(f, Z=Z, slack=slack, seconds=t_lp, **info)
             _replace(keep, write)
     if Z is None:                                             # no answer from the solver: on record, not a verdict
         row = dict(index=index, ring=r, nonextending=int((~ext).sum()), forced_zero="", alone="", safe_merges="",
                    outright="", with_certificate="", maximal_with_certificate="", best_real_size="", best_merge="",
-                   solver_slack="no answer: " + str(slack), lp_seconds=round(t_lp), seconds=round(time.time() - t0))
+                   solver_slack="no answer: " + str(slack), lp_seconds=round(t_lp), seconds=round(time.time() - t0),
+                   attempt="", eq_residual="", largest_y="", most_negative_y="")
         return row, dict(feasible=[], outright=[], not_sized=[], all_with_certificate=[], no_answer=str(slack)), None
     safe = safe_partitions(c)
     for j in safe[:: max(1, len(safe) // 5)]:
@@ -558,17 +638,20 @@ def _zero_one(job):
                with_certificate=len(good), maximal_with_certificate=len(maximal),
                best_real_size=feasible[0][0] if feasible else "",
                best_merge=feasible[0][1] if feasible else (rest[0] if rest else (outright[0] if outright else "")),
-               solver_slack=f"{slack:.1e}", lp_seconds=round(t_lp), seconds=round(time.time() - t0))
+               solver_slack=f"{slack:.1e}", lp_seconds=round(t_lp), seconds=round(time.time() - t0),
+               attempt=info["attempt"], eq_residual=f"{info['eq_residual']:.1e}",
+               largest_y=f"{info['largest_y']:.3g}", most_negative_y=f"{info['most_negative_y']:.1e}")
     return row, dict(feasible=feasible, outright=outright, not_sized=rest,
                      all_with_certificate=[describe(taus[j]) for j in good]), Z
 
 
-def zero(ring: int, sizes: int = 24, workers: int = 0, only=()) -> None:
+def zero(ring: int, sizes: int = 24, workers: int = 0, only=(), limit=None, attempts=None) -> None:
     t0 = time.time()
     indices = _chosen(ring, only)
     rows, detail, sets = [], {}, {}
     with Pool(workers or None) as pool:
-        for row, d, Z in pool.imap_unordered(_zero_one, [(i, sizes) for i in indices], chunksize=1):
+        for row, d, Z in pool.imap_unordered(_zero_one, [(i, sizes, limit, attempts) for i in indices],
+                                             chunksize=1):
             rows.append(row)
             detail[str(row["index"])] = d
             sets[str(row["index"])] = Z
@@ -806,6 +889,14 @@ if __name__ == "__main__":
     if mode == "survey":
         survey(ring, sys.argv[3] if len(sys.argv) > 3 else "")
     elif mode in ("zero", "other"):
+        extra = {}
+        for name in ("limit", "attempts"):                    # limit=SECONDS attempts=N, anywhere on the line
+            given = [v[len(name) + 1:] for v in sys.argv if v.startswith(name + "=")]
+            if len(given) > 1 or any(not v.isdigit() or int(v) < 1 for v in given):
+                raise SystemExit(f"{name}=N must be given once, with N >= 1")
+            if given:
+                extra[name] = int(given[0])
+            sys.argv = [v for v in sys.argv if not v.startswith(name + "=")]
         n = 5 if mode == "zero" else 4                        # configurations come after sizes and workers
         head, only = [int(v) for v in sys.argv[3:n]], [int(v) for v in sys.argv[n:]]
         ours, cores = {c.index for c in parse() if c.r == ring}, os.cpu_count() or 1
@@ -813,7 +904,7 @@ if __name__ == "__main__":
             raise SystemExit(f"{head[-1]} is a configuration of ring size {ring}: in the wrong place? "
                              "(zero RING sizes workers configurations ..., other RING workers configurations ...; "
                              "`zero RING sizes 0` runs the whole ring on all cores)")
-        (zero if mode == "zero" else other)(ring, *head, only=only)
+        (zero if mode == "zero" else other)(ring, *head, only=only, **extra)
     elif mode in ("search", "vertex"):
         try:
             bound = [int(v[6:]) for v in sys.argv if v.startswith("bound=")]
