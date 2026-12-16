@@ -463,17 +463,23 @@ each.
 | Config. | Ring | Merge | Entries | Largest | Witnesses | Sums / terms | Lower bound on entries |
 |---|---|---|---|---|---|---|---|
 | 77 | 10 | 1~3~5 6~10 7~9 | 12 | 1 | 44 | 176 / 620 | 5 |
+| 19 | 10 | 1~3~5 6~10 7~9 | 66 | 3 | 60 | 362 / 3,032 | 10 |
 | 82 | 11 | 2~4~6~8 9~11 | 58 | 1 | 96 | 662 / 6,042 | 19 |
 | 105 | 11 | 1~3~5~7 9~11 | 78 | 1 | 110 | 908 / 6,492 | 18 |
 
-All three were re-checked from scratch by `src/check_small_identities.py`.
-None is known to be smallest (the search hit its time limit). For the other
-17 configurations at ring size 10 and the other 5 at ring size 11 the search
-found no integer certificate with entries up to 12 within its time limit;
-that is a failure to find one, not a proof that none exists. Configuration 77
-is already covered by [L006](L006-merge-alone.md) with a different merge, 41
-extensions and no identity, so its certificate here is not an improvement.
-The two ring-11 certificates need several hundred sums each: longer than a
+All four were re-checked from scratch by `src/check_small_identities.py`.
+None is known to be smallest (the searches hit their time limits). The one
+for configuration 19 comes from a longer search on 2026-12-15 (30 minutes,
+entries up to 100; see `notes/cloud-cert-search.md`). That run also tried the
+other 16 configurations at ring size 10 and 21, 51, 202, 349, 350 at ring
+size 11 for 30 minutes each with entries up to 12 and again up to 100, and
+the 41 remaining ring-11 configurations with a merge certificate for 10
+minutes each, always with one merge per configuration: nothing was found.
+That is a failure to find one, not a proof that none exists. Configurations
+19 and 77 are already covered by [L006](L006-merge-alone.md) with a different
+merge, 41 extensions and no identity, so their certificates here are not an
+improvement.
+The certificates of 19, 82 and 105 need several hundred sums each: longer than a
 person would want to check by hand.
 
 - "None" is the linear-programming solver's verdict that no certificate exists
