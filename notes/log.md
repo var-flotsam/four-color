@@ -3,6 +3,67 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-16 (later) — Cloud result for brief 3: merge survey at ring size 12, partial and floating point only
+
+Patch `brief-3` from the cloud session. Full account:
+`notes/cloud-merge-survey-r12.md`. Code: `src/stage3_merge_survey.py`.
+Results: `results/stage3_merge_survey_r12_zero.csv/.json`,
+`results/stage3_merge_survey_r12_other.csv`. No new coverage (7 of 633).
+
+**What the cloud run reports (solver verdicts in floating point; nothing exact,
+nothing proved).**
+- `zero` (the forced-zero set Z) was run for all 175 configurations of ring
+  size 12. 148 got an answer, 27 got none: the interior-point solver stopped
+  with "no progress". "No answer" is a solver failure, not a verdict.
+- Of the 148: 73 have a safe merge with a real-valued certificate, 75 have
+  none. 10 of the 73 need no reducer at all (Z is every non-extending
+  colouring): 98, 99, 100, 109, 236, 383, 391, 392, 393, 491.
+- The cross-check `other` was run for 13 of the 148 and agrees for all 13.
+  For 11 more it was stopped without an answer; for 124 it was not run. So
+  135 of the 148 answers have no second opinion, and only one of the
+  cross-checked configurations (433) is of the kind "no merge has a
+  certificate".
+- Ring size 13 was not started. The note gives no time estimate better than
+  "hours per programme with this solver".
+- Code changes: sparse constraint matrix and interior point without crossover
+  from ring size 12 on; worker count and configuration list for `zero` and
+  `other`; a solver failure is recorded instead of stopping the run; answers
+  further than 1e-6 from 0/1 are rejected; subset runs no longer overwrite the
+  other rows.
+
+**Known weakness, from the cloud note.** Z is read off as "t > 0.5" from an
+interior-point answer. How well that answer satisfies the equations is not
+computed or stored, so the cross-check is the only guard, and it covers 13 of
+148. On configuration 413 (one of the 27) experiments suggest some colourings
+need multipliers above 10,000.
+
+**Applying the patch.** It did not apply on `main`: briefs 1 and 3 both
+changed `src/stage3_merge_survey.py` from the same commit (af52d7c). Applied
+on af52d7c (clean), then merged with `main`. Two conflicts, both in the usage
+text and the command-line block; resolved by keeping brief 3's `zero`/`other`
+lines and brief 1's `search`/`vertex` lines. One local fix: the module
+imported `fcntl` (Unix only) at the top, which broke `import` on Windows and
+with it `stage3_merge_only` and the unit tests; the lock is now skipped where
+`fcntl` does not exist.
+
+**Checked locally (light).** The module imports; `python -m
+src.test_reducibility` prints `ok`; the csv has 175 rows, 148 answered and 27
+"no answer", 73 with a certificate, largest slack 3.8e-07; the cross-check
+csv has 13 rows, all "yes". These match the note.
+
+**Not checked locally, and not checked anywhere after the merge.** The linear
+programmes themselves. The merged file (brief 1 plus brief 3) has not been
+run on any ring size: the cloud's ring-9 regression was done on brief 3's
+version alone. A rerun at ring 9 belongs in the next brief.
+
+**Status.** Ring 12: 73 yes, 75 no, 27 unknown, all provisional. Rings 13 and
+14 (331 configurations): nothing.
+
+**Open, each needing a brief.** (1) Ring-9 regression of the merged file.
+(2) The 27 without an answer (ideas in the cloud note: capped programmes,
+looser tolerance, another solver). (3) Cross-check for the other 135, and
+store the equation residual with each Z. (4) Ring 13 only after that.
+
 ## 2026-12-16 — Cloud result for brief 1: longer certificate searches find one more (19); short identities are rare at rings 10 and 11
 
 Patch `brief-1` from the cloud session, applied on a review branch,

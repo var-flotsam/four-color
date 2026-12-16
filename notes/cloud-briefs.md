@@ -97,6 +97,9 @@ is exact, run times, memory, failed approaches).
 
 ## Brief 3 — Merge survey at ring size 12 (and an estimate for 13)
 
+**Returned 2026-12-16, partial:** 148 of 175 answered, 13 cross-checked, ring 13 not
+started. See `notes/cloud-merge-survey-r12.md` and the log.
+
 `src/stage3_merge_survey.py` computes per configuration the forced-zero set Z
 (`forced_zero`, one linear programme; mode `zero`) and cross-checks it with an
 independent programme (`outside_zero`; mode `other`). Done for all 127
