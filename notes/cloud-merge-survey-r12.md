@@ -4,12 +4,15 @@ Brief 3 of `notes/cloud-briefs.md`. Branch `brief-3`.
 
 **Result in one paragraph.** `zero` was run for all 175 ring-12
 configurations. For 148 the solver gave an answer; for 27 it gave
-none (the interior-point method stopped with "no progress"; that is a failure
-on record, not a verdict). Of the 148: 73 have a safe merge with
+none (the first attempt ended with HiGHS status "Unknown"; on the one
+configuration looked at with the solver's log on, 413, the interior-point
+method had stopped with "no progress"; that is a failure on record, not a
+verdict). Of the 148: 73 have a safe merge with
 a real certificate, 10 of them needing no reducer at all; 75
 have none. The cross-check `other` was run for 13 of the 148 and
-agrees for all 13; for 9 more it was stopped at a time limit
-without an answer, and for the rest it was not run. Ring 13 was not started.
+agrees for all 13; for 11 more it ended without an answer (9
+stopped at a time limit of 2,400 s, 2 stopped by hand after about 30 minutes),
+and for the other 124 it was not run. Ring 13 was not started.
 **Everything about Z is a floating-point solver verdict; nothing here is
 exact, and nothing is proved.**
 
@@ -82,22 +85,28 @@ checked by a second reader; all the points below were confirmed defects):
    its summary, and keeps the failure in
    `.cache/forced_zero_r{RING}/N.failed.json` (delete the file to try again).
 6. **An answer further than 1e-6 from 0/1 is not accepted** (`MAX_SLACK`), in
-   both programmes; the next attempt is tried instead.
+   both programmes and at every ring size, also when it is read back from
+   `.cache`; the next attempt is tried instead. (No stored answer on record
+   is that far off.)
 7. **With a list of configurations, the rows of the other configurations stay
    in the csv/json** (before, the files were overwritten with only the
    configurations asked for). Result files are written under another name and
    moved into place, under a lock, so that two runs cannot damage them.
 8. **`other` reuses a stored answer only if it was compared with the same Z**
-   (a mark of Z is stored with it), never stores a failure, records which
-   solver attempt answered (column `attempt`; empty for the nine rows computed
-   before this change, which were all first-attempt answers according to the
-   run's log), and calls a shortfall after a boxed attempt "incomplete (box)"
-   instead of a disagreement. Configurations without a stored Z are skipped
-   and listed.
+   (a mark of Z is stored with it, column `z_mark`; the nine rows stored
+   before the mark existed are accepted on the size of Z alone and have the
+   column empty), never stores a failure, records which solver attempt
+   answered (column `attempt`; empty for those nine rows, for which the
+   attempt was not recorded), and calls a shortfall after a boxed attempt
+   "incomplete (box)" instead of a disagreement. Configurations without a
+   stored Z are skipped and listed, and lose their row.
 9. From ring size 12 on `zero` never computes `best_real_size` (`lp_size` is
    dense and has no time limit), whatever `sizes` says.
-10. An unknown configuration number, or a configuration number where the
-    worker count belongs, stops with a message instead of starting a run.
+10. An unknown configuration number stops with a message. So does a
+    configuration number of the ring size where `sizes` or the worker count
+    belongs, if it stands alone after the ring size (`zero`) or is larger
+    than the number of cores. Not caught: a configuration number not above
+    the core count in the worker position.
 
 Not changed, known: the equation residual of the interior-point answer is not
 computed or stored (see "How far to trust the verdicts"); the time limit per
@@ -118,8 +127,7 @@ deleting the file all behaved as described. Ring 11 was **not** rerun.
 
 ## Step 1: timing one configuration (392, the one with the fewest non-extending colourings)
 
-Machine: 4 cores (Intel Xeon 2.1 GHz), 15 GB, shared; load average 4–7
-throughout from other jobs, so every time below is inflated by an unknown
+Machine: 4 cores (Intel Xeon 2.1 GHz), 15 GB, shared; load average between about 2 and 6 in the logged samples, from other jobs, so every time below is inflated by an unknown
 factor (my process got roughly 60–95 % of one core). scipy 1.18.1 with its
 bundled HiGHS 1.12.0, Python 3.13, one thread.
 
@@ -127,7 +135,7 @@ bundled HiGHS 1.12.0, Python 3.13, one thread.
 |---|---|---|---|---|
 | `forced_zero`, sparse, IPM + crossover | as at ring 11 | 546 | 1.58 GB | Z = all 17,458, slack 0 |
 | `forced_zero`, sparse, IPM only | 6 iterations, 82 s | 91 | 1.20 GB | Z = all 17,458, slack 1.4e-11 |
-| `outside_zero`, IPM + crossover | IPM 608 s, crossover 230 s ending "imprecise", simplex clean-up 33 s | 874 | 1.44 GB | outside = 0, slack 0 |
+| `outside_zero`, IPM + crossover | IPM 608 s, crossover 230 s ending "imprecise", then 1 simplex iteration; 33 s of the total is outside the interior-point solver (presolve, set-up, clean-up) | 874 | 1.44 GB | outside = 0, slack 0 |
 | `outside_zero`, IPM only | 452 s | 458 | 1.47 GB | outside = 0, slack 1.1e-16 |
 
 The dense `forced_zero` was not run at ring 12 (its matrix alone is 1.5 GB).
@@ -162,15 +170,15 @@ failures:
 
 | Stretch (UTC) | How | Result |
 |---|---|---|
-| 15 Dec 16:01–17:35 | 1 worker, machine shared with other jobs (load 4–7) | 17 answered |
-| 16 Dec 00:59–05:00 | 3 workers in batches of 12, plus 1 helper process working from the other end of the list | 60 more answered (77); two batches were aborted by the `assert` described in change 5 (configurations 573 and 523 or 131), and each aborted batch had first kept its other two workers idle for up to 100 minutes; the helper's configuration 127 was stopped by hand after 75 minutes |
-| 16 Dec 05:00–09:18 | one process per configuration, 4 at a time, each stopped from outside after 2,700 s | 52 more answered (129); 11 stopped at 2,700 s without an answer (65, 451, 413, 452, 345, 346, 417, 154, 419, 429, 428) |
-| 16 Dec 09:18–11:59 | one process per configuration, 3 at a time, **first solver attempt only** (see below) | 19 more answered (148); 27 recorded as no answer, the 15 earlier failures among them |
+| 15 Dec 16:01–17:35 | 1 worker, machine shared with other jobs | 16 answered; with 392, answered just before by the timing run, 17 stored |
+| 16 Dec 00:59–05:00 | 3 workers in batches of 12, plus 1 helper process working from the other end of the list | 60 more answered (77); two batches were aborted by the `assert` described in change 5 (configurations 573 and 523 or 131); each aborted batch ran for about 105 minutes, the last 75–80 of them with idle workers (two in the first, one in the second, where both 523 and 131 were unanswered); the helper's configuration 127 was stopped by hand after about 75 minutes (the stop is not in the log, only the start at 03:45) |
+| 16 Dec 05:00–09:18 | one process per configuration, 4 at a time, each stopped from outside after 2,700 s | 53 more answered (130); 12 stopped at 2,700 s without an answer (65, 451, 413, 452, 345, 346, 417, 154, 419, 429, 428, 129); the stretch was ended by hand at about 09:18 before its list was finished, which cut off 343, 578 and 423 after about 19, 7 and 5 minutes (423 was answered in the next stretch) |
+| 16 Dec 09:18–11:59 | one process per configuration, 3 at a time, **first solver attempt only** (see below) | 18 more answered (148); 27 recorded as no answer, the 16 that had failed or been stopped before among them |
 | 16 Dec 11:59 | `python -m src.stage3_merge_survey zero 12 0 4` | rebuilt csv/json from the cache in 24 s |
 
 Before the second stretch the work had been interrupted twice (a usage limit
-on the session, and a restart of the machine at about 23:20 on 15 December);
-no programme was lost that the cache had finished.
+on the session, and a restart of the machine; the system gives its start time
+as 23:45 on 15 December). The cache folder kept every answer it had stored.
 
 "First solver attempt only": in the fourth stretch a scratch wrapper (not in
 the repository) answered every attempt after the first with "not tried in this
@@ -180,10 +188,13 @@ hours. The csv says so in each of the 27 rows.
 
 ### `zero`: 148 of 175 answered, 27 without an answer
 
-Solve times of the 148: 94–1133 s, median 430 s,
+Solve times of the 148: 94–1133 s, median 429 s,
 19.0 hours of solving in all (under varying load: 1 to 5 processes on
-4 cores). Largest slack 3.8e-07. Every one of the 148 was answered by
-the first attempt (interior point, no crossover).
+4 cores). Largest slack 3.8e-07. Which attempt answered is not recorded for
+`zero`. The 18 answered in the fourth stretch were answered by the first
+attempt (interior point, no crossover), since no other was run; for the other
+130 that is likely (no solve took longer than 1133 s, less than one
+time limit) but not recorded.
 
 Of the 148 (all floating-point verdicts):
 
@@ -204,22 +215,26 @@ answered, so it is not a matter of size. For each the csv row reads
 
 What is known about these 27, by what was actually observed:
 
-- The first attempt stopped by itself after 5–15 minutes; with the solver's
-  log switched on (configuration 413) the reason is "IPM no progress" after
-  35 iterations, with residuals of about 1e-3. It did not run out of time.
+- For all 27 the first attempt stopped by itself after 5–15 minutes with the
+  status above. With the solver's log switched on (configuration 413 only)
+  the reason is "IPM no progress" after 35 iterations, with residuals of
+  about 2e-3. It did not run out of time.
 - 573: all four attempts were tried in the second stretch and none answered
   (the `assert` reported "Time limit reached" from the last one, after about
   100 minutes).
-- 65, 451, 413, 452, 345, 346, 417, 154, 419, 429, 428: stopped from outside
-  after 2,700 s, so the first attempt had failed and the second (interior
-  point with crossover) had run for roughly half an hour without finishing.
-  127: stopped by hand after 75 minutes, in the same state or one attempt
-  further.
+- 65, 451, 413, 452, 345, 346, 417, 154, 419, 429, 428, 129: stopped from
+  outside after 2,700 s. Their logs are empty, so which attempt was running is
+  not recorded; from the first-attempt failure times recorded later and the
+  limit of 1,800 s per attempt, the first attempt had presumably failed and
+  the second or third was running. 127: stopped by hand after about 75
+  minutes, likewise unrecorded.
 - 523 and 131: one of them failed every attempt in the second stretch (the log
   does not say which); the other was lost with the batch. Both then failed the
   first attempt in the fourth stretch.
-- The other 12 (63, 129, 243, 244, 343, 416, 418, 420, 430, 578, 598, 600) had
-  the first attempt only.
+- The other 11 (63, 243, 244, 343, 416, 418, 420, 430, 578, 598, 600) have
+  only a failed first attempt on record; 343 and 578 had also been started in
+  the third stretch and were cut off when it was ended, with nothing logged
+  about how far they had got.
 
 So "no answer" means: this solver, with these settings, did not produce one.
 Nothing is known about Z for these configurations.
@@ -379,7 +394,8 @@ Nothing is known about Z for these configurations.
 
 **All 13 agree** (the two answers split the non-extending colourings
 exactly: nothing in both, nothing in neither); 323–1120 s each,
-largest slack 1.9e-08, each answered by the first attempt.
+largest slack 1.9e-08; four of them are recorded as answered by the
+first attempt, and for the nine of 15 December the attempt was not recorded.
 
 | Configuration | Non-extending | In Z (`zero`) | Outside Z (`other`) | In both | In neither | Agree | Slack | Seconds |
 |---|---|---|---|---|---|---|---|---|
@@ -442,9 +458,10 @@ opinion.**
 - The only guard is the cross-check, and it covers 13 of 148
   configurations.
 - The 27 configurations without an answer are evidence that such numerically
-  hard cases exist at ring 12: on 413 the capped programme (below) gives
-  different answers for different caps, which means some colourings need very
-  large multipliers.
+  hard cases exist at ring 12: on 413 the capped programme (below) converged
+  with a cap of 10,000 with multipliers at the cap, and reached a higher
+  objective, without converging, with a cap of 1,000,000, which suggests that
+  some colourings need very large multipliers.
 
 ## What was not done
 
@@ -467,21 +484,23 @@ opinion.**
 - **Subset runs overwrote the result files** (change 7). During the run the
   committed 17-row csv was reduced to one row more than once; the final files
   were rebuilt from the cache by the run without a list.
-- **Four experiments on configuration 413** (one of the 27), each one process
+- **Five experiments on configuration 413** (one of the 27), each one process
   with the solver's log on, none giving an accepted answer:
 
   | Programme | Outcome |
   |---|---|
   | `forced_zero`, interior point, no crossover (as in the run) | "no progress" after 35 iterations, 485 s; objective −7,359, primal residual 2e-3 |
-  | the same with presolve off | "no progress" after 33 iterations, 1,578 s |
+  | the same with presolve off | "no progress" after 33 iterations, 1,579 s |
   | `outside_zero`, interior point, no crossover | "no progress" after 27 iterations, 997 s |
   | `forced_zero` with the unbounded variables capped at 10,000 | **"optimal"** after 34 iterations, 492 s; 9,305 of 18,848 colourings have t > 0.5, but the largest distance from 0/1 is 0.019, so it is not a 0/1 answer and is not accepted |
   | the same capped at 1,000,000 | "no progress" after 34 iterations, 518 s; objective −9,685 when it stopped |
 
   A cap can only make Z smaller (every certificate found under a cap is a
-  certificate). That the objective rises from 9,305 to at least 9,685 between
-  the two caps says that some colourings of 413 need multipliers above 10,000.
-  Tried on this one configuration only.
+  certificate). The objective is 9,305.0 at the optimum with cap 10,000 and
+  had reached about 9,684.8 (primal residual 5e-8, not converged) with cap
+  1,000,000, and the largest multiplier under the first cap equals the cap.
+  As a floating-point observation on this one configuration, that says some
+  colourings of 413 need multipliers above 10,000.
 - **Crossover at ring 12**: multiplied the time by 1.9 (`outside_zero`) and 6
   (`forced_zero`) and ended "imprecise" in `outside_zero` (timing table).
   Dropped for large rings.
@@ -521,7 +540,8 @@ opinion.**
   repository, so on a fresh machine everything is recomputed (and the 27
   failures are attempted in full, up to four attempts of 1,800 s each: give
   those a separate run).
-- For the 27: the capped programme converges, so a pair of capped programmes
+- For the 27: on 413 the programme capped at 10,000 converged (capped at
+  1,000,000 it did not), so a pair of capped programmes
   (Z from below by `forced_zero` with a cap, the outside from below by
   `outside_zero` with a box, which the code already has as a fallback) could
   settle a configuration whenever the two sets together cover every

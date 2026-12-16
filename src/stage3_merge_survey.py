@@ -54,9 +54,13 @@ zero    The same question answered with one linear programme per configuration.
         the programme is handed to the solver as a sparse matrix
         (`SPARSE_FROM`). If the solver gives no answer for a configuration
         (each attempt stops after 1800 seconds) the row says "no answer: ..."
-        in the column `solver_slack` and nothing else; that is not a verdict.
+        in the column `solver_slack` and has the result columns empty; that
+        is not a verdict.
         The failure is kept in .cache/forced_zero_r{RING}/N.failed.json and
-        not tried again until that file is deleted.
+        not tried again until that file is deleted. At every ring size an
+        answer is accepted only if every 0/1 variable is within 1e-6 of 0 or
+        1 (`MAX_SLACK`); otherwise the next solver attempt is tried.
+        `solver_slack` is the largest distance from 0/1.
 
 other   A second opinion on `zero`. A different linear programme (see
         `outside_zero`) finds the non-extending colourings that are provably
@@ -65,7 +69,19 @@ other   A second opinion on `zero`. A different linear programme (see
         list of configurations, the rows of the others stay). Both answers
         are still floating-point solver verdicts, and a configuration without
         a row with `agree` = yes has had no second opinion. The column
-        `attempt` says which solver attempt answered.
+        `attempt` says which solver attempt answered and `z_mark` identifies
+        the Z the row was compared with (both empty in rows from before these
+        columns existed). The same 1e-6 rule applies. `agree` is yes, NO (a
+        colouring in both sets or in neither), "incomplete (box)" (the answer
+        came from an attempt with bounded x and misses colourings, none in
+        both sets: neither a disagreement nor a second opinion), or "solver
+        failed: ..." (not kept: tried again on every run, up to 11 attempts
+        of 900 s each, 1800 s from ring size 12 on). A listed configuration
+        without a stored Z is skipped and loses its row.
+
+        In both modes a configuration number of this ring size where `sizes`
+        or `workers` belongs (alone after RING for `zero`, or larger than the
+        number of cores) stops the run with a message.
 
 search  For the `top` most promising merges of every configuration that has
         one, look for an integer certificate with few non-zero entries
@@ -139,16 +155,18 @@ def _replace(path: Path, write) -> None:
     os.replace(tmp, path)
 
 
-def _write_rows(path: Path, rows, keep_others: bool) -> None:
+def _write_rows(path: Path, rows, keep_others: bool, drop=()) -> None:
     """Write `rows` (one per configuration) as csv. With `keep_others` the rows
-    of other configurations already in the file stay."""
+    of other configurations already in the file stay, except those in `drop`."""
     rows = [dict(d) for d in rows]
+    names = []
     if keep_others and path.exists():
         with path.open(newline="") as f:
-            old = list(csv.DictReader(f))
-        mine = {int(d["index"]) for d in rows}
+            reader = csv.DictReader(f)
+            old, names = list(reader), list(reader.fieldnames or [])
+        mine = {int(d["index"]) for d in rows} | set(drop)
         rows += [d for d in old if int(d["index"]) not in mine]
-    names = list(rows[0])
+    names = list(rows[0]) if rows else names
     names += [k for d in rows for k in d if k not in names]
     rows.sort(key=lambda d: int(d["index"]))
 
@@ -380,9 +398,9 @@ def _other_one(index):
         except ValueError:
             row = {}
         if (row.get("agree") in ("yes", "NO", "incomplete (box)") and row.get("forced_zero") == int(Z.sum())
-                and row.get("z_mark", mark) == mark):
-            row.setdefault("attempt", "")
-            row.setdefault("z_mark", mark)
+                and row.get("z_mark", mark) == mark and float(row.get("solver_slack") or 0) <= MAX_SLACK):
+            row.setdefault("attempt", "")                     # not recorded for the old rows,
+            row.setdefault("z_mark", "")                      # and nothing but the size of Z was compared
             return row
     out, slack, attempt = outside_zero_attempt(B, ext)
     row = dict(index=index, ring=c.r, nonextending=int((~ext).sum()), forced_zero=int(Z.sum()))
@@ -412,7 +430,11 @@ def other(ring: int, workers: int = 10, only=()) -> None:
     indices = [i for i in indices if i not in skipped]
     if skipped:
         print(f"no stored Z (run `zero` first), skipped: {skipped}", flush=True)
+    path = RES / f"stage3_merge_survey_r{ring}_other.csv"
     if not indices:
+        if only and path.exists():                            # their old rows were about a Z that is gone
+            with _locked(ring):
+                _write_rows(path, [], keep_others=True, drop=skipped)
         raise SystemExit("nothing to do")
     rows = []
     todo = sum(1 for i in indices if not (CACHE / f"outside_zero_r{ring}" / f"{i}.json").exists())
@@ -423,7 +445,7 @@ def other(ring: int, workers: int = 10, only=()) -> None:
                   f"of {row['nonextending']:>5}; agree: {row['agree']}, slack {row['solver_slack']}, "
                   f"{row['seconds']}s", flush=True)
     with _locked(ring):
-        _write_rows(RES / f"stage3_merge_survey_r{ring}_other.csv", rows, keep_others=bool(only))
+        _write_rows(path, rows, keep_others=bool(only), drop=skipped)
     bad = [d["index"] for d in rows if d["agree"] == "NO"]
     failed = [d["index"] for d in rows if d["agree"] not in ("yes", "NO")]
     print(f"ring size {ring}: the two programmes agree for {len(rows) - len(bad) - len(failed)} of {len(rows)} "
@@ -448,6 +470,8 @@ def _zero_one(job):
             saved = np.load(keep)
             Z, slack = saved["Z"], float(saved["slack"])
             t_lp = float(saved["seconds"]) if "seconds" in saved.files else time.time() - t0
+            if not slack <= MAX_SLACK:                        # stored before that rule existed: solved again
+                Z = None
         except Exception:                                     # a broken file counts as no file
             Z = None
     if Z is None and gave_up.exists():
@@ -625,9 +649,11 @@ if __name__ == "__main__":
     elif mode in ("zero", "other"):
         n = 5 if mode == "zero" else 4                        # configurations come after sizes and workers
         head, only = [int(v) for v in sys.argv[3:n]], [int(v) for v in sys.argv[n:]]
-        if head and head[-1] > (os.cpu_count() or 1) and (mode == "other" or len(head) == 2):
-            raise SystemExit(f"{head[-1]} workers on {os.cpu_count()} cores: a configuration number in the wrong place? "
-                             "(zero RING sizes workers configurations ..., other RING workers configurations ...)")
+        ours, cores = {c.index for c in parse() if c.r == ring}, os.cpu_count() or 1
+        if head and head[-1] in ours and (head[-1] > cores or (mode == "zero" and len(head) == 1)):
+            raise SystemExit(f"{head[-1]} is a configuration of ring size {ring}: in the wrong place? "
+                             "(zero RING sizes workers configurations ..., other RING workers configurations ...; "
+                             "`zero RING sizes 0` runs the whole ring on all cores)")
         (zero if mode == "zero" else other)(ring, *head, only=only)
     elif mode == "search":
         search(ring, *(int(v) for v in sys.argv[3:5]), *("_" + v for v in sys.argv[5:6]),
