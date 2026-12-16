@@ -5,6 +5,7 @@ Usage:  python -m src.stage3_merge_survey survey RING [full|maximal]
         python -m src.stage3_merge_survey zero RING [sizes]
         python -m src.stage3_merge_survey other RING [workers]
         python -m src.stage3_merge_survey search RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...] [bound=N]
+        python -m src.stage3_merge_survey vertex RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...] [bound=N]
 
 Setting: lemmas/L004-counting-relations.md, Theorem B(c). A *merge* is a
 partition tau in NCP(r) that passes `partition_is_safe` (Lemma C). It admits a
@@ -68,7 +69,27 @@ search  For the `top` most promising merges of every configuration that has
         a different limit to try again); searches are started in the order
         the configurations are given. The csv column `max_entry` is the bound
         of the search behind a row; `optimal` and `lower_bound` are relative
-        to it.
+        to it, and `seconds` is that search's time limit (in rows written by
+        stage3_small_identities it is the time taken). A row without a
+        certificate lists every attempt in `note` instead. The results files
+        are read after the searches and rewritten whole: do not let two runs
+        finish at the same moment.
+
+vertex  A cheaper route to an integer certificate, same arguments as `search`.
+        For each merge: (1) `find_certificate` solves the linear programme at
+        a vertex and recovers that vertex exactly over the rationals; cleared
+        of denominators it is an integer certificate, checked in integer
+        arithmetic (that it is an integer certificate is what is checked;
+        that it is a vertex is the solver's word). Its entries can have
+        dozens of digits, so it is reported
+        (number of non-zero entries, digits of the largest) but not stored.
+        (2) `fewest_nonzero` is then run on the colourings where that vertex
+        is non-zero only (all other entries fixed at 0), entries up to the
+        bound. That problem is far smaller than the one `search` solves. A
+        certificate found this way is exact and is stored like one from
+        `search`; "optimal" would only mean fewest non-zero entries *within
+        that support*, so the csv says optimal False and gives no lower
+        bound. Finding nothing says nothing about other supports.
 """
 from __future__ import annotations
 
@@ -83,11 +104,11 @@ from pathlib import Path
 
 import numpy as np
 
-from .counting import proper_noncrossing, relation_matrix
+from .counting import check_certificate, find_certificate, proper_noncrossing, relation_matrix
 from .reducibility import CACHE
 from .rsst_format import parse
-from .stage3_small_identities import (MAX_ENTRY, _deep_job, lp_size, merge_is_safe,
-                                      partition_is_safe, surely_distinct)
+from .stage3_small_identities import (MAX_ENTRY, _deep_job, fewest_nonzero, lp_size, measure,
+                                      merge_is_safe, partition_is_safe, surely_distinct)
 
 RES = Path(__file__).resolve().parent.parent / "results"
 
@@ -387,17 +408,49 @@ def survey(ring: int, mode: str = "") -> None:
           f"total time {time.time() - t0:.0f}s")
 
 
-def _search_job(job):
+def _vertex_job(job):
+    """Exact vertex certificate of the linear programme, then the search restricted to its support."""
+    from .check_small_identities import allowed_set
+    index, kind, desc, seconds, max_entry = job
+    c = parse()[index - 1]
+    B = relation_matrix(c.r)
+    ext = np.load(CACHE / f"rounds_r{c.r}.npz")[str(index)] == 0
+    allowed = allowed_set(c, kind, desc)
+    target = allowed & ~ext
+    out = dict(index=index, kind=kind, reducer=desc, y=None, optimal=False, lower_bound=None)
+    t0 = time.time()
+    v, status = find_certificate(B, ext, target)
+    out.update(vertex_status=status, vertex_took=round(time.time() - t0))
+    if v is None:
+        return out
+    assert check_certificate(B, ext, target, v)
+    m = measure(B, ext, allowed, v)
+    out.update(vertex_nonzero=m["nonzero"], vertex_digits=len(str(m["largest"])), vertex_witnesses=m["witnesses"])
+    sup = np.flatnonzero(np.array([int(t) != 0 for t in v]))
+    t0 = time.time()
+    ys, opt, _ = fewest_nonzero(B[sup], ext[sup], target[sup], seconds, max_entry, with_bound=True)
+    out.update(restricted_took=round(time.time() - t0), optimal_on_support=bool(opt))
+    if ys is None:
+        return out
+    y = np.zeros(len(ext), dtype=object)
+    y[sup] = ys
+    assert check_certificate(B, ext, target, y)             # exact, on the whole problem
+    out.update(y=[int(t) for t in y], **measure(B, ext, allowed, y))
+    return out
+
+
+def _search_job(job, vertex: bool = False):
     """One search, kept on disk (certificate or not) so that finished searches survive a failed run."""
     index, kind, desc, seconds, max_entry = job
-    keep = CACHE / f"small_search_r{parse()[index - 1].r}" / f"{index}_{desc.replace(' ', '_')}_{seconds}s_{max_entry}.json"
+    keep = (CACHE / f"small_search_r{parse()[index - 1].r}"
+            / f"{index}_{desc.replace(' ', '_')}_{'vertex_' if vertex else ''}{seconds}s_{max_entry}.json")
     if keep.exists():
         try:
             return dict(json.loads(keep.read_text()), cached=True)
         except ValueError:                      # a file cut short by a crash: search again
             pass
     t0 = time.time()
-    out = _deep_job(job)
+    out = _vertex_job(job) if vertex else _deep_job(job)
     out.update(seconds=seconds, max_entry=max_entry, took=round(time.time() - t0))
     keep.parent.mkdir(parents=True, exist_ok=True)
     tmp = keep.with_suffix(f".{os.getpid()}.tmp")
@@ -406,34 +459,67 @@ def _search_job(job):
     return out
 
 
+def _search_job_vertex(job):
+    return _search_job(job, vertex=True)
+
+
+def _vertex_text(x) -> str:
+    if x["vertex_status"] != "found":
+        return f"no exact vertex certificate (find_certificate: {x['vertex_status']})"
+    return (f"exact vertex certificate with {x['vertex_nonzero']} non-zero entries, the largest of "
+            f"{x['vertex_digits']} digit{'s' if x['vertex_digits'] > 1 else ''}")
+
+
+def _vertex_search_text(x, seconds) -> str:
+    """What the search on the support did; the solver's verdicts are floating-point ones."""
+    if "restricted_took" not in x:
+        return " (no search: there was no support to search on"
+    took = x["restricted_took"]
+    if x["y"]:
+        return (f" (search {took}s of at most {seconds}s; fewest possible on that support with this bound, "
+                f"by the solver: {x['optimal_on_support']}")
+    if took < seconds:
+        return (f" (the search ended after {took}s of at most {seconds}s: the solver stopped by itself, "
+                f"which normally means it reports that no certificate with this bound exists on that support")
+    return f" (time limit of {seconds}s reached"
+
+
 def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: int = 0, only=(),
-           max_entry: int = MAX_ENTRY) -> None:
+           max_entry: int = MAX_ENTRY, vertex: bool = False) -> None:
     t0 = time.time()
     detail = json.loads((RES / f"stage3_merge_survey_r{ring}{tag}.json").read_text())
     survey_rows = {d["index"]: d for d in csv.DictReader((RES / f"stage3_merge_survey_r{ring}{tag}.csv").open())}
     path_csv, path_json = RES / "stage3_small_identities.csv", RES / "stage3_small_identities.json"
+    # where `zero` did not size the merges, take those with the fewest colourings to cover
+    for d in detail.values():
+        d["feasible"] = d["feasible"] or [(None, desc) for desc in d.get("not_sized", [])]
+    if only:                                                  # a chosen few configurations
+        missing = [i for i in only if str(i) not in detail or not detail[str(i)]["feasible"]]
+        if missing:
+            raise SystemExit(f"no merge with a real certificate in the ring-{ring} survey for: {missing}")
+        detail = {i: d for i, d in detail.items() if int(i) in only}
+        detail = {str(i): detail[str(i)] for i in only if str(i) in detail}       # in the order given
+    jobs = [(int(i), "merge", desc, seconds, max_entry)
+            for i, d in detail.items() for _, desc in d["feasible"][:top]]
+    print(f"{len(jobs)} searches of up to {seconds}s, entries up to {max_entry}"
+          + (", on the support of an exact vertex certificate" if vertex else ""), flush=True)
+    results = []
+    with Pool(workers or None) as pool:
+        for x in pool.imap(_search_job_vertex if vertex else _search_job, jobs, chunksize=1):
+            results.append(x)
+            print(f"  configuration {x['index']} with {x['reducer']}: "
+                  + (f"{_vertex_text(x)}; on its support: " if vertex else "")
+                  + (f"{x['nonzero']} non-zero, largest entry {x['largest']}" if x["y"] else "nothing found")
+                  + (_vertex_search_text(x, seconds) if vertex
+                     else f" (solver lower bound {x['lower_bound']}, {x.get('took', '?')}s")
+                  + (", from the cache of an earlier run)" if x.get("cached") else ")"), flush=True)
+    # the results files are read only now, so that a run that finished meanwhile is not undone
+    # (still: do not let two runs finish at the same moment)
     with path_csv.open(newline="") as f:
         rows = list(csv.DictReader(f))
     vectors = json.loads(path_json.read_text())
     for rw in rows:                             # the bound on the entries used by the search behind each row
         rw.setdefault("max_entry", "")
-    # where `zero` did not size the merges, take those with the fewest colourings to cover
-    for d in detail.values():
-        d["feasible"] = d["feasible"] or [(None, desc) for desc in d.get("not_sized", [])]
-    if only:                                                  # a chosen few configurations
-        detail = {i: d for i, d in detail.items() if int(i) in only}
-        detail = {str(i): detail[str(i)] for i in only if str(i) in detail}       # in the order given
-    jobs = [(int(i), "merge", desc, seconds, max_entry)
-            for i, d in detail.items() for _, desc in d["feasible"][:top]]
-    print(f"{len(jobs)} searches of up to {seconds}s, entries up to {max_entry}", flush=True)
-    results = []
-    with Pool(workers or None) as pool:
-        for x in pool.imap(_search_job, jobs, chunksize=1):
-            results.append(x)
-            print(f"  configuration {x['index']} with {x['reducer']}: "
-                  + (f"{x['nonzero']} non-zero, largest entry {x['largest']}" if x["y"] else "nothing found")
-                  + f" (solver lower bound {x['lower_bound']}, {x.get('took', '?')}s"
-                  + (", from the cache of an earlier run)" if x.get("cached") else ")"), flush=True)
     for i, d in detail.items():
         if not d["feasible"]:
             continue
@@ -446,23 +532,46 @@ def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: 
             rows.append(row)
         if not found:
             if not row["nonzero"]:
-                tried = f"entries up to {max_entry} ({seconds}s, {min(top, len(d['feasible']))} merge(s))"
-                old = row["note"] if row["note"].startswith("a real certificate exists but none was found with") else ""
-                if old and tried not in old:
-                    note = f"{old}; {tried}"
-                else:
-                    note = old or f"a real certificate exists but none was found with {tried}"
-                row.update(reducer=d["feasible"][0][1], note=note, seconds=seconds, max_entry=max_entry)
+                mine = [x for x in results if x["index"] == int(i)]
+                exact = [x for x in mine if x.get("vertex_status") == "found"]
+                tried = (f"entries up to {max_entry} ({seconds}s, {len(exact) if vertex else len(mine)} merge(s)"
+                         + (", on the support of an exact vertex certificate)" if vertex else ")"))
+                start = "a real certificate exists but none was found with"
+                parts = row["note"].split("; ") if row["note"].startswith(start) else []
+                if vertex and not exact:
+                    tried = ""
+                if tried and tried not in parts and f"{start} {tried}" not in parts:
+                    parts.append(tried if parts else f"{start} {tried}")
+                extra = []
+                if exact:
+                    extra.append(f"{_vertex_text(exact[0])}, exists for {exact[0]['reducer']} (not stored)")
+                if vertex and len(exact) < len(mine):
+                    extra.append(f"no exact vertex certificate for {len(mine) - len(exact)} merge(s) (find_certificate: "
+                                 + ", ".join(sorted({x["vertex_status"] for x in mine if x not in exact})) + ")")
+                if not parts and extra:
+                    parts.append("a real certificate exists by the survey")
+                parts += [e for e in extra if e not in parts]
+                # the note lists every attempt; `seconds` and `max_entry` stay empty without a certificate
+                row.update(reducer=d["feasible"][0][1], note="; ".join(parts), seconds="", max_entry="")
             print(f"configuration {i}: nothing found")
             continue
         best = min(found, key=lambda x: (x["nonzero"], x["terms"]))
         if row["nonzero"] and int(row["nonzero"]) <= best["nonzero"]:
             print(f"configuration {i}: stays at {row['nonzero']} non-zero (this run: {best['nonzero']})")
+            if (not vertex and int(row["nonzero"]) == best["nonzero"] and best["optimal"]
+                    and row["optimal"] != "True"):
+                # the same number, now with the solver's verdict that no certificate with this bound has fewer
+                row.update(optimal=True, lower_bound=best["lower_bound"], max_entry=max_entry, seconds=seconds,
+                           note=(row["note"] + "; " if row["note"] else "")
+                           + f"a search with entries up to {max_entry} ended with the same number as the fewest possible")
             continue
         vectors[f"{i}:merge"] = dict(reducer=best["reducer"], y=best["y"])
         row.update({k: best[k] for k in ("reducer", "nonzero", "largest", "witnesses", "sums", "terms",
-                                         "optimal", "lower_bound")}, note="", seconds=seconds,
-                   max_entry=max_entry)
+                                         "optimal", "lower_bound")},
+                   note=(f"found on the support of an {_vertex_text(best)}; "
+                         f"fewest possible on that support with entries up to {max_entry}, by the solver: "
+                         f"{best['optimal_on_support']} (search took {best['restricted_took']}s)") if vertex else "",
+                   seconds=seconds, max_entry=max_entry)
         print(f"configuration {i}: {best['nonzero']} non-zero, {best['witnesses']} witnesses "
               f"(lower bound {best['lower_bound']}, optimal {best['optimal']}) with {best['reducer']}", flush=True)
     rows.sort(key=lambda d: (int(d["index"]), d["kind"]))
@@ -482,13 +591,16 @@ if __name__ == "__main__":
         zero(ring, *(int(v) for v in sys.argv[3:4]))
     elif mode == "other":
         other(ring, *(int(v) for v in sys.argv[3:4]))
-    elif mode == "search":
-        bound = [int(v[6:]) for v in sys.argv if v.startswith("bound=")]
+    elif mode in ("search", "vertex"):
+        try:
+            bound = [int(v[6:]) for v in sys.argv if v.startswith("bound=")]
+        except ValueError:
+            bound = [0]
         if len(bound) > 1 or any(b < 1 for b in bound):
             raise SystemExit("bound=N must be given once, with N >= 1")
         sys.argv = [v for v in sys.argv if not v.startswith("bound=")]
         search(ring, *(int(v) for v in sys.argv[3:5]), *("_" + v for v in sys.argv[5:6]),
                *(int(v) for v in sys.argv[6:7]), only=[int(v) for v in sys.argv[7:]],
-               **({"max_entry": bound[0]} if bound else {}))
+               vertex=mode == "vertex", **({"max_entry": bound[0]} if bound else {}))
     else:
         raise SystemExit(__doc__)

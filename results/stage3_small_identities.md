@@ -529,6 +529,16 @@ Sums (blocks of the partition: colourings with their entries; partitions not lis
 
 The reducer allows 27 ring colourings. Of these, 26 extend into the configuration: abcababac, abcabacac, abcabadac, abcacabac, abcacacac, abcacadac, abcadabac, abcadacac, abcadadac, abcbababc, abcbabcbc, abcbabdbc, abcbcbabc, abcbcbcbc, abcbcbdbc, abcbdbabc, abcbdbcbc, abcbdbdbc, abcdadadc, abcdadbdc, abcdadcdc, abcdbdbdc, abcdbdcdc, abcdcdadc, abcdcdbdc, abcdcdcdc. The other 1 all have a positive entry: abcdbdadc.
 
+## Configuration 19 (ring size 10): merge ring vertices 1~3~5 6~10 7~9
+
+66 non-zero entries, largest 3; 60 extension witnesses; 362 non-empty sums with 3032 terms.
+
+Positive entries: 2·ababacabac, 2·ababacdbdc, 2·ababacdcdc, 2·ababcdabad, 2·ababcdcdcd, 2·abacabacdc, abacabadab, abacabadcd, abacabcbad, abacabcbcb, 2·abacabdbac, abacacbcbc, abacacdcdc, abacadabad, abacadabcb, 2·abacadacad, 2·abacadacbc, 2·abacadbdad, abacadcdab, abacadcdcd, 2·abacbcacad, 2·abacbcadbd, 2·abacbcbdac, 2·abacdbacac, 2·abacdcdbdc, 2·abcabdbdbc, abcacababc, abcacabcdc, 2·abcadbdbac, 2·abcdabadab, 2·abcdabcbcb, 2·abcdabcdcb, 2·abcdcbadab, 2·abcdcbcbcb
+
+Negative entries (each must extend into the configuration): 3·abacababab, abacababcd, 2·abacababdc, abacabcdad, abacabcdcb, 2·abacabdcac, 2·abacabdcdb, 2·abacacacac, 2·abacacadbc, 2·abacacbdad, 2·abacacdbdc, abacadadad, abacadadcb, 2·abacadbdbd, abacadcbab, abacadcbcd, 2·abacbcbcbd, 2·abacbdacac, 2·abacbdacbd, 2·abacdbabab, 2·abacdbacab, 2·abacdbdcac, 2·abacdbdcdb, 2·abcabdbdac, abcacabadc, abcacadcdc, 2·abcadbdbdc, 2·abcbadabad, 2·abcbadcbcd, 2·abcbadcdcd, 2·abcbcdabad, 2·abcbcdcdcd
+
+The reducer allows 41 ring colourings. Of these, 36 extend into the configuration: ababababab, abababacab, abababcacb, abababcbcb, abababcdcb, ababacabac, ababacacac, ababacadac, ababacbabc, ababacbcbc, ababacbdbc, ababacdadc, ababacdbdc, abacababab, abacabacab, abacabadab, abacabcacb, abacabcdcb, abacabdadb, abacabdbdb, abacabdcdb, abacacabac, abacacacac, abacacadac, abacacbabc, abacacbdbc, abacacdadc, abacacdbdc, abacadabad, abacadacad, abacadadad, abacadbabd, abacadbcbd, abacadbdbd, abacadcacd, abacadcbcd. The other 5 all have a positive entry: ababacdcdc, abacabcbcb, abacacbcbc, abacacdcdc, abacadcdcd.
+
 ## Configuration 24 (ring size 8): contract [(1, 9), (6, 11), (10, 11)]
 
 80 non-zero entries, largest 12; 40 extension witnesses; 80 non-empty sums with 930 terms.
