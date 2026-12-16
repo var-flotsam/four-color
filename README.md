@@ -103,7 +103,8 @@ have an identity of this kind with some safe merge, against 30 without merges; t
 are real-valued certificates reported by a solver, not yet short integer ones. Limits
 seen so far: 50 of the 127 have no such identity with any merge; no identity is shared
 between two configurations; at ring sizes 10 and 11 a search for small integer
-certificates (2026-12-14) found only three (12 entries for configuration 77, 58 and 78
-for configurations 82 and 105, the last two needing several hundred sums each) and
-nothing for 22 others; and nothing has been run beyond ring size 11.
+certificates (2026-12-14 and -15, up to 30 minutes per configuration) found only four
+(12 entries for configuration 77, 66 for 19, 58 and 78 for 82 and 105, the last three
+needing several hundred sums each) and nothing for the 62 others that have a merge
+identity; and nothing has been run beyond ring size 11.
 See `lemmas/L004-counting-relations.md`.

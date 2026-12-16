@@ -3,6 +3,60 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-16 — Cloud result for brief 1: longer certificate searches find one more (19); short identities are rare at rings 10 and 11
+
+Patch `brief-1` from the cloud session, applied on a review branch,
+re-checked, merged. Full account: `notes/cloud-cert-search.md`. Code:
+`src/stage3_merge_survey.py` (entry bound as a parameter, per-search cache,
+new `vertex` command). Results: `results/stage3_small_identities.*`. No new
+coverage (7 of 633). Brief 3 is still out.
+
+**What the cloud ran.** For the 22 configurations where the short searches of
+2026-12-14 had found nothing: 30 minutes each with entries up to 12, then 30
+minutes with entries up to 100, one merge per configuration. For the 41
+ring-11 configurations never tried: 10 minutes each. Also a new "vertex"
+route: compute an exact integer certificate (a corner of the linear
+programme, with entries of up to 97 digits) and search for a small one only on
+the colourings where that vector is non-zero.
+
+**Results.**
+- One new certificate: configuration 19 (ring size 10), merge
+  `1~3~5 6~10 7~9`, 66 non-zero entries, largest 3, 60 witnesses, 362 sums.
+  It adds nothing to coverage: L006 already covers 19 with 41 extensions and
+  no identity.
+- Nothing for the other 21 targets, and nothing for any of the 41 further
+  ring-11 configurations. So of the 66 configurations at ring sizes 10 and 11
+  that have a real-valued merge identity, four have a known small integer
+  certificate (19, 77, 82, 105) and 62 have none found.
+- New and exact: for all 22 + 41 configurations an integer certificate now
+  exists as a checked integer vector, where before there was only a
+  floating-point verdict. These vectors are huge (about 600 non-zero entries
+  of 10 to 25 digits at ring 10; about 1,600 of 55 to 101 digits at ring 11)
+  and are not stored; `vertex` recomputes them.
+- Solver verdicts (floating point): for configuration 111 and its merge,
+  no certificate with entries up to 100 exists; likewise 325 with entries up
+  to 100.
+
+**Local re-check (light).** The new certificate for 19 passes `check_one` of
+`src/check_small_identities.py` (1 s; includes the safety of the merge). The
+23 earlier certificates in the json are byte-for-byte unchanged, so they were
+not re-run here. `test_reducibility` prints ok. Not re-run locally: the
+searches, the vertex certificates, and the full `check_small_identities` run
+that the cloud note reports (24 of 24 passed there).
+
+**Failures on the cloud side** (details in its note): two runs overwrote each
+other's results file once (fixed, replayed from cache); the container was
+restarted mid-run (resumed from cache); the solver gave no lower bound in any
+failed search, so nothing is known about how small a certificate could be.
+
+**Conclusion.** With one merge per configuration and up to an hour of search,
+small integer identity certificates exist for 4 of 66 configurations at ring
+sizes 10 and 11, and three of the four are too long to read. Together with
+the lift result of 2026-12-15 this closes the "short identity per
+configuration" line for these ring sizes as far as these tools go. Still
+untried: other merges of the same configurations (only the first listed was
+used), which the cloud note says is affordable with the vertex route.
+
 ## 2026-12-15 (later) — Cloud results for briefs 2, 4, 5: identity generators to ring 11; rewriting as lifts does not shorten proofs
 
 Patches `brief-2`, `brief-4`, `brief-5` from the cloud session, applied on a
