@@ -372,7 +372,7 @@ def outside_zero(B, ext):
     return outside_zero_attempt(B, ext)[:2]
 
 
-def outside_zero_attempt(B, ext, limit=None, attempts=None, only=None):
+def outside_zero_attempt(B, ext, limit=None, attempts=None, only=None, box=None):
     """The non-extending colourings that are NOT in Z, found from the other side.
 
     If x (one number per partition in NCP(r)) has (Bx) = 0 on Ext and (Bx) >= 0
@@ -402,7 +402,11 @@ def outside_zero_attempt(B, ext, limit=None, attempts=None, only=None):
     With `only` (a boolean vector over ring colourings) u exists only for
     those non-extending colourings: the constraints on x are the same, and the
     programme asks only whether these colourings are outside Z. The set
-    returned is then the part of `only` found outside Z."""
+    returned is then the part of `only` found outside Z.
+
+    With `box` (a number) x is bounded by it from the start and the attempts
+    without a bound are not made. Every colouring returned is still outside Z
+    (the x found is a witness), but colourings may be missing."""
     from scipy import sparse
     non, fr = np.flatnonzero(~ext), np.flatnonzero(ext)
     m = B.shape[1]
@@ -423,9 +427,9 @@ def outside_zero_attempt(B, ext, limit=None, attempts=None, only=None):
     # step was switched off; that is tried second.
     big = len(ext) >= SPARSE_FROM
     todo = []
-    for box, presolve in ((None, True), (None, False), (1e6, True), (1e4, True)):
+    for box, presolve in ((None, True), (None, False), (1e6, True), (1e4, True)) if box is None else ((box, True),):
         some = [(method, {}) for method in (("highs-ipm", "highs", "highs-ds") if presolve else ("highs-ipm",))]
-        if big and box is None and presolve:
+        if big and presolve and (box is None or len(todo) == 0):
             some.insert(0, ("highs-ipm", NO_CROSSOVER))
         todo += [(box, presolve, method, extra) for method, extra in some]
     for box, presolve, method, extra in todo[:attempts]:
