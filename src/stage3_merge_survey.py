@@ -532,11 +532,82 @@ def _other_one(job):
     return row
 
 
-def other(ring: int, workers: int = 10, only=(), limit=None, attempts=None) -> None:
+def _merges_one(job):
+    """The weaker second opinion for a "no merge has a certificate" verdict: a
+    few non-extending colourings are chosen that together meet the target set of
+    every maximal safe merge, and the second programme is asked about those
+    only, with x bounded. If it finds all of them outside Z, every safe merge
+    has a target colouring outside Z (a merge that is not maximal has all the
+    targets of a maximal one), so none has a certificate. The x found is the
+    witness; Z is used only to choose the colourings."""
+    index, limit, attempts, box = job
+    t0 = time.time()
+    c = parse()[index - 1]
+    r = c.r
+    B = relation_matrix(r)
+    taus = proper_noncrossing(r)
+    ext = np.load(CACHE / f"rounds_r{r}.npz")[str(index)] == 0
+    Z = _stored_z(r, index)
+    row = dict(index=index, ring=r, nonextending=int((~ext).sum()), forced_zero=int(Z.sum()))
+    blank = dict(outside="", in_both="", in_neither="", solver_slack="", attempt="", eq_residual="",
+                 most_negative_bx="", largest_x="")
+    mark = hashlib.sha1(np.packbits(Z).tobytes()).hexdigest()[:16]
+    keep = CACHE / f"outside_zero_r{r}" / f"{index}.merges.json"
+    gave_up = keep.with_name(f"{index}.merges.failed.json")  # delete the file to try again
+    for path in (keep, gave_up):
+        if path.exists():
+            try:
+                return json.loads(path.read_text())
+            except ValueError:
+                pass
+    safe = safe_partitions(c)
+    labs = {j: _labels(taus[j], r) for j in safe}
+    maximal = [j for j in safe
+               if not any(k != j and all(len({labs[k][v] for v in b}) == 1 for b in taus[j]) for k in safe)]
+    hits = np.array([B[:, j].astype(bool) & ~ext & ~Z for j in maximal])   # targets outside Z, per maximal merge
+    if not len(maximal) or not hits.any(axis=1).all():
+        row.update(blank, agree="not applicable: a safe merge has no target outside Z", seconds=0,
+                   z_mark=mark, check="merges", asked="")
+        return row
+    left, chosen = np.ones(len(maximal), dtype=bool), []
+    while left.any():                                         # greedy: the colouring that meets most merges not yet met
+        k = int(hits[left].sum(axis=0).argmax())
+        chosen.append(k)
+        left &= ~hits[:, k]
+    only = np.zeros(len(ext), dtype=bool)
+    only[chosen] = True
+    out, slack, attempt, info = outside_zero_attempt(B, ext, limit, attempts, only, box)
+    row.update(z_mark=mark, check="merges", asked=len(chosen))
+    if out is None:
+        said = (f"({_limits_text(limit, attempts)}) " if limit or attempts else "") + str(slack)
+        row.update(blank, agree="no answer: " + said, seconds=round(time.time() - t0))
+    else:
+        every = bool(hits[:, out].any(axis=1).all())          # each maximal safe merge has a target found outside Z
+        row.update(outside=int(out.sum()), in_both=int((Z & out).sum()), in_neither="",
+                   agree="yes" if every and not (Z & out).any() else "NO" if (Z & out).any() else "incomplete (box)",
+                   solver_slack=f"{slack:.1e}", attempt=attempt, eq_residual=f"{info['eq_residual']:.1e}",
+                   most_negative_bx=f"{info['most_negative_bx']:.1e}", largest_x=f"{info['largest_x']:.3g}",
+                   seconds=round(time.time() - t0))
+    keep.parent.mkdir(exist_ok=True)
+    if out is None:
+        _replace(gave_up, lambda tmp: tmp.write_text(json.dumps(row)))
+    else:
+        def write(tmp):
+            with tmp.open("wb") as f:
+                np.savez_compressed(f, x=info["x"], outside=out, asked=only)
+        _replace(keep.with_name(f"{index}.merges.x.npz"), write)
+        _replace(keep, lambda tmp: tmp.write_text(json.dumps(row)))
+    return row
+
+
+def other(ring: int, workers: int = 10, only=(), limit=None, attempts=None, check="all", box=1e4) -> None:
     """Second opinion on the sets Z stored by `zero`: solve the opposite programme
     and require that the two answers split the non-extending colourings exactly.
     Configurations without a stored Z are skipped and listed. With a list of
-    configurations the rows of the others stay in the file."""
+    configurations the rows of the others stay in the file.
+
+    With `check` = "merges" the weaker second opinion of `_merges_one` instead:
+    it confirms a verdict "no safe merge has a certificate", not the set Z."""
     t0 = time.time()
     indices = _chosen(ring, only)
     skipped = [i for i in indices if _stored_z(ring, i) is None]
@@ -550,15 +621,22 @@ def other(ring: int, workers: int = 10, only=(), limit=None, attempts=None) -> N
                 _write_rows(path, [], keep_others=True, drop=skipped)
         raise SystemExit("nothing to do")
     rows = []
-    todo = sum(1 for i in indices if not (CACHE / f"outside_zero_r{ring}" / f"{i}.json").exists())
+    kind = "" if check == "all" else ".merges"
+    todo = sum(1 for i in indices if not (CACHE / f"outside_zero_r{ring}" / f"{i}{kind}.json").exists())
     with Pool(max(1, min(workers, todo))) as pool:           # each worker holds about 1 GB at ring size 11
-        for row in pool.imap_unordered(_other_one, [(i, limit, attempts) for i in indices], chunksize=1):
+        jobs = ([(i, limit, attempts) for i in indices] if check == "all"
+                else [(i, limit, attempts, box) for i in indices])
+        for row in pool.imap_unordered(_other_one if check == "all" else _merges_one, jobs, chunksize=1):
             rows.append(row)
             print(f"configuration {row['index']:>3}: Z has {row['forced_zero']:>5}, outside {str(row['outside']):>5}, "
-                  f"of {row['nonextending']:>5}; agree: {row['agree']}, slack {row['solver_slack']}, "
+                  f"of {row.get('asked') or row['nonextending']:>5}; agree: {row['agree']}, slack {row['solver_slack']}, "
                   f"{row['seconds']}s", flush=True)
-    with _locked(ring):
-        _write_rows(path, rows, keep_others=bool(only), drop=skipped)
+    order = ["index", "ring", "nonextending", "forced_zero", "outside", "in_both", "in_neither", "agree",
+             "solver_slack", "seconds", "attempt", "z_mark", "eq_residual", "most_negative_bx", "largest_x",
+             "check", "asked"]
+    rows = [{k: d.get(k, "") for k in order} for d in rows]
+    with _locked(ring):                                       # the weaker check never removes rows of other configurations
+        _write_rows(path, rows, keep_others=bool(only) or check != "all", drop=skipped)
     bad = [d["index"] for d in rows if d["agree"] == "NO"]
     failed = [d["index"] for d in rows if d["agree"] not in ("yes", "NO")]
     print(f"ring size {ring}: the two programmes agree for {len(rows) - len(bad) - len(failed)} of {len(rows)} "
@@ -902,12 +980,19 @@ if __name__ == "__main__":
                 extra[name] = int(given[0])
             sys.argv = [v for v in sys.argv if not v.startswith(name + "=")]
         n = 5 if mode == "zero" else 4                        # configurations come after sizes and workers
-        head, only = [int(v) for v in sys.argv[3:n]], [int(v) for v in sys.argv[n:]]
+        plain = [v for v in sys.argv if not v.startswith(("check=", "box="))]
+        head, only = [int(v) for v in plain[3:n]], [int(v) for v in plain[n:]]
         ours, cores = {c.index for c in parse() if c.r == ring}, os.cpu_count() or 1
         if head and head[-1] in ours and (head[-1] > cores or (mode == "zero" and len(head) == 1)):
             raise SystemExit(f"{head[-1]} is a configuration of ring size {ring}: in the wrong place? "
                              "(zero RING sizes workers configurations ..., other RING workers configurations ...; "
                              "`zero RING sizes 0` runs the whole ring on all cores)")
+        if mode == "other":                                   # check=merges box=N: the weaker second opinion
+            for v in [v for v in sys.argv if v.startswith(("check=", "box="))]:
+                name, value = v.split("=", 1)
+                if (name, value) != ("check", "merges") and name != "box":
+                    raise SystemExit("check=merges is the only other kind of check")
+                extra[name] = value if name == "check" else float(value)
         (zero if mode == "zero" else other)(ring, *head, only=only, **extra)
     elif mode in ("search", "vertex"):
         try:
