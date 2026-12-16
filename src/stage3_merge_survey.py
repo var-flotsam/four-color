@@ -43,21 +43,29 @@ zero    The same question answered with one linear programme per configuration.
         decided by a set comparison. For up to `sizes` (default 24) maximal
         safe merges with a certificate, those with the fewest colourings to
         cover, the smallest sum of |y| is computed as in `survey` (slow at
-        ring size 11: `sizes` = 0 skips it).
+        ring size 11: `sizes` = 0 skips it; never done from ring size 12 on).
 
         Writes results/stage3_merge_survey_r{RING}_zero.csv / .json and
         .cache/forced_zero_r{RING}.npz (the sets Z). Finished programmes are
         kept per configuration in .cache/forced_zero_r{RING}/, so a run can be
         stopped and repeated. `workers` (default: all cores) and a list of
-        configurations restrict the run; the files then hold exactly the
-        configurations asked for. From ring size 12 on the programme is
-        handed to the solver as a sparse matrix (`SPARSE_FROM`).
+        configurations restrict the run; the rows of the configurations not
+        asked for then stay in the files as they were. From ring size 12 on
+        the programme is handed to the solver as a sparse matrix
+        (`SPARSE_FROM`). If the solver gives no answer for a configuration
+        (each attempt stops after 1800 seconds) the row says "no answer: ..."
+        in the column `solver_slack` and nothing else; that is not a verdict.
+        The failure is kept in .cache/forced_zero_r{RING}/N.failed.json and
+        not tried again until that file is deleted.
 
 other   A second opinion on `zero`. A different linear programme (see
         `outside_zero`) finds the non-extending colourings that are provably
         outside Z; the two answers must split the non-extending colourings
-        exactly. Writes results/stage3_merge_survey_r{RING}_other.csv. Both
-        answers are still floating-point solver verdicts.
+        exactly. Writes results/stage3_merge_survey_r{RING}_other.csv (with a
+        list of configurations, the rows of the others stay). Both answers
+        are still floating-point solver verdicts, and a configuration without
+        a row with `agree` = yes has had no second opinion. The column
+        `attempt` says which solver attempt answered.
 
 search  For the `top` most promising merges of every configuration that has
         one, look for an integer certificate with few non-zero entries
@@ -68,9 +76,13 @@ search  For the `top` most promising merges of every configuration that has
 from __future__ import annotations
 
 import csv
+import fcntl
+import hashlib
 import json
+import os
 import sys
 import time
+from contextlib import contextmanager
 from itertools import combinations
 from multiprocessing import Pool
 from pathlib import Path
@@ -104,6 +116,60 @@ def _linprog(*args, **kwargs):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", OptimizeWarning)
         return linprog(*args, **kwargs)
+
+
+# An answer of either programme is accepted only if every 0/1 variable is this close to 0 or 1.
+MAX_SLACK = 1e-6
+
+
+@contextmanager
+def _locked(ring):
+    """One run at a time may rewrite the result files of a ring size."""
+    CACHE.mkdir(exist_ok=True)
+    with (CACHE / f".merge_survey_r{ring}.lock").open("w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def _replace(path: Path, write) -> None:
+    """Write a file under another name and move it into place, so that a run that
+    is stopped half-way leaves the old file or the new one, never a piece."""
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    write(tmp)
+    os.replace(tmp, path)
+
+
+def _write_rows(path: Path, rows, keep_others: bool) -> None:
+    """Write `rows` (one per configuration) as csv. With `keep_others` the rows
+    of other configurations already in the file stay."""
+    rows = [dict(d) for d in rows]
+    if keep_others and path.exists():
+        with path.open(newline="") as f:
+            old = list(csv.DictReader(f))
+        mine = {int(d["index"]) for d in rows}
+        rows += [d for d in old if int(d["index"]) not in mine]
+    names = list(rows[0])
+    names += [k for d in rows for k in d if k not in names]
+    rows.sort(key=lambda d: int(d["index"]))
+
+    def write(tmp):
+        with tmp.open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=names, restval="", lineterminator="\n")  # as the files in results/
+            w.writeheader()
+            w.writerows(rows)
+    _replace(path, write)
+
+
+def _chosen(ring: int, only) -> list:
+    """The configurations of the ring size, or the chosen few in the order given."""
+    indices = [c.index for c in parse() if c.r == ring]
+    if not only:
+        return indices
+    only = list(dict.fromkeys(only))
+    missing = [i for i in only if i not in indices]
+    if missing:
+        raise SystemExit(f"not configurations of ring size {ring}: {missing}")
+    return only
 
 
 def describe(tau) -> str:
@@ -183,7 +249,10 @@ def _survey_one(job):
 
 def forced_zero(B, ext, sparse=None):
     """Z as a boolean vector over ring colourings, and how far the solver's
-    answer was from being 0/1 (it should be 0 up to rounding)."""
+    answer was from being 0/1 (it should be 0 up to rounding; an answer further
+    than `MAX_SLACK` away is not accepted). If no attempt gave an answer: (None,
+    what the solver said at each attempt). An attempt stops after 1800 seconds,
+    so "no answer" says nothing about Z."""
     non, fr = np.flatnonzero(~ext), np.flatnonzero(ext)
     # y = t + s on the non-extending colourings (0 <= t <= 1, s >= 0), y = p - q on the others
     if sparse is None:
@@ -203,20 +272,31 @@ def forced_zero(B, ext, sparse=None):
     attempts = [(method, {}) for method in methods]
     if sparse:
         attempts.insert(0, ("highs-ipm", NO_CROSSOVER))
-    res = None
+    said = []
     for method, extra in attempts:
         res = _linprog(cost, A_eq=A, b_eq=np.zeros(B.shape[1]), bounds=bounds, method=method,
                        options=dict(time_limit=1800, **extra))
-        if res.status == 0:
-            break
-    assert res.status == 0, res.message
-    t = res.x[:len(non)]
-    Z = np.zeros(len(ext), dtype=bool)
-    Z[non[t > 0.5]] = True
-    return Z, float(np.minimum(t, 1 - t).max()) if len(t) else 0.0
+        name = method + (" without crossover" if extra else "")
+        if res.status != 0:
+            said.append(f"{name}: {' '.join(str(res.message).split())}")
+            continue
+        t = res.x[:len(non)]
+        slack = float(np.minimum(np.abs(t), np.abs(1 - t)).max()) if len(t) else 0.0
+        if slack > MAX_SLACK:                                 # not a 0/1 answer: not accepted
+            said.append(f"{name}: answer {slack:.1e} away from 0/1")
+            continue
+        Z = np.zeros(len(ext), dtype=bool)
+        Z[non[t > 0.5]] = True
+        return Z, slack
+    return None, "; ".join(said)
 
 
 def outside_zero(B, ext):
+    """See `outside_zero_attempt`; this returns its first two values."""
+    return outside_zero_attempt(B, ext)[:2]
+
+
+def outside_zero_attempt(B, ext):
     """The non-extending colourings that are NOT in Z, found from the other side.
 
     If x (one number per partition in NCP(r)) has (Bx) = 0 on Ext and (Bx) >= 0
@@ -228,8 +308,11 @@ def outside_zero(B, ext):
     So the programme "maximise the sum of u, u <= Bx off Ext, 0 <= u <= 1,
     Bx = 0 on Ext" has u = 1 exactly on the non-extending colourings outside Z.
 
-    Returns that set as a boolean vector, and the solver's distance from 0/1;
-    or (None, the solver's message) if every attempt failed."""
+    Returns that set as a boolean vector, the solver's distance from 0/1, and
+    which attempt gave the answer (method; "box N" if x had to be bounded by N,
+    and then the set may be incomplete); or (None, the solver's messages, "")
+    if every attempt failed. An attempt stops after its time limit, so a
+    failure says nothing about the set."""
     from scipy import sparse
     non, fr = np.flatnonzero(~ext), np.flatnonzero(ext)
     m = B.shape[1]
@@ -240,8 +323,8 @@ def outside_zero(B, ext):
     cost = np.concatenate([np.zeros(m), -np.ones(len(non))])
     # x is free, and the solver has wrongly called the programme unbounded (u <= 1 bounds it).
     # A box on x can only shrink the answer, and every u = 1 found is still a valid witness,
-    # so the box is tried as a fallback; `other` then reports whether the answer is complete.
-    res = None
+    # so the box is tried as a fallback; `other` then calls a shortfall "incomplete (box)".
+    said = []
     # Configuration 350 gave "solve error" with every method until the solver's presolve
     # step was switched off; that is tried second.
     big = len(ext) >= SPARSE_FROM
@@ -254,16 +337,31 @@ def outside_zero(B, ext):
             res = _linprog(cost, A_eq=A_eq, b_eq=np.zeros(len(fr)), A_ub=A_ub, b_ub=np.zeros(len(non)),
                            bounds=bounds, method=method,
                            options=dict(time_limit=1800 if big else 900, presolve=presolve, **extra))
-            if res.status == 0:
-                break
-        if res.status == 0:
-            break
-    if res.status != 0:
-        return None, res.message
-    u = res.x[m:]
-    out = np.zeros(len(ext), dtype=bool)
-    out[non[u > 0.5]] = True
-    return out, float(np.minimum(np.abs(u), np.abs(1 - u)).max()) if len(u) else 0.0
+            name = (method + (" without crossover" if extra else "") + ("" if presolve else " without presolve")
+                    + ("" if box is None else f" box {box:g}"))
+            if res.status != 0:
+                said.append(f"{name}: {' '.join(str(res.message).split())}")
+                continue
+            u = res.x[m:]
+            slack = float(np.minimum(np.abs(u), np.abs(1 - u)).max()) if len(u) else 0.0
+            if slack > MAX_SLACK:                             # not a 0/1 answer: not accepted
+                said.append(f"{name}: answer {slack:.1e} away from 0/1")
+                continue
+            out = np.zeros(len(ext), dtype=bool)
+            out[non[u > 0.5]] = True
+            return out, slack, name
+    return None, "; ".join(said), ""
+
+
+def _stored_z(ring: int, index: int):
+    """The set Z that `zero` stored for a configuration, or None."""
+    one = CACHE / f"forced_zero_r{ring}" / f"{index}.npz"    # written by `zero` per configuration
+    try:
+        if one.exists():
+            return np.load(one)["Z"]
+        return np.load(CACHE / f"forced_zero_r{ring}.npz")[str(index)]
+    except Exception:                                         # no file, a broken file, or not in it
+        return None
 
 
 def _other_one(index):
@@ -271,31 +369,51 @@ def _other_one(index):
     c = parse()[index - 1]
     B = relation_matrix(c.r)
     ext = np.load(CACHE / f"rounds_r{c.r}.npz")[str(index)] == 0
-    one = CACHE / f"forced_zero_r{c.r}" / f"{index}.npz"     # written by `zero` per configuration
-    Z = np.load(one)["Z"] if one.exists() else np.load(CACHE / f"forced_zero_r{c.r}.npz")[str(index)]
+    Z = _stored_z(c.r, index)
+    mark = hashlib.sha1(np.packbits(Z).tobytes()).hexdigest()[:16]
     keep = CACHE / f"outside_zero_r{c.r}" / f"{index}.json"   # finished programmes survive a failed run
     if keep.exists():
-        return json.loads(keep.read_text())
-    out, slack = outside_zero(B, ext)
+        # A stored answer is used only if it was compared with the same Z. (Rows stored before
+        # the Z mark existed are recognised by the size of Z.) Failures are never stored.
+        try:
+            row = json.loads(keep.read_text())
+        except ValueError:
+            row = {}
+        if (row.get("agree") in ("yes", "NO", "incomplete (box)") and row.get("forced_zero") == int(Z.sum())
+                and row.get("z_mark", mark) == mark):
+            row.setdefault("attempt", "")
+            row.setdefault("z_mark", mark)
+            return row
+    out, slack, attempt = outside_zero_attempt(B, ext)
     row = dict(index=index, ring=c.r, nonextending=int((~ext).sum()), forced_zero=int(Z.sum()))
     if out is None:
         row.update(outside="", in_both="", in_neither="", agree="solver failed: " + str(slack), solver_slack="")
     else:
-        row.update(outside=int(out.sum()), in_both=int((Z & out).sum()),
-                   in_neither=int((~ext & ~Z & ~out).sum()),
-                   agree="yes" if not (Z & out).any() and not (~ext & ~Z & ~out).any() else "NO",
+        both, neither = int((Z & out).sum()), int((~ext & ~Z & ~out).sum())
+        # with a box the second programme may miss colourings; only a colouring in both sets is a contradiction
+        agree = "yes" if not both and not neither else "incomplete (box)" if "box" in attempt and not both else "NO"
+        row.update(outside=int(out.sum()), in_both=both, in_neither=neither, agree=agree,
                    solver_slack=f"{slack:.1e}")
-    row["seconds"] = round(time.time() - t0)
-    keep.parent.mkdir(exist_ok=True)
-    keep.write_text(json.dumps(row))
+    row.update(seconds=round(time.time() - t0), attempt=attempt, z_mark=mark)
+    if out is not None:
+        keep.parent.mkdir(exist_ok=True)
+        _replace(keep, lambda tmp: tmp.write_text(json.dumps(row)))
     return row
 
 
 def other(ring: int, workers: int = 10, only=()) -> None:
     """Second opinion on the sets Z stored by `zero`: solve the opposite programme
-    and require that the two answers split the non-extending colourings exactly."""
+    and require that the two answers split the non-extending colourings exactly.
+    Configurations without a stored Z are skipped and listed. With a list of
+    configurations the rows of the others stay in the file."""
     t0 = time.time()
-    indices = [c.index for c in parse() if c.r == ring and (not only or c.index in only)]
+    indices = _chosen(ring, only)
+    skipped = [i for i in indices if _stored_z(ring, i) is None]
+    indices = [i for i in indices if i not in skipped]
+    if skipped:
+        print(f"no stored Z (run `zero` first), skipped: {skipped}", flush=True)
+    if not indices:
+        raise SystemExit("nothing to do")
     rows = []
     todo = sum(1 for i in indices if not (CACHE / f"outside_zero_r{ring}" / f"{i}.json").exists())
     with Pool(max(1, min(workers, todo))) as pool:           # each worker holds about 1 GB at ring size 11
@@ -304,16 +422,14 @@ def other(ring: int, workers: int = 10, only=()) -> None:
             print(f"configuration {row['index']:>3}: Z has {row['forced_zero']:>5}, outside {str(row['outside']):>5}, "
                   f"of {row['nonextending']:>5}; agree: {row['agree']}, slack {row['solver_slack']}, "
                   f"{row['seconds']}s", flush=True)
-    rows.sort(key=lambda d: d["index"])
-    with (RES / f"stage3_merge_survey_r{ring}_other.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    with _locked(ring):
+        _write_rows(RES / f"stage3_merge_survey_r{ring}_other.csv", rows, keep_others=bool(only))
     bad = [d["index"] for d in rows if d["agree"] == "NO"]
     failed = [d["index"] for d in rows if d["agree"] not in ("yes", "NO")]
     print(f"ring size {ring}: the two programmes agree for {len(rows) - len(bad) - len(failed)} of {len(rows)} "
           f"configurations" + (f"; DISAGREE for {bad}" if bad else "")
-          + (f"; no answer from the solver for {failed}" if failed else "") + f". total time {time.time() - t0:.0f}s")
+          + (f"; no complete answer from the solver for {failed}" if failed else "")
+          + f". total time {time.time() - t0:.0f}s")
 
 
 def _zero_one(job):
@@ -325,15 +441,34 @@ def _zero_one(job):
     taus = proper_noncrossing(r)
     ext = np.load(CACHE / f"rounds_r{r}.npz")[str(index)] == 0
     keep = CACHE / f"forced_zero_r{r}" / f"{index}.npz"     # finished programmes survive a failed run
+    gave_up = keep.with_name(f"{index}.failed.json")         # so do failures: delete the file to try again
+    Z = None
     if keep.exists():
-        saved = np.load(keep)
-        Z, slack = saved["Z"], float(saved["slack"])
-        t_lp = float(saved["seconds"]) if "seconds" in saved.files else time.time() - t0
-    else:
+        try:
+            saved = np.load(keep)
+            Z, slack = saved["Z"], float(saved["slack"])
+            t_lp = float(saved["seconds"]) if "seconds" in saved.files else time.time() - t0
+        except Exception:                                     # a broken file counts as no file
+            Z = None
+    if Z is None and gave_up.exists():
+        said = json.loads(gave_up.read_text())
+        slack, t_lp = said["message"], said["seconds"]
+    elif Z is None:
         Z, slack = forced_zero(B, ext)
         t_lp = time.time() - t0
         keep.parent.mkdir(exist_ok=True)
-        np.savez_compressed(keep, Z=Z, slack=slack, seconds=t_lp)
+        if Z is None:
+            _replace(gave_up, lambda tmp: tmp.write_text(json.dumps(dict(message=slack, seconds=round(t_lp)))))
+        else:
+            def write(tmp):
+                with tmp.open("wb") as f:
+                    np.savez_compressed(f, Z=Z, slack=slack, seconds=t_lp)
+            _replace(keep, write)
+    if Z is None:                                             # no answer from the solver: on record, not a verdict
+        row = dict(index=index, ring=r, nonextending=int((~ext).sum()), forced_zero="", alone="", safe_merges="",
+                   outright="", with_certificate="", maximal_with_certificate="", best_real_size="", best_merge="",
+                   solver_slack="no answer: " + str(slack), lp_seconds=round(t_lp), seconds=round(time.time() - t0))
+        return row, dict(feasible=[], outright=[], not_sized=[], all_with_certificate=[], no_answer=str(slack)), None
     safe = safe_partitions(c)
     for j in safe[:: max(1, len(safe) // 5)]:
         assert partition_is_safe(c, taus[j])
@@ -350,6 +485,8 @@ def _zero_one(job):
                if not any(k != j and all(len({labs[k][v] for v in b}) == 1 for b in taus[j]) for k in good)]
     maximal.sort(key=lambda j: (int((B[:, j].astype(bool) & ~ext).sum()), j))
     feasible = []
+    if len(ext) >= SPARSE_FROM:                               # `lp_size` is dense and has no time limit: not from ring 12 on
+        sizes = 0
     for j in maximal[:sizes]:
         size = lp_size(B, ext, B[:, j].astype(bool) & ~ext)
         assert size is not None, (index, describe(taus[j]))   # the two programmes must agree
@@ -368,30 +505,40 @@ def _zero_one(job):
 
 def zero(ring: int, sizes: int = 24, workers: int = 0, only=()) -> None:
     t0 = time.time()
-    indices = [c.index for c in parse() if c.r == ring]
-    if only:                                                  # a chosen few, in the order given
-        indices = [i for i in only if i in indices]
+    indices = _chosen(ring, only)
     rows, detail, sets = [], {}, {}
     with Pool(workers or None) as pool:
         for row, d, Z in pool.imap_unordered(_zero_one, [(i, sizes) for i in indices], chunksize=1):
             rows.append(row)
             detail[str(row["index"])] = d
             sets[str(row["index"])] = Z
+            if Z is None:
+                print(f"configuration {row['index']:>3}: {row['solver_slack']}, {row['seconds']}s", flush=True)
+                continue
             print(f"configuration {row['index']:>3}: {row['forced_zero']:>6} of {row['nonextending']:>6} forced to zero, "
                   f"{row['with_certificate']:>4} of {row['safe_merges']:>4} safe merges with a certificate, "
                   f"{row['outright']} outright, slack {row['solver_slack']}, {row['seconds']}s", flush=True)
-    rows.sort(key=lambda d: d["index"])
-    with (RES / f"stage3_merge_survey_r{ring}_zero.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
-    (RES / f"stage3_merge_survey_r{ring}_zero.json").write_text(
-        json.dumps({k: detail[k] for k in sorted(detail, key=int)}))
-    np.savez_compressed(CACHE / f"forced_zero_r{ring}.npz", **sets)
+    path_json, path_sets = RES / f"stage3_merge_survey_r{ring}_zero.json", CACHE / f"forced_zero_r{ring}.npz"
+    with _locked(ring):                                       # with a list, the other configurations stay in the files
+        _write_rows(RES / f"stage3_merge_survey_r{ring}_zero.csv", rows, keep_others=bool(only))
+        if only and path_json.exists():
+            detail = {**json.loads(path_json.read_text()), **detail}
+        if only and path_sets.exists():
+            with np.load(path_sets) as old:
+                sets = {**{k: old[k] for k in old.files}, **sets}
+        sets = {k: Z for k, Z in sets.items() if Z is not None}
+        _replace(path_json, lambda tmp: tmp.write_text(json.dumps({k: detail[k] for k in sorted(detail, key=int)})))
+
+        def write(tmp):
+            with tmp.open("wb") as f:
+                np.savez_compressed(f, **sets)
+        _replace(path_sets, write)
+    none = [d["index"] for d in rows if d["forced_zero"] == ""]
+    rows = [d for d in rows if d["forced_zero"] != ""]
     yes = [d for d in rows if d["with_certificate"] or d["outright"]]
     print(f"ring size {ring}: {len(yes)} of {len(rows)} configurations have a merge with a certificate; "
-          f"{sum(1 for d in rows if d['alone'] == 'yes')} have one with no reducer. "
-          f"total time {time.time() - t0:.0f}s")
+          f"{sum(1 for d in rows if d['alone'] == 'yes')} have one with no reducer"
+          + (f"; no answer from the solver for {none}" if none else "") + f". total time {time.time() - t0:.0f}s")
 
 
 def survey(ring: int, mode: str = "") -> None:
@@ -475,10 +622,13 @@ if __name__ == "__main__":
     mode, ring = sys.argv[1], int(sys.argv[2])
     if mode == "survey":
         survey(ring, sys.argv[3] if len(sys.argv) > 3 else "")
-    elif mode == "zero":
-        zero(ring, *(int(v) for v in sys.argv[3:5]), only=[int(v) for v in sys.argv[5:]])
-    elif mode == "other":
-        other(ring, *(int(v) for v in sys.argv[3:4]), only=[int(v) for v in sys.argv[4:]])
+    elif mode in ("zero", "other"):
+        n = 5 if mode == "zero" else 4                        # configurations come after sizes and workers
+        head, only = [int(v) for v in sys.argv[3:n]], [int(v) for v in sys.argv[n:]]
+        if head and head[-1] > (os.cpu_count() or 1) and (mode == "other" or len(head) == 2):
+            raise SystemExit(f"{head[-1]} workers on {os.cpu_count()} cores: a configuration number in the wrong place? "
+                             "(zero RING sizes workers configurations ..., other RING workers configurations ...)")
+        (zero if mode == "zero" else other)(ring, *head, only=only)
     elif mode == "search":
         search(ring, *(int(v) for v in sys.argv[3:5]), *("_" + v for v in sys.argv[5:6]),
                *(int(v) for v in sys.argv[6:7]), only=[int(v) for v in sys.argv[7:]])
