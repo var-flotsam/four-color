@@ -63,6 +63,7 @@ version alone. A rerun at ring 9 belongs in the next brief.
 (2) The 27 without an answer (ideas in the cloud note: capped programmes,
 looser tolerance, another solver). (3) Cross-check for the other 135, and
 store the equation residual with each Z. (4) Ring 13 only after that.
+Items 1 to 3 are written up as brief 6 in `notes/cloud-briefs.md` (same day).
 
 ## 2026-12-16 — Cloud result for brief 1: longer certificate searches find one more (19); short identities are rare at rings 10 and 11
 

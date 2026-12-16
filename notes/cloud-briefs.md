@@ -1,6 +1,7 @@
-# Briefs for cloud sessions (written 2026-12-15)
+# Briefs for cloud sessions (written 2026-12-15; brief 6 added 2026-12-16)
 
-Five self-contained compute jobs for a cloud session that has **no access to
+Briefs 1 to 5 have come back and are merged; **brief 6 is the open one.**
+Self-contained compute jobs for a cloud session that has **no access to
 GitHub**. The session gets the repository as the file `four-color.bundle`
 (made with `git bundle create four-color.bundle main`); unpack it with
 `git clone four-color.bundle four-color` and work in that folder. Results
@@ -22,7 +23,7 @@ come back as patch files, one per brief.
   in your brief. Do not edit `notes/log.md`, `README.md` or anything in
   `lemmas/`.
 - Do not push anywhere and do not try to reach GitHub. Put each brief's work
-  on its own branch cut from `main` (`brief-1` … `brief-5`), commit it there
+  on its own branch cut from `main` (`brief-1` … `brief-6`), commit it there
   (commit messages end with
   `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`), and deliver it
   as one patch file made with
@@ -33,6 +34,10 @@ come back as patch files, one per brief.
   `git clone four-color.bundle check`, run `git am ../brief-N.patch`.
 - `python -m src.test_reducibility` must still print `ok`.
 - Check the machine's cores and memory first and choose worker counts that fit.
+- The patches are applied and the light checks are run on a Windows machine.
+  Modules in `src/` must import there: no Unix-only import (`fcntl`,
+  `resource`) at the top of a module; import it where it is used and do
+  without it where it is missing.
 
 ## Brief 1 — Longer searches for small certificates, ring sizes 10 and 11
 
@@ -181,3 +186,95 @@ Files: `src/stage3_identity_rewrite.py`,
 Done: `brief-5.patch`; the note gives, per certificate, the number of
 generators against the number of sums it replaces, the coefficients, whether
 minimal, run times, and failed approaches.
+
+## Brief 6 — Ring size 12: make the merge survey trustworthy (follow-up to brief 3)
+
+Read `notes/cloud-merge-survey-r12.md` in full first; it is the account of
+brief 3 and this brief starts where it stops. State of ring size 12 (175
+configurations), all of it floating point: `zero` answered for 148 (73 with
+a safe merge that has a real-valued certificate, 75 with none) and gave no
+answer for 27; the cross-check `other` agrees for 13 and is missing for 135;
+how well an accepted answer satisfies the equations is not computed anywhere.
+
+Since brief 3, `src/stage3_merge_survey.py` on `main` is a merge of brief 1
+(the `search` and `vertex` commands) and brief 3 (the `zero` and `other`
+commands), with one local change: the file lock is skipped where `fcntl` does
+not exist. **The merged file has not been run on any ring size.**
+
+`.cache/` from brief 3 is probably gone. If `.cache/forced_zero_r12/` and
+`.cache/outside_zero_r12/` still exist on the machine, copy them in and say
+so in the note; otherwise the 148 answers are recomputed (about 19 hours of
+solving in brief 3, one thread each, 1.2 GB per process).
+
+Do the parts in this order and stop after about 24 hours of wall-clock time
+whatever has been reached; a partial result with an honest note is fine.
+Ring sizes 13 and 14 are **not** part of this brief.
+
+1. **Regression of the merged file (must pass before anything else).** In a
+   scratch copy of the results folder, so that no committed file is
+   rewritten: ring 9 `zero` (with `sizes` large enough to size every merge,
+   as in brief 3) and `other`, compared with the committed
+   `results/stage3_merge_survey_r9_*`: identical apart from the time and
+   slack columns and the two columns `other` gained. Then, still in the
+   scratch copy (the search rewrites `results/stage3_small_identities.*`),
+   `python -m src.stage3_merge_survey search 10 300 4 zero 1 77` must again
+   find the 12-entry certificate for configuration 77, and
+   `python -m src.check_small_identities` must pass. If anything differs,
+   find out why, fix it, and report it before going on.
+
+2. **A residual with every Z.** When `forced_zero` accepts an answer, compute
+   from the solver's vector y, and store in the per-configuration cache and
+   in new csv columns: the largest |(B^T y)_j|, the largest |y|, and the most
+   negative y on a non-extending colouring. Do the same for `outside_zero`
+   (largest |Bx| on Ext, most negative Bx off Ext, largest |x|). Recompute or
+   fill in for all 148. Report the distribution, and list every configuration
+   whose residual is not small against the size of its entries. Do not invent
+   a pass/fail threshold silently: say which one you used and why.
+
+3. **Second opinions for the 135.** Run `other` on the answered
+   configurations that have none, the 74 unchecked "no merge has a
+   certificate" verdicts first (433 is the one already checked), then the
+   positive ones. In brief 3 `other` was slow or was stopped exactly where
+   the set outside Z is large, with most of the time going into the solver's
+   starting basis; expect that again and give each programme a fixed limit
+   (say 40 minutes) rather than waiting. Record every one that ends without
+   an answer. Any disagreement between `zero` and `other` is the most
+   important finding of the brief: keep both answers and report it first.
+
+   Where `other` does not answer, a weaker check is enough for a "no merge"
+   verdict: that verdict only needs, for each maximal safe merge, **one**
+   target colouring outside Z. A programme that maximises u on a handful of
+   chosen colourings instead of all of them has the same constraints but may
+   behave better. Untested; try it on one configuration (for example 141,
+   where Z has 60 members) and use it only if it is clearly faster. State in
+   the csv which kind of check each configuration got.
+
+4. **The 27 without an answer** (63, 65, 127, 129, 131, 154, 243, 244, 343,
+   345, 346, 413, 416, 417, 418, 419, 420, 428, 429, 430, 451, 452, 523, 573,
+   578, 598, 600). Delete their `.failed.json` files if the cache survived.
+   Ideas from the cloud note, none tested beyond what it says: a looser
+   interior-point tolerance; another solver with a direct interior-point
+   method; the pair of capped programmes (Z from below with the multipliers
+   capped, the outside from below with x boxed), which settles a
+   configuration exactly when the two sets together are all non-extending
+   colourings. Work on one or two configurations until something gives an
+   accepted 0/1 answer, then run it on the rest. An answer obtained with a
+   cap or a box is a lower bound on its side only; label it so. If nothing
+   works within a few hours, stop and write down what was tried.
+
+Throughout: one thread per process; the worker count must fit the memory
+(about 1.5 GB per process); a solver failure is recorded, never treated as a
+verdict; every number in the note comes from a file the code wrote.
+
+Files: `src/stage3_merge_survey.py`,
+`results/stage3_merge_survey_r12_zero.csv/.json`,
+`results/stage3_merge_survey_r12_other.csv`, new note
+`notes/cloud-merge-survey-r12-followup.md`. If part 3 or 4 needs a new
+programme, put it in the same module.
+
+Done: `brief-6.patch`, cut from the `main` of the bundle. The note gives:
+the regression result; the residual table and any doubtful configuration;
+how many of the 148 now have a second opinion, of which kind, and any
+disagreement; what became of each of the 27; the updated counts (with
+certificate / none / unknown) and how many of each are cross-checked; run
+times and machine size; failures and what was not done.
