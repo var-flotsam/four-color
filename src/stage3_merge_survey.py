@@ -3,7 +3,9 @@ once ring vertices may be merged?
 
 Usage:  python -m src.stage3_merge_survey survey RING [full|maximal]
         python -m src.stage3_merge_survey zero RING [sizes] [workers] [configurations ...] [limit=SECONDS] [attempts=N]
+                                               [method=dense] [cap=N]
         python -m src.stage3_merge_survey other RING [workers] [configurations ...] [limit=SECONDS] [attempts=N]
+                                                [check=merges [box=N] | check=dense [cap=N]]
         python -m src.stage3_merge_survey search RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...] [bound=N]
         python -m src.stage3_merge_survey vertex RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...] [bound=N]
 
@@ -63,6 +65,46 @@ zero    The same question answered with one linear programme per configuration.
         1 (`MAX_SLACK`); otherwise the next solver attempt is tried.
         `solver_slack` is the largest distance from 0/1.
 
+        `limit=SECONDS` replaces the 1800 seconds of an attempt and
+        `attempts=N` makes only the first N attempts; a failure under either
+        says so in its text. Both may stand anywhere after RING.
+
+        With every accepted answer the solver's vector y is measured against
+        the 0/1 matrix (floating point) and kept in the per-configuration
+        cache; the csv columns are `attempt` (which solver attempt answered),
+        `eq_residual` (the largest |(B^T y)_j|; 0 for an exact y),
+        `largest_y` (the largest |y|, to judge the residual against) and
+        `most_negative_y` (the most negative y on a non-extending colouring).
+        No threshold is applied to them.
+
+        `method=dense`: a configuration without a stored answer gets its set
+        from `two_sided` instead of the solver HiGHS: a dense interior-point
+        method that returns a certificate y for a set Z_lo inside Z and a
+        witness x for a set O_lo outside Z, each checked on the 0/1 matrix to
+        1e-6. It is accepted only if it is complete (the two sets are all
+        non-extending colourings, and each vector's errors are small against
+        the size of the other: the scale rule in `two_sided`); then Z = Z_lo,
+        `attempt` reads "dense ipm cap 10000, two-sided" (`cap=N` sets the
+        first cap on y, default 1e4; failed dense attempts before it are
+        listed in front), the residual columns are those of its y,
+        `solver_slack` is the largest distance of a y from 0 or from being
+        >= 1, and the cache file also holds x with its residuals and the two
+        error sums. Still a floating-point verdict, and one that holds only
+        against opposite vectors up to a size: see `two_sided`. An existing
+        N.failed.json is removed on success; if the dense answer is not
+        complete the file is written again with what was tried, and the row
+        stays "no answer: ..." (the lower bounds are in
+        .cache/outside_zero_r{RING}/N.dense.npz). The dense cache decides
+        whether anything is solved: a complete answer there is taken, a
+        failure there is repeated only with another cap or limit. `limit=`
+        is then the time limit of one interior-point solve; `attempts=` has
+        no meaning. Workers: by default one per core, and from ring size 12
+        on no more than fit the memory at 2.5 GB each (2.3 GB measured); set
+        OMP_NUM_THREADS=1 when there are several (threadpoolctl, if
+        installed, does the same). A worker that the system kills for lack
+        of memory leaves the run waiting for ever: stop it and start again
+        with fewer; what finished is in the cache.
+
 other   A second opinion on `zero`. A different linear programme (see
         `outside_zero`) finds the non-extending colourings that are provably
         outside Z; the two answers must split the non-extending colourings
@@ -72,13 +114,64 @@ other   A second opinion on `zero`. A different linear programme (see
         a row with `agree` = yes has had no second opinion. The column
         `attempt` says which solver attempt answered and `z_mark` identifies
         the Z the row was compared with (both empty in rows from before these
-        columns existed). The same 1e-6 rule applies. `agree` is yes, NO (a
+        columns existed). The same 1e-6 rule applies. `cap=` and `box=` are
+        refused without the check they belong to. `agree` is yes, NO (a
         colouring in both sets or in neither), "incomplete (box)" (the answer
         came from an attempt with bounded x and misses colourings, none in
-        both sets: neither a disagreement nor a second opinion), or "solver
-        failed: ..." (not kept: tried again on every run, up to 11 attempts
-        of 900 s each, 1800 s from ring size 12 on). A listed configuration
-        without a stored Z is skipped and loses its row.
+        both sets: neither a disagreement nor a second opinion), or "no
+        answer: ..." (up to 11 attempts of 900 s each, 1800 s from ring size
+        12 on; `limit=` and `attempts=` as for `zero`). A failure is kept on
+        record in .cache/outside_zero_r{RING}/N.failed.json and is not tried
+        again until that file is deleted or the stored Z changes. A listed
+        configuration without a stored Z is skipped and loses its row.
+
+        The vector x of an accepted answer is measured like y above: columns
+        `eq_residual` (the largest |Bx| on Ext; 0 for an exact x),
+        `most_negative_bx` (the most negative Bx off Ext) and `largest_x`.
+        The column `check` says what kind of check a row is ("all" for the
+        programme above; empty in rows from before the column existed). The
+        file has one row per configuration and kind of check, and a run
+        replaces rows of its own kind only.
+
+        `check=merges` (with `box=N`, default 1e4, the bound on x): a weaker
+        second opinion, for a verdict "no safe merge has a certificate" only.
+        A few colourings outside the stored Z are chosen (column `asked`
+        counts them) that meet the target set of every maximal safe merge,
+        and the programme asks about those alone, with x bounded. `agree` =
+        yes then means: every safe merge has a target colouring with a
+        witness that it is outside Z. It does not confirm the set Z. Answers
+        and failures are kept in N.merges.json / N.merges.failed.json.
+
+        `check=dense` (with `cap=N`, default 1e4): the two-sided answer of
+        `two_sided` (see `method=dense` above) for every configuration asked
+        for, with or without a stored Z, compared with the stored Z:
+        `agree` is yes (the dense answer is complete, its Z_lo is the stored
+        Z and its O_lo is the rest), NO (a colouring in the stored Z and in
+        O_lo, or in Z_lo and not in the stored Z), "incomplete (lower
+        bounds)" (not complete, no contradiction), "no stored answer", "no
+        second opinion: the stored answer is the dense one", or "no answer:
+        ...". Here `forced_zero` is the size of the stored Z (empty without
+        one), `outside` that of O_lo, `in_both` counts stored Z in O_lo,
+        `in_neither` the colourings in neither the stored Z nor O_lo, the x
+        columns are those of the witness, `attempt` lists every round, and
+        eight columns are added at the end: `complete`, `zero_here` (the size
+        of Z_lo), `zero_only_here` (in Z_lo, not in the stored Z),
+        `y_eq_residual`, `largest_y`, `most_negative_y`, and `x_holds_to`,
+        `y_holds_to`: the size of certificate (of witness) up to which the
+        witness (the certificate) of this row proves its set, 1 / x_error and
+        1 / y_error of `two_sided`. A row is complete only if `x_holds_to` is
+        above `largest_y` and `y_holds_to` above `largest_x`, and even then
+        the two sets are a floating-point verdict up to those sizes. An
+        answer that is not complete gives lower bounds on each side, in the
+        same sense, and nothing else. Kept in
+        .cache/outside_zero_r{RING}/: N.dense.npz (y, x, the two sets) with
+        N.dense.json (complete) or N.dense.failed.json (not complete: reused
+        for the same cap and limit; delete it, or give another cap or limit,
+        to try again; the failures before it stay listed in the file and in
+        `attempt`). The comparison is made afresh on every run. `limit=` is
+        the time limit of one interior-point solve (default 3000 s);
+        `attempts=` has no meaning here. Workers and memory as for
+        `method=dense` (without a worker count: what fits, not 10).
 
         In both modes a configuration number of this ring size where `sizes`
         or `workers` belongs (alone after RING for `zero`, or larger than the
@@ -171,6 +264,11 @@ def _linprog(*args, **kwargs):
 
 # An answer of either programme is accepted only if every 0/1 variable is this close to 0 or 1.
 MAX_SLACK = 1e-6
+# In `two_sided`, what counts as 0 where an exact vector would be 0, relative to the size of the
+# numbers it is made from. Measured at ring size 12 (configurations 128, 244, 413): the singular
+# values of G on Z_lo that are rounding are below 1e-13 of the longest row of G and the others
+# above 1e-3; a witness made 0 on Z_lo has Bx there of about 1e-14 of its largest entry.
+ZERO = 1e-11
 
 
 @contextmanager
@@ -191,20 +289,26 @@ def _replace(path: Path, write) -> None:
     os.replace(tmp, path)
 
 
-def _write_rows(path: Path, rows, keep_others: bool, drop=()) -> None:
+def _write_rows(path: Path, rows, keep_others: bool, drop=(), kind=None) -> None:
     """Write `rows` (one per configuration) as csv. With `keep_others` the rows
-    of other configurations already in the file stay, except those in `drop`."""
+    of other configurations already in the file stay, except those in `drop`.
+
+    With `kind` (the files of `other`: "all", "merges" or "dense") the file has
+    one row per configuration and kind of check, the kind being the column
+    `check` (empty counts as "all"): rows of another kind always stay, and the
+    columns already in the file keep their places."""
     rows = [dict(d) for d in rows]
     names = []
-    if keep_others and path.exists():
+    if (keep_others or kind) and path.exists():
         with path.open(newline="") as f:
             reader = csv.DictReader(f)
             old, names = list(reader), list(reader.fieldnames or [])
         mine = {int(d["index"]) for d in rows} | set(drop)
-        rows += [d for d in old if int(d["index"]) not in mine]
+        rows += [d for d in old if (kind and (d.get("check") or "all") != kind)
+                 or (keep_others and int(d["index"]) not in mine)]
     names = list(rows[0]) if rows else names
-    names += [k for d in rows for k in d if k not in names]
-    rows.sort(key=lambda d: int(d["index"]))
+    names = list(dict.fromkeys(names + [k for d in rows for k in d]))   # every column once
+    rows.sort(key=lambda d: (int(d["index"]), d.get("check") or ""))
 
     def write(tmp):
         with tmp.open("w", newline="") as f:
@@ -456,6 +560,459 @@ def outside_zero_attempt(B, ext, limit=None, attempts=None, only=None, box=None)
     return None, "; ".join(said), "", {}
 
 
+def _dense_ipm(G, rows, c, ub, b=None, tol=1e-9, maxit=200, limit=3000):
+    """A small dense primal-dual interior-point method (Mehrotra's predictor and
+    corrector) for
+
+        minimise c.v   subject to   A v = b,  0 <= v <= ub   (ub may be infinite)
+
+    where column j of A is row `rows[j]` of G. G has one row per non-extending
+    colouring and few columns (d, the dimension of a null space), so the matrix
+    of each step, A Theta A^T, is d x d: one product and one Cholesky
+    factorisation per iteration.
+
+    Returns a dict: v, lam (the multipliers of A v = b), status (a text; it
+    starts with "optimal" if the tolerances were met), iterations, seconds and
+    the last relative residuals pinf, dinf, gap and objective pobj. Nothing in
+    it is a verdict: `two_sided` checks what it makes of v and lam on the 0/1
+    matrix and uses nothing else."""
+    from scipy.linalg import cho_factor, cho_solve
+    k, d = G.shape
+    rows, c, ub = np.asarray(rows), np.asarray(c, float), np.asarray(ub, float)
+    n = len(rows)
+    bd = np.isfinite(ub)                                      # the variables with an upper bound
+    b = np.zeros(d) if b is None else np.asarray(b, float)
+
+    def times(v):                                             # A v
+        return G.T @ np.bincount(rows, weights=v, minlength=k)
+
+    def ratio(a, da):                                         # the longest step that keeps a + step * da >= 0
+        neg = da < 0
+        return float((-a[neg] / da[neg]).min()) if neg.any() else np.inf
+
+    # v with its dual z; p = ub - v with its dual q (where there is an upper bound)
+    v = np.ones(n)
+    v[bd] = np.minimum(1.0, ub[bd] / 2)
+    p, q = np.where(bd, ub - v, 1.0), np.where(bd, 1.0, 0.0)
+    z, lam = np.ones(n), np.zeros(d)
+    t0, status, nb = time.time(), "iteration limit", n + int(bd.sum())
+    scale = 1 + np.abs(c).max()
+    for it in range(maxit):
+        rb = b - times(v)
+        ru = np.where(bd, ub - v - p, 0.0)
+        rc = c - (G @ lam)[rows] - z + q
+        mu = (v @ z + p[bd] @ q[bd]) / nb
+        pobj, dobj = c @ v, b @ lam - ub[bd] @ q[bd]
+        pinf, dinf = np.abs(rb).max() / (1 + np.abs(v).max()), np.abs(rc).max() / scale
+        gap = abs(pobj - dobj) / (1 + abs(pobj))
+        if not np.isfinite(mu) or not np.isfinite(pinf) or not np.isfinite(dinf):
+            status = "broke down (numbers no longer finite)"
+            break
+        if pinf < tol and dinf < tol and gap < 10 * tol:
+            status = "optimal"
+            break
+        if pinf < tol and dinf < tol and mu < 1e-11:
+            status = f"optimal by the mu rule (residuals < tol, mu < 1e-11, gap {gap:.1e})"
+            break
+        if it > 5 and mu < 1e-13:
+            status = "stopped: mu below 1e-13 before the tolerances were met"
+            break
+        if time.time() - t0 > limit:
+            status = "time limit"
+            break
+        theta = 1.0 / (z / v + np.where(bd, q / p, 0.0))
+        M = (G * np.bincount(rows, weights=theta, minlength=k)[:, None]).T @ G
+        M[np.diag_indices(d)] += 1e-13 * (1 + np.abs(np.diag(M)).max())
+        try:
+            factor = cho_factor(M)
+        except np.linalg.LinAlgError:
+            status = "cholesky failed"
+            break
+
+        def direction(rxz, rpq):
+            h = rc - rxz / v + np.where(bd, (rpq - q * ru) / p, 0.0)
+            dl = cho_solve(factor, rb + times(theta * h))
+            dv = theta * ((G @ dl)[rows] - h)
+            dl = dl + cho_solve(factor, rb - times(dv))       # one step of iterative refinement
+            dv = theta * ((G @ dl)[rows] - h)
+            dp = np.where(bd, ru - dv, 0.0)
+            return dv, dp, dl, (rxz - z * dv) / v, np.where(bd, (rpq - q * dp) / p, 0.0)
+
+        dv, dp, dl, dz, dq = direction(-v * z, -p * q)       # predictor
+        ap = min(1.0, ratio(v, dv), ratio(p[bd], dp[bd]))
+        ad = min(1.0, ratio(z, dz), ratio(q[bd], dq[bd]))
+        mu_aff = ((v + ap * dv) @ (z + ad * dz) + (p + ap * dp)[bd] @ (q + ad * dq)[bd]) / nb
+        sigma = (mu_aff / mu) ** 3
+        dv, dp, dl, dz, dq = direction(sigma * mu - v * z - dv * dz, sigma * mu - p * q - dp * dq)   # corrector
+        eta = min(max(0.9, 1 - mu), 0.9995) if mu < 1 else 0.9
+        ap = min(1.0, eta * ratio(v, dv), eta * ratio(p[bd], dp[bd]))
+        ad = min(1.0, eta * ratio(z, dz), eta * ratio(q[bd], dq[bd]))
+        v, p, lam, z, q = v + ap * dv, p + ap * dp, lam + ad * dl, z + ad * dz, q + ad * dq
+    return dict(v=v, lam=lam, status=status, iterations=it, seconds=time.time() - t0,
+                pinf=float(pinf), dinf=float(dinf), gap=float(gap), pobj=float(pobj))
+
+
+def _exact_sums(pairs):
+    """The sum of A @ v over the pairs (A, v), every A a float matrix whose
+    entries are 0 or 1, computed without rounding error except for one final
+    rounding of each number (so: the exact value for these floating-point v,
+    rounded to the nearest float).
+
+    How: v is cut into pieces that are whole multiples of a power of two with
+    at most 30 binary digits (fewer for a very long v); the products of a 0/1
+    matrix with such a piece are sums of integers small enough to be exact in
+    floating point, in whatever order they are added. The pieces of every
+    product are then added per row with `math.fsum`, which is exact."""
+    import math
+    parts = []
+    for A, v in pairs:
+        v = np.array(v, dtype=float)
+        if not len(v) or not np.abs(v).max() > 0:
+            continue
+        if not np.isfinite(v).all():
+            return np.full(A.shape[0], np.nan)
+        digits = min(30, 51 - int(np.ceil(np.log2(len(v) + 1))))
+        step = 2.0 ** (int(np.ceil(np.log2(np.abs(v).max()))) + 1 - digits)
+        while np.any(v):
+            piece = np.round(v / step) * step
+            parts.append(A @ piece)
+            v = v - piece
+            step *= 2.0 ** -digits
+            if step == 0.0:                                   # below the smallest float: what is left is 0 to it
+                break
+    if not parts:
+        return np.zeros(pairs[0][0].shape[0])
+    return np.array([math.fsum(column) for column in np.array(parts).T])
+
+
+def _holds_to(error: float) -> float:
+    """The size of opposite vector up to which a vector with this error sum
+    still proves what it names (see `two_sided`): 1 / error."""
+    return float("inf") if not error > 0 else 1.0 / error
+
+
+def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False):
+    """Z from below and its complement from below, by one dense interior-point
+    solve per round, each side with its own vector checked on the 0/1 matrix B.
+
+    Set-up. N = an orthonormal basis (floating point, from a singular value
+    decomposition) of {x : Bx = 0 on Ext}, and G = B[non] N, one row per
+    non-extending colouring. A vector y on the non-extending colourings can be
+    completed on Ext to B^T y = 0 exactly if G^T y = 0, so the free values on
+    Ext are gone from the programme.
+
+    A round, with U the colourings not yet decided:
+
+        maximise the sum of t over U,   G^T y = 0,
+        y = t + s on U (0 <= t <= 1, 0 <= s <= cap),  0 <= y <= cap on the
+        colourings already found in Z,  y = 0 on those already found outside.
+
+    The solution y is a candidate certificate; x = -N lam, with lam the
+    multipliers of G^T y = 0, is a candidate witness in the sense of
+    `outside_zero_attempt`. It is only a candidate: where the cap holds a y
+    down, x is the dual vector of the capped programme and has Bx < 0 there,
+    by as little as 1 / (the multiplier that was needed). If colourings were
+    left out of the round, x is added to a multiple of the earlier witness,
+    large enough to keep Bx >= 0 on them.
+
+    Checks, all on B (0/1), of floating-point vectors, with `MAX_SLACK` = 1e-6.
+    B^T y and Bx are computed by `_exact_sums`: the exact values for the
+    floating-point vectors, rounded once (with entries near 1e6 a plain
+    floating-point sum is itself wrong by about 1e-6).
+      y  its values on Ext are computed by least squares; then the largest
+         |(B^T y)_j| must be <= 1e-6 and <= `ZERO` = 1e-11 times the largest
+         |y| (or times 1 if that is larger), no y off Ext below -1e-6, and
+         every y off Ext <= 1e-6 or >= 1 - 1e-6. Z_lo = {y >= 1 - 1e-6}.
+      x  the largest |Bx| on Ext <= 1e-6 and no Bx off Ext below -1e-6. An x
+         that passes is then replaced by its part across {x : Bx = 0 on Ext,
+         on Z_lo and wherever Bx < 0} (see `settled`), which must pass the
+         same test and be 0 on Z_lo: Bx <= 1e-6 there and <= `ZERO` = 1e-11
+         times the largest |x_j|. O_lo = {Bx >= 1 - 1e-6} for
+         that part. This is what removes a colouring named only because of
+         a cap: an exact witness loses nothing by it.
+    A colouring in both sets would be a contradiction; the rounds stop there
+    and the answer says so.
+    A candidate that fails is not used. If y fails, the vector that is 0 off
+    the colourings it names and, on them, the nearest one with G^T y = 0
+    (nearest relative to the size of each entry; see `polished` below) is
+    checked the same way and used if it passes and names something. A round
+    that decides nothing new, or whose x fails or loses colourings it named,
+    multiplies the cap by 100 (up to 1e9); otherwise it goes back to `cap`.
+    At most `rounds` rounds; `limit` is the time limit in seconds of one
+    interior-point solve (default 3000). With `show` every step is printed as
+    it ends.
+
+    What the checks are worth. The tolerances are absolute, the question is
+    not, so each vector proves its set only against opposite vectors of
+    bounded size:
+      x_error = the sum of |Bx| on Ext and of the negative Bx off Ext. For an
+         exact certificate y' (B^T y' = 0, y' >= 0 off Ext), 0 = x . B^T y'
+         gives y'(kappa) Bx(kappa) <= x_error * (largest |y'|). So a colouring
+         of O_lo is outside Z unless a certificate with an entry of about
+         1 / x_error times its value there exists.
+      y_error = the sum of |(B^T y)_j|, plus the negative y off Ext times the
+         largest number of partitions a colouring fits. In the same way a
+         colouring of Z_lo is in Z unless a witness x' with Bx' >= 1 there has
+         an entry of about 1 / y_error or more.
+    Both are sums of the exactly computed numbers. Nothing here excludes
+    larger vectors: on made-up 0/1 matrices whose equations force a ratio of
+    1e10 between two entries, an earlier version of these checks called wrong
+    sets complete. And what is 0 only up to the cut-offs (1e-9 relative on
+    the singular values of B on Ext; `ZERO` = 1e-11 relative on those of G
+    over Z_lo, on Bx over Z_lo and on B^T y) counts as 0: equations that
+    force a ratio of about 1e11 or more between entries are beyond these
+    checks, on both sides. Seen on made-up matrices: with a forced ratio of
+    1e12 a y whose equations cannot hold exactly was accepted, Z_lo was too
+    large and the answer was called complete; up to 1e10 it was not.
+
+    The answer is `complete` if Z_lo and O_lo are disjoint and together are all
+    non-extending colourings, both final vectors pass the checks above, the
+    witness was made 0 on the whole of Z_lo, and (the scale rule)
+    x_error * (largest |y|) < 1 and y_error * (largest |x|) < 1: each vector
+    holds against a vector as large as the other one found. That threshold is
+    a choice, made because a configuration whose own certificate or witness is
+    larger than what the other side can exclude has shown that vectors of that
+    size matter for it. Then Z = Z_lo -- as a floating-point verdict, up to the
+    two sizes 1 / x_error and 1 / y_error returned, not a proof. If it is not
+    complete, Z_lo and O_lo are lower bounds for Z and for its complement in
+    the same sense, each up to the size its vector holds to, nothing more.
+
+    Returns a dict:
+      in_z, in_o        Z_lo and O_lo, boolean over all ring colourings
+      y                 the certificate, over all ring colourings (the values
+                        on Ext are the least-squares ones)
+      x                 the witness, one number per partition (zeros if none)
+      complete          as above
+      overlap           the number of colourings in both sets (a contradiction
+                        if not 0; cannot happen for exact vectors)
+      slack             the largest distance of a y off Ext from 0 (outside
+                        Z_lo) or below 1 (in Z_lo)
+      y_eq_residual, largest_y, most_negative_y     as in `forced_zero_detail`
+      x_eq_residual, most_negative_bx, largest_x    as in `outside_zero_attempt`
+      largest_bx_on_z   the largest Bx on Z_lo
+      x_error, y_error  as above
+      text              what each round did: cap, solver status, what was used
+      seconds"""
+    import scipy.linalg
+    t0 = time.time()
+    non, fr = np.flatnonzero(~ext), np.flatnonzero(ext)
+    k, m = len(non), B.shape[1]
+    Bn, Bf = B[non].astype(float), B[fr].astype(float)
+    rank = 0
+    if len(fr):
+        left, sing, right = scipy.linalg.svd(Bf, full_matrices=True)
+        rank = int((sing > 1e-9 * sing[0]).sum()) if sing[0] > 0 else 0
+        N = right[rank:].T.copy()
+        left, sing, right = left[:, :rank], sing[:rank], right[:rank]
+    else:
+        N = np.eye(m)
+    G = Bn @ N
+    d = N.shape[1]
+    said = [f"{k} non-extending, rank on Ext {rank}, null space {d}"]
+
+    def note(line):
+        said.append(line)
+        if show:
+            print("   " + line, flush=True)
+
+    BnT, BfT = np.ascontiguousarray(Bn.T), np.ascontiguousarray(Bf.T)
+    g_size = float(np.sqrt((G * G).sum(axis=1).max())) if k and d else 0.0   # the longest row of G
+    ones = float(Bn.sum(axis=1).max()) if k and m else 0.0     # the most partitions a non-extending colouring fits
+
+    def check_y(y):                                           # y on the non-extending colourings
+        part = BnT @ y
+        on_ext = -(left @ ((right @ part) / sing)) if rank else np.zeros(len(fr))   # least squares
+        res = _exact_sums([(BnT, y), (BfT, on_ext)])
+        for _ in range(3 if rank else 0):                     # refine the values on Ext against the exact residual
+            better = on_ext - left @ ((right @ res) / sing)
+            res_better = _exact_sums([(BnT, y), (BfT, better)])
+            if not np.abs(res_better).max() < np.abs(res).max():
+                break
+            on_ext, res = better, res_better
+        in_z = y >= 1 - MAX_SLACK
+        # what a witness x' gets to work with: sum |B^T y| (times the largest |x'|), and the
+        # negative y off Ext (times a Bx', at most `ones` times the largest |x'|)
+        error = float(np.abs(res).sum() - ones * y[y < 0].sum())
+        return dict(eq_residual=float(np.abs(res).max()) if m else 0.0, error=error,
+                    largest_y=float(max(np.abs(y).max() if k else 0.0, np.abs(on_ext).max() if len(fr) else 0.0)),
+                    most_negative_y=float(min(0.0, y.min())) if k else 0.0, in_z=in_z,
+                    between=int(((y > MAX_SLACK) & ~in_z).sum()), on_ext=on_ext, y=y)
+
+    def polished(y, named):
+        """y made 0 off `named` and moved, on `named`, onto G^T y = 0 by the
+        smallest change relative to its own entries (weighted least squares
+        through singular value decompositions, not through the normal
+        equations of the interior-point method). Only a candidate."""
+        w = np.maximum(y[named], 1.0)
+        Gz = G[named]
+        _, sv, vt = scipy.linalg.svd(Gz, full_matrices=False)
+        span = vt[sv > 1e-9 * sv[0]].T if len(sv) and sv[0] > 0 else np.zeros((d, 0))   # the row space of Gz
+        if not span.shape[1]:
+            out = np.zeros(k)
+            out[named] = w
+            return out
+        q, s2, v2 = scipy.linalg.svd(w[:, None] * (Gz @ span), full_matrices=False)
+        new = w.copy()
+        for _ in range(3):
+            new = new - w * (q @ ((v2 @ (span.T @ (Gz.T @ new))) / s2))
+        out = np.zeros(k)
+        out[named] = new / new.min() if 0 < new.min() < 1 else new
+        return out
+
+    def check_x(x):
+        on, off = _exact_sums([(Bf, x)]), _exact_sums([(Bn, x)])
+        in_o = off >= 1 - MAX_SLACK
+        # what a certificate y' gets to work with: the negative Bx off Ext and |Bx| on Ext
+        error = float(np.abs(on).sum() - off[off < 0].sum())
+        return dict(eq_residual=float(np.abs(on).max()) if len(on) else 0.0, error=error,
+                    most_negative_bx=float(min(0.0, off.min())) if k else 0.0,
+                    largest_x=float(np.abs(x).max()) if m else 0.0, in_o=in_o,
+                    between=int(((off > MAX_SLACK) & ~in_o).sum()), bx=off)
+
+    def settled(x, c):
+        """The part of x across {x : Bx = 0 on Ext, on Z_lo and wherever x has
+        Bx < 0}, scaled up (by at most 2) to Bx >= 1 on the colourings x named
+        if they are all still at 1/2 or more; with its check, and how many of
+        the colourings x named it no longer names. An exact witness is 0 on Z
+        and nowhere negative, so it is its own part there; the dual vector of
+        a capped programme is negative where the cap holds y down, and what
+        it names because of that is lost here."""
+        rows = in_z | (c["bx"] < 0)
+        if not rows.any() or not d:
+            return x, c, 0
+        _, sv, vt = scipy.linalg.svd(G[rows], full_matrices=False)
+        span = vt[sv > ZERO * g_size].T                       # the rows of G on Z are often 0 but for rounding
+        coords = N.T @ x
+        moved = N @ (coords - span @ (span.T @ coords))
+        low = float((Bn @ moved)[c["in_o"]].min()) if c["in_o"].any() else 1.0
+        if 0.5 <= low < 1:
+            moved = moved / low
+        c2 = check_x(moved)
+        return moved, c2, int((c["in_o"] & ~c2["in_o"]).sum())
+
+    def zero_on_z(c):                                         # Bx on Z_lo: how large, and is that 0
+        if not in_z.any():
+            return 0.0, True
+        on = c["bx"][in_z]
+        return float(on.max()), bool(on.max() <= min(MAX_SLACK, ZERO * c["largest_x"]))
+
+    def y_ok(c):
+        return (c["eq_residual"] <= min(MAX_SLACK, ZERO * max(1.0, c["largest_y"]))
+                and c["most_negative_y"] >= -MAX_SLACK and c["between"] == 0)
+
+    def x_ok(c):
+        return c["eq_residual"] <= MAX_SLACK and c["most_negative_bx"] >= -MAX_SLACK
+
+    def y_text(c):
+        return (f"{int(c['in_z'].sum())} at 1 or more, {c['between']} between, residual {c['eq_residual']:.1e}, "
+                f"least {c['most_negative_y']:.1e}, largest {c['largest_y']:.1e}")
+
+    def x_text(c):
+        return (f"{int(c['in_o'].sum())} at 1 or more, {c['between']} between, residual on Ext {c['eq_residual']:.1e}, "
+                f"least Bx {c['most_negative_bx']:.1e}, largest {c['largest_x']:.1e}")
+
+    def ipm_text(r):
+        return (f"{r['status']}, {r['iterations']} it, {r['seconds']:.0f}s, pinf {r['pinf']:.1e} dinf {r['dinf']:.1e} "
+                f"gap {r['gap']:.1e}")
+
+    in_z, in_o = np.zeros(k, dtype=bool), np.zeros(k, dtype=bool)
+    Y, X, now = np.zeros(k), None, cap
+    x_z = np.zeros(k, dtype=bool)                             # the Z_lo that X was made 0 on
+    for rnd in range(rounds):
+        und, known = np.flatnonzero(~in_z & ~in_o), np.flatnonzero(in_z)
+        if not len(und):
+            break
+        u = len(und)
+        if d:
+            r = _dense_ipm(G, np.concatenate([und, und, known]),
+                           np.concatenate([-np.ones(u), np.zeros(u + len(known))]),
+                           np.concatenate([np.ones(u), np.full(u + len(known), now)]), tol=tol, limit=limit or 3000)
+        else:                                                 # no equation at all: every y will do
+            r = dict(v=np.concatenate([np.ones(u), np.zeros(u + len(known))]), lam=np.zeros(0),
+                     status="no solve (the null space is 0)", iterations=0, seconds=0.0, pinf=0.0, dinf=0.0, gap=0.0)
+        y = np.zeros(k)
+        y[und] = r["v"][:u] + r["v"][u:2 * u]
+        y[known] = r["v"][2 * u:]
+        x = -(N @ r["lam"])
+        note(f"round {rnd + 1}: cap {now:g}, {u} undecided, ipm {ipm_text(r)}")
+        before = int(in_z.sum()), int(in_o.sum())
+        cy = check_y(Y + y)
+        note(f"y: {y_text(cy)}: " + ("used" if y_ok(cy) else "not used"))
+        if y_ok(cy):
+            Y, in_z = Y + y, cy["in_z"].copy()
+        elif cy["in_z"].any() and d:
+            named = np.flatnonzero(cy["in_z"])
+            cp = check_y(polished(Y + y, named))
+            good = y_ok(cp) and bool(cp["in_z"][in_z].all()) and bool(cp["in_z"].any())
+            note(f"y moved onto G^T y = 0 on those {len(named)}, 0 elsewhere: {y_text(cp)}: "
+                 + ("used" if good else "names nothing: not used" if not cp["in_z"].any() else "not used"))
+            if good:
+                Y, in_z = cp["y"], cp["in_z"].copy()
+        if X is None or not in_o.any():
+            x_try = x
+        else:
+            new, old = Bn @ x, Bn @ X
+            x_try = (1.0 + max(0.0, float((-new[in_o] / old[in_o]).max()))) * X + x
+        cx = check_x(x_try)
+        good = x_ok(cx) and bool(np.isfinite(x_try).all()) and bool(cx["in_o"][in_o].all())
+        note(f"x: {x_text(cx)}: " + ("passes" if good else "not used"))
+        lost = 0
+        if good:                                              # only its part that is 0 on Z_lo and nowhere negative
+            x_try, cx, lost = settled(x_try, cx)
+            on_z, zero = zero_on_z(cx)
+            good = x_ok(cx) and bool(cx["in_o"][in_o].all()) and zero
+            note(f"x made 0 on Z_lo and where it was negative: {x_text(cx)}, on Z_lo up to {on_z:.1e}, "
+                 f"{lost} of those it named lost: " + ("used" if good else "not used"))
+        if good:
+            X, in_o, x_z = x_try, cx["in_o"].copy(), in_z.copy()
+        if (in_z & in_o).any():                               # both vectors passed their checks: keep both, stop
+            note(f"CONTRADICTION: {int((in_z & in_o).sum())} colourings in both sets")
+            break
+        progress = (int(in_z.sum()), int(in_o.sum())) != before
+        # an x that fails, or that named colourings only through its negative part, means the cap was in the way
+        now = cap if progress and good and not lost else now * 100
+        if now > 1e9:
+            note("cap above 1e9: stopped")
+            break
+    cy = check_y(Y)
+    cx = check_x(X if X is not None else np.zeros(m))
+    overlap = int((in_z & in_o).sum())
+    if X is not None and d and not overlap and (in_z & ~x_z).any():
+        # Z_lo grew after the witness was last used: make the witness 0 on all of it and check that.
+        moved, c2, lost = settled(X, cx)
+        on_z, zero = zero_on_z(c2)
+        good = x_ok(c2) and not lost and bool(c2["in_o"][in_o].all()) and zero
+        note(f"x made 0 on the final Z_lo: {x_text(c2)}, on Z_lo up to {on_z:.1e}, {lost} of those it named lost: "
+             + ("used" if good else "not used"))
+        if good:
+            X, cx, in_o, x_z = moved, c2, c2["in_o"].copy(), in_z.copy()
+    on_z, zero = zero_on_z(cx)
+    slack = float(max(Y[~in_z].max() if (~in_z).any() else 0.0, (1 - Y[in_z]).max() if in_z.any() else 0.0, 0.0))
+    decided = bool(not (~in_z & ~in_o).any() and not overlap and y_ok(cy) and x_ok(cx) and slack <= MAX_SLACK
+                   and (cy["in_z"] == in_z).all() and (cx["in_o"] == in_o).all()
+                   and (zero or not in_o.any()) and not (in_z & ~x_z & bool(in_o.any())).any())
+    # the scale rule: each vector's errors must be too small for a vector as large as the other one to use
+    scale = bool(cx["error"] * cy["largest_y"] < 1 and cy["error"] * cx["largest_x"] < 1)
+    complete = decided and scale
+    note(f"O_lo holds against certificates with entries up to {_holds_to(cx['error']):.1e} (largest y here "
+         f"{cy['largest_y']:.1e}), Z_lo against witnesses with entries up to {_holds_to(cy['error']):.1e} (largest x "
+         f"here {cx['largest_x']:.1e})" + ("" if scale else ": too little, the scale rule fails"))
+    note(f"end: Z_lo {int(in_z.sum())}, O_lo {int(in_o.sum())}, in both {overlap}, undecided "
+         f"{int((~in_z & ~in_o).sum())}, Bx on Z_lo up to {on_z:.1e}: "
+         + ("complete" if complete else "CONTRADICTION" if overlap else "not complete, lower bounds only"))
+    full_y, z_all, o_all = np.zeros(len(ext)), np.zeros(len(ext), dtype=bool), np.zeros(len(ext), dtype=bool)
+    full_y[non], full_y[fr] = Y, cy["on_ext"]
+    z_all[non[in_z]] = True
+    o_all[non[in_o]] = True
+    return dict(in_z=z_all, in_o=o_all, y=full_y, x=X if X is not None else np.zeros(m), complete=complete,
+                overlap=overlap, slack=slack, y_eq_residual=cy["eq_residual"], largest_y=cy["largest_y"],
+                most_negative_y=cy["most_negative_y"], x_eq_residual=cx["eq_residual"],
+                most_negative_bx=cx["most_negative_bx"], largest_x=cx["largest_x"], largest_bx_on_z=on_z,
+                x_error=cx["error"], y_error=cy["error"],
+                text="; ".join(said),
+                seconds=time.time() - t0)
+
+
 def _stored_z(ring: int, index: int):
     """The set Z that `zero` stored for a configuration, or None."""
     one = CACHE / f"forced_zero_r{ring}" / f"{index}.npz"    # written by `zero` per configuration
@@ -600,25 +1157,227 @@ def _merges_one(job):
     return row
 
 
-def other(ring: int, workers: int = 10, only=(), limit=None, attempts=None, check="all", box=1e4) -> None:
+def _one_blas_thread() -> bool:
+    """Keep the linear algebra of this process on one thread, for when several
+    worker processes run side by side. Needs the package threadpoolctl; returns
+    False where it is missing (then set OMP_NUM_THREADS=1 before starting)."""
+    try:
+        from threadpoolctl import threadpool_limits
+    except ImportError:
+        return False
+    import scipy.linalg                                       # scipy brings a library of its own: the limit is
+    threadpool_limits(limits=1)                               # set on the libraries loaded at this moment
+    return True
+
+
+def _dense_workers(ring: int, workers) -> int:
+    """How many dense workers to start: the number asked for, or (None, 0) as
+    many as there are cores and, from ring size 12 on, as 2.5 GB each fit in
+    the machine's memory (where the memory can be read; os.sysconf, Unix)."""
+    fit = os.cpu_count() or 1
+    if ring >= 12:
+        try:
+            fit = max(1, min(fit, int(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2.5e9)))
+        except (AttributeError, ValueError, OSError):         # Windows: the memory is not known here
+            pass
+        if workers and workers > fit:
+            print(f"note: {workers} dense workers asked for; about {fit} fit this machine (2.5 GB each, one core each)",
+                  flush=True)
+    return workers or fit
+
+
+def _threads_note(workers: int) -> None:
+    if workers > 1 and not _one_blas_thread() and not os.environ.get("OMP_NUM_THREADS"):
+        print("note: threadpoolctl is not installed and OMP_NUM_THREADS is not set; with several workers each "
+              "dense solve may use every core (set OMP_NUM_THREADS=1)", flush=True)
+
+
+def _dense_answer(r: int, index: int, B, ext, cap, limit=None) -> dict:
+    """`two_sided` for one configuration, kept in .cache/outside_zero_r{r}/:
+    {index}.dense.npz (y, x, in_z, in_o) with the rest of the answer in
+    {index}.dense.json if it is complete and in {index}.dense.failed.json if it
+    is not (lower bounds, or no answer at all). A complete answer is reused
+    whatever the cap; one on record as failed is reused for the same cap and
+    the same time limit and solved again otherwise (or after the file is
+    deleted). The failures before the answer in the file stay in it, under
+    `earlier` (cap, limit, seconds and how each ended), in a complete answer
+    too. An answer stored before `x_error` existed is solved again. Running
+    out of memory is not a property of the configuration: it is returned and
+    not stored.
+
+    Returns the dict of `two_sided` (with `cap`, `limit`, `earlier`; `cached`
+    if it was read from disk), or dict(complete=False, error=...) if the solve
+    raised an error."""
+    keep = CACHE / f"outside_zero_r{r}" / f"{index}.dense.json"
+    gave_up, vectors = keep.with_name(f"{index}.dense.failed.json"), keep.with_name(f"{index}.dense.npz")
+    limit = limit or 3000
+    earlier = []
+    for path in (keep, gave_up):
+        if not path.exists():
+            continue
+        try:
+            ans = json.loads(path.read_text())
+            if "error" not in ans and "x_error" not in ans:
+                continue                                      # from before the error sums were measured
+            if path == gave_up:
+                earlier = list(ans.get("earlier", []))
+                if (ans.get("cap"), ans.get("limit", 3000)) != (cap, limit):
+                    how = ans.get("error") or str(ans.get("text", "")).split("; ")[-1]
+                    earlier.append(dict(cap=ans.get("cap"), limit=ans.get("limit", 3000),
+                                        seconds=round(float(ans.get("seconds", 0))), ended=how))
+                    continue
+            if "error" not in ans:
+                with np.load(vectors) as saved:
+                    if not bool(saved["complete"]) == ans["complete"] == (path == keep):
+                        continue                              # the two files are not of the same answer
+                    ans.update({name: saved[name] for name in ("y", "x", "in_z", "in_o")})
+            return dict(ans, cached=True)
+        except Exception:                                     # a broken or missing file counts as no file
+            pass
+    t0 = time.time()
+    try:
+        ans = two_sided(B, ext, cap=cap, limit=limit)
+    except MemoryError as e:                                  # says nothing about the configuration: not stored
+        return dict(complete=False, error=f"MemoryError: {e}", seconds=time.time() - t0, cap=cap, limit=limit,
+                    earlier=earlier)
+    except (ArithmeticError, ValueError) as e:                # numpy's LinAlgError is a ValueError
+        ans = dict(complete=False, error=f"{type(e).__name__}: {e}", seconds=time.time() - t0)
+    ans.update(cap=cap, limit=limit, earlier=earlier)
+    keep.parent.mkdir(exist_ok=True)
+    arrays = ("y", "x", "in_z", "in_o")
+    if "error" not in ans:
+        def write(tmp):
+            with tmp.open("wb") as f:
+                np.savez_compressed(f, complete=ans["complete"], **{name: ans[name] for name in arrays})
+        _replace(vectors, write)
+    rest = {name: v for name, v in ans.items() if name not in arrays}
+    if ans["complete"]:
+        _replace(keep, lambda tmp: tmp.write_text(json.dumps(rest)))
+        gave_up.unlink(missing_ok=True)
+    else:
+        _replace(gave_up, lambda tmp: tmp.write_text(json.dumps(rest)))
+        keep.unlink(missing_ok=True)
+    return ans
+
+
+def _dense_attempt(ans) -> str:
+    """Which dense attempt an answer is, with the failed ones before it."""
+    before = "".join(f"dense ipm cap {e['cap']:g}, limit {e['limit']} s, {e['seconds']}s: {e['ended']}; then "
+                     for e in ans.get("earlier", []))
+    return before + f"dense ipm cap {ans['cap']:g}, two-sided"
+
+
+def _stored_attempt(ring: int, index: int) -> str:
+    """Which solver attempt gave the Z stored by `zero` ("" if that is not on record)."""
+    try:
+        with np.load(CACHE / f"forced_zero_r{ring}" / f"{index}.npz") as saved:
+            return str(saved["attempt"])
+    except Exception:
+        return ""
+
+
+def _dense_one(job):
+    """The dense two-sided answer for one configuration, compared with the Z
+    stored by `zero` if there is one. The comparison is made again on every
+    run; the answer itself comes from the cache of `_dense_answer`."""
+    index, cap, limit, single = job
+    if single:
+        _one_blas_thread()
+    t0 = time.time()
+    c = parse()[index - 1]
+    B = relation_matrix(c.r)
+    ext = np.load(CACHE / f"rounds_r{c.r}.npz")[str(index)] == 0
+    Z = _stored_z(c.r, index)
+    row = dict(index=index, ring=c.r, nonextending=int((~ext).sum()), forced_zero="" if Z is None else int(Z.sum()),
+               outside="", in_both="", in_neither="", solver_slack="", attempt="", eq_residual="",
+               most_negative_bx="", largest_x="", check="dense", asked="", complete="", zero_here="",
+               zero_only_here="", y_eq_residual="", largest_y="", most_negative_y="", x_holds_to="",
+               y_holds_to="",
+               z_mark="" if Z is None else hashlib.sha1(np.packbits(Z).tobytes()).hexdigest()[:16])
+    ans = _dense_answer(c.r, index, B, ext, cap, limit)
+    row["seconds"] = round(ans["seconds"])
+    if "error" in ans:
+        row.update(agree="no answer: " + ans["error"], attempt=_dense_attempt(ans))
+        return row
+    in_z, in_o = ans["in_z"], ans["in_o"]
+    row.update(outside=int(in_o.sum()), zero_here=int(in_z.sum()), complete="yes" if ans["complete"] else "no",
+               solver_slack=f"{ans['slack']:.1e}", attempt=_dense_attempt(ans) + ": " + ans["text"],
+               eq_residual=f"{ans['x_eq_residual']:.1e}", most_negative_bx=f"{ans['most_negative_bx']:.1e}",
+               largest_x=f"{ans['largest_x']:.3g}", y_eq_residual=f"{ans['y_eq_residual']:.1e}",
+               largest_y=f"{ans['largest_y']:.3g}", most_negative_y=f"{ans['most_negative_y']:.1e}",
+               x_holds_to=f"{_holds_to(ans['x_error']):.1e}", y_holds_to=f"{_holds_to(ans['y_error']):.1e}")
+    if ans["overlap"]:
+        row["agree"] = "NO (the dense answer contradicts itself)"
+    elif Z is None:
+        row["agree"] = "no stored answer"
+    else:
+        both, here = int((Z & in_o).sum()), int((in_z & ~Z).sum())
+        row.update(in_both=both, in_neither=int((~ext & ~Z & ~in_o).sum()), zero_only_here=here)
+        if both or here:
+            row["agree"] = "NO"
+        elif _stored_attempt(c.r, index).startswith("dense"):
+            row["agree"] = "no second opinion: the stored answer is the dense one"
+        else:                                                 # complete and no contradiction: the same two sets
+            row["agree"] = "yes" if ans["complete"] else "incomplete (lower bounds)"
+    return row
+
+
+def other(ring: int, workers=None, only=(), limit=None, attempts=None, check="all", box=1e4, cap=1e4) -> None:
     """Second opinion on the sets Z stored by `zero`: solve the opposite programme
     and require that the two answers split the non-extending colourings exactly.
     Configurations without a stored Z are skipped and listed. With a list of
     configurations the rows of the others stay in the file.
 
     With `check` = "merges" the weaker second opinion of `_merges_one` instead:
-    it confirms a verdict "no safe merge has a certificate", not the set Z."""
+    it confirms a verdict "no safe merge has a certificate", not the set Z.
+
+    With `check` = "dense" the two-sided answer of `two_sided` (first cap
+    `cap`) is computed for every configuration, stored Z or not, and compared
+    with the stored Z where there is one.
+
+    The csv has one row per configuration and kind of check; a run replaces
+    rows of its own kind only. `workers`: 10 if not given; for the dense check
+    see `_dense_workers`."""
     t0 = time.time()
     indices = _chosen(ring, only)
+    path = RES / f"stage3_merge_survey_r{ring}_other.csv"
+    order = ["index", "ring", "nonextending", "forced_zero", "outside", "in_both", "in_neither", "agree",
+             "solver_slack", "seconds", "attempt", "z_mark", "eq_residual", "most_negative_bx", "largest_x",
+             "check", "asked"]
+    if check == "dense":
+        todo = sum(1 for i in indices if not (CACHE / f"outside_zero_r{ring}" / f"{i}.dense.json").exists())
+        workers = max(1, min(_dense_workers(ring, workers), todo))
+        _threads_note(workers)
+        rows = []
+        with Pool(workers) as pool:                           # each worker holds about 2.3 GB at ring size 12
+            for row in pool.imap_unordered(_dense_one, [(i, cap, limit, workers > 1) for i in indices], chunksize=1):
+                rows.append(row)
+                print(f"configuration {row['index']:>3}: dense Z_lo {str(row['zero_here']):>5}, O_lo "
+                      f"{str(row['outside']):>5}, of {row['nonextending']:>5}, complete: {row['complete'] or '-'}; "
+                      f"stored Z: {str(row['forced_zero']) or 'none':>5}; agree: {row['agree']}, "
+                      f"{row['seconds']}s", flush=True)
+        order += ["complete", "zero_here", "zero_only_here", "y_eq_residual", "largest_y", "most_negative_y",
+                  "x_holds_to", "y_holds_to"]
+        rows = [{k: d.get(k, "") for k in order} for d in rows]
+        with _locked(ring):
+            _write_rows(path, rows, keep_others=True, kind="dense")
+        count = {}
+        for d in rows:
+            count.setdefault(d["agree"].split(":")[0], []).append(d["index"])
+        print(f"ring size {ring}, dense two-sided check of {len(rows)} configurations: "
+              + "; ".join(f"{word}: {len(which)}" + (f" {sorted(which)}" if word != "yes" else "")
+                          for word, which in sorted(count.items()))
+              + f"; complete answers: {sum(1 for d in rows if d['complete'] == 'yes')}. total time {time.time() - t0:.0f}s")
+        return
+    workers = workers or 10
     skipped = [i for i in indices if _stored_z(ring, i) is None]
     indices = [i for i in indices if i not in skipped]
     if skipped:
         print(f"no stored Z (run `zero` first), skipped: {skipped}", flush=True)
-    path = RES / f"stage3_merge_survey_r{ring}_other.csv"
     if not indices:
         if only and path.exists():                            # their old rows were about a Z that is gone
             with _locked(ring):
-                _write_rows(path, [], keep_others=True, drop=skipped)
+                _write_rows(path, [], keep_others=True, drop=skipped, kind=check)
         raise SystemExit("nothing to do")
     rows = []
     kind = "" if check == "all" else ".merges"
@@ -631,12 +1390,9 @@ def other(ring: int, workers: int = 10, only=(), limit=None, attempts=None, chec
             print(f"configuration {row['index']:>3}: Z has {row['forced_zero']:>5}, outside {str(row['outside']):>5}, "
                   f"of {row.get('asked') or row['nonextending']:>5}; agree: {row['agree']}, slack {row['solver_slack']}, "
                   f"{row['seconds']}s", flush=True)
-    order = ["index", "ring", "nonextending", "forced_zero", "outside", "in_both", "in_neither", "agree",
-             "solver_slack", "seconds", "attempt", "z_mark", "eq_residual", "most_negative_bx", "largest_x",
-             "check", "asked"]
     rows = [{k: d.get(k, "") for k in order} for d in rows]
     with _locked(ring):                                       # the weaker check never removes rows of other configurations
-        _write_rows(path, rows, keep_others=bool(only) or check != "all", drop=skipped)
+        _write_rows(path, rows, keep_others=bool(only) or check != "all", drop=skipped, kind=check)
     bad = [d["index"] for d in rows if d["agree"] == "NO"]
     failed = [d["index"] for d in rows if d["agree"] not in ("yes", "NO")]
     print(f"ring size {ring}: the two programmes agree for {len(rows) - len(bad) - len(failed)} of {len(rows)} "
@@ -646,7 +1402,9 @@ def other(ring: int, workers: int = 10, only=(), limit=None, attempts=None, chec
 
 
 def _zero_one(job):
-    index, sizes, limit, attempts = (*job, None, None)[:4]
+    index, sizes, limit, attempts, method, cap, single = (*job, None, None, "highs", 1e4, False)[:7]
+    if single and method == "dense":
+        _one_blas_thread()
     t0 = time.time()
     c = parse()[index - 1]
     r = c.r
@@ -669,8 +1427,40 @@ def _zero_one(job):
                             largest_y=float(saved["largest_y"]), most_negative_y=float(saved["most_negative_y"]))
         except Exception:                                     # a broken file counts as no file
             Z = None
-    if Z is None and gave_up.exists():
-        said = json.loads(gave_up.read_text())
+    said = json.loads(gave_up.read_text()) if Z is None and gave_up.exists() else {}
+    if Z is None and method == "dense":
+        # the forced-zero set from `two_sided`, accepted only if its answer is complete; `_dense_answer`
+        # knows what is on record (a complete answer, or a failure with this cap and limit) and solves otherwise
+        ans = _dense_answer(r, index, B, ext, cap, limit)
+        t_lp = ans["seconds"]
+        keep.parent.mkdir(exist_ok=True)
+        if ans["complete"]:
+            Z, slack = ans["in_z"], ans["slack"]
+            info = dict(attempt=_dense_attempt(ans), eq_residual=ans["y_eq_residual"], largest_y=ans["largest_y"],
+                        most_negative_y=ans["most_negative_y"], y=ans["y"])
+
+            def write(tmp):
+                with tmp.open("wb") as f:
+                    np.savez_compressed(f, Z=Z, slack=slack, seconds=t_lp, x=ans["x"], outside=ans["in_o"],
+                                        x_eq_residual=ans["x_eq_residual"], most_negative_bx=ans["most_negative_bx"],
+                                        largest_x=ans["largest_x"], x_error=ans["x_error"], y_error=ans["y_error"],
+                                        **info)
+            _replace(keep, write)
+            gave_up.unlink(missing_ok=True)
+        else:                                                 # on record with what was tried before it
+            what = ans.get("error") or (f"not complete, lower bounds only: {int(ans['in_z'].sum())} in Z, "
+                                        f"{int(ans['in_o'].sum())} outside, of {int((~ext).sum())}"
+                                        + (f"; {ans['overlap']} IN BOTH" if ans["overlap"] else ""))
+            # the dense attempts on record are all in `_dense_attempt`: the old dense part of the message goes
+            before = [part for part in str(said.get("message", "")).split("; then ") if part and "dense ipm" not in part]
+            memory = str(ans.get("error", "")).startswith("MemoryError")
+            slack = "; then ".join(before + [f"{_dense_attempt(ans)}: {what}" + ("" if memory else
+                                             f" (see .cache/outside_zero_r{r}/{index}.dense.failed.json)")])
+            t_lp = round(float(said.get("seconds", 0)) + (0 if ans.get("cached") and "dense_cap" in said else t_lp))
+            if not memory:                                    # out of memory: this run's row says so, nothing is kept
+                _replace(gave_up, lambda tmp: tmp.write_text(json.dumps(dict(message=slack, seconds=t_lp,
+                                                                             dense_cap=cap))))
+    elif Z is None and said:
         slack, t_lp = said["message"], said["seconds"]
     elif Z is None:
         Z, slack, info = forced_zero_detail(B, ext, None, limit, attempts)
@@ -727,13 +1517,22 @@ def _zero_one(job):
                      all_with_certificate=[describe(taus[j]) for j in good]), Z
 
 
-def zero(ring: int, sizes: int = 24, workers: int = 0, only=(), limit=None, attempts=None) -> None:
+def zero(ring: int, sizes: int = 24, workers: int = 0, only=(), limit=None, attempts=None, method="highs",
+         cap=1e4) -> None:
+    """One forced-zero programme per configuration; see the module's docstring.
+    With `method` = "dense" a configuration without a stored answer gets its
+    set from `two_sided` (first cap `cap`), accepted only if that is complete."""
     t0 = time.time()
     indices = _chosen(ring, only)
     rows, detail, sets = [], {}, {}
+    if method == "dense":
+        workers = _dense_workers(ring, workers)
+    several = (workers or os.cpu_count() or 1) > 1 and len(indices) > 1
+    if method == "dense":
+        _threads_note(2 if several else 1)
     with Pool(workers or None) as pool:
-        for row, d, Z in pool.imap_unordered(_zero_one, [(i, sizes, limit, attempts) for i in indices],
-                                             chunksize=1):
+        for row, d, Z in pool.imap_unordered(_zero_one, [(i, sizes, limit, attempts, method, cap, several)
+                                                         for i in indices], chunksize=1):
             rows.append(row)
             detail[str(row["index"])] = d
             sets[str(row["index"])] = Z
@@ -980,19 +1779,32 @@ if __name__ == "__main__":
                 extra[name] = int(given[0])
             sys.argv = [v for v in sys.argv if not v.startswith(name + "=")]
         n = 5 if mode == "zero" else 4                        # configurations come after sizes and workers
-        plain = [v for v in sys.argv if not v.startswith(("check=", "box="))]
+        named = ("check=", "box=", "method=", "cap=")
+        plain = [v for v in sys.argv if not v.startswith(named)]
         head, only = [int(v) for v in plain[3:n]], [int(v) for v in plain[n:]]
         ours, cores = {c.index for c in parse() if c.r == ring}, os.cpu_count() or 1
         if head and head[-1] in ours and (head[-1] > cores or (mode == "zero" and len(head) == 1)):
             raise SystemExit(f"{head[-1]} is a configuration of ring size {ring}: in the wrong place? "
                              "(zero RING sizes workers configurations ..., other RING workers configurations ...; "
                              "`zero RING sizes 0` runs the whole ring on all cores)")
-        if mode == "other":                                   # check=merges box=N: the weaker second opinion
-            for v in [v for v in sys.argv if v.startswith(("check=", "box="))]:
-                name, value = v.split("=", 1)
-                if (name, value) != ("check", "merges") and name != "box":
-                    raise SystemExit("check=merges is the only other kind of check")
-                extra[name] = value if name == "check" else float(value)
+        # other: check=merges box=N (the weaker second opinion), check=dense cap=N; zero: method=dense cap=N
+        allowed = dict(check=("merges", "dense"), box=None, cap=None) if mode == "other" else dict(method=("dense",), cap=None)
+        for v in [v for v in sys.argv if v.startswith(named)]:
+            name, value = v.split("=", 1)
+            if name not in allowed or name in extra:
+                raise SystemExit(f"{name}= does not belong to `{mode}`, or is given twice")
+            if allowed[name] is not None and value not in allowed[name]:
+                raise SystemExit(f"{name}= must be one of: {', '.join(allowed[name])}")
+            try:
+                extra[name] = value if allowed[name] is not None else float(value)
+            except ValueError:
+                raise SystemExit(f"{name}=N needs a number")
+            if name in ("box", "cap") and not 0 < extra[name] < float("inf"):
+                raise SystemExit(f"{name}=N needs a positive number")
+        needs = dict(box=("check", "merges"), cap=("check", "dense") if mode == "other" else ("method", "dense"))
+        for name, (key, value) in needs.items():              # an option that would do nothing: say so, do not run
+            if name in extra and extra.get(key) != value:
+                raise SystemExit(f"{name}=N has a meaning only with {key}={value}")
         (zero if mode == "zero" else other)(ring, *head, only=only, **extra)
     elif mode in ("search", "vertex"):
         try:
