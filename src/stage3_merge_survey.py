@@ -147,8 +147,10 @@ other   A second opinion on `zero`. A different linear programme (see
         for, with or without a stored Z, compared with the stored Z:
         `agree` is yes (the dense answer is complete, its Z_lo is the stored
         Z and its O_lo is the rest), NO (a colouring in the stored Z and in
-        O_lo, or in Z_lo and not in the stored Z), "incomplete (lower
-        bounds)" (not complete, no contradiction), "no stored answer", "no
+        O_lo, or in Z_lo and not in the stored Z), "NO (the dense answer
+        contradicts itself)" (a colouring in both Z_lo and O_lo),
+        "incomplete (lower bounds)" (not complete and neither kind of
+        contradiction), "no stored answer", "no
         second opinion: the stored answer is the dense one", or "no answer:
         ...". Here `forced_zero` is the size of the stored Z (empty without
         one), `outside` that of O_lo, `in_both` counts stored Z in O_lo,
@@ -1029,6 +1031,24 @@ def _limits_text(limit, attempts) -> str:
         f"first {attempts} attempt(s) only" if attempts else "")
 
 
+def _other_kept(keep: Path, Z, mark: str):
+    """The answer of `other` stored in `keep`, or None if a run has to solve
+    again: a stored answer is used only if it was compared with the same Z and
+    has the residuals of its vector x (answers stored before those were
+    recorded are solved again)."""
+    if not keep.exists():
+        return None
+    try:
+        row = json.loads(keep.read_text())
+    except ValueError:
+        return None
+    if (row.get("agree") in ("yes", "NO", "incomplete (box)") and row.get("forced_zero") == int(Z.sum())
+            and row.get("z_mark") == mark and "eq_residual" in row
+            and float(row.get("solver_slack") or 0) <= MAX_SLACK):
+        return row
+    return None
+
+
 def _other_one(job):
     index, limit, attempts = job if isinstance(job, tuple) else (job, None, None)
     t0 = time.time()
@@ -1039,17 +1059,9 @@ def _other_one(job):
     mark = hashlib.sha1(np.packbits(Z).tobytes()).hexdigest()[:16]
     keep = CACHE / f"outside_zero_r{c.r}" / f"{index}.json"   # finished programmes survive a failed run
     gave_up = keep.with_name(f"{index}.failed.json")         # so do failures: delete the file to try again
-    if keep.exists():
-        # A stored answer is used only if it was compared with the same Z and has the residuals
-        # of its vector x (answers stored before those were recorded are solved again).
-        try:
-            row = json.loads(keep.read_text())
-        except ValueError:
-            row = {}
-        if (row.get("agree") in ("yes", "NO", "incomplete (box)") and row.get("forced_zero") == int(Z.sum())
-                and row.get("z_mark") == mark and "eq_residual" in row
-                and float(row.get("solver_slack") or 0) <= MAX_SLACK):
-            return row
+    row = _other_kept(keep, Z, mark)
+    if row is not None:
+        return row
     row = dict(index=index, ring=c.r, nonextending=int((~ext).sum()), forced_zero=int(Z.sum()))
     blank = dict(outside="", in_both="", in_neither="", solver_slack="")
     if gave_up.exists():
@@ -1381,7 +1393,14 @@ def other(ring: int, workers=None, only=(), limit=None, attempts=None, check="al
         raise SystemExit("nothing to do")
     rows = []
     kind = "" if check == "all" else ".merges"
-    todo = sum(1 for i in indices if not (CACHE / f"outside_zero_r{ring}" / f"{i}{kind}.json").exists())
+    if check == "all":                                        # a stored answer that will be solved again counts as work
+        todo = 0
+        for i in indices:
+            Z = _stored_z(ring, i)
+            mark = hashlib.sha1(np.packbits(Z).tobytes()).hexdigest()[:16]
+            todo += _other_kept(CACHE / f"outside_zero_r{ring}" / f"{i}.json", Z, mark) is None
+    else:
+        todo = sum(1 for i in indices if not (CACHE / f"outside_zero_r{ring}" / f"{i}{kind}.json").exists())
     with Pool(max(1, min(workers, todo))) as pool:           # each worker holds about 1 GB at ring size 11
         jobs = ([(i, limit, attempts) for i in indices] if check == "all"
                 else [(i, limit, attempts, box) for i in indices])
