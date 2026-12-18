@@ -4,6 +4,8 @@ solve turned into rational vectors that pass `src.check_exact_z` (brief 7).
 Usage:  python -m src.stage3_exact_z RING [workers] [configurations ...]
                                           [store=results|cache] [redo=failed|all]
         python -m src.stage3_exact_z check RING
+        python -m src.stage3_exact_z keep RING CONFIG [CONFIG ...]
+        python -m src.stage3_exact_z sizes RING
 
 Nothing in this module is trusted. It produces a file per configuration in
 the format of `src/check_exact_z.py`; whether the file proves anything is
@@ -79,6 +81,22 @@ on; the same command run again takes it up.
 `check RING` runs only the checker on the stored files of every row of the
 csv and compares hashes and verdicts with the row; it needs neither the
 floating-point answers nor python-flint.
+
+`keep RING CONFIG ...` copies the vector files of the named configurations
+from .cache/ to results/exact_z_r{RING}/ (byte for byte, the SHA-256 compared
+with the row, the checker run on the copy) and names the copy in the row;
+`sizes RING` adds up the bytes of the vector files. The checker looks in
+results/ first, so after `keep` it is the copy that `check RING` judges. A
+later rounding of a kept configuration (`redo=all`) would write to .cache/
+again and leave the copy in results/ as it is: run `keep` again then.
+
+The witness fallback. If the cached x gives no witness (it is 0 where the
+dense answer was not complete, or its rounding failed), a floating-point x
+is computed afresh from a small linear programme in the kernel of M
+(`kernel_lp_witness`) and rounded and solved exactly as in step 3. The
+attempt says that its x is from that programme. If the programme has
+optimum 0 the attempt says so: that is a floating-point verdict that Z is
+larger than Z_0, to be reported, and no proof of it.
 
 The module imports on Windows: python-flint is imported where it is used,
 and the peak memory (Unix `resource`) is left empty where it cannot be read.
@@ -363,6 +381,58 @@ def exact_witness(M, A, P, C, x, D: int):
     return _over_common_denominator(pairs)
 
 
+def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0):
+    """A floating-point witness that does not come from the cached dense
+    answer. Every witness is 0 on Z_0 (if a certificate y exists, (Bx).y = 0
+    with y > 0 on Z_0 and Bx >= 0 on N forces it), so it lies in
+    {x : M x = 0}, M the rows of B on Ext and Z_0. With the pivots (P, C) of M
+    that space has the basis K: the unit vector on a free column j, and on the
+    pivot columns -A^{-1} M[P, j]; its dimension is the number of free
+    columns, and the coordinates w of x = K w are the entries of x on the free
+    columns. A witness exists exactly if {w : (B_o K) w > 0} is not empty,
+    which is the linear programme
+
+        maximise t   subject to   (B_o K) w >= t,   -box <= w <= box,   t <= 1
+
+    (optimum > 0: a witness; optimum 0: none). Solved here in floating point
+    (K by a floating-point solve with A, the programme by HiGHS through
+    scipy), so the answer is a proposal for the exact rounding and, where the
+    optimum is 0, a floating-point verdict and nothing more.
+
+    Returns (x, info): x = K w / t over all partitions, scaled so that the
+    smallest (Bx) on O is 1, or None if the optimum is not above 1e-9; info:
+    variables, constraints, optimum, status (the solver's message), seconds,
+    largest_k (the largest entry of K in absolute value)."""
+    from scipy.optimize import linprog
+    t0 = time.time()
+    cols = M.shape[1]
+    rest = np.setdiff1d(np.arange(cols), C)
+    info = dict(variables=len(rest), constraints=int(B_o.shape[0]), optimum=None, status="", seconds=0.0, largest_k=None)
+    if len(rest) == 0 or B_o.shape[0] == 0:
+        info["status"] = "nothing to solve (no free column, or O is empty)"
+        return None, info
+    K = np.zeros((cols, len(rest)))
+    K[rest, np.arange(len(rest))] = 1.0
+    if len(C):
+        K[C] = np.linalg.solve(A.astype(float), -M[P][:, rest].astype(float))
+    info["largest_k"] = float(np.abs(K).max())
+    G = _times(B_o, K)
+    n = len(rest)
+    cost = np.zeros(n + 1)
+    cost[n] = -1.0                                            # maximise t
+    res = linprog(cost, A_ub=np.hstack([-G, np.ones((G.shape[0], 1))]), b_ub=np.zeros(G.shape[0]),
+                  bounds=[(-box, box)] * n + [(None, 1.0)], method="highs")
+    info.update(status=str(res.message).strip(), seconds=round(time.time() - t0, 1))
+    if res.x is None:
+        return None, info
+    w = res.x[:n]
+    t = float((G @ w).min())                                  # the optimum as the solution has it, not as the solver says
+    info["optimum"] = t
+    if not t > 1e-9:
+        return None, info
+    return K @ (w / t), info
+
+
 def _first_failure(conditions) -> str:
     """'' if every condition of the checker holds, or else the first that fails."""
     return next((f"{what}: {how}" for what, how in conditions if how), "")
@@ -524,7 +594,7 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
         rec["attempts"].append(dict(side="witness", order="", D="", predicted_margin="",
                                     result="failed: the floating-point answer has no witness (x = 0)"))
     for order in ORDERS:
-        if good["certificate"] and (good["witness"] or not need_witness or no_x):
+        if good["certificate"] and (good["witness"] or not need_witness):
             break
         t = time.time()
         rows = row_order(B, fr, z, y, order)
@@ -572,6 +642,36 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
                            lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0]):
                     break
             rec["peak_at"][f"witness ({order})"] = _peak_mb()
+        if need_witness and not good["witness"] and len(C) < M.shape[1]:
+            # the fallback: a witness from a linear programme in the kernel of M (see `kernel_lp_witness`)
+            t = time.time()
+            source = f"{order}; x from a linear programme in the kernel of M, not from the cached dense answer"
+            try:
+                x_lp, lp = kernel_lp_witness(B[out], M, A, P, C)
+            except np.linalg.LinAlgError:
+                x_lp, lp = None, dict(status="the pivot matrix is singular in floating point", optimum=None)
+            rec.setdefault("kernel_lp", []).append(dict(order=order, **lp))
+            say(f"kernel LP, rows {order}: {lp}")
+            if x_lp is None:
+                rec["attempts"].append(dict(
+                    side="witness", order=source, D="", predicted_margin="",
+                    result=f"failed: the linear programme gave no x with Bx > 0 on O (floating point; optimum "
+                           f"{lp.get('optimum')}, solver: {lp.get('status')}). If the optimum is 0 this is a "
+                           "floating-point verdict that Z is larger than Z_0, not a proof"))
+                spent["fit"] += time.time() - t
+            else:
+                try:
+                    margins = witness_margins(B[out], M, A, P, C, x_lp)
+                except np.linalg.LinAlgError:
+                    margins = {D: -np.inf for D in LADDER}
+                spent["fit"] += time.time() - t
+                for D in _tries(margins):
+                    if attempt("witness", source + f" (optimum {lp['optimum']:.6g} with |w| <= 1, {lp['variables']} "
+                               f"variables, {lp['constraints']} constraints)", D, margins.get(D, np.nan),
+                               lambda D: exact_witness(M, A, P, C, x_lp, D),
+                               lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0]):
+                        break
+            rec["peak_at"][f"witness by kernel LP ({order})"] = _peak_mb()
 
     missing = [side for side in ("certificate", "witness")
                if not good[side] and (side == "certificate" or need_witness)]
@@ -831,9 +931,103 @@ def recheck(ring: int) -> bool:
     return not wrong
 
 
+def keep(ring: int, configs) -> bool:
+    """Copy the vector files of the named configurations from
+    .cache/exact_z_r{ring}/ to results/exact_z_r{ring}/, so that they can go
+    into the repository. For each: the row of the csv must say exact = yes and
+    name the file in .cache/ (or already the one in results/); the bytes of
+    the source must have the row's file_sha256; the copy is made byte for
+    byte and hashed again; the checker judges the copy and must say that
+    Z = Z_0 is proved, with the text hash of the row. Only then the row's
+    `file` column (and the stored record, if there is one) is changed to the
+    path in results/. Nothing is removed from .cache/. A configuration that
+    fails one of these is left as it was and reported. True if all passed."""
+    path = RES / f"stage3_exact_z_r{ring}.csv"
+    if not path.exists():
+        raise SystemExit(f"{path} does not exist")
+    with path.open(newline="") as f:
+        rows = {int(row["index"]): {name: row.get(name, "") for name in COLUMNS} for row in csv.DictReader(f)}
+    bad, total = [], 0
+    for config in configs:
+        source, target = default_path(ring, config, "", "cache", gz=True), default_path(ring, config, "", "results", gz=True)
+        shown = target.relative_to(RES.parent).as_posix()
+        row = rows.get(config)
+        if row is None or row["exact"] != "yes":
+            why = "no row in the csv" if row is None else f"the row says exact: {row['exact']}"
+        elif row["file"] not in (source.relative_to(RES.parent).as_posix(), shown):
+            why = f"the row names another file: {row['file']}"
+        elif not (source.exists() or target.exists()):
+            why = f"no file {source}"
+        else:
+            data = (source if source.exists() else target).read_bytes()
+            if file_hashes(source if source.exists() else target)["file_sha256"] != row["file_sha256"]:
+                why = "the file does not have the SHA-256 of the row"
+            else:
+                if not target.exists() or target.read_bytes() != data:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    tmp = target.with_name(f"{target.name}.{os.getpid()}.tmp")
+                    tmp.write_bytes(data)
+                    os.replace(tmp, target)
+                hashes = file_hashes(target)
+                verdict = check(ring, config, [target], show=False)
+                if hashes["file_sha256"] != row["file_sha256"] or hashes["text_sha256"] != row["text_sha256"]:
+                    why = "the copy does not have the hashes of the row"
+                elif not verdict["ok"]:
+                    why = "the checker rejects the copy: " + "; ".join(verdict["failed"])
+                else:
+                    why = ""
+        if why:
+            bad.append(config)
+            print(f"configuration {config:>3}: NOT KEPT, {why}", flush=True)
+            continue
+        total += target.stat().st_size
+        row["file"] = shown
+        rec = _stored_record(ring, config)
+        if rec is not None and rec.get("text_sha256") == row["text_sha256"]:
+            rec["file"] = shown
+            _replace(_record_path(ring, config), json.dumps(rec) + "\n")
+        print(f"configuration {config:>3}: {shown}, {target.stat().st_size} bytes, SHA-256 {hashes['file_sha256']} as in "
+              f"the row, the checker on the copy: EXACT (certificate {verdict['certificate']}, witness "
+              f"{verdict['witness']})", flush=True)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    with tmp.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows[i] for i in sorted(rows))
+    os.replace(tmp, path)
+    print(f"ring size {ring}: kept {len(configs) - len(bad)} of {len(configs)} in {RES.name}/exact_z_r{ring}/, "
+          f"{total} bytes" + (f"; NOT kept: {bad}" if bad else ""), flush=True)
+    return not bad
+
+
+def sizes(ring: int) -> int:
+    """Print how many bytes the vector files named in the rows of the csv
+    have together (as the rows say, and as the files here are), and return
+    the sum over the files here."""
+    path = RES / f"stage3_exact_z_r{ring}.csv"
+    if not path.exists():
+        raise SystemExit(f"{path} does not exist")
+    with path.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    said = sum(int(row["file_bytes"]) for row in rows if row["file_bytes"])
+    here = [RES.parent / row["file"] for row in rows if row["file"] and (RES.parent / row["file"]).exists()]
+    there = sum(p.stat().st_size for p in here)
+    in_results = [p for p in here if RES in p.parents]
+    print(f"ring size {ring}: {len(rows)} rows, {sum(1 for row in rows if row['file'])} name a vector file; "
+          f"{said} bytes by the rows; {len(here)} files here with {there} bytes together "
+          f"({there / 1e6:.2f} MB, {there / 2 ** 20:.2f} MiB), of them {len(in_results)} in {RES.name}/ with "
+          f"{sum(p.stat().st_size for p in in_results)} bytes")
+    return there
+
+
 def main(argv) -> int:
     if len(argv) >= 2 and argv[0] == "check":
         return 0 if recheck(int(argv[1])) else 1
+    if len(argv) >= 3 and argv[0] == "keep":
+        return 0 if keep(int(argv[1]), [int(a) for a in argv[2:]]) else 1
+    if len(argv) == 2 and argv[0] == "sizes":
+        sizes(int(argv[1]))
+        return 0
     words = [a for a in argv if "=" not in a]
     options = dict(a.split("=", 1) for a in argv if "=" in a)
     if not words or set(options) - {"store", "redo"} or options.get("store", "cache") not in ("results", "cache") \
