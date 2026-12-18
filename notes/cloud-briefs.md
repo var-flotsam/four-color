@@ -1,6 +1,6 @@
 # Briefs for cloud sessions (written 2026-12-15; brief 6 added 2026-12-16)
 
-Briefs 1 to 5 have come back and are merged; **brief 6 is the open one.**
+Briefs 1 to 6 have come back and are merged; none is open.
 Self-contained compute jobs for a cloud session that has **no access to
 GitHub**. The session gets the repository as the file `four-color.bundle`
 (made with `git bundle create four-color.bundle main`); unpack it with
@@ -188,6 +188,9 @@ generators against the number of sums it replaces, the coefficients, whether
 minimal, run times, and failed approaches.
 
 ## Brief 6 — Ring size 12: make the merge survey trustworthy (follow-up to brief 3)
+
+**Returned 2026-12-18:** 171 of 175 answered, 145 with a second opinion. See
+`notes/cloud-merge-survey-r12-followup.md` and the log.
 
 Read `notes/cloud-merge-survey-r12.md` in full first; it is the account of
 brief 3 and this brief starts where it stops. State of ring size 12 (175

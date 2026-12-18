@@ -3,6 +3,82 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-18 — Cloud result for brief 6: ring-12 survey now answered for 171 of 175, 145 with a second opinion
+
+Patch `brief-6` from the cloud session (10 commits), applied cleanly on a
+review branch, checked, merged. Full account:
+`notes/cloud-merge-survey-r12-followup.md`. Code:
+`src/stage3_merge_survey.py` (now 1,840 lines). Results:
+`results/stage3_merge_survey_r12_zero.csv/.json`, `_other.csv`. No new
+coverage (7 of 633). **Everything below is floating point; nothing is exact
+and nothing is proved.**
+
+**What the cloud run reports.**
+- Regression of the merged file passed: ring 9 `zero` and `other` reproduce
+  the committed files, the search re-finds the 12-entry certificate of 77,
+  `check_small_identities` passes for all 24. The cloud note says its logs
+  for this part were not kept.
+- The 148 answers of brief 3 were solved again with HiGHS: the same set Z
+  for all 148, now with residuals. Largest equation residual 6.5e-06; 7
+  configurations are above 1e-6 (20, 64, 140, 347, 357, 414, 581).
+- New second opinion, `other ... check=dense` (function `two_sided`): an
+  interior-point method written in the module, not HiGHS, which returns a
+  certificate for every colouring it calls forced to zero and a witness for
+  every colouring it calls outside, both checked on the 0/1 matrix. It
+  agrees with the stored Z for **145 of the 148**, the 7 above included. No
+  disagreement in any row. Six of the 145 were complete only at the third
+  cap tried.
+- No second opinion for 175, 176 (both "has a merge certificate") and 390
+  ("none"): the dense method confirms the Z side but found no accepted
+  witness for the outside.
+- Of the 27 without an answer, 23 now have one from the dense method alone
+  (18 with a merge certificate, 5 without). These have no independent check:
+  HiGHS never answered for them. 244, 428, 429, 452 remain unanswered.
+- The HiGHS cross-check of the 13 from brief 3 was repeated with residuals:
+  13 agree. The weaker check suggested in the brief (`check=merges`) was run
+  on 16: 4 yes, 12 without an answer; abandoned.
+
+**Ring 12 now (175 configurations).** 91 have a safe merge with a real-valued
+certificate (71 cross-checked, 2 not, 18 dense only); 80 have none (74
+cross-checked, 1 not, 5 dense only); 4 unknown. 10 need no reducer, as
+before.
+
+**Departures from the brief, as the cloud note states them.**
+- The session read the brief with `git fetch origin` from GitHub, although
+  the rules say not to reach GitHub. So that session did have read access.
+  Nothing was pushed.
+- The HiGHS `other` was not run on the 135 as asked; the dense check
+  replaced it. The `.failed.json` files of the 27 were not deleted and HiGHS
+  was not retried on them.
+- A defect in the pool size of `other` was found and fixed after the ring-12
+  runs; the fix was tried at ring 9 only.
+
+**Weaknesses the cloud note names.** The dense method's tolerances are
+choices; a complete answer holds only against opposite vectors up to a
+stated size (`x_holds_to`, `y_holds_to`), and for 27 of the 168 complete
+answers the margin is below a factor 10; a made-up matrix with forced ratios
+near 1e12 fools it. The dense solver is about 900 lines of new numerical
+code that nobody outside the cloud session has reviewed.
+
+**Checked locally (light).** Patch scanned (no network or file-deleting code
+beyond its own cache markers). The module imports on Windows;
+`python -m src.test_reducibility` prints `ok`. The csv files match the
+note's counts: 171 answered (148 HiGHS, 23 dense), 91 / 80 / 4, 10 without
+reducer; 204 cross-check rows: dense 145 yes, 23 "stored answer is the dense
+one", 4 "no stored answer", 3 incomplete; 13 `all` yes; `merges` 4 yes and
+12 no answer; `in_both` never non-zero. `other 9 2 check=dense` run here:
+8 of 8 complete and equal to the stored Z, 1 s (the rewritten ring-9 csv was
+restored, not committed).
+
+**Not checked locally.** Any ring-12 programme; the dense solver's code.
+
+**Open.** (1) An exact (rational) check of at least some certificates and
+witnesses: the vectors exist now, with entries up to about 1e7, so this is
+the natural way to turn verdicts into facts. (2) 244, 428, 429, 452; 175,
+176, 390. (3) Whether the read access to GitHub in the cloud is intended.
+(4) Rings 13 and 14: the dense method took one to five minutes per
+configuration at ring 12; no estimate exists for 13.
+
 ## 2026-12-16 (later) — Cloud result for brief 3: merge survey at ring size 12, partial and floating point only
 
 Patch `brief-3` from the cloud session. Full account:
