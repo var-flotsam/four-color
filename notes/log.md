@@ -78,6 +78,7 @@ the natural way to turn verdicts into facts. (2) 244, 428, 429, 452; 175,
 176, 390. (3) Whether the read access to GitHub in the cloud is intended.
 (4) Rings 13 and 14: the dense method took one to five minutes per
 configuration at ring 12; no estimate exists for 13.
+Item 1 is written up as brief 7 in `notes/cloud-briefs.md` (same day).
 
 ## 2026-12-16 (later) — Cloud result for brief 3: merge survey at ring size 12, partial and floating point only
 

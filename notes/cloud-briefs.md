@@ -1,6 +1,6 @@
-# Briefs for cloud sessions (written 2026-12-15; brief 6 added 2026-12-16)
+# Briefs for cloud sessions (written 2026-12-15; brief 6 added 2026-12-16, brief 7 on 2026-12-18)
 
-Briefs 1 to 6 have come back and are merged; none is open.
+Briefs 1 to 6 have come back and are merged; **brief 7 is the open one.**
 Self-contained compute jobs for a cloud session that has **no access to
 GitHub**. The session gets the repository as the file `four-color.bundle`
 (made with `git bundle create four-color.bundle main`); unpack it with
@@ -22,8 +22,9 @@ come back as patch files, one per brief.
 - Other sessions work in parallel on other files. Touch only the files named
   in your brief. Do not edit `notes/log.md`, `README.md` or anything in
   `lemmas/`.
-- Do not push anywhere and do not try to reach GitHub. Put each brief's work
-  on its own branch cut from `main` (`brief-1` … `brief-6`), commit it there
+- Do not push anywhere and do not try to reach GitHub, not even to read
+  (brief 6 fetched from it): the bundle you were given is the source. Put each brief's work
+  on its own branch cut from `main` (`brief-1` … `brief-7`), commit it there
   (commit messages end with
   `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`), and deliver it
   as one patch file made with
@@ -281,3 +282,104 @@ how many of the 148 now have a second opinion, of which kind, and any
 disagreement; what became of each of the 27; the updated counts (with
 certificate / none / unknown) and how many of each are cross-checked; run
 times and machine size; failures and what was not done.
+
+## Brief 7 — Exact checks of the forced-zero sets (ring 9 first, then ring 12)
+
+Read `notes/cloud-merge-survey-r12-followup.md` first. Every statement about
+the forced-zero set Z of a configuration, at every ring size, is so far a
+floating-point solver verdict. The dense two-sided solve of brief 6
+(`two_sided` in `src/stage3_merge_survey.py`, cache files
+`.cache/outside_zero_r{RING}/N.dense.npz`) returns two floating-point
+vectors per configuration, with entries up to about 1e7 and residuals around
+1e-8. This brief turns them into exact rational vectors and checks those in
+exact arithmetic. A set Z that passes is then a fact, not a verdict.
+
+**What has to be proved, exactly.** B is the 0/1 matrix of
+`relation_matrix` (rows: ring colourings, columns: partitions in NCP(r)),
+Ext the extending colourings, N the others. For a set Z_0 inside N:
+
+- *Certificate.* A rational y with B^T y = 0, y >= 0 on N, y > 0 on Z_0.
+  Then Z_0 is inside Z (L004, Theorem B).
+- *Witness.* A rational x with (Bx) = 0 on Ext, (Bx) >= 0 on N, (Bx) > 0 on
+  N minus Z_0. Then nothing outside Z_0 is in Z (docstring of
+  `outside_zero_attempt`).
+
+Both together give Z = Z_0 exactly. Where Z_0 is all of N (the
+configurations that need no reducer) only the certificate is needed.
+
+1. **The checker, written first and kept simple.** A new module
+   `src/check_exact_z.py` that reads a certificate and a witness as integer
+   vectors with a common denominator each (a file format of your choice,
+   described in the module docstring) and checks the conditions above in
+   integer arithmetic on B, for a named configuration. It must not import
+   the solver module or anything from `stage3_merge_survey` except, if
+   needed, the function that lists safe merges; it gets B from
+   `src/counting.py` and Ext the same way the survey does. It also
+   recomputes from the exact Z, by set comparison, how many safe merges
+   have all their target colourings in Z, and compares with the csv. It
+   must run on Windows, and on a ring-9 configuration in seconds.
+   Test it on deliberately broken input (one entry changed, one sign
+   flipped, a colouring moved from one set to the other): it must reject.
+
+2. **The rounding, in a separate module** (`src/stage3_exact_z.py`). Any
+   method is allowed, because the checker decides. One that should work:
+   - Witness: compute an exact basis K of {x : (Bx) = 0 on Ext and on Z_0}
+     (integer matrix, modulo primes with reconstruction or with
+     `python-flint`, which is in `requirements.txt`). Fit the floating-point
+     x by a combination of the basis, round the coefficients to rationals
+     with a modest denominator, and test (Bx) > 0 on the rest exactly. The
+     floating-point witness has (Bx) >= 1 there, so there is room to round.
+   - Certificate: y restricted to N must be orthogonal to B_N x for every x
+     with (Bx) = 0 on Ext, and then the part on Ext can be solved for
+     exactly. Round the floating-point y on most of Z_0, solve exactly for
+     the remaining entries (choose them among the large ones, so that the
+     correction cannot make an entry negative), then solve for the part on
+     Ext. The floating-point y is at least 1 on Z_0.
+   If rounding fails for a configuration, record how (which condition, by
+   how much). That is not evidence against the set.
+
+3. **Ring 9, all 8 configurations; then one each at ring 10 and 11.** Run
+   the dense solve (`other RING W check=dense`), round, check. The ring-9
+   exact vectors go into the repository (`results/exact_z_r9/`, compressed
+   if large) so that the check can be repeated without any solver.
+
+4. **Ring 12**, in this order, as far as about 24 hours of wall-clock time
+   go: the 10 that need no reducer (98, 99, 100, 109, 236, 383, 391, 392,
+   393, 491); the 7 whose HiGHS residual was above 1e-6 (20, 64, 140, 347,
+   357, 414, 581); the 23 answered by the dense solve only; then the rest
+   of the 168 with a complete dense answer. If the brief-6 cache is gone,
+   the dense solves are run again (one to five minutes each at cap 1e4;
+   92, 93, 94, 375, 376, 463 needed cap 1e2). Last, and only if time
+   remains: 175, 176, 390 and 244, 428, 429, 452, where the dense answer
+   was not complete; an exact certificate and witness would settle them
+   regardless of the tolerances that rejected the floating-point answer.
+
+   Measure time and memory on the first configuration before starting many.
+   The exact kernel computations are the expensive part (4,213 columns,
+   about 22,000 rows); say what they cost.
+
+5. **Results.** `results/stage3_exact_z_r{RING}.csv`: one row per
+   configuration tried, with the size of Z, whether certificate and witness
+   passed the checker, the denominators and the largest numerator (number
+   of digits), a SHA-256 of each stored vector file, the merge counts
+   recomputed from the exact Z and whether they equal the csv of the
+   survey, and the times. Do not put ring-12 vector files in the patch
+   unless all of them together stay under 20 MB compressed; otherwise only
+   the 10 that need no reducer, if those fit, and hashes for the rest.
+
+Keep apart in the note: *exactly checked* (passed `check_exact_z`),
+*floating point only*, *rounding failed*, *not tried*. Do not call any
+configuration "covered" or "reducible by a lemma": coverage is decided in
+`lemmas/`, not here. Any exact result that contradicts a stored Z is the
+most important finding: keep both and report it first.
+
+Files: new `src/check_exact_z.py`, new `src/stage3_exact_z.py`, new
+`results/stage3_exact_z_r*.csv`, new `results/exact_z_r9/` (and ring-12
+vectors as said above), new note `notes/cloud-exact-z.md`. Change
+`src/stage3_merge_survey.py` only if a defect has to be fixed, and say so.
+
+Done: `brief-7.patch`, cut from the `main` of the bundle. The note gives:
+the method that worked and those that did not; per ring size how many sets
+are now exact, how many failed in rounding, how many were not tried; any
+contradiction; sizes of the exact vectors; run times, memory, machine size;
+the command that repeats the ring-9 check from the stored files.
