@@ -1,11 +1,12 @@
 """Stage 3: which configurations of a given ring size have an identity certificate
 once ring vertices may be merged?
 
-Usage:  python -m src.stage3_merge_survey survey RING [full|maximal]
+Usage:  python -m src.stage3_merge_survey prepare RING
+        python -m src.stage3_merge_survey survey RING [full|maximal]
         python -m src.stage3_merge_survey zero RING [sizes] [workers] [configurations ...] [limit=SECONDS] [attempts=N]
                                                [method=dense] [cap=N]
         python -m src.stage3_merge_survey other RING [workers] [configurations ...] [limit=SECONDS] [attempts=N]
-                                                [check=merges [box=N] | check=dense [cap=N]]
+                                                [check=merges [box=N] | check=dense [cap=N] [maxit=N]]
         python -m src.stage3_merge_survey search RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...] [bound=N]
         python -m src.stage3_merge_survey vertex RING [seconds] [top] [full|maximal|zero] [workers] [configurations ...] [bound=N]
 
@@ -14,6 +15,12 @@ partition tau in NCP(r) that passes `partition_is_safe` (Lemma C). It admits a
 certificate if some y has B^T y = 0, y >= 0 on colourings that do not extend
 into K, and y >= 1 on the non-extending colourings that are constant on the
 blocks of tau.
+
+prepare Builds the cache files of one ring size that the other commands and
+        src.stage3_exact_z read (.cache/kempe_r{RING}.npz and
+        .cache/rounds_r{RING}.npz) where they are missing; see `prepare`.
+        Needed once before `other 13 ... check=dense`. Writes nothing in
+        results/.
 
 survey  For every configuration of the ring size, decide for every safe merge
         whether a *real* certificate exists (a linear programme; a
@@ -171,9 +178,17 @@ other   A second opinion on `zero`. A different linear programme (see
         for the same cap and limit; delete it, or give another cap or limit,
         to try again; the failures before it stay listed in the file and in
         `attempt`). The comparison is made afresh on every run. `limit=` is
-        the time limit of one interior-point solve (default 3000 s);
-        `attempts=` has no meaning here. Workers and memory as for
-        `method=dense` (without a worker count: what fits, not 10).
+        the time limit of one interior-point solve (default 3000 s) and
+        `maxit=N` its iteration limit (default 200; reached on configuration
+        596 at ring size 13; a failure on record is solved again when
+        another `maxit` is given, like another cap); `attempts=` has no
+        meaning here. Workers and memory as for `method=dense` (without a
+        worker count: what fits, not 10); at ring size 13 a worker needs
+        about 12 GB (peaks of 8,883 and 11,466 MiB measured on two configurations), so
+        one worker on a 16 GB machine. From ring size 13 on the part of B on
+        the non-extending colourings is held as a sparse matrix
+        (`SPARSE_COPY_FROM`); as a dense array the solve was killed for lack
+        of memory.
 
         In both modes a configuration number of this ring size where `sizes`
         or `workers` belongs (alone after RING for `zero`, or larger than the
@@ -252,6 +267,18 @@ SPARSE_FROM = 10000
 # of the 0/1 variables are unique (a colouring is in Z or it is not), so the interior-point
 # answer converges to them, and its distance from 0/1 is returned and recorded.
 NO_CROSSOVER = dict(run_crossover="off")
+# `two_sided` holds the part of B on the non-extending colourings as a float matrix, and its transpose a
+# second time. Up to ring size 12 each copy is at most 0.65 GB and both are dense arrays, as they always
+# were. At ring size 13 each would be 5.4 GB (59,849 x 11,298 numbers) and the process was killed by the
+# system for lack of memory (measured, configuration 603). A copy above this many bytes is therefore kept as
+# a scipy sparse matrix instead (2 % of the entries of B are ones). Below it nothing changes.
+SPARSE_COPY_FROM = 2e9
+# Memory of one dense worker (`two_sided`) in GB, by ring size, for `_dense_workers`. Ring 12: 2.3 GB
+# measured. Ring 13: 8,883 and 11,466 MiB measured on two configurations (603, 596), with the sparse copies.
+# Larger ring sizes were never run.
+DENSE_GB = {12: 2.5, 13: 12.0}
+# The iteration limit of `_dense_ipm` unless another is asked for (`maxit=N` of `other ... check=dense`).
+IPM_ITERATIONS = 200
 
 
 def _linprog(*args, **kwargs):
@@ -562,7 +589,7 @@ def outside_zero_attempt(B, ext, limit=None, attempts=None, only=None, box=None)
     return None, "; ".join(said), "", {}
 
 
-def _dense_ipm(G, rows, c, ub, b=None, tol=1e-9, maxit=200, limit=3000):
+def _dense_ipm(G, rows, c, ub, b=None, tol=1e-9, maxit=IPM_ITERATIONS, limit=3000):
     """A small dense primal-dual interior-point method (Mehrotra's predictor and
     corrector) for
 
@@ -693,7 +720,7 @@ def _holds_to(error: float) -> float:
     return float("inf") if not error > 0 else 1.0 / error
 
 
-def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False):
+def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False, maxit=IPM_ITERATIONS, sparse=None):
     """Z from below and its complement from below, by one dense interior-point
     solve per round, each side with its own vector checked on the 0/1 matrix B.
 
@@ -741,8 +768,21 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False):
     that decides nothing new, or whose x fails or loses colourings it named,
     multiplies the cap by 100 (up to 1e9); otherwise it goes back to `cap`.
     At most `rounds` rounds; `limit` is the time limit in seconds of one
-    interior-point solve (default 3000). With `show` every step is printed as
-    it ends.
+    interior-point solve (default 3000) and `maxit` its iteration limit
+    (default 200; a solve that reaches it says "iteration limit"). With
+    `show` every step is printed as it ends.
+
+    `sparse`: whether the float copy of B on the non-extending colourings
+    and its transpose are scipy sparse matrices (True) or dense arrays
+    (False). None, the default, decides by size: sparse if one dense copy
+    would be above `SPARSE_COPY_FROM` bytes, which is the case from ring size
+    13 on and never up to ring size 12. The two give the same products up to
+    the order of the floating-point additions, and the vectors found differ
+    by more than that (another path of the interior-point method). Compared
+    on 29 configurations of ring sizes 6 to 12 (31 solves): Z_lo and O_lo
+    were the same in all; `complete` differed once (347, ring size 12, which
+    sits on the threshold of the scale rule: not complete dense, complete
+    sparse). See notes/cloud-ring13-runnable.md.
 
     What the checks are worth. The tolerances are absolute, the question is
     not, so each vector proves its set only against opposite vectors of
@@ -799,7 +839,14 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False):
     t0 = time.time()
     non, fr = np.flatnonzero(~ext), np.flatnonzero(ext)
     k, m = len(non), B.shape[1]
-    Bn, Bf = B[non].astype(float), B[fr].astype(float)
+    if sparse is None:
+        sparse = 8.0 * k * m > SPARSE_COPY_FROM
+    if sparse:
+        import scipy.sparse
+        Bn = scipy.sparse.csr_matrix(B[non], dtype=float)
+    else:
+        Bn = B[non].astype(float)
+    Bf = B[fr].astype(float)
     rank = 0
     if len(fr):
         left, sing, right = scipy.linalg.svd(Bf, full_matrices=True)
@@ -817,7 +864,8 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False):
         if show:
             print("   " + line, flush=True)
 
-    BnT, BfT = np.ascontiguousarray(Bn.T), np.ascontiguousarray(Bf.T)
+    BnT = scipy.sparse.csr_matrix(Bn.T) if sparse else np.ascontiguousarray(Bn.T)
+    BfT = np.ascontiguousarray(Bf.T)
     g_size = float(np.sqrt((G * G).sum(axis=1).max())) if k and d else 0.0   # the longest row of G
     ones = float(Bn.sum(axis=1).max()) if k and m else 0.0     # the most partitions a non-extending colouring fits
 
@@ -928,7 +976,8 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False):
         if d:
             r = _dense_ipm(G, np.concatenate([und, und, known]),
                            np.concatenate([-np.ones(u), np.zeros(u + len(known))]),
-                           np.concatenate([np.ones(u), np.full(u + len(known), now)]), tol=tol, limit=limit or 3000)
+                           np.concatenate([np.ones(u), np.full(u + len(known), now)]), tol=tol, maxit=maxit,
+                           limit=limit or 3000)
         else:                                                 # no equation at all: every y will do
             r = dict(v=np.concatenate([np.ones(u), np.zeros(u + len(known))]), lam=np.zeros(0),
                      status="no solve (the null space is 0)", iterations=0, seconds=0.0, pinf=0.0, dinf=0.0, gap=0.0)
@@ -1013,6 +1062,45 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False):
                 x_error=cx["error"], y_error=cy["error"],
                 text="; ".join(said),
                 seconds=time.time() - t0)
+
+
+def prepare(ring: int) -> None:
+    """Build what `other RING ... check=dense` and src.stage3_exact_z read for
+    one ring size, under the names they read, where it is missing:
+    .cache/kempe_r{RING}.npz (the Kempe orbits, `kempe_orbits`) and
+    .cache/rounds_r{RING}.npz (`rounds_for_ring` of src.stage3_grouping: per
+    configuration, the round in which each colouring is removed, 0 = it
+    extends). The extending colourings are computed here with
+    `extendable_ids`, the exact search the checker uses, and not read from
+    .cache/sets_r{RING}.npz, which only `python -m src.stage2_closure` writes
+    (for all ring sizes at once, together with a tracked results file). No
+    file in results/ is written, and a file that is there is left alone."""
+    from .reducibility import extendable_ids, kempe_orbits
+    from .stage3_grouping import rounds_for_ring
+    t0 = time.time()
+    CACHE.mkdir(exist_ok=True)
+    rounds = CACHE / f"rounds_r{ring}.npz"
+    cfgs = [c for c in parse() if c.r == ring]
+    if not cfgs:
+        raise SystemExit(f"no configuration of ring size {ring}")
+    if rounds.exists():
+        print(f"{rounds} is there: left as it is", flush=True)
+    else:
+        there = (CACHE / f"kempe_r{ring}.npz").exists()
+        kempe_orbits(ring)
+        print(f"Kempe orbits of ring size {ring}: " + ("were there" if there else "built") + f" ({time.time() - t0:.0f}s)",
+              flush=True)
+        sets = {f"ext{c.index}": np.array(extendable_ids(c.n, c.r, c.adj), dtype=np.int32) for c in cfgs}
+        print(f"extending colourings of {len(cfgs)} configurations computed ({time.time() - t0:.0f}s)", flush=True)
+        rounds_for_ring(ring, sets)
+        print(f"wrote {rounds} ({time.time() - t0:.0f}s)", flush=True)
+    with np.load(rounds) as saved:
+        missing = [c.index for c in cfgs if str(c.index) not in saved.files]
+        sizes = sorted((int((saved[str(c.index)] == 0).sum()), c.index) for c in cfgs if c.index not in missing)
+    if missing:
+        raise SystemExit(f"{rounds} has no entry for {missing}: delete it and run again")
+    print(f"ring size {ring}: {len(cfgs)} configurations; extending colourings from {sizes[0][0]} (configuration "
+          f"{sizes[0][1]}) to {sizes[-1][0]} (configuration {sizes[-1][1]})", flush=True)
 
 
 def _stored_z(ring: int, index: int):
@@ -1184,17 +1272,27 @@ def _one_blas_thread() -> bool:
 
 def _dense_workers(ring: int, workers) -> int:
     """How many dense workers to start: the number asked for, or (None, 0) as
-    many as there are cores and, from ring size 12 on, as 2.5 GB each fit in
-    the machine's memory (where the memory can be read; os.sysconf, Unix)."""
+    many as there are cores and, from ring size 12 on, as fit in the
+    machine's memory at the figure of `DENSE_GB` for the ring size (2.5 GB
+    each at ring size 12, 12 GB at ring size 13), where the memory can be
+    read (os.sysconf, Unix). Above ring size 13 nothing was measured: one
+    worker. Where the memory cannot be read (Windows): as many as there are
+    cores up to ring size 12, one from ring size 13 on."""
     fit = os.cpu_count() or 1
     if ring >= 12:
+        each = DENSE_GB.get(ring)
         try:
-            fit = max(1, min(fit, int(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2.5e9)))
+            memory = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
         except (AttributeError, ValueError, OSError):         # Windows: the memory is not known here
-            pass
+            memory = None
+        if each is None or (memory is None and ring > 12):
+            fit = 1
+        elif memory is not None:
+            fit = max(1, min(fit, int(memory / (each * 1e9))))
         if workers and workers > fit:
-            print(f"note: {workers} dense workers asked for; about {fit} fit this machine (2.5 GB each, one core each)",
-                  flush=True)
+            print(f"note: {workers} dense workers asked for; about {fit} fit this machine ("
+                  + (f"{each:g} GB each" if each is not None else "memory per worker never measured at this ring size")
+                  + ", one core each)", flush=True)
     return workers or fit
 
 
@@ -1204,14 +1302,17 @@ def _threads_note(workers: int) -> None:
               "dense solve may use every core (set OMP_NUM_THREADS=1)", flush=True)
 
 
-def _dense_answer(r: int, index: int, B, ext, cap, limit=None) -> dict:
+def _dense_answer(r: int, index: int, B, ext, cap, limit=None, maxit=None, retry_error: bool = False) -> dict:
     """`two_sided` for one configuration, kept in .cache/outside_zero_r{r}/:
     {index}.dense.npz (y, x, in_z, in_o) with the rest of the answer in
     {index}.dense.json if it is complete and in {index}.dense.failed.json if it
     is not (lower bounds, or no answer at all). A complete answer is reused
-    whatever the cap; one on record as failed is reused for the same cap and
-    the same time limit and solved again otherwise (or after the file is
-    deleted). The failures before the answer in the file stay in it, under
+    whatever the cap; one on record as failed is reused for the same cap, the
+    same time limit and the same iteration limit (`maxit`, default 200; a
+    file that names none was made with 200) and solved again otherwise (or
+    after the file is deleted). With `retry_error` a failure on record that is
+    an error of the solve (not an answer that is not complete) is solved
+    again as well, and listed under `earlier`. The failures before the answer in the file stay in it, under
     `earlier` (cap, limit, seconds and how each ended), in a complete answer
     too. An answer stored before `x_error` existed is solved again. Running
     out of memory is not a property of the configuration: it is returned and
@@ -1222,7 +1323,7 @@ def _dense_answer(r: int, index: int, B, ext, cap, limit=None) -> dict:
     raised an error."""
     keep = CACHE / f"outside_zero_r{r}" / f"{index}.dense.json"
     gave_up, vectors = keep.with_name(f"{index}.dense.failed.json"), keep.with_name(f"{index}.dense.npz")
-    limit = limit or 3000
+    limit, maxit = limit or 3000, maxit or IPM_ITERATIONS
     earlier = []
     for path in (keep, gave_up):
         if not path.exists():
@@ -1233,10 +1334,13 @@ def _dense_answer(r: int, index: int, B, ext, cap, limit=None) -> dict:
                 continue                                      # from before the error sums were measured
             if path == gave_up:
                 earlier = list(ans.get("earlier", []))
-                if (ans.get("cap"), ans.get("limit", 3000)) != (cap, limit):
+                if ((ans.get("cap"), ans.get("limit", 3000), ans.get("maxit", IPM_ITERATIONS)) != (cap, limit, maxit)
+                        or (retry_error and "error" in ans)):
                     how = ans.get("error") or str(ans.get("text", "")).split("; ")[-1]
                     earlier.append(dict(cap=ans.get("cap"), limit=ans.get("limit", 3000),
                                         seconds=round(float(ans.get("seconds", 0))), ended=how))
+                    if ans.get("maxit", IPM_ITERATIONS) != IPM_ITERATIONS:
+                        earlier[-1]["maxit"] = ans["maxit"]
                     continue
             if "error" not in ans:
                 with np.load(vectors) as saved:
@@ -1248,13 +1352,15 @@ def _dense_answer(r: int, index: int, B, ext, cap, limit=None) -> dict:
             pass
     t0 = time.time()
     try:
-        ans = two_sided(B, ext, cap=cap, limit=limit)
+        ans = two_sided(B, ext, cap=cap, limit=limit, maxit=maxit)
     except MemoryError as e:                                  # says nothing about the configuration: not stored
         return dict(complete=False, error=f"MemoryError: {e}", seconds=time.time() - t0, cap=cap, limit=limit,
-                    earlier=earlier)
+                    earlier=earlier, **({} if maxit == IPM_ITERATIONS else dict(maxit=maxit)))
     except (ArithmeticError, ValueError) as e:                # numpy's LinAlgError is a ValueError
         ans = dict(complete=False, error=f"{type(e).__name__}: {e}", seconds=time.time() - t0)
     ans.update(cap=cap, limit=limit, earlier=earlier)
+    if maxit != IPM_ITERATIONS:                               # the default is not written: files as they always were
+        ans["maxit"] = maxit
     keep.parent.mkdir(exist_ok=True)
     arrays = ("y", "x", "in_z", "in_o")
     if "error" not in ans:
@@ -1274,9 +1380,11 @@ def _dense_answer(r: int, index: int, B, ext, cap, limit=None) -> dict:
 
 def _dense_attempt(ans) -> str:
     """Which dense attempt an answer is, with the failed ones before it."""
-    before = "".join(f"dense ipm cap {e['cap']:g}, limit {e['limit']} s, {e['seconds']}s: {e['ended']}; then "
+    def its(e):                                               # named only if it is not the default
+        return f", at most {e['maxit']} iterations" if e.get("maxit", IPM_ITERATIONS) != IPM_ITERATIONS else ""
+    before = "".join(f"dense ipm cap {e['cap']:g}, limit {e['limit']} s{its(e)}, {e['seconds']}s: {e['ended']}; then "
                      for e in ans.get("earlier", []))
-    return before + f"dense ipm cap {ans['cap']:g}, two-sided"
+    return before + f"dense ipm cap {ans['cap']:g}{its(ans)}, two-sided"
 
 
 def _stored_attempt(ring: int, index: int) -> str:
@@ -1292,7 +1400,7 @@ def _dense_one(job):
     """The dense two-sided answer for one configuration, compared with the Z
     stored by `zero` if there is one. The comparison is made again on every
     run; the answer itself comes from the cache of `_dense_answer`."""
-    index, cap, limit, single = job
+    index, cap, limit, single, maxit = (*job, None)[:5]
     if single:
         _one_blas_thread()
     t0 = time.time()
@@ -1306,7 +1414,7 @@ def _dense_one(job):
                zero_only_here="", y_eq_residual="", largest_y="", most_negative_y="", x_holds_to="",
                y_holds_to="",
                z_mark="" if Z is None else hashlib.sha1(np.packbits(Z).tobytes()).hexdigest()[:16])
-    ans = _dense_answer(c.r, index, B, ext, cap, limit)
+    ans = _dense_answer(c.r, index, B, ext, cap, limit, maxit)
     row["seconds"] = round(ans["seconds"])
     if "error" in ans:
         row.update(agree="no answer: " + ans["error"], attempt=_dense_attempt(ans))
@@ -1334,7 +1442,8 @@ def _dense_one(job):
     return row
 
 
-def other(ring: int, workers=None, only=(), limit=None, attempts=None, check="all", box=1e4, cap=1e4) -> None:
+def other(ring: int, workers=None, only=(), limit=None, attempts=None, check="all", box=1e4, cap=1e4,
+          maxit=None) -> None:
     """Second opinion on the sets Z stored by `zero`: solve the opposite programme
     and require that the two answers split the non-extending colourings exactly.
     Configurations without a stored Z are skipped and listed. With a list of
@@ -1345,7 +1454,8 @@ def other(ring: int, workers=None, only=(), limit=None, attempts=None, check="al
 
     With `check` = "dense" the two-sided answer of `two_sided` (first cap
     `cap`) is computed for every configuration, stored Z or not, and compared
-    with the stored Z where there is one.
+    with the stored Z where there is one. `maxit`: the iteration limit of one
+    interior-point solve (default 200).
 
     The csv has one row per configuration and kind of check; a run replaces
     rows of its own kind only. `workers`: 10 if not given; for the dense check
@@ -1361,8 +1471,11 @@ def other(ring: int, workers=None, only=(), limit=None, attempts=None, check="al
         workers = max(1, min(_dense_workers(ring, workers), todo))
         _threads_note(workers)
         rows = []
+        if not (CACHE / f"rounds_r{ring}.npz").exists():
+            raise SystemExit(f".cache/rounds_r{ring}.npz is missing: run `python -m src.stage3_merge_survey prepare {ring}` first")
         with Pool(workers) as pool:                           # each worker holds about 2.3 GB at ring size 12
-            for row in pool.imap_unordered(_dense_one, [(i, cap, limit, workers > 1) for i in indices], chunksize=1):
+            for row in pool.imap_unordered(_dense_one, [(i, cap, limit, workers > 1, maxit) for i in indices],
+                                           chunksize=1):
                 rows.append(row)
                 print(f"configuration {row['index']:>3}: dense Z_lo {str(row['zero_here']):>5}, O_lo "
                       f"{str(row['outside']):>5}, of {row['nonextending']:>5}, complete: {row['complete'] or '-'}; "
@@ -1786,11 +1899,13 @@ def search(ring: int, seconds: int = 300, top: int = 4, tag: str = "", workers: 
 
 if __name__ == "__main__":
     mode, ring = sys.argv[1], int(sys.argv[2])
-    if mode == "survey":
+    if mode == "prepare":
+        prepare(ring)
+    elif mode == "survey":
         survey(ring, sys.argv[3] if len(sys.argv) > 3 else "")
     elif mode in ("zero", "other"):
         extra = {}
-        for name in ("limit", "attempts"):                    # limit=SECONDS attempts=N, anywhere on the line
+        for name in ("limit", "attempts", "maxit"):           # limit=SECONDS attempts=N maxit=N, anywhere on the line
             given = [v[len(name) + 1:] for v in sys.argv if v.startswith(name + "=")]
             if len(given) > 1 or any(not v.isdigit() or int(v) < 1 for v in given):
                 raise SystemExit(f"{name}=N must be given once, with N >= 1")
@@ -1820,7 +1935,10 @@ if __name__ == "__main__":
                 raise SystemExit(f"{name}=N needs a number")
             if name in ("box", "cap") and not 0 < extra[name] < float("inf"):
                 raise SystemExit(f"{name}=N needs a positive number")
-        needs = dict(box=("check", "merges"), cap=("check", "dense") if mode == "other" else ("method", "dense"))
+        if "maxit" in extra and mode != "other":
+            raise SystemExit("maxit=N belongs to `other ... check=dense`")
+        needs = dict(box=("check", "merges"), cap=("check", "dense") if mode == "other" else ("method", "dense"),
+                     maxit=("check", "dense"))
         for name, (key, value) in needs.items():              # an option that would do nothing: say so, do not run
             if name in extra and extra.get(key) != value:
                 raise SystemExit(f"{name}=N has a meaning only with {key}={value}")

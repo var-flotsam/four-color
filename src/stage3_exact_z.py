@@ -3,6 +3,8 @@ solve turned into rational vectors that pass `src.check_exact_z` (brief 7).
 
 Usage:  python -m src.stage3_exact_z RING [workers] [configurations ...]
                                           [store=results|cache] [redo=failed|all]
+        python -m src.stage3_exact_z run RING [configurations ...] [memory=GIB] [seconds=N]
+                                              [cap=N] [limit=SECONDS] [maxit=N] [redo=failed|all]
         python -m src.stage3_exact_z check RING
         python -m src.stage3_exact_z keep RING CONFIG [CONFIG ...]
         python -m src.stage3_exact_z sizes RING
@@ -50,7 +52,16 @@ vector x with M x = 0. Both are found with the same square matrix:
      `MARGIN`. If the exact vector
      fails the checker's conditions, larger D are tried (10^6 and 10^12
      times as large), and then the other row order (`large y`: Ext first, then Z_0 by decreasing y). Every
-     attempt is recorded.
+     attempt is recorded. One kind of failure goes to the other row order
+     at once (`NOT_FROM_ROUNDING`): a negative entry ("y >= 0 on N", or
+     "Bx >= 0 on N" for a witness) in a vector whose D was predicted to
+     keep the margin. The prediction covers what the rounding does, so the
+     negative entry has another cause (the floating-point vector is not
+     near an exact one for these pivots), and a larger D moves the vector
+     by less than the rounding at this D did. On record: configuration 347
+     at ring size 12 and 596 at ring size 13 failed that way at three D
+     each (on 376, 376, 376 and on 972, 973, 973 colourings) before the
+     other order passed; at ring size 13 each such solve took 15 minutes.
 
 The vectors are tested with the checker's own `check_certificate` and
 `check_witness`, the passing ones are written to one file, and the file is
@@ -77,6 +88,11 @@ Every configuration runs in a process of its own. If such a process ends
 without an answer (killed, for instance for lack of memory), that is printed
 and counted, nothing is recorded for the configuration, and the batch goes
 on; the same command run again takes it up.
+
+`run RING` is the whole chain for a ring size whose dense answers do not
+exist yet (written for ring size 13), one configuration after the other and
+never two heavy processes at once: see `run`. It can be stopped and started
+again with the same command.
 
 `check RING` runs only the checker on the stored files of every row of the
 csv and compares hashes and verdicts with the row; it needs neither the
@@ -121,6 +137,10 @@ PRIME = 2 ** 61 - 1                                           # a prime; pivots 
 LADDER = tuple(10 ** k for k in range(13))
 MARGIN = 0.5                                                  # the float answers have y >= 1 on Z_0 and Bx >= 1 on O
 ORDERS = ("sparse", "large y")
+# Failures of an attempt after which larger D are not tried in the same row order (see step 4 of the
+# module docstring): the checker's condition, as its text starts.
+NOT_FROM_ROUNDING = ("certificate: y >= 0 on N", "witness: Bx >= 0 on N")
+STALLED = 300                                                 # `run`: a step without processor time for so long is stopped
 COLUMNS = ("index", "ring", "nonextending", "z0_size", "source", "exact", "certificate", "witness",
            "certificate_denominator", "certificate_digits", "witness_denominator", "witness_digits",
            "file", "file_bytes", "file_sha256", "text_sha256") + COUNTED[2:] + (
@@ -589,6 +609,20 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
             good[side] = (numbers, den)
         return not how
 
+    def rounding(side, order, margins, make, test):
+        """The attempts of one side in one row order: the D of `_tries` in
+        turn, until one passes or one fails in a way that a larger D does
+        not mend (`NOT_FROM_ROUNDING`)."""
+        tries = _tries(margins)
+        for n, D in enumerate(tries):
+            if attempt(side, order, D, margins.get(D, np.nan), make, test):
+                return
+            last = rec["attempts"][-1]
+            if last["result"].startswith(tuple("failed: " + text for text in NOT_FROM_ROUNDING)) and n + 1 < len(tries):
+                last["result"] += " (a negative entry is not from the rounding: larger D not tried in this row order)"
+                say("larger D not tried in this row order")
+                return
+
     no_x = need_witness and not np.any(x)
     if no_x:
         rec["attempts"].append(dict(side="witness", order="", D="", predicted_margin="",
@@ -618,11 +652,9 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
             except np.linalg.LinAlgError:                     # singular in floating point: let the exact solve say
                 margins = {D: -np.inf for D in LADDER}
             spent["fit"] += time.time() - t
-            for D in _tries(margins):
-                if attempt("certificate", order, D, margins.get(D, np.nan),
-                           lambda D: exact_certificate(M, A, P, C, rows, y[rows], D, len(ext)),
-                           lambda numbers, den: check_certificate(B, ext_list, z0, numbers, den)):
-                    break
+            rounding("certificate", order, margins,
+                     lambda D: exact_certificate(M, A, P, C, rows, y[rows], D, len(ext)),
+                     lambda numbers, den: check_certificate(B, ext_list, z0, numbers, den))
             rec["peak_at"][f"certificate ({order})"] = _peak_mb()
         if need_witness and not good["witness"] and not no_x:
             if len(C) == M.shape[1]:
@@ -636,11 +668,9 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
             except np.linalg.LinAlgError:
                 margins = {D: -np.inf for D in LADDER}
             spent["fit"] += time.time() - t
-            for D in _tries(margins):
-                if attempt("witness", order, D, margins.get(D, np.nan),
-                           lambda D: exact_witness(M, A, P, C, x, D),
-                           lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0]):
-                    break
+            rounding("witness", order, margins,
+                     lambda D: exact_witness(M, A, P, C, x, D),
+                     lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0])
             rec["peak_at"][f"witness ({order})"] = _peak_mb()
         if need_witness and not good["witness"] and len(C) < M.shape[1]:
             # the fallback: a witness from a linear programme in the kernel of M (see `kernel_lp_witness`)
@@ -665,12 +695,10 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
                 except np.linalg.LinAlgError:
                     margins = {D: -np.inf for D in LADDER}
                 spent["fit"] += time.time() - t
-                for D in _tries(margins):
-                    if attempt("witness", source + f" (optimum {lp['optimum']:.6g} with |w| <= 1, {lp['variables']} "
-                               f"variables, {lp['constraints']} constraints)", D, margins.get(D, np.nan),
-                               lambda D: exact_witness(M, A, P, C, x_lp, D),
-                               lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0]):
-                        break
+                rounding("witness", source + f" (optimum {lp['optimum']:.6g} with |w| <= 1, {lp['variables']} "
+                         f"variables, {lp['constraints']} constraints)", margins,
+                         lambda D: exact_witness(M, A, P, C, x_lp, D),
+                         lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0])
             rec["peak_at"][f"witness by kernel LP ({order})"] = _peak_mb()
 
     missing = [side for side in ("certificate", "witness")
@@ -887,6 +915,363 @@ def batch(ring: int, workers: int = 1, only=(), store: str = "", redo: str = "")
     return records
 
 
+# --------------------------------------------------------------------------
+# the whole chain for one ring size, one heavy process at a time
+# --------------------------------------------------------------------------
+
+def _limit_memory(gib: float) -> str:
+    """Put a hard limit on the address space of this process (Unix
+    `resource`, RLIMIT_AS), so that an allocation beyond it fails inside the
+    process instead of the system killing whatever it picks. The limit is on
+    address space, which is somewhat more than the memory in use. Returns
+    what was done, in words; where `resource` is missing (Windows) nothing is
+    limited and the text says so."""
+    try:
+        import resource
+    except ImportError:
+        return "no memory limit (the module `resource` is missing here)"
+    want = int(gib * 2 ** 30)
+    try:
+        hard = resource.getrlimit(resource.RLIMIT_AS)[1]
+        if hard != resource.RLIM_INFINITY:
+            want = min(want, hard)
+        resource.setrlimit(resource.RLIMIT_AS, (want, want))
+    except (ValueError, OSError) as e:
+        return f"no memory limit ({type(e).__name__}: {e})"
+    return f"address space limited to {want / 2 ** 30:.2f} GiB"
+
+
+def _address_space_mb():
+    """The largest address space this process has had, in MB (Linux), or None."""
+    try:
+        with open("/proc/self/status") as f:
+            return next((int(line.split()[1]) // 1024 for line in f if line.startswith("VmPeak:")), None)
+    except OSError:
+        return None
+
+
+def _dense_step(ring: int, config: int, cap: float, limit, maxit, retry_error: bool = False) -> dict:
+    """The dense two-sided answer of one configuration, through the survey's
+    own `_dense_answer` (so with its cache in .cache/outside_zero_r{ring}/ and
+    its rules for what is solved again; with `retry_error` an error on record
+    is solved again too), without the survey's csv. Returns a
+    summary without the vectors."""
+    from .stage3_merge_survey import _dense_answer, _dense_attempt
+    B = relation_matrix(ring)
+    with np.load(CACHE / f"rounds_r{ring}.npz") as saved:      # as the survey's `other ... check=dense` takes Ext
+        ext = saved[str(config)] == 0
+    ans = _dense_answer(ring, config, B, ext, cap, limit, maxit, retry_error)
+    out = dict(seconds=round(float(ans.get("seconds", 0)), 1), cached=bool(ans.get("cached")),
+               complete=bool(ans.get("complete")), error=ans.get("error", ""), attempt=_dense_attempt(ans))
+    if "in_z" in ans:
+        out.update(nonextending=int((~ext).sum()), zero_here=int(ans["in_z"].sum()), outside=int(ans["in_o"].sum()),
+                   ended=str(ans.get("text", "")).split("; ")[-1])
+    return out
+
+
+def _end_with_parent(parent: int) -> None:
+    """Have the system end this process when the process that started it ends
+    (Linux `prctl`, PR_SET_PDEATHSIG; elsewhere nothing is done). Without
+    this a step would go on alone after its `run` was stopped, with no time
+    limit and holding the lock."""
+    try:
+        import ctypes, signal
+        if ctypes.CDLL(None, use_errno=True).prctl(1, int(signal.SIGKILL), 0, 0, 0) != 0:
+            return
+    except Exception:                                         # no such call here
+        return
+    if os.getppid() != parent:                                # it ended before the call took effect
+        os._exit(1)
+
+
+def _guarded_work(what: str, args, memory, pipe, parent=None) -> None:
+    """What a guarded process does: tie itself to the process that started
+    it (`_end_with_parent`), limit its memory, do one step, send back
+    (answer, error text, largest memory in MB, largest address space in MB,
+    what the limit is)."""
+    if parent is not None:
+        _end_with_parent(parent)
+    said = _limit_memory(memory) if memory else "no memory limit asked for"
+    answer, error = None, ""
+    try:
+        if what == "prepare":
+            from .stage3_merge_survey import prepare
+            prepare(*args)
+        elif what == "dense":
+            answer = _dense_step(*args)
+        else:
+            answer = _one(args)
+    except MemoryError as e:
+        error = f"MemoryError: {e}"
+    pipe.send((answer, error, _peak_mb(), _address_space_mb(), said))
+    pipe.close()
+
+
+def _cpu_seconds(pid: int):
+    """The processor time a process has used so far (Linux, /proc), or None."""
+    try:
+        with open(f"/proc/{pid}/stat") as f:
+            fields = f.read().rsplit(")", 1)[1].split()
+        return (int(fields[11]) + int(fields[12])) / os.sysconf("SC_CLK_TCK")
+    except (OSError, ValueError, IndexError, AttributeError):
+        return None
+
+
+def _watched(proc, here, memory, seconds, t0):
+    """The waiting part of `_guarded`: (what the process sent or None, why it
+    was stopped or "")."""
+    got, failed = None, ""
+    used, since = None, time.time()
+    while True:
+        if here.poll(1.0):
+            try:
+                got = here.recv()
+            except EOFError:
+                pass
+            break
+        if not proc.is_alive():
+            break
+        if time.time() - t0 > seconds:
+            failed = f"stopped at the time limit ({seconds:.0f} s left for this step)"
+            proc.kill()
+            break
+        now = _cpu_seconds(proc.pid)
+        if now is None or now != used:
+            used, since = now, time.time()
+        elif time.time() - since > STALLED:
+            failed = (f"stopped: the process used no processor time for {STALLED} s (memory limit "
+                      f"{f'{memory:g} GiB' if memory else 'none'}; a linear-algebra library that is refused memory "
+                      "can hang like this)")
+            proc.kill()
+            break
+    return got, failed
+
+
+def _guarded(what: str, args, memory, seconds) -> dict:
+    """Run one step ("prepare", "dense" or "exact") in a process of its own
+    with a hard memory limit (`_limit_memory`; `memory` in GiB, None for
+    none) and stop it after `seconds`, or when it has used no processor time
+    for `STALLED` seconds (seen under the memory limit: the linear-algebra
+    library, refused memory, ends the process itself and then waits for
+    ever on a lock of its own; where the processor time cannot be read this
+    is not watched). Returns a dict: answer (None if there is none), failed
+    ("" or why there is no answer), seconds, peak_mb, address_space_mb, limit
+    (the limit in words). The process does not outlive this one: it is
+    stopped if this function is left by an error or an interrupt, and on
+    Linux the system ends it when this process ends (`_end_with_parent`)."""
+    from multiprocessing import Pipe, Process
+    t0 = time.time()
+    here, there = Pipe(duplex=False)
+    proc = Process(target=_guarded_work, args=(what, args, memory, there, os.getpid()))
+    proc.start()
+    there.close()
+    got = None
+    try:
+        got, failed = _watched(proc, here, memory, seconds, t0)
+    finally:
+        if got is not None:                                   # it has answered: let it end by itself
+            proc.join(60)
+        if proc.is_alive():
+            proc.kill()
+        proc.join()
+        here.close()
+    out = dict(answer=None, failed=failed, seconds=round(time.time() - t0, 1), peak_mb=None, address_space_mb=None,
+               limit=f"{memory:g} GiB" if memory else "none")
+    if got is not None:
+        answer, error, peak, space, said = got
+        out.update(answer=answer, failed=error and f"{error} ({said})", peak_mb=peak, address_space_mb=space, limit=said)
+    elif not failed:
+        out["failed"] = (f"the process ended without an answer (exit code {proc.exitcode}; a negative code is the signal "
+                         f"that ended it; memory limit {out['limit']}: a library that cannot get memory may end the "
+                         "process this way)")
+    return out
+
+
+def _run_path(ring: int, config: int) -> Path:
+    return CACHE / f"exact_z_r{ring}" / f"{config}.run.json"
+
+
+def _run_record(ring: int, config: int):
+    try:
+        rec = json.loads(_run_path(ring, config).read_text())
+        return rec if rec.get("index") == config else None
+    except Exception:
+        return None
+
+
+def _only_one_run(ring: int):
+    """An open lock file that keeps a second `run` out (Unix; without
+    `fcntl` there is no lock). Exits if another run holds it."""
+    CACHE.mkdir(exist_ok=True)
+    lock = (CACHE / ".exact_z_run.lock").open("a+")              # not emptied before the lock is held
+    try:
+        import fcntl
+    except ImportError:
+        return lock
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        raise SystemExit("another `run` of this module holds .cache/.exact_z_run.lock: one at a time")
+    lock.truncate(0)
+    lock.write(f"{os.getpid()} ring {ring}\n")
+    lock.flush()
+    return lock
+
+
+def run(ring: int, only=(), memory=12.5, seconds: float = 18000, cap: float = 1e4, limit=None, maxit=None,
+        redo: str = "") -> list:
+    """Dense solve, exact rounding and check for the configurations of one
+    ring size, in increasing order of their number of extending colourings
+    (the cheapest first), one after the other. Written for ring size 13,
+    where one dense solve or one rounding fills most of a 16 GB machine.
+
+    For each configuration, in a process of its own each (`_guarded`):
+      1. the dense two-sided answer (`_dense_step`: the survey's
+         `_dense_answer` with `cap`, `limit` and `maxit`, one worker on all
+         cores; an answer in .cache/outside_zero_r{RING}/ is reused by the
+         survey's rules);
+      2. the rounding and the check (`exact_z` through `_one`; vector file
+         and record in .cache/exact_z_r{RING}/). An answer that is not
+         complete is rounded as well; the column `source` of the row then
+         says "NOT complete (lower bounds)", and the exact check decides.
+    Step 2 starts only after the process of step 1 has ended; a second `run`
+    is refused by a lock file (Unix).
+
+    Guards. `memory` (GiB, default 12.5): a hard limit on the address space
+    of each of these processes, set by the process on itself before it
+    starts work (`_limit_memory`), so no polling is involved; beyond it an
+    allocation fails, the step has no answer, and the next configuration is
+    taken. Not available on Windows (said in the output). `seconds`
+    (default 18000): the time for one configuration, both steps together; a
+    step still running then is stopped.
+
+    One row per configuration in results/stage3_exact_z_r{RING}.csv, written
+    after each one (`write_csv`). A configuration without an answer gets a
+    row with exact = no and the reason in `failed`; but if a record of an
+    earlier run is there with its vector file, a run that ends without an
+    answer leaves record and row as they were (and says so). A configuration
+    read back from its record has its row written again, so a missing or
+    older row is put right. What the two steps took
+    (times, largest memory, the limits) is kept in
+    .cache/exact_z_r{RING}/N.run.json.
+
+    Stopping. On Linux the step's process ends with this one, however this
+    one is ended (`_end_with_parent`), so nothing goes on alone and the lock
+    is free at once. Elsewhere stop the whole process group.
+
+    Running again. A configuration is skipped if its rounding is on record
+    and its vector file is the recorded one, and also if an earlier run
+    recorded a step without an answer (N.run.json); a run that was stopped
+    from outside records nothing for the configuration it was at, which is
+    then taken up again. `redo=failed` repeats those not exact (with or
+    without an answer), `redo=all` every one named or of the ring. With
+    either, a dense solve that is on record as an error is solved again; a
+    dense answer that is not complete is solved again only by the survey's
+    rules (another cap, limit or maxit, or its file deleted).
+    The prerequisites of the ring size are built first if they are missing
+    (`prepare` of src.stage3_merge_survey). Returns the rows' records."""
+    t0 = time.time()
+    lock = _only_one_run(ring)
+    try:                                                      # a `kill` of this process ends its step as well
+        import signal
+
+        def stopped(number, frame):
+            raise SystemExit(f"stopped by signal {number}")
+        signal.signal(signal.SIGTERM, stopped)
+    except (ImportError, ValueError, OSError, AttributeError):
+        pass
+    of_ring = [c.index for c in parse() if c.r == ring]
+    wrong = sorted(set(only) - set(of_ring))
+    if wrong:
+        raise SystemExit(f"not configurations of ring size {ring}: {wrong}")
+    if not (CACHE / f"rounds_r{ring}.npz").exists():
+        print(f"ring size {ring}: building the prerequisites", flush=True)
+        made = _guarded("prepare", (ring,), memory, seconds)
+        if made["failed"] or not (CACHE / f"rounds_r{ring}.npz").exists():
+            raise SystemExit(f"the prerequisites could not be built: {made['failed']}")
+    with np.load(CACHE / f"rounds_r{ring}.npz") as saved:
+        extends = {i: int((saved[str(i)] == 0).sum()) for i in of_ring}
+    chosen = sorted(set(only) or of_ring, key=lambda i: (extends[i], i))
+    print(f"ring size {ring}: {len(chosen)} configurations, fewest extending colourings first; memory limit per step "
+          f"{f'{memory:g} GiB' if memory else 'none'}, {seconds:.0f} s per configuration, dense cap {cap:g}, limit "
+          f"{limit or 3000} s and at most {maxit or 200} iterations per interior-point solve", flush=True)
+    records, unanswered, skipped = [], [], []
+    for n, i in enumerate(chosen, 1):
+        head = f"configuration {i:>3} ({n} of {len(chosen)}, {extends[i]} extending)"
+        rec, earlier = _stored_record(ring, i), _run_record(ring, i)
+        if rec is not None and not (redo == "all" or (redo == "failed" and rec.get("exact") != "yes")):
+            if _file_as_recorded(rec, ring, i, "cache"):
+                records.append(rec)
+                write_csv(ring, [rec])                        # the row may be missing, or of a run without an answer
+                print(_line(rec, cached=True), flush=True)
+                continue
+            print(f"{head}: the vector file is not the one the stored record describes: done again", flush=True)
+        elif rec is None and earlier is not None and earlier.get("failed") and not redo:
+            skipped.append(i)
+            print(f"{head}: skipped, an earlier run has it without an answer ({earlier['failed']}); redo=failed tries "
+                  "again", flush=True)
+            continue
+        start = time.time()
+        log = dict(index=i, ring=ring, extending=extends[i], memory_gib=memory, seconds_limit=seconds, failed="")
+        print(f"{head}: dense solve starts", flush=True)
+        dense = _guarded("dense", (ring, i, cap, limit, maxit, bool(redo)), memory, seconds)
+        ans = dense.pop("answer") or {}
+        log["dense"] = dict(dense, answer=ans)                # `seconds` is the process; the solve's are in `answer`
+        failed = dense["failed"] or ans.get("error", "")
+        if failed:
+            failed = "no dense answer: " + failed
+        print(f"{head}: " + (failed or (
+            f"dense {'complete' if ans['complete'] else 'NOT complete (lower bounds only; rounded all the same)'}, Z_lo "
+            f"{ans.get('zero_here')}, O_lo {ans.get('outside')} of {ans.get('nonextending')}"
+            + (", from the cache" if ans["cached"] else f", solved in {ans['seconds']:.0f}s")))
+              + f"; process {dense['seconds']:.0f}s, peak {dense['peak_mb']} MB, address space "
+              f"{dense['address_space_mb']} MB", flush=True)
+        if not failed and float_answer(ring, i) is None:
+            failed = "no dense answer: the solve stored no vectors"
+        no_dense = bool(failed)
+        if not failed:
+            left = seconds - (time.time() - start)
+            exact = _guarded("exact", (ring, i, "cache"), memory, max(left, 1.0))
+            rec = exact.pop("answer")
+            log["exact"] = dict(exact)
+            if rec is None or rec.get("not_kept"):
+                failed = "no rounding: " + (exact["failed"] or (rec or {}).get("failed", ""))
+                rec = None
+        else:
+            rec = None
+        if rec is None:                                       # a row all the same: what there is, and why no more
+            unanswered.append(i)
+            log["failed"] = failed
+            print(f"configuration {i:>3}: NO ANSWER; {failed}", flush=True)
+            old = _stored_record(ring, i)
+            if old is not None and _file_as_recorded(old, ring, i, "cache"):
+                rec = old                                     # this run changed nothing: the row stays that of the record
+                log["kept"] = "the record of an earlier run and its row stand"
+                print(_line(rec, cached=True), flush=True)
+            else:                                             # vectors of an answer that is not on record are not named
+                source = None if no_dense else float_answer(ring, i)
+                rec = dict(index=i, ring=ring, exact="no", certificate="missing", witness="missing", failed=failed,
+                           nonextending=ans.get("nonextending", ""), z0_size=ans.get("zero_here", ""),
+                           source=source["source"] if source else "", seconds=round(time.time() - start, 1))
+        else:
+            print(_line(rec), flush=True)
+        log["seconds"] = round(time.time() - start, 1)
+        _replace(_run_path(ring, i), json.dumps(log) + "\n")
+        records.append(rec)
+        write_csv(ring, [rec])
+    exact = sorted(r["index"] for r in records if r.get("exact") == "yes")
+    rest = sorted(r["index"] for r in records if r.get("exact") != "yes")
+    bad = sorted(r["index"] for r in records if str(r.get("stored_z", "")).startswith("CONTRA")
+                 or str(r.get("survey_csv", "")).startswith("differs"))
+    print(f"ring size {ring}: {len(records)} configurations with a row; exactly checked: {len(exact)}; not exact: "
+          f"{len(rest)} {rest if rest else ''}; without an answer in this run: {len(unanswered)} "
+          f"{unanswered if unanswered else ''}; skipped (without an answer in an earlier run): {len(skipped)} "
+          f"{skipped if skipped else ''}; contradictions with stored answers: {len(bad)} {bad if bad else ''}; "
+          f"total time {time.time() - t0:.0f}s; rows in {RES.name}/stage3_exact_z_r{ring}.csv", flush=True)
+    lock.close()
+    return records
+
+
 def recheck(ring: int) -> bool:
     """Run the checker on the stored vector files of every row of the csv and
     compare its verdict and the hashes with the row. Rows whose files are not
@@ -1027,6 +1412,21 @@ def main(argv) -> int:
         return 0 if keep(int(argv[1]), [int(a) for a in argv[2:]]) else 1
     if len(argv) == 2 and argv[0] == "sizes":
         sizes(int(argv[1]))
+        return 0
+    if len(argv) >= 2 and argv[0] == "run":
+        options = dict(a.split("=", 1) for a in argv[2:] if "=" in a)
+        try:
+            numbers = [int(a) for a in argv[1:] if "=" not in a]
+            kinds = dict(memory=float, seconds=float, cap=float, limit=int, maxit=int, redo=str)
+            given = {name: kinds[name](v) for name, v in options.items()}
+        except (KeyError, ValueError):
+            print(__doc__.split("\n\n")[1])
+            return 1
+        if given.get("redo", "all") not in ("failed", "all") or any(
+                not v > 0 for name, v in given.items() if name != "redo"):
+            print(__doc__.split("\n\n")[1])
+            return 1
+        run(numbers[0], numbers[1:], **given)
         return 0
     words = [a for a in argv if "=" not in a]
     options = dict(a.split("=", 1) for a in argv if "=" in a)

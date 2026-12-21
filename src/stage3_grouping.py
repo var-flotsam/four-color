@@ -24,6 +24,7 @@ Writes results/stage3_grouping.csv.
 from __future__ import annotations
 
 import csv
+import os
 import sys
 import time
 from functools import lru_cache
@@ -119,17 +120,23 @@ def grouped_lines(col, s: int, good_before, ucodes, ukeys) -> int | None:
     return None if Mg is None else greedy_cover(Mg)
 
 
-def rounds_for_ring(r: int) -> None:
+def rounds_for_ring(r: int, sets=None) -> None:
     """Compute, for every configuration of ring size r, the round in which each
-    colouring class is removed (0 = extendable, -1 = survives). Cached on disk."""
+    colouring class is removed (0 = extendable, -1 = survives). Cached on disk.
+
+    `sets`: the extending colourings, as a mapping "ext{index}" -> positions.
+    Without it they are read from .cache/sets_r{r}.npz (written by
+    stage2_closure). The file is written under another name and moved into
+    place, so a run that is stopped leaves no piece of it."""
     f = CACHE / f"rounds_r{r}.npz"
     if f.exists():
         return
-    sets = np.load(CACHE / f"sets_r{r}.npz")
+    if sets is None:
+        sets = np.load(CACHE / f"sets_r{r}.npz")
     orbits = kempe_orbits(r)
     N = len(canonical_colorings(r))
     store = {}
-    for key in sets.files:
+    for key in (sets.files if hasattr(sets, "files") else sets):
         if not key.startswith("ext"):
             continue
         rnd = np.full(N, -1, dtype=np.int16)
@@ -153,7 +160,10 @@ def rounds_for_ring(r: int) -> None:
             rnd[B & ~newB] = t
             B = newB
         store[key[3:]] = rnd
-    np.savez_compressed(f, **store)
+    tmp = f.with_name(f"{f.name}.{os.getpid()}.tmp")
+    with tmp.open("wb") as out:
+        np.savez_compressed(out, **store)
+    os.replace(tmp, f)
 
 
 def _one(args):
