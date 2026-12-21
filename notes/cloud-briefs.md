@@ -1,6 +1,6 @@
 # Briefs for cloud sessions (written 2026-12-15; brief 6 added 2026-12-16, brief 7 on 2026-12-18)
 
-Briefs 1 to 6 have come back and are merged; **brief 7 is the open one.**
+Briefs 1 to 7 have come back and are merged; none is open.
 Self-contained compute jobs for a cloud session that has **no access to
 GitHub**. The session gets the repository as the file `four-color.bundle`
 (made with `git bundle create four-color.bundle main`); unpack it with
@@ -284,6 +284,9 @@ certificate / none / unknown) and how many of each are cross-checked; run
 times and machine size; failures and what was not done.
 
 ## Brief 7 — Exact checks of the forced-zero sets (ring 9 first, then ring 12)
+
+**Returned 2026-12-21:** ring 9 exact (8 of 8), ring 12 exact (175 of 175; 10 vector
+files in the repository). See `notes/cloud-exact-z.md` and the log.
 
 Read `notes/cloud-merge-survey-r12-followup.md` first. Every statement about
 the forced-zero set Z of a configuration, at every ring size, is so far a

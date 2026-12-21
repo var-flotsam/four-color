@@ -106,7 +106,10 @@ between two configurations; at ring sizes 10 and 11 a search for small integer
 certificates (2026-12-14 and -15, up to 30 minutes per configuration) found only four
 (12 entries for configuration 77, 66 for 19, 58 and 78 for 82 and 105, the last three
 needing several hundred sums each) and nothing for the 62 others that have a merge
-identity. At ring size 12 a survey (2026-12-16 to -18, floating point throughout) reports
-a merge identity for 91 of the 175 configurations, none for 80, and no answer for 4; for
-145 of the 171 answers two different solvers agree. Ring sizes 13 and 14 have not been run.
+identity. At ring size 12 the survey (2026-12-16 to -21) finds a merge identity for 93 of
+the 175 configurations and none for 82; ten of the 93 need no reducer at all. These
+ring-12 answers were confirmed in exact integer arithmetic in a cloud run; the exact
+vectors are in this repository for the ten only (`results/exact_z_r12/`), and for ring
+size 9. At ring sizes 10 and 11 the answers are still floating point. Ring sizes 13 and
+14 have not been run.
 See `lemmas/L004-counting-relations.md`.

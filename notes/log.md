@@ -3,6 +3,102 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-21 — Cloud result for brief 7: the forced-zero sets at ring size 12 are exact (175 of 175 in the cloud; 10 re-checked here)
+
+Patch `brief-7` from the cloud session (3 commits), applied cleanly on a
+review branch, checked, merged. Full account: `notes/cloud-exact-z.md`.
+Code: `src/check_exact_z.py` (the checker), `src/stage3_exact_z.py` (the
+rounding). Results: `results/stage3_exact_z_r{9,10,11,12}.csv`,
+`results/exact_z_r9/` (8 vector files), `results/exact_z_r12/` (10 vector
+files). No new coverage (7 of 633): coverage is decided in `lemmas/`.
+
+**What "exact" means here.** For a configuration and a set Z_0 of
+non-extending ring colourings, a file gives an integer vector Y with a
+denominator (the certificate: B^T Y = 0, Y >= 0 on the non-extending
+colourings, Y > 0 on Z_0) and an integer vector X (the witness: BX = 0 on
+the extending colourings, BX >= 0 on the others, BX > 0 outside Z_0). The
+checker tests these with Python integers on the 0/1 matrix B; no solver and
+no floating point. Both together give Z = Z_0. Taken as given: B
+(`relation_matrix`), the configuration data, the set of extending colourings
+(`extendable_ids`, an exact search), L004 Theorem B, and the Farkas argument
+in the docstring of `outside_zero_attempt`.
+
+**What the cloud run reports.**
+- Ring 9: 8 of 8 exact. Ring 10: 2 tried (9, 35), both exact. Ring 11: 2
+  tried (41, 49), both exact. Ring 12: **175 of 175 exact.** No rounding
+  failed in the end; no contradiction with any stored floating-point answer.
+- Where the survey had stored a Z (171 at ring 12), the exact Z is the same
+  set, and the merge counts recomputed from it equal the survey csv.
+- The four without a verdict are settled: 244 (|Z| = 7,241; 9 safe merges
+  with all targets in Z) and 429 (9,478; 2) have a merge identity; 428
+  (3,860) and 452 (9,385) have none.
+- 175, 176, 390 (no second opinion in brief 6): the certificate came from
+  the cached answer, the witness from a small linear programme in a kernel,
+  then rounded; both pass.
+- Ring 12 as facts about the exact Z: **93 configurations have a safe merge
+  with all its target colourings in Z, 82 have none.** 10 need no reducer
+  (Z is every non-extending colouring): 98, 99, 100, 109, 236, 383, 391,
+  392, 393, 491.
+- Method: pivot rows and columns found modulo the prime 2^61 - 1 with
+  python-flint, rows ordered sparsest first; the other entries are the
+  floating-point vector rounded to 1/D; the pivot entries solved exactly.
+  About 3 minutes and 1.1 GB per ring-12 configuration; under two and a
+  half hours for all 175 on 4 cores.
+- Sizes: certificates mostly have denominators of 1 to 15 digits; 35
+  witnesses have denominators of 48 to 165 digits. Files 63 to 336 KB each,
+  21.3 MB for ring 12 in all. That is over the 20 MB of the brief, so only
+  the ten no-reducer files are in the repository; for the other 165 the csv
+  has SHA-256 hashes and the files stayed in the cloud session's cache.
+- Review in the cloud: a second verifier written separately in pure Python
+  agrees on the files it was run on; about 14,000 mutated files, none
+  falsely accepted.
+- Dead ends on record in the note: other row orders (denominators of
+  hundreds of digits), the sparse order for 347 (failed three times, passed
+  with the other order), eight column orders for the witness of 600.
+
+**Checked locally.**
+- `python -m src.stage3_exact_z check 9`: 8 of 8 "EXACT, as in the row",
+  1 s. `python -m src.check_exact_z 9 7` prints every condition as ok.
+- `python -m src.stage3_exact_z check 12`: the 10 stored files, 10 of 10
+  "EXACT, as in the row", 39 s; the checker also found the set of extending
+  colourings equal to the one in the local `.cache/rounds_r12.npz`.
+- The core of the checker (`check_certificate`, `check_witness`,
+  `merge_counts`) read: the conditions are the ones stated above, summed
+  with Python integers.
+- The csv files match the note: 187 rows, all `exact` = yes, `failed`
+  empty; ring 12 has 93 / 82 and the ten no-reducer configurations.
+- The modules import on Windows; `python -m src.test_reducibility` prints
+  `ok`.
+
+**Not checked locally, so resting on the cloud run.** The 165 ring-12
+vector files that are not in the repository (hashes only), the 4 files of
+rings 10 and 11, and the rounding module itself (which does not need to be
+trusted: the checker decides).
+
+**Status, three classes kept apart.**
+- *Exact and repeatable from the repository:* Z for the 8 configurations of
+  ring size 9 and for the 10 no-reducer configurations of ring size 12.
+- *Exact according to the cloud run, files not here:* Z for the other 165
+  of ring size 12, and 9, 35, 41, 49.
+- *Floating point only:* Z for the other 29 of ring size 10 and 79 of ring
+  size 11; rings 6 to 8 were never put through this check. Rings 13 and 14:
+  nothing at all.
+
+**What this does and does not give.** For the ten no-reducer configurations
+there is now a machine-checked proof that every non-extending colouring has
+count zero, hence reducibility with no reducer (L004, Theorem B(a)). It is
+not a human-readable proof: each certificate has about 17,000 to 19,000
+non-zero entries. Whether such a configuration counts as covered is a
+decision for `lemmas/` that has not been taken; 99 is covered already
+(L006).
+
+**Open.** (1) Get the 165 vector files out of the cloud (as a second patch
+or an archive) so that everything claimed exact can be repeated here.
+(2) The same exact check for rings 6 to 8 and the rest of rings 10 and 11
+(minutes each). (3) Decide whether "exact certificate, machine-checked, not
+readable" counts for coverage, and if so write the lemma. (4) Rings 13
+and 14.
+
 ## 2026-12-18 — Cloud result for brief 6: ring-12 survey now answered for 171 of 175, 145 with a second opinion
 
 Patch `brief-6` from the cloud session (10 commits), applied cleanly on a
