@@ -23,6 +23,10 @@ We do this in stages and keep score:
 > **Coverage** = number of the 633 RSST configurations whose reducibility follows from a
 > human-readable lemma in this repository.
 >
+> **Machine-checked only** = a separate tally (decided 2026-12-21): configurations with an
+> exact certificate that a short program checks in integer arithmetic but that is too
+> large to read. These do not count towards coverage.
+>
 > **Certificate lines** = the number of individual Kempe-chain steps a person would have
 > to check for the configurations not yet covered (defined in `notes/stage2-structure.md`).
 
@@ -65,6 +69,7 @@ in 1890), so no argument counts until it has been checked.
 | Measure | Now | Goal |
 |---|---|---|
 | Coverage (configurations with a human-readable reducibility proof) | 7 / 633 | 633 / 633 |
+| Machine-checked only (exact certificate, not readable; not counted above) | 9 | — |
 | Certificate lines still unread (configurations not yet covered) | 1,274,780,385 | 0 |
 | The same with grouped lines (measured estimate, not yet a verified certificate format) | about 161.4 million | 0 |
 
@@ -73,7 +78,10 @@ configurations 5 and 8 by counting identities (lemma L005, which rests on L004),
 configurations 19, 77 and 99 by merging ring vertices alone (lemma L006, which rests on
 L004 too). The first four are small; 19 and 77 have ring size 10 and 99 has ring size 12,
 with chain proofs of about 20,000 and 440,000 lines against tables of 41 and 122 lines
-here. Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.
+here. Machine-checked only: configurations 98, 100, 109, 236, 383, 391, 392, 393 and 491
+(ring size 12), each reducible with no reducer by an exact identity of about 17,000 to
+19,000 entries (`results/exact_z_r12/`, checked by `python -m src.stage3_exact_z check 12`;
+99 has such a certificate too and is covered already). Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.
 
 **Where things stand (2026-12-07).** The measurements say that the known reducibility
 proofs cannot be turned into a human-checkable text by reorganising them:

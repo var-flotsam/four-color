@@ -8,6 +8,10 @@ Research project: shrink the computer-checked part of the Four Color Theorem
 - **Nothing counts until it is checked mechanically.** Every lemma in `lemmas/` must
   name the configurations it covers, and code in `src/` must confirm the claim for
   each one. Never report coverage that has not been checked.
+- **Two tallies, kept separate** (decided 2026-12-21). *Coverage* counts only
+  configurations with a human-readable proof. A configuration settled by an exact
+  certificate that only a program can check goes in the *machine-checked only* tally
+  in `README.md` and is never added to coverage.
 - Keep a clear line between what is **proven and checked**, what is **conjectured**,
   and what is **known from the literature**. Cite sources for literature claims.
 - Log every working session in `notes/log.md`, including failures and dead ends.

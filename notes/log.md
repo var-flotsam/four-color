@@ -95,8 +95,9 @@ decision for `lemmas/` that has not been taken; 99 is covered already
 **Open.** (1) Get the 165 vector files out of the cloud (as a second patch
 or an archive) so that everything claimed exact can be repeated here.
 (2) The same exact check for rings 6 to 8 and the rest of rings 10 and 11
-(minutes each). (3) Decide whether "exact certificate, machine-checked, not
-readable" counts for coverage, and if so write the lemma. (4) Rings 13
+(minutes each). (3) Decided the same day: such certificates do **not** count for
+coverage; they go in a separate "machine-checked only" tally in
+`README.md` (9 configurations now; rule added to `CLAUDE.md`). (4) Rings 13
 and 14.
 
 ## 2026-12-18 — Cloud result for brief 6: ring-12 survey now answered for 171 of 175, 145 with a second opinion
