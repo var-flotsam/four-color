@@ -3,6 +3,49 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-21 (later) — Cloud patch "brief-8" (no brief written): forced-zero sets exact for every ring size 6 to 11, all re-checked here; ring-13 probe
+
+**What came back.** `brief-8.patch`, one commit, no code: 119 vector files
+(`results/exact_z_r{6,7,8,10,11}/`), csv rows for rings 6, 7, 8, 10, 11, and the note
+`notes/cloud-exact-z-small-rings.md`. No brief 8 exists in `notes/cloud-briefs.md`: the
+cloud session was told to keep going and chose two open items of brief 7 itself.
+
+**Checked here (exact, repeatable from the repository).**
+- The patch touches only `notes/` and `results/`; applied cleanly on `main`.
+- `python -m src.stage3_exact_z check RING` for RING = 6, 7, 8, 10, 11: 1, 1, 5, 31 and
+  81 files, every one "EXACT, as in the row" (ring 11 took 24 s). With ring 9 (brief 7)
+  that is all 127 configurations of ring size at most 11.
+- csv tallies recomputed: 302 rows over rings 6 to 12, `exact` = yes in all, `failed`
+  empty in all; merge identity for 1, 1, 3, 6, 18, 48, 93 (170 in all); no reducer
+  needed ("alone") for 0, 0, 1, 3, 5, 9, 10 (28 in all). These equal the note.
+
+**Reported by the cloud session, not checked here.**
+- The exact counts at rings 10 and 11 equal the floating-point survey in every row.
+  Below ring 12 the comparison was by counts only (the survey stored no sets).
+- A second verifier written in the session (not in the patch) accepts all 127 files.
+- Configurations 70 and 71 (ring 11) needed special handling (cap 1e2; for 71 a witness
+  from a linear programme in the kernel). Their stored files pass the checker here.
+- Ring-13 probe on 603 and 596: both exact, but `two_sided` as written is killed for
+  lack of memory (a dense 5.4 GB matrix, made twice); with a sparse variant it runs.
+  Extrapolation from two configurations: 4 to 19 days for all 194, one process at a
+  time. Six defects are listed in the note; none is fixed. Ring 14: sizes only; B alone
+  is 6 GB, judged out of reach with this method on that machine.
+- The session's running record for the rings 6 to 11 stage was lost (overwritten).
+
+**Tallies.** Coverage unchanged: 7 of 633. Machine-checked only goes from 9 to 24: the
+rule of this morning (exact certificate in the repository, no reducer needed, not
+covered by a lemma) now also applies to 12, 38, 324 (ring 9; their files have been here
+since brief 7 and were missed in the first count), 48, 329, 344 (ring 10) and 21, 78,
+82, 105, 130, 202, 363, 405, 583 (ring 11).
+
+**Open.**
+1. The 165 ring-12 vector files are still only in the cloud session's `.cache/`.
+2. Ring 13 needs the memory fix in `two_sided`, the worker rule and the iteration limit
+   before a batch can run; then days of machine time. No brief written yet.
+3. Configurations with a merge identity (170) are settled only together with a reducer
+   argument (L004 Theorem B(c)); they are in neither tally.
+4. `lemmas/L004-counting-relations.md` still does not mention rings 10 to 12.
+
 ## 2026-12-21 — Cloud result for brief 7: the forced-zero sets at ring size 12 are exact (175 of 175 in the cloud; 10 re-checked here)
 
 Patch `brief-7` from the cloud session (3 commits), applied cleanly on a

@@ -1,6 +1,9 @@
 # Briefs for cloud sessions (written 2026-12-15; brief 6 added 2026-12-16, brief 7 on 2026-12-18)
 
-Briefs 1 to 7 have come back and are merged; none is open.
+Briefs 1 to 7 have come back and are merged; none is open. A patch named `brief-8`
+(2026-12-21) also came back and is merged: no brief was written for it; the cloud
+session chose the work itself (exact check for ring sizes 6 to 11, a ring-13 probe).
+See `notes/cloud-exact-z-small-rings.md`.
 Self-contained compute jobs for a cloud session that has **no access to
 GitHub**. The session gets the repository as the file `four-color.bundle`
 (made with `git bundle create four-color.bundle main`); unpack it with

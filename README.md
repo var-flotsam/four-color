@@ -69,7 +69,7 @@ in 1890), so no argument counts until it has been checked.
 | Measure | Now | Goal |
 |---|---|---|
 | Coverage (configurations with a human-readable reducibility proof) | 7 / 633 | 633 / 633 |
-| Machine-checked only (exact certificate, not readable; not counted above) | 9 | — |
+| Machine-checked only (exact certificate, not readable; not counted above) | 24 | — |
 | Certificate lines still unread (configurations not yet covered) | 1,274,780,385 | 0 |
 | The same with grouped lines (measured estimate, not yet a verified certificate format) | about 161.4 million | 0 |
 
@@ -78,10 +78,14 @@ configurations 5 and 8 by counting identities (lemma L005, which rests on L004),
 configurations 19, 77 and 99 by merging ring vertices alone (lemma L006, which rests on
 L004 too). The first four are small; 19 and 77 have ring size 10 and 99 has ring size 12,
 with chain proofs of about 20,000 and 440,000 lines against tables of 41 and 122 lines
-here. Machine-checked only: configurations 98, 100, 109, 236, 383, 391, 392, 393 and 491
-(ring size 12), each reducible with no reducer by an exact identity of about 17,000 to
-19,000 entries (`results/exact_z_r12/`, checked by `python -m src.stage3_exact_z check 12`;
-99 has such a certificate too and is covered already). Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.
+here. Machine-checked only (24): configurations 12, 38 and 324 (ring size 9), 48, 329 and
+344 (ring size 10), 21, 78, 82, 105, 130, 202, 363, 405 and 583 (ring size 11), and 98,
+100, 109, 236, 383, 391, 392, 393 and 491 (ring size 12). Each is reducible with no
+reducer by an exact identity stored in `results/exact_z_r{9,10,11,12}/` and checked by
+`python -m src.stage3_exact_z check RING` (at ring size 12 the identities have about
+17,000 to 19,000 entries). Configurations 8, 19, 77 and 99 have such a certificate too
+and are covered already. Some of the ring-9 identities may be short enough to become
+lemmas; until one is written and checked they stay in this tally. Stages 1 and 2 are complete, Stage 3 has started. See `notes/log.md`.
 
 **Where things stand (2026-12-07).** The measurements say that the known reducibility
 proofs cannot be turned into a human-checkable text by reorganising them:
@@ -115,9 +119,12 @@ certificates (2026-12-14 and -15, up to 30 minutes per configuration) found only
 (12 entries for configuration 77, 66 for 19, 58 and 78 for 82 and 105, the last three
 needing several hundred sums each) and nothing for the 62 others that have a merge
 identity. At ring size 12 the survey (2026-12-16 to -21) finds a merge identity for 93 of
-the 175 configurations and none for 82; ten of the 93 need no reducer at all. These
-ring-12 answers were confirmed in exact integer arithmetic in a cloud run; the exact
-vectors are in this repository for the ten only (`results/exact_z_r12/`), and for ring
-size 9. At ring sizes 10 and 11 the answers are still floating point. Ring sizes 13 and
-14 have not been run.
+the 175 configurations and none for 82; ten of the 93 need no reducer at all. The
+answers for every ring size from 6 to 12 (302 configurations: 170 with a merge identity,
+132 without, 28 needing no reducer) are now confirmed in exact integer arithmetic. For
+ring sizes 6 to 11 the exact vectors are in this repository (`results/exact_z_r*/`, 127
+files, re-checked locally on 2026-12-21); for ring size 12 only ten of the 175 are here,
+the rest were checked in a cloud run. Ring size 13 was probed on 2 of its 194
+configurations only (estimated 4 to 19 days of machine time for the ring, and the solver
+needs a memory fix first); ring size 14 has not been run.
 See `lemmas/L004-counting-relations.md`.
