@@ -3,6 +3,50 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-22 — Cloud patch "brief-9" (no brief written): ring 13 made runnable; one configuration (603) exact in the cloud
+
+**What came back.** `brief-9.patch`, one commit: changes to
+`src/stage3_merge_survey.py`, `src/stage3_exact_z.py`, `src/stage3_grouping.py`, the
+note `notes/cloud-ring13-runnable.md`, and `results/stage3_exact_z_r13.csv` with one row
+(603). No brief was written for it; it follows the defects listed by the ring-13 probe.
+
+**What changed (by the note).** `two_sided` uses sparse copies when a dense one would
+exceed 2 GB (so only from ring 13; rings up to 12 take the old path); worker memory by
+ring size; `maxit=` on the command line; `exact_z` no longer repeats a failure that
+does not depend on D; `prepare RING` builds the inputs; `run RING` does one dense solve
+and one rounding at a time, each under a memory limit of its own, and can be resumed.
+
+**Checked here.**
+- The patch applies on `main`; `src/check_exact_z.py` (the checker) is untouched.
+- Scan of the added code: no network or shell calls; `resource`, `fcntl`, `signal` are
+  imported inside functions; the only processes it stops are the steps it started.
+- All four modules import on Windows; `python -m src.test_reducibility` prints `ok`.
+- `python -m src.stage3_exact_z check R` for R = 8, 9, 10, 11 with the new code: 5, 8,
+  31, 81 files, all "EXACT, as in the row". `check 13`: "no vector files here" for 603.
+
+**Reported by the cloud session, not checked here.**
+- 603 from end to end with the repository's commands: exact, Z has 939 of 59,849
+  colourings, no merge with certificate; 2,249 s, peak 8.9 GiB. Its vector file
+  (1.7 MB) is only in the cloud session's `.cache/`, so the row cannot be re-checked
+  here.
+- Regression: 31 dense solves on rings 6 to 12 give bit-for-bit the same answers as
+  before on the default path; rounding redone for rings 8, 9, 10 and 14 configurations
+  of ring 12 gives the same Z everywhere.
+- Found on the way: at ring 12, recomputing 175 and 176 gives other vector files than
+  the tracked ones (still exact, same Z); the fallback witness is not reproducible.
+  347's floating-point verdict flips with the solver path; its sets do not.
+- The `run` command's guards were tested with tiny limits only; no ring-13 process has
+  hit a limit.
+
+**Unclear in the note.** It says in bold that the ring-13 batch was not started, and
+later that "the whole ring was started with `memory=12.2`". One of the two is wrong, or
+the batch was started after the first sentence was written. Asked the user.
+
+**Tallies.** Unchanged: coverage 7 of 633, machine-checked only 24.
+
+**Open.** As on 2026-12-21, and: the ring-13 batch (several days); 596 was not run
+again with the new code; the 603 vector file is not in the repository.
+
 ## 2026-12-21 (later) — Cloud patch "brief-8" (no brief written): forced-zero sets exact for every ring size 6 to 11, all re-checked here; ring-13 probe
 
 **What came back.** `brief-8.patch`, one commit, no code: 119 vector files

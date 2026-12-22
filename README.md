@@ -124,7 +124,8 @@ answers for every ring size from 6 to 12 (302 configurations: 170 with a merge i
 132 without, 28 needing no reducer) are now confirmed in exact integer arithmetic. For
 ring sizes 6 to 11 the exact vectors are in this repository (`results/exact_z_r*/`, 127
 files, re-checked locally on 2026-12-21); for ring size 12 only ten of the 175 are here,
-the rest were checked in a cloud run. Ring size 13 was probed on 2 of its 194
-configurations only (estimated 4 to 19 days of machine time for the ring, and the solver
-needs a memory fix first); ring size 14 has not been run.
+the rest were checked in a cloud run. Ring size 13: the solver's memory fault is fixed and a resumable batch command exists
+(2026-12-22, `notes/cloud-ring13-runnable.md`), but only 1 of its 194 configurations
+(603) has an exact row, checked in the cloud only; the estimate for the ring is several
+days of machine time. Ring size 14 has not been run.
 See `lemmas/L004-counting-relations.md`.
