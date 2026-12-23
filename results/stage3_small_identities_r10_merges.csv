@@ -1,0 +1,1209 @@
+index,ring,merge,target,allowed_extending,vertex_status,vertex_nonzero,vertex_digits,vertex_largest,vertex_witnesses,vertex_seconds,support_dimension,result_12,how_12,seconds_12,limit_12,result_100,how_100,seconds_100,limit_100,exact_dimension,exact_12,exact_100,exact_seconds,nonzero,largest,witnesses,sums,terms,bound,from,check_one,attempts,seconds,peak_mb
+9,10,1~3 4~6~8~10,19,22,found,605,20,,285,3.7,18,none,solver: time limit,5.1,5,none,solver: time limit,5.5,5,18,"not decided: 25028704512000000 coefficient vectors to try, more than 20000000","not decided: 3375661428173318471298009299681280 coefficient vectors to try, more than 20000000",4.9,,,,,,,,,0s 5s,24.9,186
+9,10,1~9 2~4~6~8,19,22,found,605,20,,288,4.8,18,none,solver: time limit,5.8,5,none,solver: time limit,5.3,5,18,"not decided: 6450365462711734651941283026981384000 coefficient vectors to try, more than 20000000","not decided: 875880128993382470281980357651600800754645104064000000 coefficient vectors to try, more than 20000000",4.7,,,,,,,,,0s 5s,26.1,186
+9,10,1~4~6~8,46,8,found,631,18,,267,4.2,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,176
+10,10,1~9 2~7 4~6,18,36,found,600,18,,271,3.4,17,none,solver: time limit,60.0,60,none,solver: time limit,60.3,60,17,"not decided: 382489600626524160 coefficient vectors to try, more than 20000000","not decided: 5590095717066218863814382796800000 coefficient vectors to try, more than 20000000",5.3,,,,,,,,,0s 5s 60s,150.4,200
+10,10,1~7~9 2~4~6,27,14,found,614,19,,288,5.1,26,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.5,181
+10,10,1~4~6~9,46,8,found,626,18,,245,4.3,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,176
+13,10,1~5 2~4 6~10 7~9,25,16,found,620,21,,265,3.3,25,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,175
+13,10,2~4~10 5~7~9,25,16,found,620,20,,279,3.4,25,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,175
+13,10,1~9 2~7 3~5,27,27,found,623,24,,276,2.3,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,181
+13,10,2~7 4~6 8~10,27,27,found,623,24,,276,4.1,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,181
+13,10,1~3 4~10 5~9 6~8,29,12,found,624,22,,267,3.3,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,181
+13,10,1~3 4~10 5~7~9,35,6,found,627,22,,267,3.1,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,163
+13,10,2~4~10 5~9 6~8,35,6,found,627,22,,268,3.8,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,152
+13,10,1~7~9 2~5,40,14,found,635,22,,264,4.0,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,189
+13,10,1~9 2~4~7,40,14,found,634,23,,266,3.6,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,189
+13,10,1~9 2~5~8,40,14,found,634,21,,261,3.6,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,189
+13,10,2~4~6 7~10,40,14,found,635,22,,265,2.8,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,189
+13,10,2~7~9 4~6,40,14,found,634,23,,267,3.1,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,189
+13,10,3~7~10 4~6,40,14,found,634,21,,261,2.7,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,189
+13,10,2~10 4~9 5~8,42,12,found,640,21,,271,3.6,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,181
+13,10,3~10 4~9 5~7,42,12,found,640,21,,270,3.0,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,181
+13,10,2~5~8~10,43,11,found,637,22,,262,3.4,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,191
+13,10,3~5~7~10,43,11,found,637,22,,262,4.0,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.5,191
+13,10,2~10 4~7~9,44,10,found,641,22,,268,2.7,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,181
+13,10,2~4 5~7~10,44,10,found,634,23,,252,2.1,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,180
+13,10,2~4~9 5~7,44,10,found,641,22,,266,1.5,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,181
+13,10,2~5~10 7~9,44,10,found,635,23,,254,1.7,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,181
+13,10,1~4~9 5~8,45,9,found,645,24,,275,3.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,176
+13,10,1~9 2~8 4~7,45,9,found,644,24,,272,2.4,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,176
+13,10,2~9 3~7 4~6,45,9,found,644,24,,272,2.8,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,176
+13,10,3~10 4~6~9,45,9,found,645,24,,275,3.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,176
+13,10,1~4 5~8~10,46,8,found,646,25,,257,2.6,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,176
+13,10,1~5 2~4 7~10,46,8,found,638,21,,263,2.8,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,176
+13,10,2~5 6~10 7~9,46,8,found,638,21,,262,3.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,176
+13,10,3~5~10 6~9,46,8,found,646,25,,257,3.5,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,176
+13,10,1~3~9 4~7,48,6,found,642,24,,253,2.1,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,165
+13,10,1~4 5~10 7~9,48,6,found,640,22,,263,2.6,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,165
+13,10,2~4 5~10 6~9,48,6,found,640,22,,260,2.4,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,152
+13,10,2~9 4~6~8,48,6,found,642,24,,253,1.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,163
+13,10,1~3 4~7~10,49,5,found,645,23,,262,1.7,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,182
+13,10,1~3~5 7~10,49,5,found,647,20,,258,1.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,182
+13,10,2~5 6~8~10,49,5,found,647,20,,258,1.5,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,2.9,182
+13,10,2~5~7 8~10,49,5,found,642,21,,261,1.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,182
+13,10,2~5~9 6~8,49,5,found,645,23,,262,1.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.0,182
+13,10,2~7~10 3~5,49,5,found,642,21,,265,1.6,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,182
+13,10,1~4~7~9,50,4,found,647,24,,263,3.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,182
+13,10,1~6 2~5 8~10,50,4,found,642,23,,265,2.6,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,182
+13,10,1~6 3~5 7~10,50,4,found,642,23,,266,3.0,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,182
+13,10,1~7 2~5 8~10,50,4,found,646,21,,259,1.9,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,182
+13,10,2~4~6~9,50,4,found,647,24,,261,3.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,182
+13,10,2~6 3~5 7~10,50,4,found,646,21,,256,2.3,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,182
+13,10,2~8~10 4~7,51,3,found,651,24,,271,3.2,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,182
+13,10,2~9 3~5~7,51,3,found,650,24,,268,2.2,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,182
+13,10,1~6 2~4 7~10,52,2,found,645,21,,261,3.3,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,176
+13,10,1~6 2~5 7~9,52,2,found,645,21,,262,3.7,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,176
+13,10,2~10 3~9 4~7,52,2,found,651,24,,264,3.0,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,176
+13,10,2~4~7~10,52,2,found,644,20,,256,3.0,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,176
+13,10,2~5~7~9,52,2,found,644,20,,259,3.4,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,176
+13,10,2~9 4~8 5~7,52,2,found,651,24,,264,2.9,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,176
+13,10,1~4~7 8~10,53,1,found,652,25,,254,3.8,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,182
+13,10,2~6~9 3~5,53,1,found,651,25,,251,4.3,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,182
+14,10,1~3~9 4~8 5~7,12,29,found,602,18,,287,4.8,12,none,solver: infeasible,2.6,60,none,solver: time limit,60.8,60,12,exact: no certificate on this support (31160 coefficient vectors tried),"not decided: 30259774605060 coefficient vectors to try, more than 20000000",5.6,,,,,,,,,0s 5s 30s 60s,144.4,192
+14,10,1~6 3~5 7~9,21,33,found,617,16,,286,4.5,20,none,solver: time limit,5.3,5,none,solver: time limit,5.3,5,20,"not decided: 23555137813480745472000000 coefficient vectors to try, more than 20000000","not decided: 227951067887326459165870393019570375884800000 coefficient vectors to try, more than 20000000",4.3,,,,,,,,,0s 5s,22.7,195
+14,10,1~5 2~4 6~10 7~9,32,9,found,626,20,,275,3.3,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,152
+14,10,1~7 2~6 3~5 8~10,32,9,found,627,20,,271,2.1,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,164
+14,10,1~4 5~7~9,39,15,found,637,21,,277,3.4,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+14,10,1~5~7 2~4 8~10,39,2,found,636,19,,268,4.5,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.8,182
+14,10,1~8 3~5~7,39,15,found,637,21,,275,4.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.1,182
+14,10,1~4~6 7~9,47,7,found,640,19,,269,4.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,182
+14,10,1~4~8 5~7,47,7,found,640,12,,270,4.8,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.8,182
+14,10,1~6~8 3~5,47,7,found,640,19,,269,4.6,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.8,182
+14,10,1~4 5~9 6~8,50,4,found,647,20,,274,4.0,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,182
+14,10,1~8 3~7 4~6,50,4,found,647,20,,275,2.9,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+14,10,1~4~6~8,53,1,found,644,16,,270,4.1,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,182
+19,10,1~3~5 6~10 7~9,5,36,found,92,1,4,70,1.8,4,"86 non-zero, largest 2",solver: optimal,0.0,60,,,,,4,"exact: fewest on this support: 86 non-zero, largest 2 (2496 certificates among 24192 coefficient vectors tried)","not decided: 124000000 coefficient vectors to try, more than 20000000",3.9,86,2,68,397,4323,12,"all lattice points on the support, entries up to 12",passed,0s 60s,5.3,175
+19,10,1~3~9 4~8 5~7,5,36,found,99,1,4,72,1.4,4,"86 non-zero, largest 12",solver: optimal,0.0,60,,,,,4,"exact: fewest on this support: 86 non-zero, largest 2 (2496 certificates among 24192 coefficient vectors tried)","not decided: 124000000 coefficient vectors to try, more than 20000000",3.9,86,2,68,394,4321,12,"all lattice points on the support, entries up to 12",passed,0s 60s,4.6,175
+19,10,1~7~9 2~6 3~5,7,34,found,610,23,,280,4.0,7,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,7,exact: no certificate on this support (39960 coefficient vectors tried),"not decided: 29191617 coefficient vectors to try, more than 20000000",6.1,,,,,,,,,0s,6.3,175
+19,10,1~9 2~8 3~5~7,7,34,found,610,23,,282,3.9,7,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,7,exact: no certificate on this support (49062 coefficient vectors tried),"not decided: 35106720 coefficient vectors to try, more than 20000000",6.0,,,,,,,,,0s,6.3,175
+19,10,1~5 2~4 6~10 7~9,12,29,found,615,27,,265,3.9,12,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,12,exact: no certificate on this support (3240 coefficient vectors tried),exact: no certificate on this support (793350 coefficient vectors tried),5.2,,,,,,,,,0s,6.2,175
+19,10,2~10 3~9 4~8 5~7,12,29,found,615,27,,267,3.8,12,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,12,exact: no certificate on this support (3420 coefficient vectors tried),exact: no certificate on this support (280440 coefficient vectors tried),5.8,,,,,,,,,0s,6.1,175
+19,10,1~5~7~9 2~4,13,28,found,616,22,,280,3.2,13,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,13,"not decided: 2800434954240 coefficient vectors to try, more than 20000000","not decided: 132774729987808434240 coefficient vectors to try, more than 20000000",5.5,,,,,,,,,0s,5.4,183
+19,10,1~9 2~4~8 5~7,13,28,found,616,23,,272,3.8,13,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,13,exact: no certificate on this support (1846800 coefficient vectors tried),"not decided: 12335977500 coefficient vectors to try, more than 20000000",6.0,,,,,,,,,0s,6.2,183
+19,10,1~9 2~6~8 3~5,13,28,found,613,19,,270,3.2,13,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,13,exact: no certificate on this support (0 coefficient vectors to try),"not decided: 28203932683906434000 coefficient vectors to try, more than 20000000",5.4,,,,,,,,,0s,4.8,183
+19,10,2~10 3~5~7~9,13,28,found,616,22,,283,3.4,13,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,13,"not decided: 761756244480 coefficient vectors to try, more than 20000000","not decided: 34838075749783870080 coefficient vectors to try, more than 20000000",5.5,,,,,,,,,0s,5.3,183
+19,10,2~6~10 3~5 7~9,13,28,found,616,23,,271,3.2,13,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,13,exact: no certificate on this support (2338560 coefficient vectors tried),"not decided: 14678445600 coefficient vectors to try, more than 20000000",5.3,,,,,,,,,0s,5.2,183
+19,10,1~4 5~7~9,19,35,found,622,24,,273,3.3,19,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,19,"not decided: 29191251640320 coefficient vectors to try, more than 20000000","not decided: 109560515448177686690770452480000 coefficient vectors to try, more than 20000000",4.7,,,,,,,,,0s,5.6,184
+19,10,3~10 5~7~9,19,35,found,622,24,,275,3.1,19,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,19,"not decided: 14926229176320 coefficient vectors to try, more than 20000000","not decided: 6361633933267515949991287848960 coefficient vectors to try, more than 20000000",5.0,,,,,,,,,0s,5.3,184
+19,10,1~4~9 5~7,22,32,found,623,23,,279,2.0,22,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,22,"not decided: 21336386837753988000000 coefficient vectors to try, more than 20000000","not decided: 21504596509529883423158274523768320000000000 coefficient vectors to try, more than 20000000",5.3,,,,,,,,,0s,3.5,187
+19,10,1~9 2~7 3~5,22,32,found,623,23,,284,1.8,22,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,22,"not decided: 3032408595108372480 coefficient vectors to try, more than 20000000","not decided: 14296134725886160413499377766087065600 coefficient vectors to try, more than 20000000",5.0,,,,,,,,,0s,3.2,187
+19,10,3~5~10 7~9,22,32,found,623,23,,282,2.0,22,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,22,"not decided: 69979221523411200000000 coefficient vectors to try, more than 20000000","not decided: 69047157576873286121587574638358753280000000 coefficient vectors to try, more than 20000000",5.4,,,,,,,,,0s,3.6,187
+19,10,2~5~7~9,23,31,found,626,22,,285,2.1,23,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,23,"not decided: 2967164492295276796723200000 coefficient vectors to try, more than 20000000","not decided: 5233209670628132014183129228774096758374400 coefficient vectors to try, more than 20000000",6.0,,,,,,,,,0s,3.6,189
+19,10,1~3 4~10 5~7~9,27,14,found,165,1,4,73,1.5,11,"159 non-zero, largest 12",solver: optimal,0.1,60,,,,,11,"not decided: 2729523806208 coefficient vectors to try, more than 20000000","not decided: 39601000000000000000000 coefficient vectors to try, more than 20000000",2.5,159,12,71,478,8887,12,"solver on the support, entries up to 12",passed,0s 60s,4.6,177
+19,10,1~3~5~7 8~10,27,14,found,630,21,,260,1.9,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,175
+19,10,1~3~5~9 6~8,27,14,found,623,13,,273,1.8,24,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,24,"not decided: 618054416652856356258604646400000 coefficient vectors to try, more than 20000000","not decided: 69276060720851693414291458156478509398944759808000000 coefficient vectors to try, more than 20000000",6.0,,,,,,,,,0s,3.1,175
+19,10,1~3~7~9 4~6,27,14,found,630,21,,262,2.3,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,175
+19,10,1~6 3~5 7~9,27,27,found,630,23,,279,3.1,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,175
+19,10,1~9 3~8 5~7,27,27,found,630,23,,279,2.0,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,175
+19,10,1~7~9 2~4~6,28,13,found,631,22,,265,2.6,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+19,10,1~9 2~4~6~8,28,13,found,631,26,,261,1.8,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,176
+19,10,2~4~10 5~7~9,28,13,found,629,20,,250,1.8,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,175
+19,10,2~4~6~10 7~9,28,13,found,631,24,,251,1.7,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,175
+19,10,2~4~8~10 5~7,28,13,found,631,24,,249,1.8,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,2~6~8~10 3~5,28,13,found,631,26,,260,2.0,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+19,10,2~8~10 3~5~7,28,13,found,631,22,,268,3.7,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,155
+19,10,1~3 4~6~10 7~9,29,12,found,630,24,,246,1.9,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,176
+19,10,1~3 4~8~10 5~7,29,12,found,630,24,,245,1.9,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,176
+19,10,1~4 6~10 7~9,29,25,found,631,21,,272,1.8,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,176
+19,10,1~4~9 6~8,29,25,found,632,26,,269,1.8,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,176
+19,10,1~7 2~6 3~5 8~10,29,12,found,632,25,,267,2.1,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,176
+19,10,1~9 2~8 3~7 4~6,29,12,found,632,25,,264,1.7,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,176
+19,10,3~10 4~8 5~7,29,25,found,632,21,,272,1.7,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,176
+19,10,3~5~10 6~8,29,25,found,632,26,,266,1.9,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,176
+19,10,1~5 2~4 6~8~10,30,11,found,633,26,,259,1.9,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,182
+19,10,1~9 2~5~7,30,24,found,633,23,,270,2.0,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,182
+19,10,2~10 3~9 4~6~8,30,11,found,633,26,,258,1.7,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.0,182
+19,10,2~4~6~8~10,30,11,found,633,23,,246,2.0,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,182
+19,10,2~7~9 3~5,30,24,found,633,23,,268,2.1,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,182
+19,10,1~4~7~9,31,23,found,633,20,,275,1.9,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,182
+19,10,3~5~7~10,31,23,found,633,20,,283,1.9,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,182
+19,10,1~3~5 6~8~10,32,9,found,634,25,,266,1.7,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,182
+19,10,1~3~9 4~6~8,32,9,found,634,25,,266,2.1,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,182
+19,10,1~5~7 2~4 8~10,32,9,found,635,23,,268,1.6,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,2.8,182
+19,10,1~5~9 2~4 6~8,32,9,found,635,25,,269,1.8,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,182
+19,10,2~10 3~5~9 6~8,32,9,found,635,25,,267,1.9,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,182
+19,10,2~10 3~7~9 4~6,32,9,found,635,23,,274,1.8,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,182
+19,10,1~4 5~10 6~8,33,21,found,634,25,,275,1.9,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,169
+19,10,1~4 5~10 7~9,33,21,found,635,26,,266,2.0,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,155
+19,10,1~4 5~7~10,33,21,found,635,26,,273,1.8,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,182
+19,10,3~10 4~7~9,33,21,found,635,26,,270,1.9,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,182
+19,10,3~10 4~9 5~7,33,21,found,635,26,,265,2.0,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,182
+19,10,3~10 4~9 6~8,33,21,found,634,25,,276,1.7,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,182
+19,10,1~8 2~7 3~5,34,20,found,636,25,,268,3.0,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,175
+19,10,1~9 2~7 3~6,34,20,found,636,25,,266,3.6,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,175
+19,10,2~5 6~10 7~9,34,20,found,637,23,,267,1.9,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+19,10,2~9 4~8 5~7,34,20,found,637,23,,266,2.2,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,175
+19,10,2~4~7~9,35,19,found,637,26,,267,2.4,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,175
+19,10,2~5~7~10,35,19,found,637,26,,267,2.1,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,175
+19,10,1~3 4~10 5~9 6~8,36,5,found,636,21,,244,2.1,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+19,10,1~3~7 4~6 8~10,36,5,found,635,21,,252,2.0,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,175
+19,10,1~4~6 7~9,36,18,found,636,25,,261,2.2,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,175
+19,10,1~4~8 5~7,36,18,found,637,23,,264,2.2,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,175
+19,10,1~4~9 5~8,36,18,found,638,27,,268,2.8,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,175
+19,10,1~6 2~5 7~9,36,18,found,639,25,,279,1.9,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,1~9 2~7 4~6,36,18,found,638,24,,271,2.1,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,175
+19,10,2~7 3~5 8~10,36,18,found,638,24,,271,1.9,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+19,10,2~9 3~8 5~7,36,18,found,639,25,,280,2.1,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,175
+19,10,3~5~10 6~9,36,18,found,638,27,,268,3.9,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,175
+19,10,3~6~10 7~9,36,18,found,637,23,,268,3.6,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,175
+19,10,3~8~10 5~7,36,18,found,636,25,,263,3.6,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,175
+19,10,1~3 4~6~8~10,37,4,found,639,23,,238,2.6,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,168
+19,10,1~7 2~4~6 8~10,37,4,found,640,26,,256,2.8,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,168
+19,10,2~4~10 5~9 6~8,37,4,found,639,23,,253,3.7,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,155
+19,10,2~8~10 3~7 4~6,37,4,found,640,26,,257,2.6,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,168
+19,10,1~3 4~9 5~7,38,16,found,641,27,,268,2.6,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,173
+19,10,1~3 5~10 7~9,38,16,found,641,27,,268,1.8,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,173
+19,10,1~3~5~8,38,16,found,638,24,,266,3.1,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,173
+19,10,1~3~6~9,38,16,found,638,24,,267,3.3,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,173
+19,10,1~6 2~4 7~9,38,16,found,641,25,,254,3.3,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,173
+19,10,1~6 3~5 7~10,38,16,found,640,26,,268,3.7,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,173
+19,10,1~6~9 3~5,38,16,found,639,25,,264,2.1,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,173
+19,10,1~7~9 2~5,38,16,found,641,21,,282,3.1,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,173
+19,10,1~7~9 3~6,38,16,found,641,23,,265,2.7,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,173
+19,10,1~8 2~6 3~5,38,16,found,640,24,,272,3.3,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,173
+19,10,1~8 3~5~7,38,16,found,641,23,,267,3.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,173
+19,10,1~9 2~8 3~6,38,16,found,640,24,,271,2.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,173
+19,10,1~9 2~8 4~7,38,16,found,640,24,,267,2.3,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,173
+19,10,1~9 3~5~8,38,16,found,639,25,,268,4.2,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,173
+19,10,1~9 3~8 4~7,38,16,found,640,26,,268,2.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,173
+19,10,2~10 3~8 5~7,38,16,found,641,25,,256,2.2,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,173
+19,10,2~10 4~9 5~7,38,16,found,641,25,,268,1.8,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,173
+19,10,2~4 5~10 7~9,38,16,found,641,25,,266,3.5,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,173
+19,10,2~6 3~5 7~10,38,16,found,640,24,,266,3.3,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,173
+19,10,2~9 3~5~7,38,16,found,641,21,,281,2.1,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,173
+19,10,1~4 5~7 8~10,39,15,found,638,27,,263,3.9,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,173
+19,10,1~4~6 8~10,39,15,found,641,26,,259,3.8,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,176
+19,10,1~6 3~5 8~10,39,15,found,641,26,,263,3.8,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,155
+19,10,1~9 3~8 4~6,39,15,found,641,26,,264,3.5,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,172
+19,10,2~7 4~6 8~10,39,15,found,642,24,,262,1.9,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,173
+19,10,3~10 4~6 7~9,39,15,found,638,27,,265,3.3,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,173
+19,10,3~8~10 4~6,39,15,found,641,26,,261,2.0,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,173
+19,10,1~3~6 7~9,40,14,found,642,28,,257,1.8,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,179
+19,10,1~3~8 5~7,40,14,found,642,28,,258,2.4,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,179
+19,10,1~8 2~5~7,40,14,found,643,26,,262,3.4,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,179
+19,10,1~9 2~4~7,40,14,found,643,27,,268,3.6,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,179
+19,10,1~9 2~5~8,40,14,found,643,25,,272,3.1,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,179
+19,10,2~4~9 5~7,40,14,found,643,25,,271,3.6,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,179
+19,10,2~5~10 7~9,40,14,found,643,25,,271,3.5,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,179
+19,10,2~6~9 3~5,40,14,found,643,25,,272,3.6,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,179
+19,10,2~7~10 3~5,40,14,found,643,27,,269,2.0,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,179
+19,10,2~7~9 3~6,40,14,found,643,26,,263,2.6,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,179
+19,10,1~3~5 6~9,41,13,found,643,25,,277,3.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,179
+19,10,1~3~5 7~10,41,13,found,643,25,,271,3.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,179
+19,10,1~3~9 4~7,41,13,found,643,25,,274,2.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,179
+19,10,1~3~9 5~8,41,13,found,643,25,,280,3.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,179
+19,10,1~4~6~9,41,13,found,643,26,,254,2.4,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,179
+19,10,2~5~7 8~10,41,13,found,644,26,,260,2.1,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,179
+19,10,2~7~9 4~6,41,13,found,644,26,,257,2.7,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,179
+19,10,3~5~8~10,41,13,found,643,26,,255,3.4,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,179
+19,10,1~4 5~8~10,42,12,found,644,28,,254,3.4,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,175
+19,10,1~5 2~4 6~9,42,12,found,644,28,,258,3.2,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,175
+19,10,1~5 2~4 7~10,42,12,found,645,25,,262,2.9,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,175
+19,10,1~6 2~5 8~10,42,12,found,644,27,,269,3.2,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,175
+19,10,1~8 2~7 3~6,42,12,found,645,23,,281,3.1,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,175
+19,10,2~10 3~9 4~7,42,12,found,645,25,,264,2.2,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,175
+19,10,2~10 3~9 5~8,42,12,found,644,28,,257,2.4,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,175
+19,10,2~9 3~8 4~6,42,12,found,644,27,,270,3.7,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,175
+19,10,3~10 4~6~9,42,12,found,644,28,,255,2.7,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,175
+19,10,1~4 5~10 6~9,43,11,found,645,25,,261,2.0,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+19,10,1~6 2~5 7~10,43,11,found,644,25,,260,2.0,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,175
+19,10,2~4~6~9,43,11,found,645,27,,251,2.7,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,175
+19,10,2~4~7~10,43,11,found,644,24,,271,2.3,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+19,10,2~5~8~10,43,11,found,645,27,,251,2.5,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,175
+19,10,2~9 3~8 4~7,43,11,found,644,25,,260,1.9,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+19,10,3~10 4~9 5~8,43,11,found,645,25,,261,2.8,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,175
+19,10,1~3 4~9 5~8,44,10,found,647,28,,244,3.6,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,167
+19,10,1~3 5~10 6~9,44,10,found,647,28,,245,3.1,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,155
+19,10,1~3~6~8,44,10,found,643,23,,249,3.2,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,175
+19,10,1~4~6 7~10,44,10,found,643,26,,263,3.2,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,175
+19,10,1~8 2~4 5~7,44,10,found,646,26,,249,2.4,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+19,10,1~8 2~7 4~6,44,10,found,645,25,,259,2.5,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,175
+19,10,1~9 2~4 5~8,44,10,found,647,25,,259,2.6,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,176
+19,10,2~10 3~5 6~9,44,10,found,647,25,,260,3.2,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,175
+19,10,2~10 3~6 7~9,44,10,found,646,26,,250,1.9,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,2~5~9 6~8,44,10,found,646,20,,287,1.9,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+19,10,2~7 3~6 8~10,44,10,found,645,25,,260,2.8,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,175
+19,10,3~8~10 4~7,44,10,found,643,26,,264,2.0,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,175
+19,10,1~3 4~7~9,45,9,found,648,25,,249,3.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,176
+19,10,1~3 4~9 6~8,45,9,found,647,24,,260,2.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,176
+19,10,1~3 5~10 6~8,45,9,found,647,24,,263,2.4,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,176
+19,10,1~3 5~7~10,45,9,found,648,25,,249,2.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,176
+19,10,1~4 5~9 6~8,45,9,found,647,27,,273,1.8,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,176
+19,10,1~6 2~4 7~10,45,9,found,647,25,,260,1.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,176
+19,10,1~6~8 3~5,45,9,found,647,25,,260,1.7,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,176
+19,10,1~6~9 2~4,45,9,found,647,27,,267,1.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,176
+19,10,1~6~9 2~5,45,9,found,647,23,,268,2.3,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,176
+19,10,1~9 2~5 6~8,45,9,found,648,25,,265,1.8,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,176
+19,10,1~9 3~6~8,45,9,found,647,25,,260,1.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,176
+19,10,2~10 3~5~8,45,9,found,647,27,,266,2.7,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,176
+19,10,2~10 3~8 4~7,45,9,found,647,25,,259,2.6,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,176
+19,10,2~10 4~7~9,45,9,found,647,21,,242,2.0,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,176
+19,10,2~10 4~9 5~8,45,9,found,648,29,,246,3.0,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,176
+19,10,2~4 5~10 6~9,45,9,found,648,29,,249,2.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,176
+19,10,2~4 5~7~10,45,9,found,647,21,,243,3.5,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,176
+19,10,2~9 3~5 6~8,45,9,found,648,25,,264,3.0,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,176
+19,10,2~9 3~5~8,45,9,found,647,23,,268,2.5,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,176
+19,10,3~10 5~9 6~8,45,9,found,647,27,,273,3.2,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,176
+19,10,1~3 4~10 5~8,46,8,found,643,24,,264,1.8,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.0,175
+19,10,1~3 4~10 6~9,46,8,found,643,24,,263,2.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,175
+19,10,1~3~6 7~10,46,8,found,649,26,,254,1.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,1~3~8 4~7,46,8,found,649,26,,256,2.4,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,175
+19,10,1~4 6~8~10,46,8,found,649,25,,257,2.0,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,1~6 2~4 8~10,46,8,found,649,26,,251,2.0,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,175
+19,10,1~8 2~4~7,46,8,found,648,27,,266,2.1,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,175
+19,10,2~10 3~8 4~6,46,8,found,649,26,,252,2.0,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,2~10 4~9 6~8,46,8,found,649,28,,262,2.8,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,175
+19,10,2~4 5~10 6~8,46,8,found,649,28,,262,1.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+19,10,2~4~9 5~8,46,8,found,649,25,,259,2.0,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,175
+19,10,2~5~10 6~9,46,8,found,649,25,,260,1.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+19,10,2~7~10 3~6,46,8,found,648,27,,263,2.2,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,175
+19,10,3~10 4~6~8,46,8,found,649,25,,257,1.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+19,10,1~4~6~8,47,7,found,648,27,,258,2.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,175
+19,10,1~5~8 2~4,47,7,found,649,27,,254,2.2,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,175
+19,10,2~10 3~6~9,47,7,found,649,27,,253,3.6,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,175
+19,10,2~4~7 8~10,47,7,found,649,26,,259,1.9,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,2~4~9 6~8,47,7,found,649,27,,249,1.9,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,175
+19,10,2~5~10 6~8,47,7,found,649,27,,248,3.7,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,175
+19,10,2~7~10 4~6,47,7,found,649,26,,260,3.5,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,175
+19,10,3~6~8~10,47,7,found,648,27,,259,1.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,175
+19,10,1~3~6 8~10,48,6,found,650,25,,253,3.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,175
+19,10,1~3~8 4~6,48,6,found,650,25,,253,3.7,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,175
+19,10,1~4~7 8~10,48,6,found,651,26,,257,3.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,175
+19,10,3~7~10 4~6,48,6,found,651,26,,259,1.7,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,175
+19,10,1~3 4~6 7~10,49,5,found,651,26,,258,3.6,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,175
+19,10,1~3 4~6~9,49,5,found,652,28,,258,3.3,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,175
+19,10,1~3 4~7 8~10,49,5,found,651,26,,256,2.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+19,10,1~3 4~7~10,49,5,found,648,20,,254,2.2,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,1~3 5~8~10,49,5,found,652,28,,256,3.5,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,175
+19,10,1~6~8 2~4,49,5,found,651,27,,243,2.6,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,155
+19,10,1~6~8 2~5,49,5,found,649,25,,251,1.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,170
+19,10,1~7 2~5 8~10,49,5,found,652,24,,256,2.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+19,10,1~7 3~6 8~10,49,5,found,649,24,,258,1.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,175
+19,10,1~8 2~4~6,49,5,found,652,27,,258,1.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,1~8 3~7 4~6,49,5,found,649,24,,257,1.6,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.0,175
+19,10,2~10 3~6~8,49,5,found,651,27,,242,2.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,175
+19,10,2~10 4~6~9,49,5,found,651,28,,257,1.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,2~4 5~8~10,49,5,found,651,28,,254,3.4,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,175
+19,10,2~4~10 5~8,49,5,found,650,27,,251,3.5,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,175
+19,10,2~4~10 6~9,49,5,found,650,27,,248,1.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+19,10,2~4~6 7~10,49,5,found,650,26,,253,3.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,175
+19,10,2~5 6~8~10,49,5,found,652,25,,258,2.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,175
+19,10,2~8~10 3~6,49,5,found,652,27,,259,1.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+19,10,2~8~10 4~7,49,5,found,650,26,,252,2.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,175
+19,10,2~9 3~6~8,49,5,found,649,25,,254,1.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+19,10,2~9 3~7 4~6,49,5,found,652,24,,253,1.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+19,10,2~9 4~6~8,49,5,found,652,25,,256,1.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+28,10,1~5~9 2~4 6~8,13,28,found,589,18,,284,2.7,13,none,solver: infeasible,46.7,60,none,solver: time limit,60.0,60,13,exact: no certificate on this support (1780056 coefficient vectors tried),"not decided: 408050911070208000 coefficient vectors to try, more than 20000000",5.2,,,,,,,,,0s 5s 30s 60s,202.8,193
+28,10,1~7~9 2~6 3~5,25,16,found,602,18,,273,6.1,25,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,9.4,175
+28,10,1~6~9 2~4,38,16,found,608,18,,276,2.1,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,182
+28,10,1~6~9 3~5,38,16,found,612,19,,276,2.8,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,182
+28,10,1~6~9 2~5,42,12,found,614,19,,277,3.3,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,181
+28,10,1~3~6~9,46,8,found,612,16,,274,4.1,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,176
+28,10,1~4~6~9,46,8,found,618,18,,269,4.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,176
+33,10,2~6~10 3~5 7~9,19,22,found,608,18,,271,3.9,18,none,solver: time limit,5.2,5,none,solver: time limit,5.0,5,18,"not decided: 75475639434353498251591680000 coefficient vectors to try, more than 20000000","not decided: 10365611970761554551962535074569421726968320000 coefficient vectors to try, more than 20000000",4.9,,,,,,,,,0s 5s,21.5,186
+33,10,2~4 5~7~10,23,31,found,616,20,,284,5.3,22,none,solver: time limit,5.4,5,none,solver: time limit,5.2,5,22,"not decided: 949131341898982741699200000 coefficient vectors to try, more than 20000000","not decided: 433957008349768447069905343732130119680000000000 coefficient vectors to try, more than 20000000",4.7,,,,,,,,,0s 5s,26.1,191
+33,10,3~5~7~10,24,30,found,615,17,,273,3.4,24,none,solver: time limit,5.1,5,none,solver: time limit,5.4,5,24,"not decided: 33577957777670689259520000000000 coefficient vectors to try, more than 20000000","not decided: 2746575043528710304158930719729943803186147449896960000 coefficient vectors to try, more than 20000000",4.7,,,,,,,,,0s 5s,23.0,192
+33,10,1~3~7~9 4~6,25,16,found,613,18,,279,5.0,24,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,24,"not decided: 34804145146941801548741440399181414400000000 coefficient vectors to try, more than 20000000","not decided: 2636420907976136715207108675093577486865364067216230615696000000000 coefficient vectors to try, more than 20000000",4.4,,,,,,,,,0s,8.3,175
+33,10,1~7~9 2~6 3~5,25,16,found,614,17,,274,5.4,24,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,24,"not decided: 191176786413317824808532057652838400000000 coefficient vectors to try, more than 20000000","not decided: 14346355838170652342155728136322496756011168362010481131520000000 coefficient vectors to try, more than 20000000",4.8,,,,,,,,,0s,7.7,176
+33,10,2~10 3~7~9 4~6,27,14,found,616,18,,268,2.7,26,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,181
+33,10,1~6 3~5 7~9,30,24,found,621,17,,264,2.7,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,182
+33,10,1~9 2~6~8 3~5,33,8,found,623,19,,272,3.3,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,185
+33,10,1~8 3~5~7,36,18,found,626,17,,259,2.9,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,176
+33,10,2~6~8~10 3~5,37,4,found,631,20,,272,3.2,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+33,10,2~7 3~5 8~10,38,16,found,628,18,,271,1.8,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,182
+33,10,1~4 5~7~9,39,15,found,627,18,,264,4.1,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,182
+33,10,1~8 2~4 5~7,39,15,found,629,21,,281,3.4,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+33,10,1~6~9 2~4,40,14,found,626,18,,271,3.8,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,189
+33,10,1~6~9 3~5,46,8,found,635,18,,273,3.5,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,176
+33,10,1~9 2~7 3~5,46,8,found,639,19,,268,4.2,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,176
+33,10,2~7~9 3~5,46,8,found,626,16,,262,3.5,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,176
+33,10,1~6 2~5 7~9,47,7,found,630,18,,256,4.0,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+33,10,1~8 2~7 3~5,50,4,found,640,18,,267,4.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.7,152
+33,10,1~9 2~4~7,50,4,found,642,19,,268,3.6,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,171
+33,10,2~5~7~9,50,4,found,636,19,,262,4.4,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,182
+33,10,2~7~10 3~5,50,4,found,641,18,,264,3.0,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,182
+33,10,1~5~8 2~4,52,2,found,642,17,,263,3.8,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,176
+33,10,2~4~7~10,52,2,found,644,20,,258,4.3,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,176
+35,10,1~3~6~9,36,18,found,624,20,,287,2.4,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,176
+35,10,1~9 2~5~7,40,14,found,627,22,,278,2.3,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,189
+35,10,1~3~8 5~7,42,12,found,627,23,,276,4.9,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,181
+35,10,1~8 2~5~7,46,8,found,636,21,,277,4.0,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,176
+37,10,1~9 2~4~8 5~7,31,10,found,630,22,,283,2.3,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,182
+37,10,2~6~10 3~5 7~9,31,10,found,630,22,,285,2.4,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,182
+37,10,1~7~9 2~4~6,33,8,found,630,22,,280,3.9,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,185
+37,10,2~8~10 3~5~7,33,8,found,630,22,,280,3.3,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,185
+37,10,1~7 2~6 3~5 8~10,35,6,found,634,24,,278,3.3,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,164
+37,10,1~9 2~8 3~7 4~6,35,6,found,634,24,,277,2.8,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,164
+37,10,1~3~5 6~9,39,15,found,635,22,,275,3.4,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,182
+37,10,1~3~9 5~8,39,15,found,635,22,,275,4.1,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,182
+37,10,1~3 4~6~9,44,10,found,642,22,,290,3.3,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,184
+37,10,1~3 5~8~10,44,10,found,642,22,,290,3.0,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,181
+37,10,1~3~6 8~10,44,10,found,644,24,,286,2.9,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,184
+37,10,1~3~8 4~6,44,10,found,644,24,,287,3.1,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,184
+37,10,1~6 3~5 7~9,44,10,found,642,21,,290,3.0,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,184
+37,10,1~9 3~8 5~7,44,10,found,642,21,,288,3.1,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,184
+37,10,1~4 5~9 6~8,46,8,found,646,23,,286,4.1,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,176
+37,10,1~7~9 3~6,46,8,found,641,23,,286,4.0,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,176
+37,10,1~8 2~6 3~5,46,8,found,644,24,,283,3.8,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,176
+37,10,1~8 3~5~7,46,8,found,641,23,,286,3.4,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,176
+37,10,1~9 2~8 3~6,46,8,found,644,24,,284,3.6,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,176
+37,10,3~10 5~9 6~8,46,8,found,646,23,,286,4.2,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,176
+37,10,1~3 4~9 5~8,48,6,found,644,23,,288,4.0,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,171
+37,10,1~3 5~10 6~9,48,6,found,644,23,,288,3.6,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,165
+37,10,1~8 2~7 3~5,48,6,found,648,26,,282,3.7,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,171
+37,10,1~8 2~7 4~6,48,6,found,646,24,,285,4.5,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,171
+37,10,1~9 2~7 3~6,48,6,found,648,26,,283,2.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,171
+37,10,2~7 3~6 8~10,48,6,found,645,24,,285,3.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,165
+37,10,1~4 5~7~9,49,5,found,650,23,,290,1.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,182
+37,10,1~4~6 7~9,49,5,found,649,23,,271,1.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,182
+37,10,1~4~8 5~7,49,5,found,649,24,,266,1.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,182
+37,10,1~6 2~5 8~10,49,5,found,650,24,,286,1.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,182
+37,10,2~9 3~8 4~6,49,5,found,650,24,,284,2.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,182
+37,10,3~10 5~7~9,49,5,found,650,23,,290,1.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,182
+37,10,3~6~10 7~9,49,5,found,650,24,,270,1.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,182
+37,10,3~8~10 5~7,49,5,found,649,23,,271,1.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,182
+37,10,1~3 4~10 5~8,50,4,found,646,24,,280,2.8,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,179
+37,10,1~3 4~10 6~9,50,4,found,646,24,,281,3.0,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,178
+37,10,1~3~5~8,50,4,found,647,24,,282,2.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,179
+37,10,1~3~6~9,50,4,found,647,24,,281,3.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,179
+37,10,1~6~8 3~5,50,4,found,648,25,,279,2.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,179
+37,10,1~8 2~4~6,50,4,found,649,23,,271,2.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,179
+37,10,1~9 3~6~8,50,4,found,648,25,,278,3.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,179
+37,10,2~4~9 5~8,50,4,found,650,24,,271,3.2,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,178
+37,10,2~5~10 6~9,50,4,found,650,24,,269,3.9,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,178
+37,10,2~8~10 3~6,50,4,found,649,23,,271,3.4,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,178
+37,10,1~5 2~4 6~9,51,3,found,650,22,,289,4.1,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,182
+37,10,1~7 3~6 8~10,51,3,found,649,26,,278,4.2,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,182
+37,10,1~8 3~7 4~6,51,3,found,649,26,,277,4.1,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,182
+37,10,2~10 3~9 5~8,51,3,found,650,22,,290,3.7,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,182
+37,10,1~4~6~8,52,2,found,653,25,,279,4.7,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,176
+37,10,1~6~9 2~5,52,2,found,652,25,,271,4.1,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,176
+37,10,1~9 2~5~8,52,2,found,649,22,,272,4.4,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,176
+37,10,2~6~9 3~5,52,2,found,649,22,,272,3.7,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,176
+37,10,2~9 3~5~8,52,2,found,652,25,,272,3.9,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,176
+37,10,3~6~8~10,52,2,found,653,25,,278,4.3,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,176
+37,10,1~5~8 2~4,53,1,found,653,23,,271,2.7,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,182
+37,10,2~10 3~6~9,53,1,found,653,23,,271,3.0,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,182
+37,10,2~4~6~9,53,1,found,653,25,,286,4.3,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+37,10,2~5~8~10,53,1,found,653,25,,290,4.3,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+48,10,2~4~6~8~10,6,35,found,608,21,,292,4.5,6,none,solver: infeasible,1.9,60,none,solver: infeasible,2.8,60,6,exact: no certificate on this support (54 coefficient vectors tried),exact: no certificate on this support (481 coefficient vectors tried),5.1,,,,,,,,,0s 5s 30s 60s,45.4,175
+48,10,1~5~9 2~4 6~8,13,28,found,615,24,,280,2.6,13,none,solver: time limit,60.0,60,none,solver: time limit,60.1,60,13,exact: no certificate on this support (3 coefficient vectors tried),"not decided: 684712828800 coefficient vectors to try, more than 20000000",6.0,,,,,,,,,0s 5s 60s,150.6,192
+48,10,2~4~10 5~9 6~8,13,28,found,614,24,,292,1.8,13,none,solver: infeasible,22.7,60,none,solver: time limit,60.0,60,13,exact: no certificate on this support (35 coefficient vectors tried),"not decided: 2569332150000 coefficient vectors to try, more than 20000000",5.2,,,,,,,,,0s 5s 30s 60s,183.5,193
+48,10,1~9 2~4~6~8,14,27,found,613,24,,290,2.8,14,none,solver: infeasible,20.9,60,none,solver: time limit,60.0,60,14,exact: no certificate on this support (1703520 coefficient vectors tried),"not decided: 344866781952000 coefficient vectors to try, more than 20000000",5.8,,,,,,,,,0s 5s 60s,106.7,192
+48,10,1~9 2~8 3~7 4~6,17,24,found,618,25,,270,2.7,17,none,solver: time limit,60.0,60,none,solver: time limit,60.0,60,17,"not decided: 982102968 coefficient vectors to try, more than 20000000","not decided: 10787577297817320000000000 coefficient vectors to try, more than 20000000",5.7,,,,,,,,,0s 5s 60s,148.7,193
+48,10,1~5 2~4 6~8~10,18,23,found,616,25,,280,2.5,18,none,solver: time limit,60.0,60,none,solver: time limit,60.0,60,18,"not decided: 227065537440000 coefficient vectors to try, more than 20000000","not decided: 31826150075036791901306880000000 coefficient vectors to try, more than 20000000",5.8,,,,,,,,,0s 5s 60s,149.8,200
+48,10,1~3 4~10 5~9 6~8,20,21,found,623,25,,286,3.5,20,none,solver: time limit,5.1,5,none,solver: time limit,5.6,5,20,"not decided: 416222281728000 coefficient vectors to try, more than 20000000","not decided: 4088223211939967387327040000000000 coefficient vectors to try, more than 20000000",5.1,,,,,,,,,0s 5s,23.5,187
+48,10,3~10 4~6 7~9,20,34,found,619,24,,288,4.8,20,none,solver: time limit,5.3,5,none,solver: time limit,5.2,5,20,"not decided: 7633845434426652000 coefficient vectors to try, more than 20000000","not decided: 60659573936725165522171532466585600000 coefficient vectors to try, more than 20000000",5.7,,,,,,,,,0s 5s,24.4,187
+48,10,1~3 4~6~8~10,22,19,found,623,25,,285,4.7,22,none,solver: time limit,6.9,5,none,solver: time limit,6.0,5,22,"not decided: 84936655146873600000 coefficient vectors to try, more than 20000000","not decided: 83695953615010964684122104742573670400000 coefficient vectors to try, more than 20000000",5.3,,,,,,,,,0s 5s,26.7,195
+48,10,1~4~6 7~9,22,32,found,622,24,,283,6.8,22,none,solver: time limit,5.1,5,none,solver: time limit,5.2,5,22,"not decided: 14263455949142400 coefficient vectors to try, more than 20000000","not decided: 196207477794487019218177354301964288000 coefficient vectors to try, more than 20000000",6.0,,,,,,,,,0s 5s,27.0,182
+48,10,2~7 4~6 8~10,23,31,found,622,24,,274,6.3,23,none,solver: time limit,5.1,5,none,solver: time limit,5.1,5,23,"not decided: 1489372678435719168000000 coefficient vectors to try, more than 20000000","not decided: 12797753223906607609595431997166393695600640000 coefficient vectors to try, more than 20000000",5.6,,,,,,,,,0s 5s,30.4,191
+48,10,2~7~9 4~6,23,31,found,621,24,,282,5.6,22,none,solver: time limit,5.1,5,none,solver: time limit,5.5,5,22,"not decided: 789816225468239715583918080000000 coefficient vectors to try, more than 20000000","not decided: 853303688371008358577022145862126794192383407904000000 coefficient vectors to try, more than 20000000",5.0,,,,,,,,,0s 5s,28.2,191
+48,10,3~8~10 4~6,23,31,found,624,22,,291,6.1,23,none,solver: time limit,6.6,5,none,solver: time limit,6.1,5,23,"not decided: 60036294896202240000000 coefficient vectors to try, more than 20000000","not decided: 463376052932307444806470245478908297216000000 coefficient vectors to try, more than 20000000",5.4,,,,,,,,,0s 5s,31.5,191
+48,10,2~8~10 3~7 4~6,24,17,found,624,25,,279,4.8,23,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,23,"not decided: 97983316462783610880000 coefficient vectors to try, more than 20000000","not decided: 1474763715872504004835251190094258252021760000 coefficient vectors to try, more than 20000000",5.9,,,,,,,,,0s,8.6,189
+48,10,2~9 4~6~8,24,30,found,626,23,,287,4.5,24,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,24,"not decided: 860958164193142632873984000 coefficient vectors to try, more than 20000000","not decided: 77969848550261442726680896682546322153659596800000 coefficient vectors to try, more than 20000000",5.7,,,,,,,,,0s,7.3,192
+48,10,3~10 4~6~8,24,30,found,626,22,,281,5.0,24,none,solver: time limit,5.3,5,none,solver: time limit,5.3,5,24,"not decided: 321474114855851473152000000000 coefficient vectors to try, more than 20000000","not decided: 31501743056200774799766746781551983215502545833164800 coefficient vectors to try, more than 20000000",4.8,,,,,,,,,0s 5s,26.2,192
+48,10,1~7 2~4~6 8~10,25,16,found,626,24,,265,4.3,25,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.8,176
+48,10,2~4 5~10 6~8,25,29,found,626,25,,272,4.8,25,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.9,176
+48,10,2~9 3~5 6~8,25,29,found,628,27,,286,4.5,25,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.3,176
+48,10,2~4 5~10 7~9,27,27,found,628,25,,285,2.8,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,181
+48,10,2~7~9 3~5,27,27,found,628,25,,280,2.9,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,181
+48,10,3~5~10 7~9,28,26,found,628,24,,275,3.8,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,181
+48,10,1~3 4~10 5~7~9,30,11,found,633,26,,278,3.5,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,182
+48,10,1~3~5 6~8~10,30,11,found,629,21,,273,3.4,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+48,10,1~7~9 2~4~6,30,11,found,629,23,,266,3.7,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,182
+48,10,2~4~8~10 5~7,30,11,found,630,25,,258,3.6,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+48,10,2~6~8~10 3~5,30,11,found,629,24,,264,3.7,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,182
+48,10,1~3~5~7 8~10,31,10,found,631,22,,267,3.2,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,182
+48,10,1~3~7 4~6 8~10,31,10,found,628,23,,257,2.4,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,182
+48,10,1~4 5~10 6~8,31,23,found,633,24,,282,2.2,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,182
+48,10,1~4 5~10 7~9,31,23,found,633,26,,278,3.7,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,182
+48,10,1~5~7 2~4 8~10,31,10,found,630,25,,267,2.7,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,182
+48,10,1~9 2~8 3~5~7,31,10,found,633,24,,270,2.9,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+48,10,3~10 5~9 6~8,31,23,found,634,23,,282,2.7,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,182
+48,10,1~6 2~4 7~9,32,22,found,630,25,,279,3.7,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,180
+48,10,1~6 3~5 7~9,32,22,found,635,26,,290,3.8,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,180
+48,10,1~9 2~4~8 5~7,32,9,found,634,25,,263,3.6,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,180
+48,10,1~9 2~6~8 3~5,32,9,found,634,27,,272,4.0,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,180
+48,10,2~4~10 5~7~9,32,9,found,634,25,,291,2.5,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,180
+48,10,2~4~6~10 7~9,32,9,found,633,23,,275,3.0,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,180
+48,10,2~4~6~9,32,22,found,628,24,,276,3.0,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,180
+48,10,2~9 3~7 4~6,32,22,found,635,26,,267,3.6,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,180
+48,10,2~9 3~8 4~6,32,22,found,635,25,,287,2.9,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,180
+48,10,3~5~10 6~8,32,22,found,630,27,,265,1.7,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,173
+48,10,3~8~10 5~7,32,22,found,634,27,,267,3.3,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,180
+48,10,1~5 2~4 6~9,33,21,found,634,24,,271,3.4,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,185
+48,10,2~7 3~5 8~10,33,21,found,633,25,,279,3.7,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,185
+48,10,1~5 2~4 6~10 7~9,34,7,found,635,25,,275,3.5,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,186
+48,10,1~5 2~4 7~10,35,19,found,637,24,,277,2.6,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,173
+48,10,1~5~7~9 2~4,35,6,found,637,26,,272,3.0,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,173
+48,10,1~9 2~4~7,35,19,found,635,28,,271,2.9,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,173
+48,10,2~7 3~6 8~10,35,19,found,635,25,,277,3.3,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,173
+48,10,3~8~10 4~7,35,19,found,637,26,,280,3.9,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,173
+48,10,1~3 4~6~10 7~9,36,5,found,637,24,,265,5.0,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.0,176
+48,10,1~3 4~8~10 5~7,36,5,found,637,26,,263,4.8,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.7,176
+48,10,1~3~6 7~9,36,18,found,637,23,,268,4.8,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.0,176
+48,10,1~4 5~9 6~8,36,18,found,638,26,,272,4.1,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,176
+48,10,1~4~6 8~10,36,18,found,636,25,,284,5.1,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.9,176
+48,10,1~4~6~8,36,18,found,637,24,,274,4.6,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.9,176
+48,10,1~9 3~8 4~6,36,18,found,637,27,,278,4.1,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.0,176
+48,10,2~4~6 7~10,36,18,found,636,21,,276,3.9,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,176
+48,10,2~4~7 8~10,36,18,found,637,24,,276,3.9,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,176
+48,10,2~7~9 3~6,36,18,found,635,26,,280,2.5,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,176
+48,10,2~8~10 3~5~7,36,5,found,635,24,,277,3.0,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,176
+48,10,3~7~10 4~6,36,18,found,637,26,,273,3.2,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,176
+48,10,1~7 2~6 3~5 8~10,37,4,found,634,25,,261,5.2,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.2,182
+48,10,2~9 3~6~8,37,17,found,639,26,,275,4.5,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.7,182
+48,10,3~6~8~10,37,17,found,637,26,,269,4.0,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,182
+48,10,1~3 5~10 6~8,38,16,found,640,24,,265,2.4,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,182
+48,10,1~3 5~10 7~9,38,16,found,639,23,,275,2.7,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,182
+48,10,1~3~5 6~10 7~9,38,3,found,640,27,,268,3.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,155
+48,10,1~9 2~7 4~6,38,16,found,641,26,,279,4.4,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,175
+48,10,2~4~9 6~8,38,16,found,639,24,,273,2.4,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,182
+48,10,2~6~10 3~5 7~9,38,3,found,639,26,,255,3.7,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+48,10,3~10 4~6~9,38,16,found,638,25,,272,2.5,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,182
+48,10,1~7~9 2~6 3~5,39,2,found,642,26,,258,4.3,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.7,182
+48,10,2~4 5~10 6~9,39,15,found,639,23,,271,4.3,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.6,182
+48,10,3~10 4~9 5~7,39,15,found,640,24,,268,3.9,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,182
+48,10,1~3 4~9 5~7,40,14,found,642,24,,276,4.7,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.6,189
+48,10,1~3 4~9 6~8,40,14,found,642,28,,264,3.4,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,189
+48,10,2~10 4~9 6~8,40,14,found,640,25,,260,4.0,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,189
+48,10,2~9 3~8 5~7,40,14,found,640,21,,270,2.4,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,189
+48,10,1~8 2~7 3~5,41,13,found,642,25,,267,4.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.4,190
+48,10,1~9 2~5 6~8,41,13,found,644,27,,257,5.0,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,9.0,190
+48,10,2~4~7~9,41,13,found,643,24,,268,3.9,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,190
+48,10,2~4~9 5~7,41,13,found,643,25,,264,3.1,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,190
+48,10,2~9 3~8 4~7,41,13,found,642,24,,266,4.8,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.0,190
+48,10,1~3 4~10 5~8,42,12,found,644,28,,260,2.7,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,182
+48,10,1~3 4~10 6~9,42,12,found,644,25,,268,3.5,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,182
+48,10,1~3~5 6~9,42,12,found,643,25,,267,2.4,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,182
+48,10,1~4 5~10 6~9,42,12,found,645,26,,279,3.9,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,182
+48,10,1~4 5~7 8~10,42,12,found,641,26,,265,4.4,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,182
+48,10,1~4 5~7~9,42,12,found,643,24,,269,3.5,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,182
+48,10,1~4 6~8~10,42,12,found,643,26,,262,2.7,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,182
+48,10,1~6 2~4 8~10,42,12,found,642,24,,263,4.6,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.9,182
+48,10,1~6 2~5 7~9,42,12,found,643,25,,282,4.9,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.2,182
+48,10,1~6 3~5 8~10,42,12,found,639,25,,269,3.8,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,182
+48,10,1~6~8 2~4,42,12,found,644,25,,270,3.9,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,182
+48,10,1~6~8 3~5,42,12,found,644,25,,271,3.8,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,182
+48,10,1~9 2~4 5~8,42,12,found,642,26,,266,3.1,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,182
+48,10,2~9 3~5~7,42,12,found,641,26,,272,2.6,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,182
+48,10,3~10 4~9 6~8,42,12,found,645,27,,284,5.3,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.7,182
+48,10,3~10 5~7~9,42,12,found,644,26,,287,3.0,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,181
+48,10,1~4~9 6~8,43,11,found,643,27,,270,3.4,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,191
+48,10,1~8 2~4~6,43,11,found,643,23,,287,4.0,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,191
+48,10,1~8 2~7 4~6,43,11,found,645,26,,268,3.1,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,191
+48,10,1~9 2~5~7,43,11,found,645,29,,249,3.9,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,191
+48,10,1~9 3~8 4~7,43,11,found,645,28,,263,3.6,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,191
+48,10,1~9 3~8 5~7,43,11,found,645,26,,280,3.8,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,191
+48,10,2~4~10 5~8,43,11,found,644,27,,282,4.1,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,191
+48,10,2~4~10 6~9,43,11,found,644,25,,260,4.6,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,191
+48,10,2~5~10 6~8,43,11,found,646,25,,268,3.7,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,191
+48,10,3~5~10 6~9,43,11,found,644,24,,258,4.1,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,191
+48,10,1~3~6 8~10,44,10,found,634,24,,262,3.4,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,184
+48,10,1~3~6~8,44,10,found,643,25,,270,3.5,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,184
+48,10,1~4~7 8~10,44,10,found,647,26,,268,3.1,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,184
+48,10,1~9 2~7 3~5,44,10,found,647,28,,267,3.5,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,184
+48,10,1~9 2~8 3~6,44,10,found,645,27,,271,3.6,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,184
+48,10,1~9 2~8 4~7,44,10,found,642,25,,266,3.2,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,184
+48,10,2~10 4~9 5~7,44,10,found,642,26,,276,3.7,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,184
+48,10,2~5~7 8~10,44,10,found,641,26,,277,3.7,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,184
+48,10,1~3 4~6~9,45,9,found,640,25,,268,2.3,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,176
+48,10,1~4~6 7~10,45,9,found,647,25,,272,4.5,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,176
+48,10,1~4~6~9,45,9,found,646,26,,265,3.5,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,176
+48,10,1~8 3~7 4~6,45,9,found,646,24,,268,4.3,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,176
+48,10,1~9 2~7 3~6,45,9,found,647,28,,260,3.9,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,176
+48,10,2~10 3~8 4~6,45,9,found,646,23,,263,3.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,176
+48,10,2~10 3~8 5~7,45,9,found,646,26,,273,3.5,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,176
+48,10,2~4~7~10,45,9,found,645,25,,274,3.1,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,176
+48,10,2~5~8~10,45,9,found,646,26,,257,3.2,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,176
+48,10,2~9 3~5~8,45,9,found,646,24,,268,3.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,176
+48,10,2~9 4~8 5~7,45,9,found,647,27,,263,2.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,176
+48,10,3~10 4~7~9,45,9,found,648,24,,265,3.0,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,176
+48,10,3~5~8~10,45,9,found,645,25,,272,2.7,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,176
+48,10,1~3 5~10 6~9,46,8,found,646,25,,273,4.2,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,176
+48,10,1~9 3~6~8,46,8,found,649,26,,266,4.8,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.2,176
+48,10,2~10 4~9 5~8,46,8,found,648,26,,267,4.2,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,176
+48,10,2~4~9 5~8,46,8,found,648,27,,275,4.5,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.6,176
+48,10,2~5~9 6~8,46,8,found,647,26,,262,3.8,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,176
+48,10,3~10 4~8 5~7,46,8,found,647,25,,272,3.6,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,176
+48,10,1~3 4~9 5~8,47,7,found,649,24,,268,4.4,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.5,182
+48,10,1~4~9 5~7,47,7,found,650,27,,261,4.4,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,182
+48,10,2~5~10 7~9,47,7,found,650,24,,254,4.0,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,182
+48,10,2~5~7~9,47,7,found,647,26,,265,4.2,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,182
+48,10,1~3~5 7~10,48,6,found,648,24,,259,4.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,180
+48,10,1~3~8 4~6,48,6,found,651,24,,264,2.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,180
+48,10,1~3~8 5~7,48,6,found,650,29,,265,3.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,180
+48,10,1~4 5~8~10,48,6,found,645,22,,268,4.6,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.6,180
+48,10,1~4~9 5~8,48,6,found,651,27,,260,4.0,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,180
+48,10,1~5~8 2~4,48,6,found,651,25,,264,4.4,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,180
+48,10,1~6 2~4 7~10,48,6,found,650,24,,271,3.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,180
+48,10,1~6 2~5 8~10,48,6,found,649,25,,259,5.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.9,180
+48,10,1~6 3~5 7~10,48,6,found,650,26,,262,3.7,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,180
+48,10,1~6~8 2~5,48,6,found,651,27,,271,4.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.9,180
+48,10,1~6~9 2~4,48,6,found,651,26,,267,4.1,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,180
+48,10,1~6~9 3~5,48,6,found,650,26,,254,4.2,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,180
+48,10,1~8 2~4~7,48,6,found,650,26,,276,3.7,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,180
+48,10,1~8 2~7 3~6,48,6,found,650,26,,267,4.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,180
+48,10,2~10 3~5 6~9,48,6,found,650,25,,261,3.8,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,180
+48,10,2~4 5~8~10,48,6,found,650,22,,279,2.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,180
+48,10,2~5 6~8~10,48,6,found,645,26,,266,2.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,180
+48,10,2~5~10 6~9,48,6,found,650,26,,261,3.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,180
+48,10,2~6 3~5 7~10,48,6,found,650,24,,265,3.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,180
+48,10,2~6~9 3~5,48,6,found,651,27,,270,4.1,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,180
+48,10,2~7~10 3~5,48,6,found,646,24,,265,3.8,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,180
+48,10,2~7~10 4~6,48,6,found,649,25,,267,4.1,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,180
+48,10,3~10 4~9 5~8,48,6,found,650,26,,262,3.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,175
+48,10,1~3 4~7~9,49,5,found,652,25,,255,2.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,176
+48,10,1~3~5~8,49,5,found,650,26,,254,4.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.9,176
+48,10,1~3~6 7~10,49,5,found,651,26,,262,4.2,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,176
+48,10,1~4~7~9,49,5,found,651,28,,269,3.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,176
+48,10,1~4~8 5~7,49,5,found,652,27,,263,4.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.7,176
+48,10,1~9 2~5~8,49,5,found,649,26,,272,3.8,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,176
+48,10,2~10 3~6 7~9,49,5,found,652,28,,259,2.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,176
+48,10,2~10 3~8 4~7,49,5,found,652,25,,262,2.6,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,176
+48,10,2~5~7~10,49,5,found,651,26,,270,2.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,182
+48,10,2~8~10 3~6,49,5,found,640,24,,263,1.8,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,175
+48,10,2~8~10 4~7,49,5,found,649,27,,264,2.2,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,155
+48,10,3~5~7~10,49,5,found,652,26,,263,1.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,182
+48,10,1~3 4~6 7~10,50,4,found,650,26,,264,2.0,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,181
+48,10,1~3 4~7 8~10,50,4,found,651,28,,279,2.2,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,181
+48,10,1~3 5~8~10,50,4,found,646,22,,271,2.2,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,181
+48,10,1~7 2~5 8~10,50,4,found,652,27,,271,3.0,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,181
+48,10,1~7 3~6 8~10,50,4,found,651,26,,274,2.4,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,181
+48,10,1~8 2~4 5~7,50,4,found,649,22,,266,3.0,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,181
+48,10,1~9 3~5~8,50,4,found,651,26,,263,3.0,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,181
+48,10,2~10 3~6~8,50,4,found,650,25,,274,2.0,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,181
+48,10,2~10 4~6~9,50,4,found,649,24,,264,2.4,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,181
+48,10,2~4 5~7~10,50,4,found,653,26,,274,2.7,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,181
+48,10,3~6~10 7~9,50,4,found,653,29,,275,3.5,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,181
+48,10,1~3 4~7~10,51,3,found,654,26,,259,3.9,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+48,10,1~3~8 4~7,51,3,found,654,26,,262,3.3,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+48,10,1~4 5~7~10,51,3,found,654,26,,272,3.6,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,182
+48,10,1~4 6~10 7~9,51,3,found,652,24,,263,4.1,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,182
+48,10,1~6 2~5 7~10,51,3,found,651,26,,275,3.5,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,182
+48,10,1~6~9 2~5,51,3,found,652,27,,266,3.9,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,182
+48,10,1~8 2~5~7,51,3,found,653,27,,272,4.2,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.0,182
+48,10,2~7~10 3~6,51,3,found,652,24,,259,3.6,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,182
+48,10,1~3 5~7~10,52,2,found,653,26,,269,3.8,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,176
+48,10,1~7~9 2~5,52,2,found,654,25,,259,3.9,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,176
+48,10,1~7~9 3~6,52,2,found,655,29,,261,3.3,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,176
+48,10,1~8 2~6 3~5,52,2,found,652,25,,250,3.6,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,176
+48,10,1~8 3~5~7,52,2,found,653,26,,255,4.3,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,176
+48,10,2~10 3~5~8,52,2,found,653,27,,259,4.3,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,176
+48,10,2~10 4~7~9,52,2,found,654,23,,270,3.8,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,176
+48,10,2~5 6~10 7~9,52,2,found,655,23,,265,4.0,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,176
+77,10,1~3~5 6~10 7~9,1,40,found,12,1,1,44,1.1,1,"12 non-zero, largest 1",exact: the vertex certificate is the only one on its support,0.0,60,,,,,1,"exact: fewest on this support: 12 non-zero, largest 1 (12 certificates among 12 coefficient vectors tried)","exact: fewest on this support: 12 non-zero, largest 1 (100 certificates among 100 coefficient vectors tried)",1.6,12,1,44,176,620,12,vertex certificate,passed,0s 60s,4.7,156
+77,10,1~7~9 2~6 3~5,1,40,found,12,1,1,44,0.5,1,"12 non-zero, largest 1",exact: the vertex certificate is the only one on its support,0.0,60,,,,,1,"exact: fewest on this support: 12 non-zero, largest 1 (12 certificates among 12 coefficient vectors tried)","exact: fewest on this support: 12 non-zero, largest 1 (100 certificates among 100 coefficient vectors tried)",1.8,12,1,44,176,620,12,vertex certificate,passed,0s 60s,3.7,174
+77,10,1~3~9 4~8 5~7,4,37,found,607,24,,301,2.4,4,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,4,exact: no certificate on this support (0 coefficient vectors to try),exact: no certificate on this support (0 coefficient vectors to try),5.9,,,,,,,,,0s,4.1,174
+77,10,1~3~5 6~8~10,20,21,found,622,21,,284,2.8,20,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,20,"not decided: 2027131991804916412416000 coefficient vectors to try, more than 20000000","not decided: 40737729337586980148706287912753780920320000 coefficient vectors to try, more than 20000000",6.1,,,,,,,,,0s,4.4,175
+77,10,1~7~9 2~4~6,20,21,found,622,21,,286,2.2,20,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,20,"not decided: 278334252553512466080000000 coefficient vectors to try, more than 20000000","not decided: 3996808082980953463553510496087317145600000000 coefficient vectors to try, more than 20000000",5.5,,,,,,,,,0s,3.8,175
+77,10,1~3 5~7~9,24,71,found,113,1,9,86,0.7,13,"106 non-zero, largest 12",solver: optimal,0.1,60,,,,,13,"not decided: 4421462651633664 coefficient vectors to try, more than 20000000","not decided: 5664910296965600000000000000 coefficient vectors to try, more than 20000000",1.1,106,12,84,381,6478,12,"solver on the support, entries up to 12",passed,0s 60s,3.1,195
+77,10,1~9 3~5~7,24,71,found,111,1,9,85,0.9,12,"106 non-zero, largest 9",solver: optimal,0.1,60,,,,,12,"not decided: 736910441938944 coefficient vectors to try, more than 20000000","not decided: 113298205939312000000000000 coefficient vectors to try, more than 20000000",1.3,106,9,84,381,6478,12,"solver on the support, entries up to 12",passed,0s 60s,3.8,195
+77,10,1~3~5~7 8~10,27,14,found,628,18,,283,1.9,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+77,10,1~3~5~9 6~8,27,14,found,630,16,,277,1.8,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,175
+77,10,1~3~7~9 4~6,27,14,found,630,16,,277,1.9,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+77,10,1~5 2~4 6~10 7~9,27,14,found,630,26,,285,1.9,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+77,10,1~5~7~9 2~4,27,14,found,628,18,,280,2.1,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+77,10,1~7 2~6 3~5 8~10,27,14,found,630,26,,283,1.9,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,1~3~6 7~9,29,25,found,632,24,,283,2.0,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,182
+77,10,1~3~9 4~6~8,29,12,found,629,25,,285,3.2,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,182
+77,10,1~6 2~4 8~10,29,25,found,632,25,,281,2.1,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,182
+77,10,1~6~9 3~5,29,25,found,632,24,,286,2.0,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,182
+77,10,1~3~5 6~9,30,24,found,632,23,,272,1.8,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,182
+77,10,1~3~5 7~10,30,24,found,628,21,,282,1.9,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,182
+77,10,1~7~9 2~5,30,24,found,628,21,,282,2.2,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,182
+77,10,1~7~9 3~6,30,24,found,632,23,,271,1.8,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,182
+77,10,1~3 4~9 5~7,32,22,found,635,22,,285,1.8,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,182
+77,10,1~9 3~8 5~7,32,22,found,634,22,,286,1.9,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,182
+77,10,2~9 3~5 6~8,32,22,found,635,25,,284,1.7,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,182
+77,10,3~10 4~6 7~9,32,22,found,635,25,,282,2.1,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,182
+77,10,2~7~9 3~5,33,21,found,635,23,,272,2.5,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,174
+77,10,3~5~10 7~9,33,21,found,635,23,,272,2.1,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,172
+77,10,1~3~6 8~10,34,20,found,637,25,,267,2.9,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,175
+77,10,1~6 3~5 7~9,34,20,found,637,23,,273,2.2,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,175
+77,10,1~6~9 2~4,34,20,found,637,25,,265,1.8,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,1~3 4~9 6~8,35,19,found,637,28,,276,2.1,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,175
+77,10,1~5 2~4 6~8~10,35,6,found,638,26,,269,2.3,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,175
+77,10,1~6 2~4 7~9,35,19,found,636,24,,266,1.8,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,1~6 3~5 8~10,35,19,found,636,24,,269,1.8,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,1~7 2~4~6 8~10,35,6,found,638,26,,271,2.0,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+77,10,1~9 3~8 4~6,35,19,found,637,28,,276,4.1,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,175
+77,10,1~3 5~7~10,36,18,found,639,25,,274,2.8,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,175
+77,10,1~3~7 4~6 8~10,36,5,found,639,21,,264,2.3,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,175
+77,10,1~4 5~7~9,36,18,found,639,24,,270,3.9,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,175
+77,10,1~5~7 2~4 8~10,36,5,found,639,19,,271,3.4,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,175
+77,10,1~5~9 2~4 6~8,36,5,found,639,21,,262,3.5,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,175
+77,10,1~8 3~5~7,36,18,found,639,24,,271,3.5,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,175
+77,10,1~9 2~5~7,36,18,found,639,26,,274,3.2,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,175
+77,10,2~9 3~5~7,36,18,found,639,25,,275,3.8,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,175
+77,10,3~10 5~7~9,36,18,found,639,25,,276,2.4,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+77,10,1~3 4~7~9,37,17,found,639,23,,270,3.5,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,173
+77,10,1~9 3~5~8,37,17,found,639,23,,269,3.5,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,173
+77,10,2~4 5~10 6~8,37,17,found,640,24,,269,3.5,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,173
+77,10,2~7 4~6 8~10,37,17,found,640,24,,270,3.2,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,173
+77,10,1~3 5~10 7~9,38,16,found,641,23,,264,2.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,173
+77,10,1~9 2~7 3~5,38,16,found,641,23,,263,2.3,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,173
+77,10,2~7~9 4~6,38,16,found,641,25,,281,4.1,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,173
+77,10,2~9 4~8 5~7,38,16,found,639,24,,269,3.5,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,173
+77,10,3~10 4~8 5~7,38,16,found,639,24,,273,3.4,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,173
+77,10,3~5~10 6~8,38,16,found,641,25,,282,3.6,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,173
+77,10,3~5~7~9,38,57,found,641,22,,302,4.2,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,173
+77,10,1~3~6 7~10,39,15,found,635,23,,260,3.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,179
+77,10,1~3~9 4~7,39,15,found,642,24,,266,3.4,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,179
+77,10,1~3~9 5~8,39,15,found,642,24,,266,3.3,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,179
+77,10,1~4~6 7~9,39,15,found,640,28,,277,3.9,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,179
+77,10,1~6~8 3~5,39,15,found,640,28,,278,4.1,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,179
+77,10,1~6~9 2~5,39,15,found,635,23,,262,3.8,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,179
+77,10,2~4 5~10 7~9,39,15,found,640,28,,257,3.8,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,179
+77,10,2~5 6~10 7~9,39,15,found,642,27,,279,3.8,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,179
+77,10,2~6 3~5 7~10,39,15,found,642,27,,279,3.6,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,179
+77,10,2~7 3~5 8~10,39,15,found,640,28,,255,3.9,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,179
+77,10,1~3~8 5~7,40,14,found,643,22,,265,3.3,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,179
+77,10,1~4~9 5~7,40,14,found,643,22,,264,3.2,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,179
+77,10,2~4~9 5~7,40,14,found,642,25,,270,3.3,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,179
+77,10,2~4~9 6~8,40,14,found,643,26,,280,2.3,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,179
+77,10,3~8~10 4~6,40,14,found,643,26,,279,2.0,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,179
+77,10,3~8~10 5~7,40,14,found,642,25,,271,3.9,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,179
+77,10,1~3 4~7 8~10,41,13,found,644,25,,258,3.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,173
+77,10,1~3 4~9 5~8,41,13,found,642,25,,278,3.4,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,174
+77,10,1~4 5~7 8~10,41,13,found,644,26,,269,3.1,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,175
+77,10,1~4 6~10 7~9,41,13,found,644,25,,282,3.6,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,175
+77,10,1~8 2~4 5~7,41,13,found,644,26,,268,2.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,175
+77,10,1~8 2~6 3~5,41,13,found,644,25,,284,2.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,175
+77,10,1~9 2~4 5~8,41,13,found,644,25,,255,3.0,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,175
+77,10,1~9 3~8 4~7,41,13,found,642,25,,277,3.1,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,175
+77,10,2~4 5~7~10,41,13,found,644,23,,267,3.2,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,179
+77,10,2~5~7 8~10,41,13,found,644,23,,268,3.3,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,179
+77,10,2~6~9 3~5,41,13,found,644,24,,284,2.4,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,155
+77,10,2~7~9 3~6,41,13,found,643,24,,271,2.8,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,173
+77,10,3~5~10 6~9,41,13,found,643,24,,273,3.7,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,179
+77,10,3~6~10 7~9,41,13,found,644,24,,284,3.4,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,179
+77,10,1~3~5~8,42,12,found,639,21,,279,2.5,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,175
+77,10,1~3~6~9,42,12,found,645,22,,287,3.0,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,175
+77,10,1~4~7~9,42,12,found,639,21,,276,2.6,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+77,10,1~6 2~5 7~9,42,12,found,642,26,,272,2.2,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,175
+77,10,1~6 3~5 7~10,42,12,found,642,26,,273,1.8,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,1~4 5~7~10,43,11,found,646,26,,282,3.3,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,175
+77,10,1~4~6 8~10,43,11,found,644,26,,259,3.3,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,175
+77,10,1~6~8 2~4,43,11,found,645,26,,263,2.4,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+77,10,1~8 2~5~7,43,11,found,646,26,,282,2.1,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,175
+77,10,1~3 4~6~9,44,10,found,646,25,,266,1.9,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.1,176
+77,10,1~3 5~10 6~9,44,10,found,646,24,,261,2.8,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,176
+77,10,1~3 5~8~10,44,10,found,646,25,,265,3.3,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,176
+77,10,1~4 5~10 7~9,44,10,found,647,26,,268,2.2,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,176
+77,10,1~6 2~4 7~10,44,10,found,646,25,,263,3.1,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,176
+77,10,1~6 2~5 8~10,44,10,found,646,25,,266,3.2,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,176
+77,10,1~8 2~7 3~5,44,10,found,647,26,,271,3.0,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,176
+77,10,1~9 2~4~7,44,10,found,646,25,,263,2.4,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,176
+77,10,1~9 2~7 3~6,44,10,found,646,24,,261,2.2,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,176
+77,10,1~9 3~6~8,44,10,found,646,25,,267,3.2,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,176
+77,10,2~5~7~9,44,10,found,640,19,,258,3.6,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,176
+77,10,3~5~7~10,44,10,found,639,19,,258,2.6,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,176
+77,10,1~3 4~6 7~10,45,9,found,645,23,,271,2.0,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.2,175
+77,10,1~3~8 4~7,45,9,found,646,27,,271,2.1,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,1~4~6 7~10,45,9,found,646,27,,277,1.8,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+77,10,1~4~9 5~8,45,9,found,646,27,,271,1.7,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+77,10,1~6~8 2~5,45,9,found,646,27,,278,2.3,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,175
+77,10,1~9 2~5 6~8,45,9,found,645,23,,273,1.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,2~9 3~5~8,45,9,found,648,26,,269,1.7,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.0,174
+77,10,2~9 3~8 4~6,45,9,found,646,25,,277,1.6,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,2.9,175
+77,10,2~9 4~6~8,45,9,found,648,27,,273,1.8,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,174
+77,10,3~10 4~6~8,45,9,found,648,27,,273,3.7,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,176
+77,10,3~10 4~7~9,45,9,found,648,26,,268,2.0,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,155
+77,10,3~10 4~9 6~8,45,9,found,646,25,,274,1.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,174
+77,10,1~3 5~10 6~8,46,8,found,649,25,,276,2.6,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,175
+77,10,1~4~8 5~7,46,8,found,648,23,,284,2.1,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,175
+77,10,1~9 2~7 4~6,46,8,found,649,25,,274,1.8,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,2~4 5~10 6~9,46,8,found,649,24,,260,1.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+77,10,2~7 3~6 8~10,46,8,found,649,24,,260,2.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,175
+77,10,2~9 3~8 5~7,46,8,found,647,23,,272,2.0,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,3~10 4~9 5~7,46,8,found,647,23,,273,1.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+77,10,1~3~6~8,47,7,found,647,24,,259,1.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,175
+77,10,1~4~6~9,47,7,found,647,24,,258,2.0,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,175
+77,10,1~5 2~4 6~9,47,7,found,648,24,,256,2.2,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,175
+77,10,1~5 2~4 7~10,47,7,found,648,25,,260,3.2,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,175
+77,10,1~6 2~5 7~10,47,7,found,647,21,,263,2.2,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,175
+77,10,1~7 2~5 8~10,47,7,found,648,25,,263,1.9,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,1~7 3~6 8~10,47,7,found,648,24,,254,1.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,175
+77,10,2~4 5~8~10,47,7,found,648,27,,260,2.1,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,174
+77,10,2~4~7 8~10,47,7,found,648,27,,260,2.0,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,174
+77,10,2~4~9 5~8,47,7,found,650,25,,270,2.0,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,174
+77,10,3~8~10 4~7,47,7,found,650,25,,270,3.6,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,156
+77,10,1~3~8 4~6,48,6,found,651,26,,263,2.6,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+77,10,1~4 5~10 6~9,48,6,found,651,27,,260,3.2,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,175
+77,10,1~4 5~8~10,48,6,found,651,26,,277,3.1,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,175
+77,10,1~4 5~9 6~8,48,6,found,651,25,,264,3.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,175
+77,10,1~4~9 6~8,48,6,found,651,26,,265,3.1,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,175
+77,10,1~8 2~4~7,48,6,found,651,26,,275,2.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,175
+77,10,1~8 2~7 3~6,48,6,found,651,27,,259,2.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,175
+77,10,1~8 3~7 4~6,48,6,found,651,25,,265,2.2,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,175
+77,10,1~4 6~8~10,49,5,found,651,25,,264,2.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,176
+77,10,1~8 2~4~6,49,5,found,651,25,,263,2.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,176
+77,10,2~4~6 7~10,49,5,found,651,25,,268,1.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,176
+77,10,2~4~7~9,49,5,found,651,22,,265,1.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,176
+77,10,2~5 6~8~10,49,5,found,651,25,,268,2.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,176
+77,10,2~9 3~6~8,49,5,found,652,26,,269,1.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,176
+77,10,2~9 3~7 4~6,49,5,found,652,24,,262,1.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,176
+77,10,3~10 4~6~9,49,5,found,652,26,,267,3.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,176
+77,10,3~10 5~9 6~8,49,5,found,652,24,,263,2.5,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,176
+77,10,3~5~8~10,49,5,found,651,22,,264,1.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,176
+77,10,1~4 5~10 6~8,50,4,found,653,24,,271,1.8,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,176
+77,10,1~4~6~8,50,4,found,651,26,,262,2.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,176
+77,10,1~4~7 8~10,50,4,found,652,28,,270,2.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,176
+77,10,1~5~8 2~4,50,4,found,652,28,,271,2.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,176
+77,10,1~8 2~7 4~6,50,4,found,653,24,,273,3.4,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,176
+77,10,2~9 3~8 4~7,50,4,found,653,24,,274,1.8,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,176
+77,10,3~10 4~9 5~8,50,4,found,653,24,,273,1.8,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.5,176
+77,10,2~4~6~9,51,3,found,654,25,,262,2.1,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,176
+77,10,2~5~9 6~8,51,3,found,654,27,,261,2.1,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,176
+77,10,3~6~8~10,51,3,found,654,25,,262,3.3,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,176
+77,10,3~7~10 4~6,51,3,found,654,27,,260,3.6,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,176
+111,10,2~7 3~5 8~10,21,33,found,596,10,,281,5.5,20,none,solver: infeasible,1.3,5,none,solver: infeasible,1.4,5,20,"not decided: 493407704572528818022886354082048000000 coefficient vectors to try, more than 20000000","not decided: 6350353036866056190616817251002529265180908258590720000000 coefficient vectors to try, more than 20000000",3.7,,,,,,,,,0s 5s,15.9,195
+111,10,1~9 3~8 4~6,38,16,found,622,13,,273,3.2,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,178
+111,10,1~9 3~8 5~7,38,16,found,624,13,,276,3.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,178
+111,10,2~10 3~8 4~6,38,16,found,624,11,,277,2.7,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,177
+111,10,1~9 3~8 4~7,42,12,found,621,11,,274,4.6,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,183
+111,10,2~9 3~8 4~6,42,12,found,621,11,,274,4.1,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,183
+111,10,1~3~8 4~6,46,8,found,626,10,,269,3.2,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,179
+111,10,1~9 3~5~8,46,8,found,626,13,,272,3.7,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,179
+111,10,1~9 3~6~8,46,8,found,626,10,,269,3.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,179
+111,10,2~10 3~5~8,46,8,found,624,11,,267,2.8,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,179
+111,10,3~8~10 4~6,46,8,found,626,12,,268,2.3,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,179
+111,10,3~8~10 5~7,46,8,found,624,11,,267,3.1,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,179
+111,10,2~9 3~5~8,48,6,found,624,10,,264,3.7,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,180
+111,10,3~8~10 4~7,48,6,found,624,10,,263,3.2,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,180
+111,10,1~3~5~8,50,4,found,628,10,,266,2.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,181
+111,10,3~5~8~10,50,4,found,627,11,,261,3.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,181
+111,10,3~6~8~10,50,4,found,627,10,,263,1.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,181
+113,10,1~3 5~10 6~8,27,27,found,617,23,,296,3.9,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,181
+113,10,1~9 2~7 4~6,27,27,found,617,23,,293,4.4,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,181
+113,10,2~7~9 4~6,37,17,found,630,24,,277,5.4,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.4,182
+113,10,3~5~10 6~8,37,17,found,630,24,,277,3.9,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+113,10,1~3 4~6 7~10,42,12,found,634,22,,275,4.4,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,183
+113,10,1~3~5 6~9,42,12,found,634,20,,280,5.2,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,183
+113,10,1~7~9 3~6,42,12,found,634,20,,277,4.1,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,183
+113,10,1~9 2~5 6~8,42,12,found,634,22,,275,3.7,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,183
+113,10,2~7~9 3~5,42,12,found,637,23,,279,3.6,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,183
+113,10,3~5~10 7~9,42,12,found,637,23,,278,3.7,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,183
+113,10,2~10 3~6~8,43,11,found,637,22,,294,3.6,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,191
+113,10,2~10 4~6~9,43,11,found,637,22,,293,3.1,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,191
+113,10,2~9 3~5 6~8,43,11,found,638,24,,280,3.6,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,191
+113,10,3~10 4~6 7~9,43,11,found,638,24,,282,3.4,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,191
+113,10,2~10 3~5 6~9,45,9,found,638,21,,275,2.5,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,176
+113,10,2~10 3~6 7~9,45,9,found,638,21,,274,3.0,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,176
+113,10,2~5~10 6~8,45,9,found,633,21,,274,3.2,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,176
+113,10,2~7~10 4~6,45,9,found,634,21,,274,2.8,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,176
+113,10,2~9 3~7 4~6,45,9,found,640,23,,279,2.0,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,176
+113,10,3~10 5~9 6~8,45,9,found,640,23,,275,3.8,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,176
+113,10,1~3 4~6~9,46,8,found,638,23,,270,3.1,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,179
+113,10,1~6 2~4 7~9,46,8,found,637,23,,278,3.1,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,179
+113,10,1~6 3~5 8~10,46,8,found,637,23,,277,3.3,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,179
+113,10,1~9 3~6~8,46,8,found,638,23,,272,2.5,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,179
+113,10,2~7~9 3~6,47,7,found,638,22,,272,2.7,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,182
+113,10,3~5~10 6~9,47,7,found,638,22,,272,3.2,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,182
+113,10,1~4 6~10 7~9,48,6,found,642,22,,276,2.2,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,180
+113,10,1~8 2~6 3~5,48,6,found,642,22,,275,1.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,180
+113,10,2~4~6 7~10,49,5,found,643,23,,264,4.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,176
+113,10,2~5 6~8~10,49,5,found,643,23,,263,3.9,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,176
+113,10,1~3~6 7~9,50,4,found,636,22,,270,3.2,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,181
+113,10,1~6~9 3~5,50,4,found,636,22,,268,3.8,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,181
+113,10,2~9 3~6~8,50,4,found,645,24,,263,2.3,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,181
+113,10,3~10 4~6~9,50,4,found,645,24,,264,3.3,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,181
+113,10,1~3~6~8,52,2,found,645,21,,274,3.5,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,176
+113,10,1~4~6~9,52,2,found,645,21,,271,4.2,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,176
+113,10,2~5~9 6~8,52,2,found,647,21,,263,4.1,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,176
+113,10,2~6~9 3~5,52,2,found,644,21,,270,3.0,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,176
+113,10,3~6~10 7~9,52,2,found,644,21,,270,4.4,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,176
+113,10,3~7~10 4~6,52,2,found,647,21,,264,3.5,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,176
+113,10,1~4~6 7~10,53,1,found,648,22,,270,3.6,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,182
+113,10,1~6~8 2~5,53,1,found,648,22,,269,3.9,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,182
+113,10,2~4~6~9,53,1,found,648,24,,265,4.0,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,182
+113,10,3~6~8~10,53,1,found,648,24,,264,2.6,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,182
+117,10,1~4~9 6~8,18,36,found,614,17,,300,2.8,18,none,solver: infeasible,38.1,60,none,solver: time limit,60.0,60,18,"not decided: 1815615350754416640000 coefficient vectors to try, more than 20000000","not decided: 311713731976575408080679239520969792000 coefficient vectors to try, more than 20000000",5.3,,,,,,,,,0s 5s 60s,128.5,200
+117,10,1~4~9 5~7,22,32,found,612,18,,286,5.2,22,none,solver: time limit,5.5,5,none,solver: time limit,5.7,5,22,"not decided: 29513627010135260226892165939200 coefficient vectors to try, more than 20000000","not decided: 23327850130060388791112177551606161763566632709120000 coefficient vectors to try, more than 20000000",5.1,,,,,,,,,0s 5s,24.4,189
+117,10,1~4 5~7~9,25,29,found,614,19,,279,6.3,21,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,21,"not decided: 339532298144313006586613760000000 coefficient vectors to try, more than 20000000","not decided: 38653348753040015668365269235467443135800410112000000 coefficient vectors to try, more than 20000000",5.2,,,,,,,,,0s,10.2,182
+117,10,1~4 5~10 6~8,26,28,found,618,19,,302,4.8,26,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,180
+117,10,3~5~10 6~8,30,24,found,618,19,,293,4.2,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+117,10,1~9 2~5 6~8,32,22,found,626,19,,286,3.6,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,185
+117,10,1~4 5~7 8~10,34,20,found,627,20,,284,3.5,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,186
+117,10,1~4 6~10 7~9,34,20,found,627,19,,274,4.2,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,186
+117,10,1~4~8 5~7,34,20,found,626,18,,285,3.0,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,186
+117,10,1~9 2~5~7,35,19,found,625,18,,285,2.5,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,173
+117,10,2~5~7~9,35,19,found,629,18,,289,3.3,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,173
+117,10,1~8 3~5~7,36,18,found,626,21,,279,4.9,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.7,176
+117,10,2~5~10 6~8,36,18,found,630,19,,294,5.4,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.5,176
+117,10,1~3~6 8~10,38,16,found,632,21,,289,4.1,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,180
+117,10,1~4 5~10 7~9,38,16,found,630,18,,272,4.8,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.5,180
+117,10,1~4 5~7~10,38,16,found,632,20,,288,3.9,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,180
+117,10,1~4~6 8~10,38,16,found,632,20,,282,4.2,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,180
+117,10,1~4~9 5~8,38,16,found,635,19,,293,4.4,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,180
+117,10,1~4~7~9,39,15,found,633,16,,277,4.5,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,182
+117,10,1~8 2~4 5~7,39,15,found,636,21,,285,3.2,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,182
+117,10,1~9 2~4 5~8,40,14,found,632,20,,285,2.5,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,189
+117,10,1~9 3~5~8,40,14,found,632,20,,271,2.6,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,189
+117,10,2~5~7 8~10,40,14,found,630,19,,284,5.2,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,189
+117,10,3~5~10 7~9,40,14,found,632,19,,275,3.7,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,189
+117,10,3~5~7~10,40,14,found,633,19,,282,4.4,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,189
+117,10,1~3~9 5~8,42,12,found,635,20,,281,2.5,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,183
+117,10,1~6 2~5 8~10,42,12,found,637,19,,284,4.3,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,183
+117,10,1~7~9 2~5,42,12,found,632,19,,276,4.6,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,183
+117,10,1~8 2~5~7,42,12,found,634,18,,291,5.1,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.0,183
+117,10,2~5 6~10 7~9,42,12,found,635,19,,279,3.6,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,183
+117,10,1~3~8 5~7,43,11,found,638,18,,281,3.9,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,191
+117,10,1~4 6~8~10,44,10,found,632,17,,264,3.1,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,184
+117,10,1~9 2~5~8,44,10,found,639,21,,281,3.1,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,184
+117,10,2~5~10 7~9,44,10,found,638,17,,272,3.1,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,184
+117,10,2~5~7~10,44,10,found,635,19,,284,3.3,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,184
+117,10,1~3 5~10 6~8,46,8,found,635,19,,282,3.2,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,180
+117,10,1~3~6 7~9,46,8,found,640,20,,269,2.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,180
+117,10,1~3~6~9,46,8,found,639,21,,278,5.4,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.5,159
+117,10,1~4 5~10 6~9,46,8,found,640,18,,280,3.9,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,180
+117,10,1~4 5~8~10,46,8,found,637,17,,283,3.7,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,180
+117,10,1~4~6 7~9,46,8,found,639,21,,271,4.9,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,180
+117,10,1~4~6~9,46,8,found,641,17,,287,4.1,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,180
+117,10,1~6 2~4 8~10,46,8,found,639,19,,277,4.0,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,180
+117,10,1~6 3~5 8~10,46,8,found,642,20,,261,4.0,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,180
+117,10,3~5~10 6~9,47,7,found,640,18,,270,3.8,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,182
+117,10,3~5~8~10,47,7,found,638,19,,275,3.3,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,182
+117,10,1~6 2~5 7~9,48,6,found,641,20,,280,2.4,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,180
+117,10,1~6~9 2~5,48,6,found,642,22,,282,2.9,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,159
+117,10,2~4 5~10 6~8,48,6,found,641,21,,277,3.2,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,180
+117,10,2~5 6~8~10,48,6,found,641,18,,278,3.8,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,180
+117,10,1~4 5~9 6~8,49,5,found,640,17,,276,4.0,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,180
+117,10,2~5~10 6~9,49,5,found,644,19,,275,3.6,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,180
+117,10,2~5~8~10,49,5,found,644,19,,277,3.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,180
+117,10,1~3 5~10 7~9,50,4,found,642,20,,280,4.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,181
+117,10,1~3 5~7~10,50,4,found,643,20,,284,4.1,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,181
+117,10,1~3~6 7~10,50,4,found,646,21,,280,3.7,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,181
+117,10,1~3~6~8,50,4,found,643,21,,271,3.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,181
+117,10,1~4~6 7~10,50,4,found,646,20,,286,2.7,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,181
+117,10,1~4~6~8,50,4,found,645,19,,288,4.2,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,181
+117,10,1~6 2~4 7~9,50,4,found,643,19,,281,4.6,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,159
+117,10,1~6 3~5 7~9,50,4,found,638,21,,267,4.6,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.5,181
+117,10,1~6~9 2~4,50,4,found,641,19,,274,3.2,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,179
+117,10,1~6~9 3~5,50,4,found,640,18,,265,2.8,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,179
+117,10,2~4 5~10 7~9,50,4,found,646,21,,261,2.9,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,181
+117,10,2~4 5~7~10,50,4,found,645,21,,282,3.5,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,181
+117,10,2~5~9 6~8,50,4,found,646,21,,278,3.5,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,181
+117,10,1~4~7 8~10,51,3,found,646,15,,267,4.4,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,182
+117,10,1~6 2~5 7~10,51,3,found,647,20,,281,4.3,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,182
+117,10,1~6~8 2~5,51,3,found,642,20,,280,4.2,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,182
+117,10,1~7 2~5 8~10,51,3,found,645,19,,273,3.6,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,182
+117,10,1~3 5~10 6~9,52,2,found,648,20,,288,4.7,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,180
+117,10,1~3 5~8~10,52,2,found,645,21,,286,4.1,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,180
+117,10,1~6 2~4 7~10,52,2,found,644,19,,283,4.2,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,180
+117,10,1~6 3~5 7~10,52,2,found,645,18,,277,4.5,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.7,180
+117,10,1~6~8 2~4,52,2,found,644,19,,267,3.5,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,180
+117,10,1~6~8 3~5,52,2,found,642,18,,277,3.4,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,180
+117,10,2~4 5~10 6~9,52,2,found,649,19,,284,3.7,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,180
+117,10,2~4 5~8~10,52,2,found,646,20,,285,4.3,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,180
+325,10,1~6 2~4 7~9,24,30,found,594,19,,274,5.6,24,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,24,"not decided: 12047389319586708839124172800000000 coefficient vectors to try, more than 20000000","not decided: 948482119209492258546350509630985482951025177159270400000 coefficient vectors to try, more than 20000000",5.3,,,,,,,,,0s,8.1,175
+325,10,1~6 2~4 8~10,24,30,found,594,15,,283,5.4,24,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,24,"not decided: 643780741665124466696012020816533258240 coefficient vectors to try, more than 20000000","not decided: 52670918734034309243621951398331754767415961122134279847936000 coefficient vectors to try, more than 20000000",5.9,,,,,,,,,0s,8.3,175
+325,10,1~6 3~5 7~9,24,30,found,593,15,,287,5.2,24,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,24,"not decided: 1601893274694808764808697138380800000 coefficient vectors to try, more than 20000000","not decided: 126836131104458526474672195594930524905082863584081346560000 coefficient vectors to try, more than 20000000",6.3,,,,,,,,,0s,8.1,175
+325,10,1~6 3~5 8~10,24,30,found,592,19,,277,4.5,24,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,24,"not decided: 2340616557953232008626176000000000 coefficient vectors to try, more than 20000000","not decided: 219554785401504091130056724712565435237378371747840000000 coefficient vectors to try, more than 20000000",5.5,,,,,,,,,0s,7.4,195
+325,10,1~5 2~4 6~10 7~9,25,16,found,596,17,,278,5.9,23,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,23,"not decided: 967553981715246112557672741863424000000 coefficient vectors to try, more than 20000000","not decided: 8221931802528425904799214813946500594608197278228429445120000 coefficient vectors to try, more than 20000000",5.9,,,,,,,,,0s,8.8,182
+325,10,1~7 2~6 3~5 8~10,25,16,found,596,17,,282,4.6,23,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,23,"not decided: 2721038886378110070034069643205405235200 coefficient vectors to try, more than 20000000","not decided: 24496585988305754345193435771681810977007227099938044248064000 coefficient vectors to try, more than 20000000",5.6,,,,,,,,,0s,7.4,182
+325,10,1~6 2~4 7~10,30,24,found,601,21,,286,4.8,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.5,182
+325,10,1~6 2~5 7~9,30,24,found,601,21,,287,4.3,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,182
+325,10,1~6 2~5 8~10,30,24,found,601,21,,285,4.5,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,182
+325,10,1~6 3~5 7~10,30,24,found,601,21,,286,4.8,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.7,182
+325,10,1~6 2~5 7~10,36,18,found,606,18,,292,4.7,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.6,176
+325,10,1~3~6 7~9,38,16,found,605,18,,273,5.1,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,180
+325,10,1~3~6 8~10,38,16,found,606,17,,270,4.4,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,180
+325,10,1~4~6 7~9,38,16,found,606,17,,276,3.8,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,180
+325,10,1~4~6 8~10,38,16,found,605,18,,277,4.4,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,180
+325,10,1~6~8 2~4,38,16,found,604,18,,273,4.8,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,180
+325,10,1~6~8 3~5,38,16,found,606,17,,276,5.1,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.8,180
+325,10,1~6~9 2~4,38,16,found,606,17,,271,4.7,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,180
+325,10,1~6~9 3~5,38,16,found,604,18,,273,4.2,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,180
+325,10,1~3~6 7~10,42,12,found,607,21,,272,5.0,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.2,154
+325,10,1~4~6 7~10,42,12,found,606,21,,273,4.5,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,166
+325,10,1~6~8 2~5,42,12,found,606,21,,273,4.3,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,166
+325,10,1~6~9 2~5,42,12,found,607,21,,273,3.4,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,166
+325,10,1~3~6~8,46,8,found,610,15,,277,5.0,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,180
+325,10,1~3~6~9,46,8,found,612,16,,279,4.0,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,180
+325,10,1~4~6~8,46,8,found,613,16,,280,4.7,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,180
+325,10,1~4~6~9,46,8,found,610,15,,279,4.3,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,180
+329,10,1~3 4~10 5~7~9,15,26,found,612,22,,283,2.9,15,none,solver: infeasible,48.2,60,none,solver: time limit,60.1,60,15,exact: no certificate on this support (136080 coefficient vectors tried),"not decided: 196999790079246336000 coefficient vectors to try, more than 20000000",4.6,,,,,,,,,0s 5s 60s,135.2,195
+329,10,1~9 2~7 3~5,15,39,found,608,24,,300,3.5,15,none,solver: infeasible,34.6,60,none,solver: time limit,60.0,60,15,exact: no certificate on this support (279936 coefficient vectors tried),"not decided: 66538334512742400000 coefficient vectors to try, more than 20000000",5.0,,,,,,,,,0s 5s 60s,123.8,195
+329,10,1~3 4~6~10 7~9,16,25,found,614,24,,277,2.2,16,none,solver: infeasible,35.7,60,none,solver: time limit,60.0,60,16,"not decided: 201973824 coefficient vectors to try, more than 20000000","not decided: 430439930330441391360000 coefficient vectors to try, more than 20000000",5.3,,,,,,,,,0s 5s 60s,125.8,195
+329,10,1~9 2~8 3~7 4~6,16,25,found,616,23,,278,1.6,16,none,solver: infeasible,42.7,60,none,solver: time limit,60.3,60,16,"not decided: 15945854400 coefficient vectors to try, more than 20000000","not decided: 27004111430123520000000000 coefficient vectors to try, more than 20000000",5.3,,,,,,,,,0s 5s 60s,131.1,195
+329,10,1~3~7~9 4~6,17,24,found,614,25,,292,2.1,16,none,solver: infeasible,10.1,60,none,solver: time limit,60.0,60,16,"not decided: 449382727664640 coefficient vectors to try, more than 20000000","not decided: 1005532661950648982883532800000 coefficient vectors to try, more than 20000000",4.9,,,,,,,,,0s 5s 60s,98.4,200
+329,10,1~3~5 6~10 7~9,20,21,found,616,23,,283,5.0,19,none,solver: time limit,5.5,5,none,solver: time limit,5.1,5,19,"not decided: 72532338278400000 coefficient vectors to try, more than 20000000","not decided: 94503920354970800839003806105600000 coefficient vectors to try, more than 20000000",4.4,,,,,,,,,0s 5s,23.0,191
+329,10,1~3~9 4~7,21,33,found,621,26,,300,6.1,21,none,solver: time limit,5.0,5,none,solver: time limit,5.8,5,21,"not decided: 13245091666329600000 coefficient vectors to try, more than 20000000","not decided: 1619937143627393980293652405197943603200 coefficient vectors to try, more than 20000000",4.8,,,,,,,,,0s 5s,25.1,195
+329,10,1~6~9 2~4,22,32,found,622,25,,289,5.2,22,none,solver: time limit,5.1,5,none,solver: time limit,5.3,5,22,"not decided: 244284808431605760000 coefficient vectors to try, more than 20000000","not decided: 328262323729392959852347171192932787998720 coefficient vectors to try, more than 20000000",5.0,,,,,,,,,0s 5s,23.3,189
+329,10,2~4~10 5~7~9,23,18,found,622,23,,281,6.6,23,none,solver: time limit,5.6,5,none,solver: time limit,5.2,5,23,"not decided: 3445198645328884470279052800000 coefficient vectors to try, more than 20000000","not decided: 32259537983270694606772897929492588913837020241920000 coefficient vectors to try, more than 20000000",5.6,,,,,,,,,0s 5s,29.7,192
+329,10,1~9 2~4~7,25,29,found,618,22,,292,4.9,23,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,23,"not decided: 28250594186923834775994315571200 coefficient vectors to try, more than 20000000","not decided: 266610162862489639752791098463273362686000000000000000 coefficient vectors to try, more than 20000000",5.4,,,,,,,,,0s,8.2,182
+329,10,1~9 2~8 3~5~7,26,15,found,623,23,,278,3.4,26,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,181
+329,10,1~9 2~8 4~7,26,28,found,624,23,,293,3.9,26,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,181
+329,10,1~3 4~7 8~10,27,27,found,622,24,,280,2.7,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,181
+329,10,1~3~5~7~9,27,14,found,622,23,,271,3.2,25,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,181
+329,10,2~4 5~10 6~9,27,27,found,626,24,,273,3.6,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,181
+329,10,2~6~10 3~5 7~9,27,14,found,624,23,,278,3.4,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,181
+329,10,1~9 3~8 4~7,28,26,found,619,23,,272,3.8,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,181
+329,10,2~7 3~5 8~10,28,26,found,618,22,,279,4.5,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,160
+329,10,2~8~10 3~7 4~6,28,13,found,626,24,,289,3.8,28,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,181
+329,10,1~3 4~7~9,29,25,found,629,24,,286,3.6,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,181
+329,10,2~10 4~7~9,29,25,found,628,24,,278,3.6,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,181
+329,10,1~6 2~4 7~9,30,24,found,627,25,,282,3.5,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,182
+329,10,1~9 2~7 4~6,30,24,found,624,24,,269,3.4,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,182
+329,10,1~8 2~7 3~5,31,23,found,626,23,,286,2.9,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,182
+329,10,1~3 5~10 6~9,32,22,found,632,24,,280,3.7,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,185
+329,10,1~3 5~7~10,33,21,found,633,25,,286,3.5,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,185
+329,10,1~3~7 4~6 8~10,33,8,found,632,25,,276,3.3,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,186
+329,10,1~3~8 4~6,33,21,found,625,24,,281,3.6,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,186
+329,10,1~4 6~10 7~9,33,21,found,629,23,,276,3.7,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,186
+329,10,1~7~9 2~6 3~5,33,8,found,630,22,,258,3.2,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,186
+329,10,2~10 3~7~9 4~6,33,8,found,633,24,,273,3.2,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,185
+329,10,2~4~6~10 7~9,34,7,found,631,23,,281,3.8,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,186
+329,10,2~4~7 8~10,34,20,found,631,24,,282,3.6,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,186
+329,10,2~8~10 3~5~7,34,7,found,630,21,,269,2.7,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,186
+329,10,1~3 5~10 7~9,35,19,found,634,25,,281,2.8,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,173
+329,10,1~3~5 6~9,35,19,found,628,25,,276,3.2,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,173
+329,10,1~3~8 4~7,35,19,found,629,24,,283,3.4,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,173
+329,10,1~5 2~4 6~10 7~9,35,6,found,632,24,,275,3.9,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,173
+329,10,1~3~6~9,36,18,found,632,23,,278,3.9,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,176
+329,10,1~4 5~7~9,36,18,found,637,23,,289,3.4,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,176
+329,10,1~4~7~9,36,18,found,634,25,,291,4.7,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.6,160
+329,10,1~6~9 3~5,36,18,found,634,24,,278,3.8,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,181
+329,10,2~4 5~7~10,36,18,found,634,24,,274,3.8,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,176
+329,10,2~7 4~6 8~10,36,18,found,633,24,,291,3.5,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,176
+329,10,3~10 5~7~9,36,18,found,635,23,,285,3.8,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,176
+329,10,1~3~5~7 8~10,37,4,found,633,24,,267,2.7,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,182
+329,10,1~3~8 5~7,37,17,found,635,26,,273,3.5,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+329,10,1~4~9 5~7,37,17,found,635,24,,280,3.6,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,182
+329,10,1~5~7~9 2~4,37,4,found,636,25,,270,4.0,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,182
+329,10,1~7~9 2~4~6,37,4,found,633,22,,273,3.8,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,182
+329,10,1~8 2~4~7,37,17,found,629,26,,267,4.0,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,182
+329,10,2~10 3~5~7~9,37,4,found,630,23,,265,4.2,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,182
+329,10,2~10 3~8 4~7,37,17,found,635,23,,280,4.2,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,182
+329,10,2~10 3~8 5~7,37,17,found,637,24,,285,4.9,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.5,182
+329,10,1~9 3~8 4~6,38,16,found,633,23,,272,3.2,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,181
+329,10,2~8~10 4~7,38,16,found,638,25,,270,4.0,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,181
+329,10,1~3 4~10 6~9,39,15,found,641,23,,284,3.1,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,166
+329,10,1~7 2~6 3~5 8~10,39,2,found,634,24,,266,2.7,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,181
+329,10,2~5 6~10 7~9,39,15,found,637,24,,291,3.3,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,182
+329,10,2~9 3~8 4~7,39,15,found,637,25,,275,2.3,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,160
+329,10,1~3 4~7~10,40,14,found,637,24,,274,2.4,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,190
+329,10,1~3~6 7~9,40,14,found,638,24,,281,2.5,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,190
+329,10,1~5~7 2~4 8~10,40,1,found,642,26,,264,3.9,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,190
+329,10,1~6 2~4 7~10,40,14,found,634,23,,277,3.2,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,190
+329,10,1~6 3~5 7~9,40,14,found,636,23,,265,3.2,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,190
+329,10,1~7 2~4~6 8~10,40,1,found,639,25,,271,3.9,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,190
+329,10,1~7~9 2~5,40,14,found,637,24,,265,3.5,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,190
+329,10,1~8 2~7 4~6,40,14,found,631,24,,273,4.2,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,190
+329,10,2~7~9 3~5,40,14,found,631,23,,282,2.6,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,190
+329,10,1~8 3~7 4~6,41,13,found,637,24,,289,2.9,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,181
+329,10,2~10 3~5 6~9,41,13,found,637,25,,291,2.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,181
+329,10,2~10 4~6~9,41,13,found,638,25,,286,2.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,172
+329,10,2~9 3~7 4~6,41,13,found,640,26,,279,4.2,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,160
+329,10,3~10 4~7~9,41,13,found,631,22,,288,4.6,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,190
+329,10,1~3 4~6~9,42,12,found,641,24,,282,4.8,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.5,186
+329,10,1~3~5 7~10,42,12,found,634,25,,283,4.4,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,186
+329,10,1~6 2~4 8~10,42,12,found,637,25,,273,4.6,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,186
+329,10,1~9 3~8 5~7,42,12,found,641,23,,281,4.2,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,186
+329,10,2~4 5~10 7~9,42,12,found,639,23,,290,4.3,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,186
+329,10,3~5~10 7~9,42,12,found,638,23,,285,4.3,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,185
+329,10,1~3 4~6 7~10,43,11,found,642,24,,289,3.6,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,191
+329,10,1~4 5~10 6~9,43,11,found,643,27,,283,3.4,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,191
+329,10,1~4 5~7~10,43,11,found,642,26,,281,4.1,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,191
+329,10,1~9 2~8 3~6,43,11,found,640,25,,271,4.5,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,160
+329,10,3~10 4~6 7~9,43,11,found,642,23,,259,3.5,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,191
+329,10,3~5~10 6~9,43,11,found,639,24,,278,3.6,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,191
+329,10,3~8~10 4~6,43,11,found,642,25,,282,3.5,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,191
+329,10,1~3 4~9 5~7,44,10,found,645,25,,272,2.9,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,184
+329,10,1~4 5~10 7~9,44,10,found,641,25,,269,3.2,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,184
+329,10,2~10 3~8 4~6,44,10,found,643,22,,288,3.5,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,184
+329,10,2~10 3~9 4~7,44,10,found,644,25,,280,3.0,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,184
+329,10,2~4~10 6~9,44,10,found,646,26,,269,2.6,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,184
+329,10,2~4~7~9,44,10,found,637,23,,265,3.1,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,184
+329,10,2~6 3~5 7~10,44,10,found,641,25,,273,2.8,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,184
+329,10,2~6~9 3~5,44,10,found,639,24,,275,2.2,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,184
+329,10,3~8~10 4~7,44,10,found,640,25,,265,3.4,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,184
+329,10,1~4~6~9,45,9,found,645,25,,282,3.2,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,181
+329,10,1~6~9 2~5,45,9,found,643,26,,274,2.9,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,181
+329,10,1~8 2~4 5~7,45,9,found,645,26,,277,2.6,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,181
+329,10,2~10 3~6 7~9,45,9,found,645,23,,277,3.7,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,181
+329,10,2~4~9 5~7,45,9,found,643,27,,273,4.0,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,181
+329,10,2~9 3~8 4~6,45,9,found,643,25,,280,3.6,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,181
+329,10,3~8~10 5~7,45,9,found,646,25,,276,2.4,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,181
+329,10,1~3~6 7~10,46,8,found,642,24,,259,3.3,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,181
+329,10,1~6 3~5 7~10,46,8,found,637,24,,265,2.1,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.2,181
+329,10,2~10 4~9 5~7,46,8,found,649,26,,278,3.4,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,181
+329,10,2~7~9 4~6,46,8,found,644,25,,282,4.3,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,181
+329,10,1~4~6 7~9,47,7,found,643,24,,262,4.2,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,182
+329,10,1~6 2~5 7~9,47,7,found,643,24,,271,3.5,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,182
+329,10,1~8 3~5~7,47,7,found,640,25,,264,3.5,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,182
+329,10,1~9 2~5~7,47,7,found,647,23,,282,4.2,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,182
+329,10,1~9 2~7 3~6,47,7,found,643,22,,267,3.5,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,182
+329,10,2~7~10 3~5,47,7,found,642,24,,286,3.6,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,182
+329,10,2~9 3~5~7,47,7,found,646,26,,267,3.7,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,182
+329,10,3~6~10 7~9,47,7,found,647,23,,280,3.9,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+329,10,1~3~6 8~10,48,6,found,644,24,,268,2.2,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,181
+329,10,1~4 5~7 8~10,48,6,found,646,23,,284,2.4,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,182
+329,10,1~6 3~5 8~10,48,6,found,644,23,,284,3.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,182
+329,10,1~8 2~6 3~5,48,6,found,647,26,,286,2.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,182
+329,10,2~5~10 6~9,48,6,found,647,26,,277,2.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,181
+329,10,2~5~10 7~9,48,6,found,643,24,,274,3.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,181
+329,10,2~9 3~8 5~7,48,6,found,650,25,,267,3.2,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,181
+329,10,3~10 4~6~9,48,6,found,649,25,,278,3.5,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,181
+329,10,1~4~7 8~10,49,5,found,644,23,,262,3.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,181
+329,10,2~10 3~6~9,49,5,found,648,24,,276,2.2,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,181
+329,10,2~4~6 7~10,49,5,found,645,25,,277,3.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,181
+329,10,2~4~6~9,49,5,found,649,26,,275,3.2,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,181
+329,10,2~4~7~10,49,5,found,649,25,,275,3.8,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,181
+329,10,2~5~7 8~10,49,5,found,646,26,,272,3.6,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,181
+329,10,2~7 3~6 8~10,49,5,found,646,24,,275,3.2,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,181
+329,10,3~10 4~9 5~7,49,5,found,650,26,,274,3.7,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,181
+329,10,1~4~6 7~10,50,4,found,647,24,,259,3.4,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,181
+329,10,1~5 2~4 6~9,50,4,found,652,26,,278,3.8,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,181
+329,10,1~6 2~5 7~10,50,4,found,646,25,,260,3.0,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,181
+329,10,1~7 2~5 8~10,50,4,found,649,25,,263,3.1,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,181
+329,10,1~7~9 3~6,50,4,found,649,23,,281,3.5,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,181
+329,10,1~8 2~5~7,50,4,found,650,25,,271,4.3,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,181
+329,10,1~8 2~7 3~6,50,4,found,646,24,,265,3.8,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,181
+329,10,2~7~10 4~6,50,4,found,644,26,,278,3.6,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,181
+329,10,3~7~10 4~6,50,4,found,648,22,,269,2.5,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,181
+329,10,1~4~6 8~10,51,3,found,644,24,,278,4.0,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,182
+329,10,1~5 2~4 7~10,51,3,found,647,25,,262,3.9,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,182
+329,10,1~6 2~5 8~10,51,3,found,641,24,,265,2.2,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,182
+329,10,1~8 2~4~6,51,3,found,645,24,,276,2.3,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.3,182
+329,10,2~8~10 3~6,51,3,found,651,25,,268,4.2,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,182
+329,10,2~5~7~9,52,2,found,649,25,,278,4.9,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.5,160
+329,10,2~7~9 3~6,52,2,found,647,24,,282,3.2,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,181
+329,10,3~5~7~10,52,2,found,644,23,,277,3.7,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,181
+329,10,1~7 3~6 8~10,53,1,found,654,25,,262,3.7,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+329,10,2~5~7~10,53,1,found,652,25,,279,4.1,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,182
+329,10,2~7~10 3~6,53,1,found,651,23,,260,3.9,53,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,182
+344,10,1~3~5 6~10 7~9,7,34,found,607,23,,285,3.8,7,none,solver: infeasible,3.6,60,none,solver: time limit,60.1,60,7,exact: no certificate on this support (1 coefficient vectors tried),exact: no certificate on this support (1 coefficient vectors tried),4.7,,,,,,,,,0s 5s 30s 60s,134.1,192
+344,10,1~3~7~9 4~6,7,34,found,607,25,,303,5.4,7,none,solver: infeasible,1.6,60,none,solver: infeasible,2.6,60,7,exact: no certificate on this support (476 coefficient vectors tried),exact: no certificate on this support (38688 coefficient vectors tried),5.7,,,,,,,,,0s 5s 30s 60s,50.1,192
+344,10,1~3 4~6~10 7~9,16,25,found,616,25,,290,1.8,16,none,solver: time limit,60.0,60,none,solver: time limit,61.0,60,16,exact: no certificate on this support (673596 coefficient vectors tried),"not decided: 3682556050629722112000 coefficient vectors to try, more than 20000000",5.3,,,,,,,,,0s 5s 60s,149.9,192
+344,10,1~7~9 2~6 3~5,20,21,found,622,24,,287,4.6,20,none,solver: time limit,5.3,5,none,solver: time limit,5.6,5,20,"not decided: 15472541576772000000 coefficient vectors to try, more than 20000000","not decided: 264604739052185385590674852282368000000 coefficient vectors to try, more than 20000000",4.8,,,,,,,,,0s 5s,23.3,195
+344,10,1~6~9 2~4,22,32,found,619,25,,292,5.8,22,none,solver: time limit,5.5,5,none,solver: time limit,5.5,5,22,"not decided: 290829186757935000 coefficient vectors to try, more than 20000000","not decided: 6892260906269207294296072960322764800000 coefficient vectors to try, more than 20000000",5.2,,,,,,,,,0s 5s,26.3,191
+344,10,1~9 2~8 3~7 4~6,23,18,found,623,24,,282,6.7,23,none,solver: time limit,5.4,5,none,solver: time limit,5.1,5,23,"not decided: 1294162093108597063680000 coefficient vectors to try, more than 20000000","not decided: 15349308296077436484423706724672690297241600000 coefficient vectors to try, more than 20000000",4.8,,,,,,,,,0s 5s,28.8,192
+344,10,2~4 5~10 7~9,23,31,found,624,24,,293,6.5,23,none,solver: time limit,5.4,5,none,solver: time limit,5.1,5,23,"not decided: 5229651983261275505295360000000 coefficient vectors to try, more than 20000000","not decided: 42561538600471905617902319790030040651842233303040000 coefficient vectors to try, more than 20000000",4.7,,,,,,,,,0s 5s,28.1,192
+344,10,1~3 5~10 7~9,25,29,found,625,24,,284,4.7,25,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.8,180
+344,10,1~3~5 6~8~10,25,16,found,624,26,,263,4.3,23,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,23,"not decided: 1176336840832417364214546432000000 coefficient vectors to try, more than 20000000","not decided: 10389703153531619917458373803412827146747904000000000000 coefficient vectors to try, more than 20000000",5.6,,,,,,,,,0s,7.1,182
+344,10,2~4 5~10 6~9,27,27,found,629,27,,281,3.6,27,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,181
+344,10,1~9 2~7 4~6,29,25,found,618,22,,278,3.2,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+344,10,1~9 3~8 4~6,29,25,found,630,26,,286,2.9,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,182
+344,10,2~7~9 3~5,29,25,found,631,26,,284,3.2,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,182
+344,10,1~3 4~10 5~9 6~8,30,11,found,631,27,,271,3.3,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,182
+344,10,1~3~5~9 6~8,30,11,found,628,23,,273,4.2,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,182
+344,10,1~7~9 2~4~6,30,11,found,632,25,,286,4.3,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+344,10,1~7~9 2~5,30,24,found,627,21,,269,2.9,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,182
+344,10,1~9 2~6~8 3~5,30,11,found,632,25,,276,2.2,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,182
+344,10,2~10 3~7~9 4~6,30,11,found,630,26,,270,4.1,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,182
+344,10,2~6~10 3~5 7~9,30,11,found,629,24,,267,4.0,30,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,182
+344,10,1~3~7 4~6 8~10,31,10,found,630,26,,272,3.9,29,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,182
+344,10,1~3 5~10 6~9,32,22,found,632,28,,273,3.7,31,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,185
+344,10,1~5 2~4 6~10 7~9,32,9,found,633,26,,280,4.0,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,185
+344,10,1~6 2~4 7~9,32,22,found,632,22,,285,3.8,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,185
+344,10,1~6 2~4 8~10,32,22,found,632,26,,285,3.9,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,185
+344,10,2~4~10 5~9 6~8,32,9,found,633,25,,271,3.1,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,185
+344,10,2~6~8~10 3~5,32,9,found,631,26,,265,3.4,32,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,185
+344,10,1~9 2~7 3~5,34,20,found,630,26,,278,3.2,34,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,186
+344,10,1~3~5 6~9,35,19,found,634,25,,283,3.2,33,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,176
+344,10,2~4~6~10 7~9,35,6,found,635,24,,277,3.0,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,176
+344,10,2~7 3~5 8~10,35,19,found,633,23,,279,2.9,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,176
+344,10,1~3 5~10 6~8,36,18,found,638,27,,265,4.1,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+344,10,1~3~5 7~10,36,18,found,627,21,,284,4.0,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,182
+344,10,1~3~6~9,36,18,found,628,22,,267,4.1,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+344,10,1~6~8 2~4,36,18,found,636,26,,265,3.8,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,182
+344,10,1~6~9 3~5,36,18,found,637,27,,273,5.1,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.3,182
+344,10,2~10 3~8 4~6,36,18,found,636,24,,276,4.2,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.1,182
+344,10,2~4 5~10 6~8,36,18,found,633,27,,270,4.4,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.4,182
+344,10,2~5 6~10 7~9,36,18,found,635,26,,261,2.7,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,182
+344,10,2~7~9 4~6,36,18,found,629,24,,271,4.2,35,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,182
+344,10,2~8~10 3~7 4~6,36,5,found,639,26,,274,3.8,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,182
+344,10,1~3 4~9 6~8,37,17,found,639,27,,285,2.7,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,182
+344,10,1~4 5~10 7~9,37,17,found,637,25,,273,2.8,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,182
+344,10,1~5 2~4 6~8~10,37,4,found,639,26,,265,2.8,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,182
+344,10,2~7 4~6 8~10,37,17,found,634,25,,269,2.4,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,182
+344,10,3~5~10 7~9,37,17,found,636,25,,277,2.6,36,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,182
+344,10,1~4 6~10 7~9,38,16,found,639,26,,262,3.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.9,182
+344,10,1~4~9 6~8,38,16,found,638,24,,284,4.3,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,182
+344,10,1~7 2~6 3~5 8~10,38,3,found,640,30,,270,3.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,182
+344,10,1~8 2~7 4~6,38,16,found,635,26,,265,3.3,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,182
+344,10,2~10 3~5~9 6~8,38,3,found,637,25,,271,3.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,182
+344,10,2~10 4~9 6~8,38,16,found,633,24,,280,3.5,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,182
+344,10,2~9 3~8 4~6,38,16,found,641,25,,281,4.9,38,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.5,182
+344,10,1~3 4~10 6~9,39,15,found,642,25,,279,1.7,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.7,189
+344,10,1~3~8 4~6,39,15,found,637,25,,263,3.4,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,189
+344,10,1~5~9 2~4 6~8,39,2,found,641,28,,281,3.5,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,189
+344,10,1~7 2~4~6 8~10,39,2,found,642,28,,278,2.3,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,189
+344,10,2~7~10 3~5,39,15,found,634,24,,260,3.3,37,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,189
+344,10,2~10 3~5 6~9,41,13,found,637,27,,270,2.7,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,181
+344,10,2~10 4~6~9,41,13,found,640,26,,275,3.1,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,181
+344,10,2~7 3~6 8~10,41,13,found,635,23,,253,4.0,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,181
+344,10,1~3 4~6~9,42,12,found,636,24,,252,4.4,39,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,191
+344,10,1~3~6 7~9,42,12,found,642,23,,279,2.0,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.1,191
+344,10,1~3~6 8~10,42,12,found,638,25,,265,2.0,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.6,191
+344,10,1~6 2~4 7~10,42,12,found,638,27,,276,4.4,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.7,191
+344,10,1~6 3~5 7~9,42,12,found,643,25,,272,3.5,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,191
+344,10,1~6 3~5 8~10,42,12,found,642,25,,269,3.7,42,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.7,191
+344,10,1~8 2~7 3~5,42,12,found,640,26,,271,3.3,40,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.5,191
+344,10,1~4 5~10 6~9,43,11,found,646,27,,268,4.3,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.0,177
+344,10,1~7~9 3~6,43,11,found,644,24,,262,4.4,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.0,177
+344,10,1~9 2~7 3~6,43,11,found,645,26,,263,5.5,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,8.4,177
+344,10,2~7~10 4~6,43,11,found,638,27,,266,3.0,41,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,177
+344,10,3~5~10 6~8,43,11,found,644,24,,271,3.3,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,164
+344,10,3~5~10 6~9,43,11,found,645,26,,265,2.9,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,177
+344,10,1~3~6~8,44,10,found,641,26,,257,3.4,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.3,176
+344,10,1~4 5~10 6~8,44,10,found,646,25,,258,3.0,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,176
+344,10,1~6~8 3~5,44,10,found,639,27,,253,3.1,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,176
+344,10,2~4~10 6~9,44,10,found,646,25,,281,3.6,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,184
+344,10,2~5~10 7~9,44,10,found,639,22,,265,4.5,43,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,184
+344,10,2~6~9 3~5,44,10,found,641,25,,259,3.7,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.0,155
+344,10,1~4 5~9 6~8,45,9,found,644,28,,273,3.2,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,181
+344,10,1~4 6~8~10,45,9,found,642,26,,262,4.1,44,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,181
+344,10,1~4~6~9,45,9,found,639,25,,276,3.7,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,155
+344,10,1~6~9 2~5,45,9,found,639,27,,272,3.2,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,176
+344,10,1~9 2~5 6~8,45,9,found,643,25,,258,3.0,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.9,176
+344,10,1~9 2~8 3~6,45,9,found,646,24,,261,3.0,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,176
+344,10,2~4~9 6~8,45,9,found,647,28,,274,3.4,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,181
+344,10,2~9 3~5 6~8,45,9,found,643,25,,265,3.3,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.8,181
+344,10,3~10 4~9 6~8,45,9,found,644,26,,265,3.3,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,181
+344,10,3~10 5~9 6~8,45,9,found,647,27,,279,2.6,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,181
+344,10,1~3 4~6 7~10,46,8,found,647,26,,261,3.2,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.4,182
+344,10,3~7~10 4~6,46,8,found,649,28,,274,4.2,46,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,182
+344,10,3~8~10 4~6,46,8,found,646,23,,282,2.4,45,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,182
+344,10,1~7 2~5 8~10,47,7,found,645,25,,258,4.3,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,182
+344,10,3~10 4~6 7~9,47,7,found,639,23,,275,3.8,47,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.6,182
+344,10,1~3~6 7~10,48,6,found,647,27,,260,2.7,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,182
+344,10,1~4~6 7~9,48,6,found,649,29,,273,2.1,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.9,182
+344,10,1~4~6 8~10,48,6,found,647,24,,253,2.8,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,182
+344,10,1~6 2~5 7~9,48,6,found,645,25,,274,1.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,182
+344,10,1~6 2~5 8~10,48,6,found,647,25,,264,2.1,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.8,182
+344,10,1~6 3~5 7~10,48,6,found,646,26,,269,1.8,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,182
+344,10,1~8 2~7 3~6,48,6,found,648,27,,269,1.9,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.3,182
+344,10,1~9 3~6~8,48,6,found,649,26,,259,1.7,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,3.4,182
+344,10,2~10 3~6~8,48,6,found,650,26,,272,2.8,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,182
+344,10,2~5 6~8~10,48,6,found,647,27,,263,3.7,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.9,182
+344,10,2~5~10 6~8,48,6,found,648,23,,258,3.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,182
+344,10,2~5~10 6~9,48,6,found,649,28,,264,3.2,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.1,182
+344,10,2~7~9 3~6,48,6,found,649,26,,250,3.0,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,182
+344,10,3~10 4~6~9,48,6,found,646,25,,279,2.4,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.0,182
+344,10,3~6~10 7~9,48,6,found,646,25,,258,2.3,48,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.4,182
+344,10,1~5 2~4 7~10,49,5,found,652,24,,278,2.5,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,182
+344,10,1~6~8 2~5,49,5,found,645,25,,261,2.6,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,182
+344,10,1~8 3~7 4~6,49,5,found,646,26,,270,3.0,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.2,182
+344,10,2~10 3~6~9,49,5,found,646,26,,271,4.1,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,182
+344,10,2~4~6~9,49,5,found,651,25,,271,2.5,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.5,182
+344,10,2~9 3~7 4~6,49,5,found,651,24,,266,2.5,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.0,182
+344,10,3~6~8~10,49,5,found,647,25,,245,3.8,49,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.1,182
+344,10,1~5 2~4 6~9,50,4,found,653,26,,272,2.7,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,182
+344,10,1~8 2~6 3~5,50,4,found,650,27,,265,3.1,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,5.6,182
+344,10,2~10 3~6 7~9,50,4,found,652,27,,259,3.7,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,182
+344,10,2~6 3~5 7~10,50,4,found,650,26,,274,4.1,50,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+344,10,1~4~6 7~10,51,3,found,650,28,,256,2.6,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.7,176
+344,10,1~6 2~5 7~10,51,3,found,650,26,,257,3.6,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.3,176
+344,10,2~7~10 3~6,51,3,found,650,29,,263,2.6,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.8,182
+344,10,2~9 3~6~8,51,3,found,651,26,,264,2.4,51,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,4.6,155
+344,10,1~7 3~6 8~10,52,2,found,652,26,,267,4.4,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,7.3,182
+344,10,1~8 2~4~6,52,2,found,647,26,,264,4.1,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.4,182
+344,10,2~4~6 7~10,52,2,found,653,24,,259,3.8,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.5,182
+344,10,2~5~9 6~8,52,2,found,649,26,,260,3.6,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.2,182
+344,10,2~8~10 3~6,52,2,found,650,26,,246,3.9,52,not searched,no solver run,0.0,0,not searched,no solver run,0.0,0,,,,,,,,,,,,,0s,6.8,182
+567,10,1~3~7 4~6 8~10,19,22,found,612,17,,285,3.1,19,none,solver: time limit,5.2,5,none,solver: time limit,5.0,5,19,"not decided: 945573490246966805790720000 coefficient vectors to try, more than 20000000","not decided: 1569319263252748280249773163027309191495680000 coefficient vectors to try, more than 20000000",5.0,,,,,,,,,0s 5s,22.4,186
