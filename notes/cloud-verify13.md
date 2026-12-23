@@ -153,12 +153,14 @@ reviewer: not allowed beside the batch. It is the natural first step up
 
 ## To run it later at ring 13 (one file at a time, one process each)
 
-From a worktree that has this module and `.cache` (here
-`/home/user/four-color-w-verify13`), with the csv the batch writes:
+From the root of a tree that has this module and `.cache` (the first line
+below), with the csv the batch writes (`CSV` below: in the session it was
+`results/stage3_exact_z_r13.csv` of the tree the batch ran from, another
+worktree; where the batch's rows are in this tree, leave `csv=$CSV` out):
 
-    cd /home/user/four-color-w-verify13
-    for f in .cache/exact_z_r13/*.txt.gz; do n=$(basename $f .txt.gz); OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m src.verify_exact_z 13 $n $f csv=/home/user/four-color-b9/results/stage3_exact_z_r13.csv >> .cache/logs/b10_verify13_r13.log 2>&1; echo "$n status $?" >> .cache/logs/b10_verify13_r13.log; done
-    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m src.verify_exact_z rows 13 csv=/home/user/four-color-b9/results/stage3_exact_z_r13.csv >> .cache/logs/b10_verify13_r13.log 2>&1; echo "rows status $?" >> .cache/logs/b10_verify13_r13.log
+    cd ROOT_OF_THE_TREE; CSV=PATH_OF_THE_BATCH_CSV
+    for f in .cache/exact_z_r13/*.txt.gz; do n=$(basename $f .txt.gz); OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m src.verify_exact_z 13 $n $f csv=$CSV >> .cache/logs/b10_verify13_r13.log 2>&1; echo "$n status $?" >> .cache/logs/b10_verify13_r13.log; done
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m src.verify_exact_z rows 13 csv=$CSV >> .cache/logs/b10_verify13_r13.log 2>&1; echo "rows status $?" >> .cache/logs/b10_verify13_r13.log
 
 One file alone: the line inside the loop with `n=603` and
 `f=.cache/exact_z_r13/603.txt.gz`. Every status of the loop must be 0, with
