@@ -52,7 +52,10 @@ vector x with M x = 0. Both are found with the same square matrix:
      `MARGIN`. If the exact vector
      fails the checker's conditions, larger D are tried (10^6 and 10^12
      times as large), and then the other row order (`large y`: Ext first, then Z_0 by decreasing y). Every
-     attempt is recorded. One kind of failure goes to the other row order
+     attempt is recorded. An exact solve that finds its matrix singular
+     is recorded once and no larger D is tried in that row order (the
+     matrix does not depend on D); the record names whose columns they
+     were (`PRIME_SINGULAR`, `QR_SINGULAR`). One kind of failure goes to the other row order
      at once (`NOT_FROM_ROUNDING`): a negative entry ("y >= 0 on N", or
      "Bx >= 0 on N" for a witness) in a vector whose D was predicted to
      keep the margin. The prediction covers what the rounding does, so the
@@ -190,6 +193,13 @@ LP_GAP = 0.01                                                 # ... and is solve
 LP_MAXIT = 200                                                # ... in at most so many steps
 # the record of the witness fallback where the exact kernel basis ("highs") finds the pivot matrix singular
 EXACTLY_SINGULAR = "the pivot matrix is singular (exactly: the python-flint solve of the kernel basis says so)"
+# the records of an exact solve that finds its matrix singular: with the pivot columns of the row order (`pivots`),
+# and with those that the interior path of the fallback chose for itself (`steady_columns`)
+PRIME_SINGULAR = "the pivot matrix is singular (pivots are chosen modulo a prime)"
+QR_SINGULAR = ("the matrix on the pivot columns of the pivoted QR is singular (exactly: the python-flint solve says "
+               "so; those columns are a floating-point choice, the pivots of the row order are not in it)")
+# the record of the fallback where the pivoted QR itself ends at a pivot of exactly 0: no columns from it
+QR_NO_RANK = "the pivoted QR of M[P] ends at a pivot of 0 (floating point): no pivot columns from it"
 STALLED = 300                                                 # `run`: a step without processor time for so long is stopped
 COLUMNS = ("index", "ring", "nonextending", "z0_size", "source", "exact", "certificate", "witness",
            "certificate_denominator", "certificate_digits", "witness_denominator", "witness_digits",
@@ -731,12 +741,14 @@ def steady_columns(MP):
     matrix on these columns is invertible is for the exact solve to say.
 
     Why: the pivot columns of `pivots` are the first independent ones,
-    whatever their condition. At ring size 13 (460, 457) the matrix A on
-    them has a floating-point condition number of 1e16 and more and the
-    kernel basis that belongs to them entries of 1e13: `np.linalg.solve`
-    with A gave a K that is not in the kernel, and a change of 1e-12 on the
-    free columns (the rounding at the largest D of the ladder) changes the
-    pivot columns of the exact x by more than the margin. On the columns
+    whatever their condition. For configuration 460 of ring size 13 the
+    matrix A on them was measured (floating point) with singular values in
+    a ratio of 6.8e16 and the kernel basis that belongs to them with entries
+    of 1.1e13: `np.linalg.solve` with A gave a K that is not in the kernel,
+    and a change of 1e-12 on the free columns (the rounding at the largest D
+    of the ladder) changes the pivot columns of the exact x by more than the
+    margin. (For 457 only the largest entry of that basis is on record,
+    4.4e11; its A was not measured.) On the columns
     chosen here the basis has entries of size about 1 (measured: at most 2.4
     on the eight configurations tried, 460 among them), so neither happens:
     notes/cloud-witness-ring13.md."""
@@ -833,7 +845,8 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
     is written) and smallest_pivot (of that factorisation, relative;
     both "interior" only, and only if M has a pivot). Raises numpy's LinAlgError if A is singular
     ("highs": exactly singular; "interior": as the floating-point solve sees
-    it) and ValueError for another `method`."""
+    it, or with the text `QR_NO_RANK` if the pivoted QR ends at a pivot of
+    exactly 0) and ValueError for another `method`."""
     t0 = time.time()
     cols = M.shape[1]
     rest = np.setdiff1d(np.arange(cols), C)
@@ -850,6 +863,8 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
         from scipy.linalg import qr
         if len(C):                                            # pivot columns for this path: see `steady_columns`
             C, smallest = steady_columns(M[P])
+            if not smallest > 0:                              # no rank in floating point: nothing to solve with
+                raise np.linalg.LinAlgError(QR_NO_RANK)
             rest, A = np.setdiff1d(np.arange(cols), C), M[P][:, C]
             info.update(pivot_columns=C, smallest_pivot=smallest)
         K = np.zeros((cols, n))
@@ -1036,8 +1051,9 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
     need_witness = len(out) > 0
     good = dict(certificate=None, witness=None)               # the vectors that passed
 
-    def attempt(side, order, D, margin, make, test):
-        """One exact rounding; True if it passes the checker's conditions."""
+    def attempt(side, order, D, margin, make, test, singular=PRIME_SINGULAR):
+        """One exact rounding; True if it passes the checker's conditions.
+        `singular`: the record if the exact solve finds its matrix singular."""
         t = time.time()
         try:
             numbers, den = make(D)
@@ -1047,7 +1063,7 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
             spent["check"] += time.time() - t
         except ZeroDivisionError:
             spent["solve"] += time.time() - t
-            numbers, how = None, "the pivot matrix is singular (pivots are chosen modulo a prime)"
+            numbers, how = None, singular
         rec["attempts"].append(dict(side=side, order=order, D=D,
                                     predicted_margin=round(float(margin), 4) if np.isfinite(margin) else None,
                                     result="passed" if not how else "failed: " + how))
@@ -1056,15 +1072,21 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
             good[side] = (numbers, den)
         return not how
 
-    def rounding(side, order, margins, make, test):
+    def rounding(side, order, margins, make, test, singular=PRIME_SINGULAR):
         """The attempts of one side in one row order: the D of `_tries` in
         turn, until one passes or one fails in a way that a larger D does
-        not mend (`NOT_FROM_ROUNDING`)."""
+        not mend (`NOT_FROM_ROUNDING`, or a singular matrix: the solve is
+        the same for every D)."""
         tries = _tries(margins)
         for n, D in enumerate(tries):
-            if attempt(side, order, D, margins.get(D, np.nan), make, test):
+            if attempt(side, order, D, margins.get(D, np.nan), make, test, singular):
                 return
             last = rec["attempts"][-1]
+            if last["result"] == "failed: " + singular:
+                if n + 1 < len(tries):
+                    last["result"] += " (larger D not tried in this row order: the same matrix)"
+                    say("larger D not tried in this row order")
+                return
             if last["result"].startswith(tuple("failed: " + text for text in NOT_FROM_ROUNDING)) and n + 1 < len(tries):
                 last["result"] += " (a negative entry is not from the rounding: larger D not tried in this row order)"
                 say("larger D not tried in this row order")
@@ -1151,7 +1173,7 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
             try:
                 x_lp, lp = kernel_lp_witness(B[out], M, A, P, C, say=say if show else None)
             except np.linalg.LinAlgError as error:            # "highs": from the exact solve; "interior": from numpy's
-                x_lp, lp = None, dict(status=EXACTLY_SINGULAR if str(error) == EXACTLY_SINGULAR else
+                x_lp, lp = None, dict(status=str(error) if str(error) in (EXACTLY_SINGULAR, QR_NO_RANK) else
                                       "the pivot matrix is singular in floating point", optimum=None)
             C_lp = lp.pop("pivot_columns", None)              # "interior": its own pivot columns (`steady_columns`)
             if C_lp is not None:
@@ -1188,7 +1210,8 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
                 rounding("witness", source + f" ({found} with |w| <= 1, {lp['variables']} "
                          f"variables, {lp['constraints']} constraints)", margins,
                          lambda D: exact_witness(M, A_w, P, C_w, x_lp, D, lift()),
-                         lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0])
+                         lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0],
+                         PRIME_SINGULAR if C_lp is None else QR_SINGULAR)
             rec["peak_at"][f"witness by kernel LP ({order})"] = _peak_mb()
     made.clear()                                              # the checker in `finish` runs without the last inverse
 

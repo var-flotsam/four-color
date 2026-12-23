@@ -2,7 +2,10 @@
 
 Branch `brief-10`. One file of code changed: `src/stage3_exact_z.py`
 (new `steady_columns`; `kernel_lp_witness` on its interior path; the place
-in `exact_z` that rounds the fallback's x; three docstrings).
+in `exact_z` that rounds the fallback's x; three docstrings). Two reviews
+followed; what they found and what was changed after them is in "After
+the review" near the end, and the places above it that they touched are
+corrected in place and say so.
 
 "Exact" below is the verdict of `src/check_exact_z.py` (integers only) on a
 vector file, or of its `check_witness` on a vector where that is said.
@@ -27,6 +30,11 @@ With the code of `brief-10` at 8fb317b, the first run at ring size 13
   predicted margin -0.81 and -1.39 at D 1e12, the largest D of the ladder;
   5,312 and 3,275 negative entries). No MemoryError: 2,926 s, peak 5,461 MB,
   so the memory change of `notes/cloud-lpmem.md` did what it was made for.
+  *Two of these numbers have no file behind them any more:* 4.95 and -1.39
+  (the predicted margins in the order "large y") were read from the record
+  `460.json` of that run, which the later run overwrote; the log does not
+  print predicted margins. The others are in the log, 4.42 is also in the
+  new record, -0.81 (-0.8101) in `exp13_460_module.log`.
 - **457: exact**, in the same run, with the same code: cached x failed in
   both orders (7 negative entries), the fallback failed in the sparse order
   (D 1e11, predicted margin 0.81, 2 negative entries) and **passed in the
@@ -78,9 +86,15 @@ pivots computed once by `prep.py`; logs `exp13_460_module.log`,
 | digits: denominator, largest numerator | 224, 227 | 1,880, 1,881 |
 
 The left column reproduces the failed run to the digit (margin, bound,
-predicted margin -0.8101, 5,312 negative entries, first at 10). The true
-margin of the programme is about 0.107 (right column: there Q is in the
-kernel to 1e-12), not 0.24.
+predicted margin -0.8101, 5,312 negative entries, first at 10). So 0.2387
+was not the margin of any kernel vector. The 0.106 of the right column is
+the margin reached by *another* programme (there Q is in the kernel to
+1e-12): the box |w| <= 1 is on the coordinates in Q, Q is made from the K
+of the chosen columns, and the optimum moves with the columns. It is not
+"the true value" of the left programme, and an earlier wording of this
+note that called it so was wrong (found in review; on 11 / 334 the
+reviewer measured margins from 0.1907 to 0.1977 for four choices of
+columns that all gave an exact witness).
 
 "Singular to working precision" is a statement about floats. A is
 invertible exactly (python-flint solved with it, and the 457 witness
@@ -100,6 +114,9 @@ That it passed was luck of that size, not a property of the old code.
 Why rings 11 and 12 never showed it: the largest K seen there was 4.6e7
 (12 / 410; singular values of its A from 167.8 down to 2.3e-9, ratio
 7.4e10; largest entry of M K 1.7e-6), which a D of 1e7 and 16 digits cover.
+"Seen" is: among the configurations of rings 11 and 12 whose K was looked
+at (the forced runs of the Tests table and of `notes/cloud-lpmem.md`),
+not all configurations of those ring sizes.
 
 ### The failure at ring size 12, made on purpose
 
@@ -115,9 +132,23 @@ before Q is made (`exp.py ... noise=EPS`, one thread):
 
 The same signature as 460: a programme that reports a positive margin, an
 x that is not in the kernel, an exact x far from it, hundreds to thousands
-of negative entries, and no D that mends it. With the pivoted-QR columns
-and no noise the same configuration gives K at most 1.99, M K at most
-2.8e-13, D 100, exact check passed.
+of negative entries, and none of the D tried mends it. With the pivoted-QR
+columns and no noise the same configuration gives K at most 1.99, M K at
+most 2.8e-13, D 100, exact check passed.
+
+The first runs of this experiment left no log (a reviewer found none; the
+sentence at the end of this note that logs are kept was not true of them).
+Every run was repeated after the review, one thread, the noise from the
+same fixed seed, and gave every number above again; the logs are
+`fix/logs/exp12_410_*.log` in the scratch folder (`module`, `qr`,
+`noise1e-9` with D 1e7, 1e13 and 1e19 in one run, `noise1e-9_D1e13`,
+`noise1e-9_D1e19`, `noise1e-6_D1e6`, `noise1e-6_D1e12`, `noise1e-6`). Two
+things the table left out: with noise 1e-6 the D that the ladder itself
+picks is 1 (predicted margin 0.96 there, negative from 10 to 1e7), and at
+D 1 the exact x is the zero vector, which fails "Bx > 0 outside Z_0" on all
+19,374 rows (log `noise1e-6`); and the margin that the programme reports
+with the old columns and no noise is 0.276089 (bound 0.278798), with the
+QR columns 0.290709 (0.293313).
 
 ### The suspects of the brief
 
@@ -158,8 +189,10 @@ QR (N of R as in this row order, largest entry of the kernel basis ...)").
 What is unchanged: `pivots`, the certificate, the rounding of the cached
 x, the HiGHS path of the fallback (exact K with the columns C), the
 checker, the file format. If the matrix on the new columns were singular,
-the exact solve raises and the attempt is recorded as failed, as for any
-pivot matrix; that the QR's choice is invertible is not assumed anywhere.
+the exact solve raises and the attempt is recorded as failed; that the
+QR's choice is invertible is not assumed anywhere. (As first committed the
+record of that case had the text of the other pivot matrix, "pivots are
+chosen modulo a prime": wrong here, mended after the review, see there.)
 
 What is exact and what is not, after the fix: the choice of columns, K, Q,
 the programme and its x are floating point and decide only *which*
@@ -187,9 +220,9 @@ the cached dense answers and the merge-survey tables).
 | Fallback forced, cached x negated, 11 / 334 | exact, Z_0 44 as tracked; interior, 15 steps, margin 0.197659, bound 0.198646; K at most 2.24; D 100 (before the fix 1e3); witness digits 198 (27); peak 177 MB |
 | the same, 11 / 124 | exact, Z_0 162; 16 steps, 0.087991 / 0.088647; K at most 1.93; D 100 (1e5); digits 181 (18) |
 | the same, 11 / 330 | exact, Z_0 10; 19 steps, 0.028000 / 0.028271; K at most 1.98; D 10 (1e3); digits 191 (47) |
-| the same, 11 / 330, solver forced to HiGHS | exact, Z_0 10; optimum 0.094668, K at most 4,132 (exact K, columns C), D 1e3, digits 48: this path is unchanged; 31 s, peak 646 MB |
+| the same, 11 / 330, solver forced to HiGHS | exact, Z_0 10; optimum 0.094668, K at most 4,132 (exact K, columns C), D 1e3, digits 48: this path is unchanged; 34 s, peak 642 MB |
 | 12 / 175, solver forced to interior | exact, Z_0 9,854; 13 steps, 0.015336 / 0.015354; K at most 1.19; D 1; digits 10; `smallest_pivot` 2.3e-8 (see "Open") |
-| cached x negated, 12 / 410 | exact, Z_0 43; 19 steps, 0.290709 / 0.293313; K at most 1.99; D 100 (1e7); digits 637 (88); peak 682 MB |
+| cached x negated, 12 / 410 | exact, Z_0 43; 19 steps, 0.290709 / 0.293313; K at most 1.99; D 100 (1e7); digits 637 (88); peak 683 MB |
 | the same, 12 / 343 | exact, Z_0 820; 37 steps, 0.0010928 / 0.0011005; K at most 1.84; D 10 (1e5); digits 498 (137) |
 | the same, 12 / 357 | exact, Z_0 752; 21 steps, 0.072860 / 0.073459; K at most 1.89; D 100 (1e5); digits 559 (107) |
 
@@ -203,7 +236,9 @@ The table is of the code as committed, except three rows that ran only on
 the code before its docstrings got their last wording (no statement
 differs): 11 / 330 on the interior path, 12 / 343 and 12 / 357. Every
 other row ran on both and gave the same files (same text hashes for the
-forced runs).
+forced runs). Times and peaks are those of the committed code (two cells,
+31 s / 646 MB and 682 MB, were first copied from the earlier logs; the
+results in both sets of logs are the same).
 
 ## Ring 13: the run
 
@@ -240,7 +275,9 @@ before the fix (see "What was observed"); the line above says so itself
 ("from an earlier run"). Its file is the one of that run.
 
 The checker by itself on the stored file, a process of its own
-(`python -m src.check_exact_z 13 460`, 24 s): every condition `ok`,
+(`python -m src.check_exact_z 13 460`; "24 s" was read off the screen and
+is in no file, the log `logsC/checker_13_460.log` has no time; timed again
+after the review, see there): every condition `ok`,
 "certificate passed, witness passed", "EXACT: ring 13 configuration 460:
 Z = Z_0, 1839 of 59721 non-extending colourings", exit status 0; merge
 counts from the exact Z: safe_merges 5490, outright 0; no row in the
@@ -258,6 +295,102 @@ survey table to compare with.
   value measured (2.31, on 460).
 - This note first said that the tests had not been repeated on the final
   text of the module; they were, see under the table.
+- The 12 / 410 experiment was first run without keeping its output, and
+  the note said the logs were kept; two numbers of the first 460 run were
+  quoted from a record that the next run overwrote; a time was quoted from
+  the screen. All found in review, see "After the review".
+- The first commit recorded a singular matrix on the QR's columns with the
+  text of the other pivot matrix (found in review, mended).
+
+## After the review (same day)
+
+Two reviews of the commit efc1ab8, one of the code and one of the evidence.
+What they confirmed by their own runs is listed first, then what they
+found and what was done. Their runs are theirs, not repeated here unless
+said; their logs are in `b10/wit/review-code/logs/` and
+`b10/wit/review-evidence/` of the scratch folder.
+
+Confirmed by the reviewers (floating point unless "exact" is said):
+
+- **The cause, by another route** (no noise on K): on 11 / 334 the reviewer
+  wrapped `pivots` so that it returns exactly invertible but
+  ill-conditioned pivot columns (three exact column exchanges; singular
+  values of A 97.04 to 1.6e-11, largest entry of K 1.31e9). The code before
+  the fix (ac2d13f) then failed in the sparse order with the signature of
+  460 (margin 0.195628, D 1e10, predicted margin 0.97, exact check fails
+  with 360 negative entries); the code of efc1ab8 on the same columns
+  took the QR's columns (K at most 2.24), D 100, and was exact, Z_0 44.
+  On the old code the D needed grew with K (K 2.2: D 1e3; 1e5: 1e5 or 1e6;
+  3.9e6: 1e7; 1.3e9: fails). The reviewer's limits: K reached 1.3e9, not
+  1e13, and the wrong prediction was positive, where 460's was negative.
+- **Rings 9, 10 and six configurations of ring 11** redone in the
+  reviewer's own tree: 45 of 45 files byte for byte the tracked ones.
+- **Threads:** see "Open".
+- **The second checker** (`src/verify_exact_z.py`, exact; its matrix test
+  is a sample of 50,000 pairs and 50,000 ones, as `notes/cloud-verify13.md`
+  says) on both ring-13 files against the rows of the worktree's csv:
+  460 and 457 both status 0, verdict passed, no column differs. This also
+  covers 457, which the driver "did not check again". Repeated after the
+  changes below, see the last table.
+
+Findings and what was done:
+
+| Finding | Stands? | Done |
+|---|---|---|
+| An exactly singular matrix on the QR's columns was recorded as "the pivot matrix is singular (pivots are chosen modulo a prime)": wrong for columns chosen by a floating-point QR. Nothing looked at `smallest_pivot` (0.0 in the reviewer's test) before solving; with a positive prediction the same singular matrix would have been solved up to three times | yes | code, below |
+| The docstring of `steady_columns` gave "condition number 1e16 and more, K of 1e13" for 460 and 457; only 460 was measured (457: only the largest K, 4.4e11, from its record) | yes | docstring now says what was measured for which |
+| "The true margin is about 0.107": the 0.106 is the optimum of another programme | yes | the paragraph under the 460 table is rewritten |
+| The 12 / 410 experiment (noise table, "why rings 11 and 12 never showed it") had no log | yes | every run repeated with logs, all numbers came out again; two things added under that table |
+| 4.95 and -1.39 of the first 460 run are in no surviving file | yes | said where they stand ("What was observed"); not recomputed (it would take the pivots of the second row order and the programme at ring 13, about 20 minutes, for two numbers that no conclusion rests on) |
+| The import test with `fcntl` and `resource` blocked was in the report only, with no log and not in this note | yes | run again, logged: 39 of 41 modules import, the two that do not are `stage3_identity_rewrite_r10` and `stage3_shared_identities`, the two the integration note names |
+| `.cache/.exact_z_run.lock` still holds "12073 ring 13" with no such process | yes, and harmless | the lock is an `flock` on the open file, not a test for the file: with no `run` alive, a `flock` (exclusive, non-blocking) on it was taken and released at once. The file was left as it is; the next `run` overwrites its text |
+| Two peaks and a time in the Tests table were of the earlier logs | yes | corrected in the table |
+| "24 s" for the checker on 460 is in no file | yes | timed again: 23 s (below) |
+
+The change to the code (`src/stage3_exact_z.py`, the commit after efc1ab8):
+
+- The record of an exact solve that finds its matrix singular now depends
+  on whose columns they were: `PRIME_SINGULAR` (the old text, for the
+  pivot columns of the row order) or `QR_SINGULAR` ("the matrix on the
+  pivot columns of the pivoted QR is singular (exactly: the python-flint
+  solve says so; ...)") for the fallback's own.
+- After such a record no larger D is tried in that row order: the matrix
+  is the same for every D. This holds for both kinds; no tracked row and
+  no record of rings 10 to 13 in the cache has either text.
+- If the pivoted QR ends at a pivot of exactly 0, `kernel_lp_witness`
+  raises with the text `QR_NO_RANK` and no programme is run; the fallback's
+  record has that text as its status. A pivot that is tiny but not 0 is
+  not treated: no threshold was measured (12 / 175 is exact with 2.3e-8).
+- The docstring of `steady_columns`, and the module docstring on singular
+  solves.
+
+For 460 these lines are a comparison that is false (its smallest pivot is
+5.5e-5) and an `except` branch that is not entered, so ring 13 was **not**
+run again with this commit; the 460 file is the one of the run above, made
+by efc1ab8. What stands for "the path is unchanged" is the list below:
+the forced runs give the same text hashes as before the change.
+
+Tests after the change (one process at a time, one thread; logs
+`b10/wit/fix/logs/`, times in `chain1.status` and `chain2.status`):
+
+| Test | Outcome |
+|---|---|
+| `python -m src.test_reducibility` | `ok` |
+| `check 8` | 5 rows; checked 5; all checked rows as stored |
+| `steady_columns` replaced by "the first columns of M[P]", smallest pivot reported as 0, 11 / 334, cached x negated (`sing.py ... first0`) | both row orders: fallback's record "the pivoted QR of M[P] ends at a pivot of 0 (floating point): no pivot columns from it"; exact "no", witness "missing" |
+| the same with smallest pivot reported as 1 (`first1`; the matrix has floating-point rank 1,069 of 1,101) | both row orders: one attempt at D 1e12 (predicted margin -5.4e4, -1.0e5), recorded with the `QR_SINGULAR` text; exact "no", witness "missing" |
+| the same with every predicted margin of the witness set to 1 (`first1pos`, so three D would be tried) | both row orders: one attempt at D 1, `QR_SINGULAR` text and "(larger D not tried in this row order: the same matrix)"; exact "no" |
+| Fallback forced, cached x negated: 11 / 334, 11 / 124, 11 / 330, 12 / 410, 12 / 343, 12 / 357; 12 / 175 forced to interior; 11 / 330 forced to HiGHS | all exact with the Z_0, margins, K, D and digits of the Tests table; text hashes as in the logs before this change (4d0aadf411c2, 411ae93eb472, edbe6fff0b76, 826e2d5378ae, a5c96307a22b, 69993676c4f2, 43fb702f4844, a9b308c55636) |
+| Rounding redone, rings 6 to 11 in full (127 configurations; 71 by name) | 127 of 127 files byte for byte the tracked ones, rows equal in every compared column; ring 11 in 133 s, peak 234 MB |
+| Rounding redone, ring 12: 175, 176, 390, 347 | exact; file hashes 2f2ed9ff1665, ff07de1a9256, eb3326dd17dc, 347 differs in `attempts` only: as before; peak 1,043 MB |
+| Every module of `src` imported with `fcntl` and `resource` blocked (`imports.py`) | 39 of 41, see above |
+| 12 / 410 step by step, old columns / QR columns / noise 1e-9 / noise 1e-6 (`exp.py`, eight runs) | the numbers of the section "The failure at ring size 12, made on purpose" |
+| `python -m src.check_exact_z 13 460`, and `13 457` (exact; own processes) | status 0, "certificate passed, witness passed", "EXACT ... 1839 of 59721" in 23 s; "EXACT ... 1202 of 59676" in 16 s |
+| `python -m src.verify_exact_z 13 N .cache/exact_z_r13/N.txt.gz csv=results/stage3_exact_z_r13.csv` for 460 and 457 (exact; the second checker) | 460: status 0, verdict passed, no column differs, Z_0 1839 of 59721, 11 s, peak 240 MB. 457: status 0, verdict passed, no column differs, Z_0 1202 of 59676, 6 s, peak 232 MB. SHA-256 of both files the same before and after (2e001c9aa94b..., 5a9caed76fa4...) |
+
+Not done after the review: ring 13 with the new commit (see above); the
+condition number of 457's A; the two lost numbers; ring 12 beyond the
+four configurations and the forced ones.
 
 ## Open
 
@@ -293,7 +426,11 @@ survey table to compare with.
   (pivoted QR, solve, QR, the method): another thread count may give
   another witness. 460 was run with four threads; one thread was not
   tried at ring 13. Every such witness is judged by the same exact check.
-- Thread counts other than 1 (tests) and 4 (ring 13) were not tried.
+- Thread counts other than 1 (tests) and 4 (ring 13) were not tried by the
+  author. A reviewer ran the forced 11 / 334 and 11 / 124 at 1, 2 and 4
+  threads: the floats differ in the last digits, the witness file was the
+  same each time (text hashes 4d0aadf411c2 and 411ae93eb472). Two cases
+  at ring 11; nothing follows for ring 13.
 - `results/stage3_exact_z_r13.csv` is rewritten by `run` in the worktree it
   runs in; it is **not committed here** (the integration note says that a
   later merge must keep `brief-9`'s file). The two result lines are above,
@@ -311,3 +448,6 @@ FOLDER` (pivots of the sparse order, saved), `exp.py PIVOTS RING CONFIG
 with the measurements of the table), `diag.py` (the two kernel bases side
 by side), `rz.py`, `regress_exact.py`, `compare.py` (the forced runs and
 the reruns of whole ring sizes, as in the integration note).
+After the review, in `b10/wit/fix/`: `chain1.sh` (every test of the last
+table but the two checkers), `sing.py TREE RING CONFIG first0|first1|first1pos`,
+`imports.py`, logs in `fix/logs/`.
