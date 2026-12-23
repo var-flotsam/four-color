@@ -124,8 +124,14 @@ answers for every ring size from 6 to 12 (302 configurations: 170 with a merge i
 132 without, 28 needing no reducer) are now confirmed in exact integer arithmetic. For
 ring sizes 6 to 11 the exact vectors are in this repository (`results/exact_z_r*/`, 127
 files, re-checked locally on 2026-12-21); for ring size 12 only ten of the 175 are here,
-the rest were checked in a cloud run. Ring size 13: the solver's memory fault is fixed and a resumable batch command exists
-(2026-12-22, `notes/cloud-ring13-runnable.md`), but only 1 of its 194 configurations
-(603) has an exact row, checked in the cloud only; the estimate for the ring is several
-days of machine time. Ring size 14 has not been run.
+the rest were checked in a cloud run. Ring size 13: a batch is running in the cloud (`notes/cloud-ring13-runnable.md`); on
+2026-12-23, 35 of its 194 configurations have an exact row, checked in the cloud only
+(their vector files are not here), and none of the 35 has a merge identity. Ring size 14
+has not been run. A second, separately written checker (`src/verify_exact_z.py`) accepts
+all 127 stored files of ring sizes 6 to 11. Side results of 2026-12-23, none of them a
+lemma: combining the identities with Kempe chains settles no C-reducible configuration
+of ring size at most 11 by itself, but gives configurations 4 and 40 a merge that
+neither tool gives alone (`notes/cloud-hybrid-closure.md`); at ring size 10, the 16
+configurations without a small certificate still have none over all 821 maximal merges
+tried (`notes/cloud-cert-search-merges.md`).
 See `lemmas/L004-counting-relations.md`.

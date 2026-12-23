@@ -3,6 +3,70 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-23 — Cloud patch "brief-10" (no brief written): 35 ring-13 rows, a second checker, nine side tasks
+
+**What came back.** First a `brief-10.patch` cut off at exactly 1,000,000 bytes (in
+commit 11 of 23); nothing was merged from it and the partial branch was deleted at the
+user's word. Then `brief-10.patch.gz`: 32 commits, 29 new files, changes to
+`src/stage3_exact_z.py` and `src/stage3_merge_survey.py`, twelve notes. No brief was
+written; the cloud session set the tasks. `notes/cloud-brief-10-integration.md` says how
+the pieces were joined.
+
+**Checked here (all with the merged code).**
+- Applies on `main`; scan of the added code: no network or shell calls, no top-level
+  `resource`/`fcntl`; the one file removal is a test's own temporary file.
+- All new and changed modules import on Windows. `test_reducibility`: ok.
+  `test_verify_exact_z`: ok (246 cases). `float_modular` self-test: 40 matrices as
+  python-flint. `stage3_z_sets selftest`: ok.
+- `stage3_exact_z check R`, R = 6 to 11: 127 files, all "EXACT, as in the row".
+- The new second checker, `verify_exact_z all R` for R = 8, 9, 10, 11: 125 files
+  judged, 125 passed, no difference from the csv rows (ring 11 in 12 s).
+- `stage2_degrees_four verify`: both four-edge contracts hold (side conditions, and
+  none of the 11,442 / 11,498 surviving colourings extends).
+- `stage3_vertex_merges check 8` and `check 10`: 64 and 7 certificates re-checked.
+- `results/stage3_exact_z_r13.csv`: 35 rows, all `exact` = yes, none with a merge
+  certificate, none "alone"; 6 come from dense answers that were not complete.
+
+**Reported by the cloud session, not checked here.**
+- Ring 13: the batch runs from the brief-9 tree. 460 and 457 first failed for lack of
+  memory in the witness fallback, then (460) through a badly conditioned kernel basis;
+  after a new interior-point fallback with pivot columns by pivoted QR both are exact
+  (`notes/cloud-witness-ring13.md`, `cloud-lpmem.md`). No ring-13 vector file is in
+  the repository, so none of the 35 rows can be re-checked here.
+- Rounding made faster for rings up to 12 (float64 modular pivots, p-adic lifting):
+  ring 11 in 125 s against 1,317 s, all 127 files of rings 6 to 11 byte for byte as
+  stored (`cloud-roundspeed.md`). Dense solve with lower peak memory, same numbers
+  (`cloud-densemem.md`).
+- The non-reproducible witness of 175, 176 (ring 12) is explained and fixed by an
+  exact kernel basis (`cloud-repro.md`); the new code gives other (exact) files for
+  175, 176 and 390 than the tracked rows, which were left as they are.
+- Symmetry checks on the 302 exact sets: 0 failures; 69 pairs with equal or nested
+  sets (`cloud-z-sets.md`).
+- Closure started from Ext and Z, rings 6 to 11 (`cloud-hybrid-closure.md`): M_Z is
+  non-empty for all 49 C-reducible configurations, so identities plus chains alone
+  settle none; Z meets C' in 10 of them; configurations 4 and 40 get a safe merge that
+  works only with both tools together. The argument is written out there but is NOT a
+  lemma; step 4 rests on the literature and on a case not yet written out.
+- Degree-lowered configurations: the two open ring-12 cases (from 23 and 83) have
+  4-edge contracts; four ring-13 cases are still open (`cloud-degrees-four.md`).
+- Small certificates over all maximal merges (`cloud-cert-search-merges.md`): at ring
+  10, 821 merges of the 16 configurations without a small certificate each have an
+  integer vertex certificate of 589 to 655 entries with 10 to 30 digits; no small one
+  found, but the solver search ran for 43 of the 821 only. Ring 9: configuration 27
+  has a certificate of 92 entries (stored: 114).
+
+**Tallies.** Unchanged: coverage 7 of 633, machine-checked only 24. Nothing in this
+patch is a lemma.
+
+**Open.**
+1. Ring 13: 159 of 194 still to come; vector files must come back to be checkable.
+2. Ring-12 vector files: still only 10 of 175 here.
+3. Configurations 4 and 40 are candidates for a lemma that combines identities and
+   chains; the argument needs writing and checking in `lemmas/`.
+4. `test_reducibility` needs two `.cache` files in a fresh clone (older fault).
+5. Two older modules still fail to import on Windows
+   (`stage3_identity_rewrite_r10.py`, `stage3_shared_identities.py`).
+
 ## 2026-12-22 — Cloud patch "brief-9" (no brief written): ring 13 made runnable; one configuration (603) exact in the cloud
 
 **What came back.** `brief-9.patch`, one commit: changes to
