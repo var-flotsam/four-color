@@ -541,12 +541,16 @@ What was checked, and what was not:
 
 - `src.check_exact_z` accepted every file where it was made (the driver calls
   it; a row says `yes` only then).
-- Here, `src.verify_exact_z`, the second checker, accepted all 37 local files,
-  and each agreed with its row.
-- **The 156 files of the workers were not seen by this session** and the
-  second checker has not run on them. They are in the archives the workers
-  sent to the owner; the rows have their hashes. All 48 configurations with a
-  merge in the table below, and both "alone" ones, are among these 156.
+- `src.verify_exact_z`, the second checker, has accepted all 193 files too:
+  the 37 local ones here, each in agreement with its row; the 156 others on
+  the workers' machines, with the code of `main` at b05c212. For these the
+  workers sent the verdict, the hash of the file (16 hex digits), the size of
+  Z and the four merge counts and "alone" as the second checker found them;
+  a script compared them here with the rows: 156 of 156 equal.
+- **The 156 files themselves were not seen by this session.** They are in the
+  archives the workers sent to the owner; the rows have their hashes. All 48
+  configurations with a merge in the table below, and both "alone" ones, are
+  among these 156.
 - No ring-13 vector file is in the repository, the 37 local ones included
   (they are in this session's `.cache`). From a clone the rows cannot be
   checked again without the files.
