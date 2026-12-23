@@ -357,7 +357,7 @@ def main(argv: list[str]) -> int:
                           log=lambda s: print(s, flush=True)))
         print(out[-1], flush=True)
     with (RES / "stage2_degrees_four.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")     # as the other files in results/
         w.writeheader()
         w.writerows(out)
     return 0
