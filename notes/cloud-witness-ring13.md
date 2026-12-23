@@ -527,12 +527,11 @@ the list of configurations. No defect was found in the code paths they ran.
 
 ## Ring 13 as a whole (2026-12-23)
 
-`results/stage3_exact_z_r13.csv` now has a row for 193 of the 194
-configurations of ring size 13, all exact. **218 is open**: one run ended
-without a dense answer under a memory limit of 12.2 GiB, a second is still
-in its dense solve. That says nothing about its Z.
+`results/stage3_exact_z_r13.csv` has a row for each of the 194
+configurations of ring size 13, all exact. The last one, 218, needed a further
+step: see "Configuration 218" below.
 
-How the rows came here. 37 were computed on the machine of this session, 156
+How the rows came here. 38 were computed on the machine of this session, 156
 by worker sessions with the code of `main` at the time, each on a machine of its own. A
 worker sent each csv line with the first 16 hex digits of its SHA-256; each
 of the 156 lines was compared with its hash.
@@ -541,20 +540,20 @@ What was checked, and what was not:
 
 - `src.check_exact_z` accepted every file where it was made (the driver calls
   it; a row says `yes` only then).
-- `src.verify_exact_z`, the second checker, has accepted all 193 files too:
-  the 37 local ones here, each in agreement with its row; the 156 others on
+- `src.verify_exact_z`, the second checker, has accepted all 194 files too:
+  the 38 local ones here, each in agreement with its row; the 156 others on
   the workers' machines, with the code of `main` at b05c212. For these the
   workers sent the verdict, the hash of the file (16 hex digits), the size of
   Z and the four merge counts and "alone" as the second checker found them;
   a script compared them here with the rows: 156 of 156 equal.
 - **The 156 files themselves were not seen by this session.** They are in the
-  archives the workers sent to the owner; the rows have their hashes. All 48
-  configurations with a merge in the table below, and both "alone" ones, are
-  among these 156.
-- No ring-13 vector file is in the repository, the 37 local ones included
+  archives the workers sent to the owner; the rows have their hashes. Of the 49
+  configurations with a merge in the table below all but 218, and both "alone"
+  ones, are among these 156.
+- No ring-13 vector file is in the repository, the 38 local ones included
   (they are in this session's `.cache`). From a clone the rows cannot be
   checked again without the files.
-- For all 193 rows, `nonextending` plus the number of extending colourings in
+- For all 194 rows, `nonextending` plus the number of extending colourings in
   the RSST data is 66,430, the number of colourings of the 13-cycle up to
   renaming.
 - There was no survey row and no stored Z at ring size 13, so nothing older
@@ -566,10 +565,10 @@ The counts, in the terms of `notes/cloud-exact-z-small-rings.md`:
 |---|---|---|---|---|
 | 11 | 81 of 81 | 48 | 9 | 0 |
 | 12 | 175 of 175 | 93 | 10 | 1 |
-| 13 | 193 of 194 | 48 | 2 (395, 396) | 0 |
+| 13 | 194 of 194 | 49 | 2 (395, 396) | 0 |
 
 So the share with such a merge falls from 59% and 53% to 25%: for 145 of the
-193, no merge that passes the safety test of Lemma C (in
+194, no merge that passes the safety test of Lemma C (in
 `lemmas/L004-counting-relations.md`) has all its target colourings in Z. The
 test is only sufficient, so a safe merge may be missing from the count, and
 the 145 are not evidence that a configuration is not reducible or that no
@@ -577,16 +576,58 @@ other contract works. These are statements about Z and target colourings.
 Whether a configuration is settled by a lemma is decided in `lemmas/`;
 nothing here is added to a tally.
 
-- Z_0 has 171 to 57,781 colourings, median 2,358.
-- The dense floating-point answer was complete for 134 and incomplete for 59.
-  All 59 are exact all the same: the verdict comes from the exact check, not
+- Z_0 has 171 to 57,781 colourings, median 2,383.
+- The dense floating-point answer was complete for 134 and incomplete for 60.
+  All 60 are exact all the same: the verdict comes from the exact check, not
   from the solver.
 - For 32 configurations the certificate failed in the first row order (rows
   sparse) and passed in the second. In 9 of them the
   dense answer was complete, so an incomplete one is not the only reason.
-- The rounding stage of the runs behind the rows took 112 hours (sum of the
+- The rounding stage of the runs behind the rows took 113 hours (sum of the
   `seconds` column; dense solves and replaced runs not included), with a peak
   of 7.5 GiB in that stage.
+
+### Configuration 218
+
+An earlier run on a worker's machine ended without a dense answer under a
+limit of 12.2 GiB. The run here (same limit) had a dense answer after 11,305 s, but
+not a complete one: 38,976 colourings in Z_0, 17,109 outside, 3,051 undecided.
+The exact step proved the certificate for the 38,976 and found no witness, and
+the kernel programme gave an upper bound below 1e-9 for the margin of any
+witness: a floating-point verdict that Z is larger. The solver's log shows
+why it stopped. In its later rounds y was positive on 42,027 = 38,976 + 3,051
+colourings and x on the 17,109 others, a split of all 59,136, but this y had
+entries of 7e6 and more and a residual on the equations of 1.7e-6 or more, and
+was not used.
+
+`src/stage3_layered.py` (new) looks for the missing part alone: y = c y1 + y2
+with the known certificate y1 on Z_0 and a y2 that is at least 1 on the 3,051
+and free on Ext and Z_0. In general that is a linear programme with one
+variable per undecided colouring (the reduction is in the module's docstring).
+Here nothing was left to solve: in floating point the rows of B at all 3,051
+undecided colourings are linear combinations of the rows at Ext and Z_0
+(singular values of what is left over: at most 1.5e-9), so the weights on the
+3,051 can be chosen freely, 1 each, with c = 5.9. The result is a proposal like
+every floating-point answer here; the exact step then found certificate
+and witness, and both checkers accept the file: Z has exactly 42,027 of the
+59,136 non-extending colourings, and 132 of the 9,761 merges that pass the
+safety test have all targets in Z.
+
+Tests of the module: at rings 8 to 10, on the 44 configurations with a
+complete cached answer and at least 4 colourings in Z, half of Z (chosen at random) was
+declared undecided and was given back in 44 of 44; in the 35 of them with a
+colouring outside Z, one such colouring was declared undecided and the
+programme had no solution in 35 of 35. A first version failed one of
+the 44 (ring 8, configuration 4): its cut for "zero" was relative to the
+largest singular value, and where all of them are rounding noise it kept
+noise as equations. The cut is now absolute.
+A second version counted eigenvalues up to 0.07 as zero, which added 814
+equations that are not there; its answer for 218 was exact as well, by the
+same check. The cut is now at 1e-13 of the largest eigenvalue, with a test
+that a gap follows.
+
+    python -m src.stage3_layered 13 218
+    python -m src.stage3_exact_z 13 1 218 redo=failed
 
 ## How to repeat
 

@@ -239,6 +239,7 @@ def float_answer(ring: int, config: int):
         with np.load(folder / f"{config}.dense.npz") as saved:
             ans = {name: saved[name] for name in ("y", "x", "in_z")}
             ans["complete"] = bool(saved["complete"])
+            layered = "layered" in saved.files                # src/stage3_layered.py put Z_0 and the undecided together
     except Exception:                                         # no file or a broken one
         return None
     cap = ""
@@ -249,6 +250,8 @@ def float_answer(ring: int, config: int):
         except Exception:
             pass
     ans["source"] = f"dense two-sided{cap}, " + ("complete" if ans["complete"] else "NOT complete (lower bounds)")
+    if layered:
+        ans["source"] += ", finished by src.stage3_layered"
     return ans
 
 
