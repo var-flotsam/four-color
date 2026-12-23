@@ -5,7 +5,10 @@ Branch `brief-10`. One file of code changed: `src/stage3_exact_z.py`
 in `exact_z` that rounds the fallback's x; three docstrings). Two reviews
 followed; what they found and what was changed after them is in "After
 the review" near the end, and the places above it that they touched are
-corrected in place and say so.
+corrected in place and say so. Two more reviews were made from the merged
+code; they are in "After the merge", the last section but one, and the
+places they touched are marked "(corrected after the merge)", except two
+rows of the test tables, which now say "from the cached dense answers".
 
 "Exact" below is the verdict of `src/check_exact_z.py` (integers only) on a
 vector file, or of its `check_witness` on a vector where that is said.
@@ -100,12 +103,15 @@ columns that all gave an exact witness).
 invertible exactly (python-flint solved with it, and the 457 witness
 above was made with such an A); its exact inverse is large.
 
-The first failure, the cached x (D 1e10, predicted margin 4.42, 62
-negative entries), is explained by the same thing and was **not measured
-separately**: `witness_margins` predicts with a floating-point solve with
-the same A, and the exact solve rebuilds the pivot entries from the free
-ones through the same K. Whether the cached x of 460 or 457 would round
-with other pivot columns was not tried.
+The cause of the first failure, the cached x (D 1e10, predicted margin
+4.42, 62 negative entries), was **not measured** (corrected after the
+merge; this paragraph said it "is explained by the same thing"). The same
+cause is possible: `witness_margins` predicts with a floating-point solve
+with the same A, and the exact solve rebuilds the pivot entries from the
+free ones through the same K. But bad pivot columns alone do not make a
+cached x fail: on 11 / 334 with columns made ill-conditioned on purpose (K
+up to 8e12) a reviewer saw it pass, at D 1e11. Whether the cached x of 460
+or 457 would round with other pivot columns was not tried.
 
 Why 457 passed and 460 did not, on the same code: 457's K is 25 times
 smaller (4.4e11), which D = 1e12 just covers in one of the two row orders.
@@ -164,8 +170,16 @@ QR columns 0.290709 (0.293313).
   follows from it. The 224-digit values are not a sign of it by themselves:
   the witnesses of the 25 exact ring-13 records in the cache (457 among them) have 226 to 386 digits.
 - Rounding at a larger D with the old columns was not tried on 460 beyond
-  the D 1e12 above: with M x of 3.3 the x is not a kernel vector, so no D
-  can help (the ring-12 table shows it at 1e13 and 1e19).
+  the D 1e12 above. (Corrected after the merge: this said that no D can help
+  because M x is 3.3. That is no reason by itself, since `exact_witness`
+  throws the pivot entries of x away and solves for them. With the free
+  entries rounded exactly, the exact x would tend for large D to the kernel
+  vector that has the free entries of the float x; the code multiplies them by
+  D in floating point, so an error of about 1e-16 times the entries of K
+  stays. If that vector is no witness, a larger D cannot be expected to
+  help. For
+  460 that was not tested; in the ring-12 table it failed at 1e13 and
+  1e19.)
 
 ## The fix
 
@@ -214,7 +228,7 @@ the cached dense answers and the merge-survey tables).
 |---|---|
 | `python -m src.test_reducibility` | `ok` |
 | `python -m src.stage3_exact_z check 8` | 5 rows; checked 5; all checked rows as stored |
-| Rounding redone, rings 6, 7, 8, 9, 10 (1, 1, 5, 8, 31) | 46 of 46 files byte for byte the tracked ones; rows equal in every compared column |
+| Rounding redone from the cached dense answers, rings 6, 7, 8, 9, 10 (1, 1, 5, 8, 31) | 46 of 46 files byte for byte the tracked ones; rows equal in every compared column |
 | Rounding redone, ring 11 (all 81; 71 by name) | 81 of 81, likewise (71 is the HiGHS fallback); 133 s, peak 234 MB |
 | Rounding redone, ring 12: 175, 176, 390, 347 | exact; 175, 176, 390 have the file SHA-256 that the integration note gives for this branch (2f2ed9ff1665, ff07de1a9256, eb3326dd17dc), 347 the tracked one (row differs in `attempts` only, as before); peak 1,043 MB |
 | Fallback forced, cached x negated, 11 / 334 | exact, Z_0 44 as tracked; interior, 15 steps, margin 0.197659, bound 0.198646; K at most 2.24; D 100 (before the fix 1e3); witness digits 198 (27); peak 177 MB |
@@ -381,7 +395,7 @@ Tests after the change (one process at a time, one thread; logs
 | the same with smallest pivot reported as 1 (`first1`; the matrix has floating-point rank 1,069 of 1,101) | both row orders: one attempt at D 1e12 (predicted margin -5.4e4, -1.0e5), recorded with the `QR_SINGULAR` text; exact "no", witness "missing" |
 | the same with every predicted margin of the witness set to 1 (`first1pos`, so three D would be tried) | both row orders: one attempt at D 1, `QR_SINGULAR` text and "(larger D not tried in this row order: the same matrix)"; exact "no" |
 | Fallback forced, cached x negated: 11 / 334, 11 / 124, 11 / 330, 12 / 410, 12 / 343, 12 / 357; 12 / 175 forced to interior; 11 / 330 forced to HiGHS | all exact with the Z_0, margins, K, D and digits of the Tests table; text hashes as in the logs before this change (4d0aadf411c2, 411ae93eb472, edbe6fff0b76, 826e2d5378ae, a5c96307a22b, 69993676c4f2, 43fb702f4844, a9b308c55636) |
-| Rounding redone, rings 6 to 11 in full (127 configurations; 71 by name) | 127 of 127 files byte for byte the tracked ones, rows equal in every compared column; ring 11 in 133 s, peak 234 MB |
+| Rounding redone from the cached dense answers, rings 6 to 11 in full (127 configurations; 71 by name) | 127 of 127 files byte for byte the tracked ones, rows equal in every compared column; ring 11 in 133 s, peak 234 MB |
 | Rounding redone, ring 12: 175, 176, 390, 347 | exact; file hashes 2f2ed9ff1665, ff07de1a9256, eb3326dd17dc, 347 differs in `attempts` only: as before; peak 1,043 MB |
 | Every module of `src` imported with `fcntl` and `resource` blocked (`imports.py`) | 39 of 41, see above |
 | 12 / 410 step by step, old columns / QR columns / noise 1e-9 / noise 1e-6 (`exp.py`, eight runs) | the numbers of the section "The failure at ring size 12, made on purpose" |
@@ -394,11 +408,14 @@ four configurations and the forced ones.
 
 ## Open
 
-- **The witness of 460 is large.** With the QR's columns the entries have
-  about 1,880 digits where the other ring-13 witnesses have 226 to 386:
+- **Witnesses made with the QR's columns are large** (corrected after the
+  merge: this was written as if 460 were the exception). The 13 ring-13
+  configurations exact by this path so far (185, 186, 252, 253, 254, 260,
+  261, 266, 445, 455, 458, 460, 586) have 1,863 to 2,098 digits and files of 9.9
+  to 11.0 MB; the 174 exact without it have at most 561 digits and files of
+  at most 6.7 MB. For 460 the entries have about 1,880 digits:
   the pivoted QR prefers columns whose matrix has a large determinant, and
-  the denominator follows it. The file is 9,977,916 bytes against 1.2 to
-  2.1 MB for the others (the forced runs at rings 11 and 12 show the same
+  the denominator follows it. The file is 9,977,916 bytes (the forced runs at rings 11 and 12 show the same
   growth: 181 to 637 digits against 18 to 137 before). A smaller
   witness could be had by a second exact step (round the exact x at a D of
   1e20 or so on the old free columns and solve on C: the vector that is
@@ -414,7 +431,9 @@ four configurations and the forced ones.
   its programme; but its x is still rounded on the old free columns, so a
   K with entries beyond 1e12 would defeat it in the second way of "The
   cause". Not seen (largest K on that path so far 4,132, forced).
-- `steady_columns` at ring 13 was run on 460 only (457 was exact before
+- (Corrected after the merge.) `steady_columns` at ring 13 was run on 460 only when this was written;
+  the 13 configurations named above have it now, largest entry of K 1.97 to
+  3.25 (457 was exact before
   the fix and is not redone by `redo=failed`).
 - For 12 / 175 the QR's smallest pivot is 2.3e-8 of the largest: M[P] has
   rows that are nearly dependent in floating point there whichever columns
@@ -435,6 +454,76 @@ four configurations and the forced ones.
   runs in; it is **not committed here** (the integration note says that a
   later merge must keep `brief-9`'s file). The two result lines are above,
   the records in `.cache/exact_z_r13/460.json` and `457.json`.
+
+## After the merge (2026-12-23): two more reviews
+
+Two sessions, each alone, with the same task (refute this note, find defects
+in the code), a fresh clone of `main` at b05c212 and dense answers computed
+anew on their own machines. What follows is their account; their scripts and
+logs are not in the repository. Neither ran ring size 13. Neither refuted a
+claim about the fix or found a defect that could give a false "exact".
+
+- **Old code against new, rings 6 to 11:** the same vector text for 127 of
+  127 configurations, in both reviews.
+- **"Byte for byte the tracked ones" holds only from the cached dense
+  answers.** With dense answers computed anew, 116 of 127 files were the
+  tracked ones, in both reviews; 6, 7, 25, 26, 27 (ring 9), 9, 35 (ring 10),
+  41, 49, 70, 71 (ring 11) came out as other files, all of them exact. The
+  old code gave the same other files, so the fix is not the reason.
+- **Interior path forced on rings 6 to 11:** every configuration that needs
+  a witness exact in the first row order, largest entry of K 3.44 (11 / 569).
+- **The failure made on purpose at ring 11:** with K up to 8e12 on 11 / 334
+  the old code failed in the sparse order (predicted margin 0.96, negative
+  entries of Bx; their number is not in the report) and passed in the other; the new code passed at D 100.
+  The other review reached K 3.3e11, where the old code still passed. So the
+  full failure of 460, in both orders with K of 1.1e13, has not been
+  reproduced at a small ring size.
+- **The columns of the QR for the cached x:** on columns made bad on purpose
+  the cached x needed D 1e4 to 1e11, on the QR's columns D 1 (ring 11). A
+  try with them before any programme is run might save the programme at ring
+  13. Not written, not tried there.
+
+Changed in `src/stage3_exact_z.py` after these reviews (records and
+docstrings; no vector is computed differently):
+
+- Where no programme was run (`QR_NO_RANK`, a matrix singular in floating
+  point) the record said "the linear programme gave no x" and spoke of an
+  optimum. It now says that no programme was run and that this says nothing
+  about Z.
+- The interior path records `kernel_residual`, the largest entry of M Q. The
+  bound of the programme means something for Z only if Q is in the kernel of
+  M, and nothing looked at that. Where the programme gave no x, the number is
+  also in the text of the attempt; if an x was found and its rounding failed,
+  it is in the record (`kernel_lp`) only. No threshold is set on it.
+- Docstrings: 460 and 457 are solved; the bound "at most 2.4" for K was
+  exceeded (3.25 on 455, 3.44 on 11 / 569) and is replaced by what was
+  measured.
+
+A trap one reviewer met: `python -m src.stage3_merge_survey other R ...
+check=dense` rewrites the tracked `results/stage3_merge_survey_r*_other.csv`.
+Restore them with `git checkout` after a rerun that is only a test.
+
+Tests after this change (one BLAS thread each, four processes side by side,
+from the cached dense answers):
+
+| Test | Outcome |
+|---|---|
+| `python -m src.test_reducibility` | `ok` |
+| `check 8`, `check 9` | all checked rows as stored |
+| Rounding redone, rings 6 to 11 (1, 1, 5, 8, 31, 81) | 127 of 127 files byte for byte the tracked ones, rows equal in every compared column |
+| Smallest pivot reported as 0 (`sing.py ... first0`, 11 / 334) | both row orders: "no linear programme was run (the pivoted QR of M[P] ends at a pivot of 0 ...); this says nothing about Z" |
+| Singular columns with a pivot reported as 1 (`first1`, `first1pos`) | outcome as before; `kernel_residual` 0.62 and 0.65, so the number shows that the programme was about another space although it reported a margin of 1 |
+| Fallback forced, cached x negated, 11 / 334, 124, 330 | exact, text hashes as before (4d0aadf411c2, 411ae93eb472, edbe6fff0b76); `kernel_residual` 5.2e-14 to 6.2e-14 |
+| Modules imported with `fcntl` and `resource` blocked | 39 of 41, the same two not |
+
+Ring 13 was not run again with this change. By a synthetic piece of ring-13
+size, `kernel_residual` should add about 10 s there (scaled, not measured).
+
+This section and the change were reviewed before delivery, the text by one
+session and the code by another. Mended: a count of negative entries that was
+the number of colourings checked, the sentence on large D, the sentence on
+where `kernel_residual` is named, a memory figure four times too large, and
+the list of configurations. No defect was found in the code paths they ran.
 
 ## How to repeat
 

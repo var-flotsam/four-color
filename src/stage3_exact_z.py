@@ -119,8 +119,7 @@ attempt says that its x is from that programme. If the programme has
 optimum 0 the attempt says so: that is a floating-point verdict that Z is
 larger than Z_0, to be reported, and no proof of it. A small programme goes
 to HiGHS; one whose matrix has more than `LP_DIRECT_ENTRIES` entries (none
-up to ring size 12 so far; the two that failed at ring size 13, 460 and
-457, which have not been solved yet) is solved by
+up to ring size 12 so far; at ring size 13 every one that got this far) is solved by
 `interior_point_margin`, in the memory of that matrix, which is then made
 in floating point: the attempt then
 names the margin reached and the bound instead of an optimum; there only a
@@ -273,6 +272,13 @@ def _times(M, V):
     for s in range(0, M.shape[0], 2048):
         out[s:s + 2048] = M[s:s + 2048].astype(float) @ V
     return out
+
+
+def _largest_product(M, V) -> float:
+    """The largest entry of M V in absolute value, in floating point, for a
+    0/1 matrix M stored as int8. M V itself is never held (about
+    0.25 GB for the configurations of ring size 13 seen so far)."""
+    return max((float(np.abs(M[s:s + 2048].astype(float) @ V).max()) for s in range(0, M.shape[0], 2048)), default=0.0)
 
 
 def _transposed_times(M, V):
@@ -749,9 +755,11 @@ def steady_columns(MP):
     of the ladder) changes the pivot columns of the exact x by more than the
     margin. (For 457 only the largest entry of that basis is on record,
     4.4e11; its A was not measured.) On the columns
-    chosen here the basis has entries of size about 1 (measured: at most 2.4
-    on the eight configurations tried, 460 among them), so neither happens:
-    notes/cloud-witness-ring13.md."""
+    chosen here the largest entry of the basis was at most 3.25 on the 13
+    configurations of ring size 13 that took this path (455 has the 3.25)
+    and at most 3.44 on rings 6 to 11 with the path forced (measured by a
+    reviewer), so neither happened. That is a measurement: column pivoting
+    gives no small bound in general. notes/cloud-witness-ring13.md."""
     from scipy.linalg import qr
     R, order = qr(MP.astype(float), mode="r", pivoting=True, overwrite_a=True)
     d = np.abs(np.diag(R))
@@ -843,7 +851,13 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
     K, as text; "highs" only), pivot_columns (the columns of
     `steady_columns`, an array: the caller takes it out before the record
     is written) and smallest_pivot (of that factorisation, relative;
-    both "interior" only, and only if M has a pivot). Raises numpy's LinAlgError if A is singular
+    both "interior" only, and only if M has a pivot) and kernel_residual
+    (the largest entry of M Q in absolute value; "interior" only). The bound
+    says something about Z only if the columns of Q are in the kernel of M;
+    for 460 this number was 0.052 with the pivot columns C, where the margin
+    reported was that of no witness, and 6.8e-13 with those of
+    `steady_columns`. It is recorded, and named in the attempt where no x was found;
+    no threshold is set on it. Raises numpy's LinAlgError if A is singular
     ("highs": exactly singular; "interior": as the floating-point solve sees
     it, or with the text `QR_NO_RANK` if the pivoted QR ends at a pivot of
     exactly 0) and ValueError for another `method`."""
@@ -873,6 +887,7 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
             K[C] = np.linalg.solve(A.astype(float), -M[P][:, rest].astype(float))
         info["largest_k"] = float(np.abs(K).max())
         K = qr(K, mode="economic", overwrite_a=True)[0]       # an orthonormal basis of the same space
+        info["kernel_residual"] = _largest_product(M, K)      # 0 if that space is in the kernel of M
         G = _times(B_o, K)
         w, found = interior_point_margin(G, box, gap, maxit, say)
         info.update(status=found["status"], bound=found["bound"], iterations=found["iterations"],
@@ -1181,10 +1196,13 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
             rec.setdefault("kernel_lp", []).append(dict(order=order, **lp))
             say(f"kernel LP, rows {order}: {lp}")
             if x_lp is None:
-                if lp.get("method") == "interior":            # its number is the best margin found, not the optimum
+                if "method" not in lp:                        # an error or nothing to solve, before any programme
+                    why = f"failed: no linear programme was run ({lp['status']}); this says nothing about Z"
+                elif lp["method"] == "interior":              # its number is the best margin found, not the optimum
                     why = (f"failed: the interior-point method gave no x with Bx > 0 on O (floating point; best margin "
                            f"found {lp.get('optimum')}, upper bound for the optimum {lp['bound']:.6g}, solver: "
-                           f"{lp.get('status')}). Only a bound of at most 1e-9 is a floating-point verdict that Z is "
+                           f"{lp.get('status')}; largest entry of M Q {lp['kernel_residual']:.3g}). Only a bound of at "
+                           "most 1e-9, with M Q = 0 up to rounding, is a floating-point verdict that Z is "
                            "larger than Z_0, and not a proof; with a larger bound no witness was found, which does "
                            "not say that there is none")
                 else:
