@@ -8,8 +8,9 @@ prompts below revised 2026-12-23.
 and are merged; for them the cloud session chose the work itself and no brief
 was written. Their notes: `notes/cloud-exact-z-small-rings.md`,
 `notes/cloud-ring13-runnable.md`, `notes/cloud-brief-10-integration.md`. No
-written brief is open. Unfinished: the ring-13 batch (exact forced-zero sets of
-the 194 configurations). Briefs 1 to 7 are kept below as the record of what was
+written brief is open. The ring-13 batch (exact forced-zero sets) has 193 of
+194 configurations; 218 is open, see the end of
+`notes/cloud-witness-ring13.md`. Briefs 1 to 7 are kept below as the record of what was
 asked; where they differ from the rules here, the rules here are the current
 ones.
 

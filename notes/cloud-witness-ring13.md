@@ -408,12 +408,14 @@ four configurations and the forced ones.
 
 ## Open
 
-- **Witnesses made with the QR's columns are large** (corrected after the
-  merge: this was written as if 460 were the exception). The 13 ring-13
-  configurations exact by this path so far (185, 186, 252, 253, 254, 260,
-  261, 266, 445, 455, 458, 460, 586) have 1,863 to 2,098 digits and files of 9.9
-  to 11.0 MB; the 174 exact without it have at most 561 digits and files of
-  at most 6.7 MB. For 460 the entries have about 1,880 digits:
+- **Witnesses made with the QR's columns are mostly large** (corrected after the
+  merge: this was written as if 460 were the exception). Of the 14 ring-13
+  configurations exact by this path, 13 (185, 186, 252, 253, 254, 260, 261,
+  266, 445, 455, 458, 460, 586) have 1,863 to 2,098 digits, files of 9.9 to
+  11.0 MB and 2,915 to 4,094 free columns; 172 has 437 digits, 2.9 MB and 647
+  free columns. Whether the size follows the number of free columns was not
+  tested. The 179 exact without this path have at most 561 digits and
+  files of at most 8.4 MB. For 460 the entries have about 1,880 digits:
   the pivoted QR prefers columns whose matrix has a large determinant, and
   the denominator follows it. The file is 9,977,916 bytes (the forced runs at rings 11 and 12 show the same
   growth: 181 to 637 digits against 18 to 137 before). A smaller
@@ -432,7 +434,7 @@ four configurations and the forced ones.
   K with entries beyond 1e12 would defeat it in the second way of "The
   cause". Not seen (largest K on that path so far 4,132, forced).
 - (Corrected after the merge.) `steady_columns` at ring 13 was run on 460 only when this was written;
-  the 13 configurations named above have it now, largest entry of K 1.97 to
+  the 14 configurations named above have it now, largest entry of K 1.97 to
   3.25 (457 was exact before
   the fix and is not redone by `redo=failed`).
 - For 12 / 175 the QR's smallest pivot is 2.3e-8 of the largest: M[P] has
@@ -524,6 +526,56 @@ session and the code by another. Mended: a count of negative entries that was
 the number of colourings checked, the sentence on large D, the sentence on
 where `kernel_residual` is named, a memory figure four times too large, and
 the list of configurations. No defect was found in the code paths they ran.
+
+## Ring 13 as a whole (2026-12-23)
+
+`results/stage3_exact_z_r13.csv` now has a row for 193 of the 194
+configurations of ring size 13, all exact. **218 is open**: one run ended
+without a dense answer under a memory limit of 12.2 GiB, a second is still
+in its dense solve. That says nothing about its Z.
+
+How the rows came here. 37 were computed on the machine of this session, 156
+by worker sessions with the code of `main` at the time, each on a machine of its own. A
+worker sent each csv line with the first 16 hex digits of its SHA-256; every
+line in the table was compared with that hash.
+
+What was checked, and what was not:
+
+- `src.check_exact_z` accepted every file where it was made (the driver calls
+  it; a row says `yes` only then).
+- Here, `src.verify_exact_z`, the second checker, accepted all 37 local files,
+  and each agreed with its row.
+- **The 156 files of the workers were not seen by this session** and the
+  second checker has not run on them. They are in the archives the workers
+  sent to the owner, not in the repository; the rows have their hashes.
+- For all 193 rows, `nonextending` plus the number of extending colourings in
+  the RSST data is 66,430, the number of colourings of the 13-cycle up to
+  renaming.
+- There was no survey row and no stored Z at ring size 13, so nothing older
+  could be compared.
+
+The counts, in the terms of `notes/cloud-exact-z-small-rings.md`:
+
+| Ring size | Exact | At least one safe merge with all targets in Z | Alone (Z is all of N) | Outright |
+|---|---|---|---|---|
+| 11 | 81 of 81 | 48 | 9 | 0 |
+| 12 | 175 of 175 | 93 | 10 | 1 |
+| 13 | 193 of 194 | 48 | 2 (395, 396) | 0 |
+
+So the share with such a merge falls from 59% and 53% to 25%: for 145 of the
+193, no safe merge has all its target colourings in Z. These are statements
+about Z and target colourings. Whether a configuration is settled by a lemma
+is decided in `lemmas/`, not here.
+
+- Z_0 has 171 to 57,781 colourings, median 2,358.
+- The dense floating-point answer was complete for 134 and incomplete for 59.
+  All 59 are exact all the same: the verdict comes from the exact check, not
+  from the solver.
+- For 32 configurations the certificate failed in the first row order (rows
+  sparse) and passed in the second. In 9 of them the
+  dense answer was complete, so an incomplete one is not the only reason.
+- The exact steps took 112 hours of machine time in all (sum of the
+  `seconds` column; the dense solves come on top), with a peak of 7.7 GB.
 
 ## How to repeat
 
