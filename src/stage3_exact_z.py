@@ -109,7 +109,8 @@ again and leave the copy in results/ as it is: run `keep` again then.
 The witness fallback. If the cached x gives no witness (it is 0 where the
 dense answer was not complete, or its rounding failed), a floating-point x
 is computed afresh from a small linear programme in the kernel of M
-(`kernel_lp_witness`) and rounded and solved exactly as in step 3. The
+(`kernel_lp_witness`; its matrix is computed exactly, the programme is
+solved in floating point) and rounded and solved exactly as in step 3. The
 attempt says that its x is from that programme. If the programme has
 optimum 0 the attempt says so: that is a floating-point verdict that Z is
 larger than Z_0, to be reported, and no proof of it.
@@ -480,6 +481,75 @@ def exact_witness(M, A, P, C, x, D: int, lifting=None):
     return _over_common_denominator(pairs)
 
 
+def kernel_basis(M, A, P, C):
+    """The basis K of {x : M x = 0} that belongs to the pivots (P, C), exact:
+    (N, den) with K = N / den, N a list of rows of Python integers (one row
+    per partition, one column per free column of M) and den a positive
+    integer. On a free column j the row of K is the unit vector; on the pivot
+    columns K is -A^{-1} M[P, j], solved exactly (python-flint, all free
+    columns as right-hand sides of one solve). Raises ZeroDivisionError if A
+    is singular."""
+    from math import lcm
+    from flint import fmpz_mat
+    cols = M.shape[1]
+    rest = np.setdiff1d(np.arange(cols), C)
+    n = len(rest)
+    den = 1
+    solved = []
+    if len(C) and n:
+        S = fmpz_mat(A.tolist()).solve(fmpz_mat((-M[P][:, rest].astype(np.int64)).tolist()))
+        solved = [[(int(S[i, k].p), int(S[i, k].q)) for k in range(n)] for i in range(len(C))]
+        den = lcm(1, *{q for row in solved for _, q in row})
+    N = [[0] * n for _ in range(cols)]
+    for k, j in enumerate(rest.tolist()):
+        N[j][k] = den
+    for j, row in zip(C.tolist(), solved):
+        N[j] = [p * (den // q) for p, q in row]
+    return N, den
+
+
+def _exact_times(B_o, N):
+    """B_o N for a 0/1 matrix B_o and a list of rows of Python integers N,
+    exact, as a list of rows of Python integers. In 64-bit integers where
+    every sum fits, else with Python integers."""
+    n = len(N[0]) if N else 0
+    largest = max((abs(v) for row in N for v in row), default=0)
+    if largest * max(B_o.shape[1], 1) < 2 ** 62:
+        V = np.array(N, dtype=np.int64).reshape(B_o.shape[1], n)
+        out = np.zeros((B_o.shape[0], n), dtype=np.int64)
+        for s in range(0, B_o.shape[0], 2048):
+            out[s:s + 2048] = B_o[s:s + 2048].astype(np.int64) @ V   # integer product: no BLAS, no rounding
+        return out.tolist()
+    columns = [_column_sums(B_o.T, [row[k] for row in N]) for k in range(n)]
+    return [list(row) for row in zip(*columns)]
+
+
+def _as_floats(rows, den: int):
+    """Integers over a common denominator as a float matrix, every entry the
+    correctly rounded quotient (Python's division of integers)."""
+    return np.array([[v / den for v in row] for row in rows], dtype=float).reshape(len(rows), len(rows[0]) if rows else 0)
+
+
+def _near_fractions(values, largest: int = 2000, near: float = 1e-9):
+    """The floats `values`, each one replaced by the float of the fraction
+    with denominator at most `largest` that is nearest to it, if that
+    fraction is within `near` of it; else left as it is. (Two such fractions
+    are at least 1 / largest^2 apart, so there is at most one.) The points
+    where the rounding to D is a tie, odd / (2 D), are such fractions for
+    D <= largest / 2 (D = 1, 10, 100, 1000 of the ladder): a value that is
+    such a tie up to the last bits of the solver's output becomes the tie
+    itself, and is then rounded the same way whatever those bits were. For a
+    larger D nothing is gained: there the ties are closer together than
+    `near`."""
+    from fractions import Fraction
+    out = np.array(values, dtype=float)
+    for i, v in enumerate(out.tolist()):
+        f = Fraction(v).limit_denominator(largest)
+        if abs(Fraction(v) - f) <= Fraction(near):
+            out[i] = f.numerator / f.denominator
+    return out
+
+
 def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0):
     """A floating-point witness that does not come from the cached dense
     answer. Every witness is 0 on Z_0 (if a certificate y exists, (Bx).y = 0
@@ -493,15 +563,29 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0):
 
         maximise t   subject to   (B_o K) w >= t,   -box <= w <= box,   t <= 1
 
-    (optimum > 0: a witness; optimum 0: none). Solved here in floating point
-    (K by a floating-point solve with A, the programme by HiGHS through
-    scipy), so the answer is a proposal for the exact rounding and, where the
-    optimum is 0, a floating-point verdict and nothing more.
+    (optimum > 0: a witness; optimum 0: none). K and B_o K are computed
+    exactly (`kernel_basis`, `_exact_times`) and turned into floats entry by
+    entry, so the programme that the solver gets does not depend on the
+    linear-algebra library, its version or its number of threads. (Until
+    2026-12-22 K came from a floating-point solve with A, which at ring 12
+    was good to 6 or 7 digits only and differed with the number of threads;
+    where the optimum is not unique the solver then returned another optimal
+    point: notes/cloud-repro.md.) The programme itself is solved in floating
+    point (HiGHS through scipy), so the answer is a proposal for the exact
+    rounding and, where the optimum is 0, a floating-point verdict and
+    nothing more. Which optimal point is returned, where there are several,
+    is the solver's choice and may change with its version. The free entries
+    of the point are passed through `_near_fractions`, so that a last-bit
+    difference in the solver's output cannot change how an entry at a
+    rounding tie is rounded (for D up to 1000; not for a larger D).
 
     Returns (x, info): x = K w / t over all partitions, scaled so that the
     smallest (Bx) on O is 1, or None if the optimum is not above 1e-9; info:
     variables, constraints, optimum, status (the solver's message), seconds,
-    largest_k (the largest entry of K in absolute value)."""
+    largest_k (the largest entry of K in absolute value), k_denominator (the
+    common denominator of K, as text). Raises numpy's LinAlgError if A is
+    singular."""
+    from math import fsum
     from scipy.optimize import linprog
     t0 = time.time()
     cols = M.shape[1]
@@ -510,12 +594,14 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0):
     if len(rest) == 0 or B_o.shape[0] == 0:
         info["status"] = "nothing to solve (no free column, or O is empty)"
         return None, info
-    K = np.zeros((cols, len(rest)))
-    K[rest, np.arange(len(rest))] = 1.0
-    if len(C):
-        K[C] = np.linalg.solve(A.astype(float), -M[P][:, rest].astype(float))
-    info["largest_k"] = float(np.abs(K).max())
-    G = _times(B_o, K)
+    try:
+        N, den = kernel_basis(M, A, P, C)
+    except ZeroDivisionError:
+        raise np.linalg.LinAlgError("the pivot matrix is singular")
+    K = _as_floats(N, den)
+    info.update(largest_k=float(np.abs(K).max()), k_denominator=str(den))
+    G = _as_floats(_exact_times(B_o, N), den)
+    del N
     n = len(rest)
     cost = np.zeros(n + 1)
     cost[n] = -1.0                                            # maximise t
@@ -525,11 +611,17 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0):
     if res.x is None:
         return None, info
     w = res.x[:n]
-    t = float((G @ w).min())                                  # the optimum as the solution has it, not as the solver says
+    # the optimum as the solution has it, not as the solver says; each product rounded by itself and the sum
+    # taken by fsum, so that it does not depend on the order in which a library adds
+    weights = w.tolist()
+    t = min(fsum(g * v for g, v in zip(row, weights)) for row in G.tolist())
     info["optimum"] = t
     if not t > 1e-9:
         return None, info
-    return K @ (w / t), info
+    free = _near_fractions(w / t)
+    x = K @ free
+    x[rest] = free                                            # as K has unit rows there; said so that it is exact
+    return x, info
 
 
 def _first_failure(conditions) -> str:
