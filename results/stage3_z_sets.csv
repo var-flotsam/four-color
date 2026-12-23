@@ -1,0 +1,303 @@
+index,ring,colourings,extending,nonextending,z_size,z_is_all_nonextending,z_file,ext_stabiliser_order,ext_stabiliser,z_invariant_under_ext_stabiliser,z_stabiliser_order,z_stabiliser_beyond_ext,automorphisms,automorphisms_fixing_ring,automorphism_ring_maps,automorphism_maps_dihedral,automorphisms_fix_ext,same_ring_maps_as_certificate_py,ext_stabiliser_beyond_automorphisms,ext_class_stored,z_class_stored,ext_class_dihedral,z_class_dihedral,ext_and_z_class_dihedral
+1,6,31,16,15,1,no,results/exact_z_r6/1.txt.gz,4,rot 0 | rot 3 | ref 1 | ref 4,yes,12,rot 1 | rot 2 | rot 4 | rot 5 | ref 0 | ref 2 | ref 3 | ref 5,4,4,rot 0 | rot 3 | ref 1 | ref 4,yes,yes,yes,,1,1,1,1,1
+2,7,91,39,52,24,no,results/exact_z_r7/2.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,2,2,2,2,2
+3,8,274,111,163,30,no,results/exact_z_r8/3.txt.gz,4,rot 0 | rot 4 | ref 0 | ref 4,yes,4,,4,4,rot 0 | rot 4 | ref 0 | ref 4,yes,yes,yes,,3,3,3,3,3
+4,8,274,81,193,20,no,results/exact_z_r8/4.txt.gz,4,rot 0 | rot 4 | ref 2 | ref 6,yes,4,,4,4,rot 0 | rot 4 | ref 2 | ref 6,yes,yes,yes,,4,4,4,4,4
+5,8,274,100,174,99,no,results/exact_z_r8/5.txt.gz,2,rot 0 | ref 0,yes,2,,2,2,rot 0 | ref 0,yes,yes,yes,,5,5,5,5,5
+8,8,274,104,170,170,yes,results/exact_z_r8/8.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,8,8,8,8,8
+24,8,274,95,179,143,no,results/exact_z_r8/24.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,24,24,24,24,24
+6,9,820,266,554,134,no,results/exact_z_r9/6.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,6,6,6,6,6
+7,9,820,211,609,442,no,results/exact_z_r9/7.txt.gz,2,rot 0 | ref 1,yes,2,,2,2,rot 0 | ref 1,yes,yes,yes,,7,7,7,7,7
+12,9,820,257,563,563,yes,results/exact_z_r9/12.txt.gz,2,rot 0 | ref 1,yes,2,,2,2,rot 0 | ref 1,yes,yes,yes,,12,12,12,12,12
+25,9,820,258,562,51,no,results/exact_z_r9/25.txt.gz,2,rot 0 | ref 5,yes,2,,2,2,rot 0 | ref 5,yes,yes,yes,,25,25,25,25,25
+26,9,820,203,617,347,no,results/exact_z_r9/26.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,26,26,26,26,26
+27,9,820,240,580,460,no,results/exact_z_r9/27.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,27,27,27,27,27
+38,9,820,270,550,550,yes,results/exact_z_r9/38.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,38,38,38,38,38
+324,9,820,235,585,585,yes,results/exact_z_r9/324.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,324,324,324,324,324
+9,10,2461,630,1831,690,no,results/exact_z_r10/9.txt.gz,2,rot 0 | ref 0,yes,2,,2,2,rot 0 | ref 0,yes,yes,yes,,9,9,9,9,9
+10,10,2461,630,1831,690,no,results/exact_z_r10/10.txt.gz,2,rot 0 | rot 5,yes,2,,2,2,rot 0 | rot 5,yes,yes,yes,,10,10,10,10,10
+11,10,2461,554,1907,297,no,results/exact_z_r10/11.txt.gz,2,rot 0 | ref 4,yes,2,,2,2,rot 0 | ref 4,yes,yes,yes,,11,11,11,11,11
+13,10,2461,536,1925,1709,no,results/exact_z_r10/13.txt.gz,2,rot 0 | rot 5,yes,2,,2,2,rot 0 | rot 5,yes,yes,yes,,13,13,13,13,13
+14,10,2461,538,1923,1479,no,results/exact_z_r10/14.txt.gz,2,rot 0 | ref 0,yes,2,,2,2,rot 0 | ref 0,yes,yes,yes,,14,14,14,14,14
+19,10,2461,645,1816,1816,yes,results/exact_z_r10/19.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,19,19,19,19,19
+28,10,2461,598,1863,547,no,results/exact_z_r10/28.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,28,28,28,28,28
+29,10,2461,560,1901,192,no,results/exact_z_r10/29.txt.gz,2,rot 0 | ref 6,yes,2,,2,2,rot 0 | ref 6,yes,yes,yes,,29,29,29,29,29
+30,10,2461,638,1823,418,no,results/exact_z_r10/30.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,30,30,30,30,30
+31,10,2461,662,1799,331,no,results/exact_z_r10/31.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,31,31,31,31,31
+32,10,2461,513,1948,1016,no,results/exact_z_r10/32.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,32,32,32,32,32
+33,10,2461,516,1945,1447,no,results/exact_z_r10/33.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,33,33,33,33,33
+34,10,2461,529,1932,776,no,results/exact_z_r10/34.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,34,34,34,34,34
+35,10,2461,527,1934,1148,no,results/exact_z_r10/35.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,35,35,35,35,35
+36,10,2461,531,1930,830,no,results/exact_z_r10/36.txt.gz,2,rot 0 | ref 1,yes,2,,2,2,rot 0 | ref 1,yes,yes,yes,,36,36,36,36,36
+37,10,2461,527,1934,1704,no,results/exact_z_r10/37.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,37,37,37,37,37
+45,10,2461,730,1731,531,no,results/exact_z_r10/45.txt.gz,2,rot 0 | ref 4,yes,2,,2,2,rot 0 | ref 4,yes,yes,yes,,45,45,45,45,45
+46,10,2461,712,1749,556,no,results/exact_z_r10/46.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,46,46,46,46,46
+48,10,2461,627,1834,1834,yes,results/exact_z_r10/48.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,48,48,48,48,48
+77,10,2461,672,1789,1789,yes,results/exact_z_r10/77.txt.gz,2,rot 0 | ref 0,yes,2,,2,2,rot 0 | ref 0,yes,yes,yes,,77,77,77,77,77
+111,10,2461,496,1965,1123,no,results/exact_z_r10/111.txt.gz,2,rot 0 | rot 5,yes,2,,2,2,rot 0 | rot 5,yes,yes,yes,,111,111,111,111,111
+112,10,2461,504,1957,210,no,results/exact_z_r10/112.txt.gz,2,rot 0 | ref 8,yes,2,,2,2,rot 0 | ref 8,yes,yes,yes,,112,112,112,112,112
+113,10,2461,584,1877,1698,no,results/exact_z_r10/113.txt.gz,2,rot 0 | ref 0,yes,2,,2,2,rot 0 | ref 0,yes,yes,yes,,113,113,113,113,113
+117,10,2461,566,1895,1548,no,results/exact_z_r10/117.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,117,117,117,117,117
+325,10,2461,572,1889,573,no,results/exact_z_r10/325.txt.gz,4,rot 0 | rot 5 | ref 0 | ref 5,yes,4,,4,4,rot 0 | rot 5 | ref 0 | ref 5,yes,yes,yes,,325,325,325,325,325
+326,10,2461,646,1815,227,no,results/exact_z_r10/326.txt.gz,2,rot 0 | ref 6,yes,2,,2,2,rot 0 | ref 6,yes,yes,yes,,326,326,326,326,326
+327,10,2461,514,1947,25,no,results/exact_z_r10/327.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,327,327,327,327,327
+328,10,2461,500,1961,73,no,results/exact_z_r10/328.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,328,328,328,328,328
+329,10,2461,618,1843,1843,yes,results/exact_z_r10/329.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,329,329,329,329,329
+344,10,2461,671,1790,1790,yes,results/exact_z_r10/344.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,344,344,344,344,344
+567,10,2461,603,1858,1041,no,results/exact_z_r10/567.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,567,567,567,567,567
+15,11,7381,1322,6059,1409,no,results/exact_z_r11/15.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,15,15,15,15,15
+16,11,7381,1430,5951,1197,no,results/exact_z_r11/16.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,16,16,16,16,16
+17,11,7381,1363,6018,5718,no,results/exact_z_r11/17.txt.gz,2,rot 0 | ref 0,yes,2,,2,2,rot 0 | ref 0,yes,yes,yes,,17,17,17,17,17
+18,11,7381,1360,6021,5646,no,results/exact_z_r11/18.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,18,18,18,18,18
+21,11,7381,1381,6000,6000,yes,results/exact_z_r11/21.txt.gz,2,rot 0 | ref 1,yes,2,,2,2,rot 0 | ref 1,yes,yes,yes,,21,21,21,21,21
+39,11,7381,1256,6125,1016,no,results/exact_z_r11/39.txt.gz,2,rot 0 | ref 5,yes,2,,2,2,rot 0 | ref 5,yes,yes,yes,,39,39,39,39,39
+40,11,7381,1322,6059,669,no,results/exact_z_r11/40.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,40,40,40,40,40
+41,11,7381,1510,5871,2684,no,results/exact_z_r11/41.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,41,41,41,41,41
+42,11,7381,1404,5977,905,no,results/exact_z_r11/42.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,42,42,42,42,42
+43,11,7381,1373,6008,955,no,results/exact_z_r11/43.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,43,43,43,43,43
+44,11,7381,1434,5947,837,no,results/exact_z_r11/44.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,44,44,44,44,44
+47,11,7381,1117,6264,118,no,results/exact_z_r11/47.txt.gz,2,rot 0 | ref 1,yes,2,,2,2,rot 0 | ref 1,yes,yes,yes,,47,47,47,47,47
+49,11,7381,1346,6035,3731,no,results/exact_z_r11/49.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,49,49,49,49,49
+50,11,7381,1352,6029,5045,no,results/exact_z_r11/50.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,50,50,50,50,50
+51,11,7381,1303,6078,4561,no,results/exact_z_r11/51.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,51,51,51,51,51
+52,11,7381,1347,6034,2146,no,results/exact_z_r11/52.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,52,52,52,52,52
+53,11,7381,1304,6077,3844,no,results/exact_z_r11/53.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,53,53,53,53,53
+54,11,7381,1307,6074,3218,no,results/exact_z_r11/54.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,54,54,54,54,54
+55,11,7381,1346,6035,3404,no,results/exact_z_r11/55.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,55,55,55,55,55
+56,11,7381,1344,6037,2412,no,results/exact_z_r11/56.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,56,56,56,56,56
+57,11,7381,1354,6027,4747,no,results/exact_z_r11/57.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,57,57,57,57,57
+58,11,7381,1358,6023,2850,no,results/exact_z_r11/58.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,58,58,58,58,58
+59,11,7381,1365,6016,4467,no,results/exact_z_r11/59.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,59,59,59,59,59
+60,11,7381,1350,6031,2320,no,results/exact_z_r11/60.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,60,60,60,60,60
+61,11,7381,1343,6038,4025,no,results/exact_z_r11/61.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,61,61,61,61,61
+70,11,7381,1716,5665,3280,no,results/exact_z_r11/70.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,70,70,70,70,70
+71,11,7381,1716,5665,3280,no,results/exact_z_r11/71.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,71,71,71,71,71
+72,11,7381,1764,5617,3218,no,results/exact_z_r11/72.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,72,72,72,72,72
+78,11,7381,1625,5756,5756,yes,results/exact_z_r11/78.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,78,78,78,78,78
+82,11,7381,1607,5774,5774,yes,results/exact_z_r11/82.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,82,82,82,82,82
+105,11,7381,1761,5620,5620,yes,results/exact_z_r11/105.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,105,105,105,105,105
+114,11,7381,1385,5996,983,no,results/exact_z_r11/114.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,114,114,114,114,114
+115,11,7381,1606,5775,1161,no,results/exact_z_r11/115.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,115,115,115,115,115
+116,11,7381,1081,6300,40,no,results/exact_z_r11/116.txt.gz,2,rot 0 | ref 9,yes,2,,2,2,rot 0 | ref 9,yes,yes,yes,,116,116,116,116,116
+118,11,7381,1298,6083,3800,no,results/exact_z_r11/118.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,118,118,118,118,118
+119,11,7381,1283,6098,4438,no,results/exact_z_r11/119.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,119,119,119,119,119
+120,11,7381,1252,6129,2664,no,results/exact_z_r11/120.txt.gz,2,rot 0 | ref 0,yes,2,,2,2,rot 0 | ref 0,yes,yes,yes,,120,120,120,120,120
+121,11,7381,1262,6119,3139,no,results/exact_z_r11/121.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,121,121,121,121,121
+122,11,7381,1279,6102,2670,no,results/exact_z_r11/122.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,122,122,122,122,122
+123,11,7381,1280,6101,2784,no,results/exact_z_r11/123.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,123,123,123,123,123
+124,11,7381,1195,6186,162,no,results/exact_z_r11/124.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,124,124,124,124,124
+125,11,7381,1303,6078,3565,no,results/exact_z_r11/125.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,125,125,125,125,125
+126,11,7381,1309,6072,2870,no,results/exact_z_r11/126.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,126,126,126,126,126
+130,11,7381,1516,5865,5865,yes,results/exact_z_r11/130.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,130,130,130,130,130
+134,11,7381,1839,5542,1609,no,results/exact_z_r11/134.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,134,134,134,134,134
+135,11,7381,1344,6037,5047,no,results/exact_z_r11/135.txt.gz,2,rot 0 | ref 1,yes,2,,2,2,rot 0 | ref 1,yes,yes,yes,,135,135,135,135,135
+136,11,7381,1332,6049,5059,no,results/exact_z_r11/136.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,136,136,136,136,136
+202,11,7381,1710,5671,5671,yes,results/exact_z_r11/202.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,202,202,202,202,202
+242,11,7381,1438,5943,4953,no,results/exact_z_r11/242.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,242,242,242,242,242
+330,11,7381,1287,6094,10,no,results/exact_z_r11/330.txt.gz,2,rot 0 | ref 5,yes,2,,2,2,rot 0 | ref 5,yes,yes,yes,,330,330,330,330,330
+331,11,7381,1550,5831,2440,no,results/exact_z_r11/331.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,331,331,331,331,331
+332,11,7381,1398,5983,766,no,results/exact_z_r11/332.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,332,332,332,332,332
+333,11,7381,1671,5710,1127,no,results/exact_z_r11/333.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,333,333,333,333,333
+334,11,7381,1078,6303,44,no,results/exact_z_r11/334.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,334,334,334,334,334
+335,11,7381,1314,6067,4235,no,results/exact_z_r11/335.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,335,335,335,335,335
+336,11,7381,1318,6063,2056,no,results/exact_z_r11/336.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,336,336,336,336,336
+337,11,7381,1313,6068,3384,no,results/exact_z_r11/337.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,337,337,337,337,337
+338,11,7381,1311,6070,5818,no,results/exact_z_r11/338.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,338,338,338,338,338
+339,11,7381,1311,6070,2193,no,results/exact_z_r11/339.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,339,339,339,339,339
+340,11,7381,1303,6078,3747,no,results/exact_z_r11/340.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,340,340,340,340,340
+341,11,7381,1310,6071,3997,no,results/exact_z_r11/341.txt.gz,2,rot 0 | ref 1,yes,2,,2,2,rot 0 | ref 1,yes,yes,yes,,341,341,341,341,341
+342,11,7381,1185,6196,222,no,results/exact_z_r11/342.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,342,342,342,342,342
+349,11,7381,1725,5656,3108,no,results/exact_z_r11/349.txt.gz,2,rot 0 | ref 5,yes,2,,2,2,rot 0 | ref 5,yes,yes,yes,,349,349,349,349,349
+350,11,7381,1657,5724,3176,no,results/exact_z_r11/350.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,350,350,350,350,350
+355,11,7381,1839,5542,1717,no,results/exact_z_r11/355.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,355,355,355,355,355
+363,11,7381,1591,5790,5790,yes,results/exact_z_r11/363.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,363,363,363,363,363
+368,11,7381,1425,5956,4966,no,results/exact_z_r11/368.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,368,368,368,368,368
+402,11,7381,1263,6118,3101,no,results/exact_z_r11/402.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,402,402,402,402,402
+403,11,7381,1260,6121,3112,no,results/exact_z_r11/403.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,403,403,403,403,403
+404,11,7381,1245,6136,125,no,results/exact_z_r11/404.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,404,404,404,404,404
+405,11,7381,1490,5891,5891,yes,results/exact_z_r11/405.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,405,405,405,405,405
+424,11,7381,1427,5954,3611,no,results/exact_z_r11/424.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,424,424,424,424,424
+425,11,7381,1420,5961,2935,no,results/exact_z_r11/425.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,425,425,425,425,425
+427,11,7381,1446,5935,3388,no,results/exact_z_r11/427.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,427,427,427,427,427
+568,11,7381,1507,5874,2606,no,results/exact_z_r11/568.txt.gz,2,rot 0 | ref 5,yes,2,,2,2,rot 0 | ref 5,yes,yes,yes,,568,568,568,568,568
+569,11,7381,1644,5737,922,no,results/exact_z_r11/569.txt.gz,2,rot 0 | ref 7,yes,2,,2,2,rot 0 | ref 7,yes,yes,yes,,569,569,569,569,569
+570,11,7381,1259,6122,3225,no,results/exact_z_r11/570.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,570,570,570,570,570
+571,11,7381,1273,6108,2041,no,results/exact_z_r11/571.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,571,571,571,571,571
+572,11,7381,1520,5861,4467,no,results/exact_z_r11/572.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,572,572,572,572,572
+583,11,7381,1664,5717,5717,yes,results/exact_z_r11/583.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,583,583,583,583,583
+622,11,7381,1467,5914,4866,no,results/exact_z_r11/622.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,622,622,622,622,622
+20,12,22144,3352,18792,5327,no,.cache/exact_z_r12/20.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,20,20,20,20,20
+22,12,22144,3442,18702,18432,no,.cache/exact_z_r12/22.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,22,22,22,22,22
+62,12,22144,3162,18982,4301,no,.cache/exact_z_r12/62.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,62,62,62,62,62
+63,12,22144,3208,18936,6412,no,.cache/exact_z_r12/63.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,63,63,63,63,63
+64,12,22144,3363,18781,3248,no,.cache/exact_z_r12/64.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,64,64,64,64,64
+65,12,22144,3374,18770,6802,no,.cache/exact_z_r12/65.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,65,65,65,65,65
+66,12,22144,3286,18858,3829,no,.cache/exact_z_r12/66.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,66,66,66,66,66
+67,12,22144,3477,18667,3427,no,.cache/exact_z_r12/67.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,67,67,67,67,67
+68,12,22144,3657,18487,3492,no,.cache/exact_z_r12/68.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,68,68,68,68,68
+69,12,22144,3648,18496,2676,no,.cache/exact_z_r12/69.txt.gz,2,rot 0 | ref 4,yes,2,,2,2,rot 0 | ref 4,yes,yes,yes,,69,69,69,69,69
+73,12,22144,2842,19302,629,no,.cache/exact_z_r12/73.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,73,73,73,73,73
+74,12,22144,2844,19300,665,no,.cache/exact_z_r12/74.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,74,74,74,74,74
+75,12,22144,2841,19303,566,no,.cache/exact_z_r12/75.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,75,75,75,75,75
+76,12,22144,2863,19281,626,no,.cache/exact_z_r12/76.txt.gz,2,rot 0 | ref 0,yes,2,,2,2,rot 0 | ref 0,yes,yes,yes,,76,76,76,76,76
+79,12,22144,3443,18701,14879,no,.cache/exact_z_r12/79.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,79,79,79,79,79
+80,12,22144,3417,18727,7068,no,.cache/exact_z_r12/80.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,80,80,80,80,80
+81,12,22144,3313,18831,12629,no,.cache/exact_z_r12/81.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,81,81,81,81,81
+84,12,22144,3446,18698,14624,no,.cache/exact_z_r12/84.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,84,84,84,84,84
+85,12,22144,3430,18714,10786,no,.cache/exact_z_r12/85.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,85,85,85,85,85
+86,12,22144,3414,18730,8726,no,.cache/exact_z_r12/86.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,86,86,86,86,86
+89,12,22144,3581,18563,5593,no,.cache/exact_z_r12/89.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,89,89,89,89,89
+90,12,22144,3669,18475,5303,no,.cache/exact_z_r12/90.txt.gz,2,rot 0 | ref 6,yes,2,,2,2,rot 0 | ref 6,yes,yes,yes,,90,90,90,90,90
+92,12,22144,4440,17704,6562,no,.cache/exact_z_r12/92.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,92,92,92,92,92
+93,12,22144,4435,17709,6938,no,.cache/exact_z_r12/93.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,93,93,93,93,93
+94,12,22144,4324,17820,11442,no,.cache/exact_z_r12/94.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,94,94,94,94,94
+97,12,22144,3481,18663,16188,no,.cache/exact_z_r12/97.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,97,97,97,97,97
+98,12,22144,3500,18644,18644,yes,results/exact_z_r12/98.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,98,98,98,98,98
+99,12,22144,3300,18844,18844,yes,results/exact_z_r12/99.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,99,99,99,99,99
+100,12,22144,3310,18834,18834,yes,results/exact_z_r12/100.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,100,100,100,100,100
+109,12,22144,4215,17929,17929,yes,results/exact_z_r12/109.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,109,109,109,109,109
+127,12,22144,3044,19100,6754,no,.cache/exact_z_r12/127.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,127,127,127,127,127
+128,12,22144,3198,18946,640,no,.cache/exact_z_r12/128.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,128,128,128,128,128
+129,12,22144,3252,18892,5932,no,.cache/exact_z_r12/129.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,129,129,129,129,129
+131,12,22144,3513,18631,2469,no,.cache/exact_z_r12/131.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,131,131,131,131,131
+132,12,22144,3495,18649,3311,no,.cache/exact_z_r12/132.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,132,132,132,132,132
+133,12,22144,3519,18625,3085,no,.cache/exact_z_r12/133.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,133,133,133,133,133
+137,12,22144,2775,19369,168,no,.cache/exact_z_r12/137.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,137,137,137,137,137
+138,12,22144,2725,19419,480,no,.cache/exact_z_r12/138.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,138,138,138,138,138
+139,12,22144,2726,19418,454,no,.cache/exact_z_r12/139.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,139,139,139,139,139
+140,12,22144,2785,19359,557,no,.cache/exact_z_r12/140.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,140,140,140,140,140
+141,12,22144,2782,19362,60,no,.cache/exact_z_r12/141.txt.gz,2,rot 0 | ref 0,yes,2,,2,2,rot 0 | ref 0,yes,yes,yes,,141,141,141,141,141
+142,12,22144,2789,19355,124,no,.cache/exact_z_r12/142.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,142,142,142,142,142
+143,12,22144,2798,19346,159,no,.cache/exact_z_r12/143.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,143,143,143,143,143
+144,12,22144,2720,19424,524,no,.cache/exact_z_r12/144.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,144,144,144,144,144
+145,12,22144,2802,19342,80,no,.cache/exact_z_r12/145.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,145,145,145,145,145
+146,12,22144,3284,18860,4938,no,.cache/exact_z_r12/146.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,146,146,146,146,146
+147,12,22144,3253,18891,8923,no,.cache/exact_z_r12/147.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,147,147,147,147,147
+148,12,22144,3378,18766,9827,no,.cache/exact_z_r12/148.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,148,148,148,148,148
+149,12,22144,3333,18811,7550,no,.cache/exact_z_r12/149.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,149,149,149,149,149
+150,12,22144,3339,18805,15597,no,.cache/exact_z_r12/150.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,150,150,150,150,150
+151,12,22144,3368,18776,14871,no,.cache/exact_z_r12/151.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,151,151,151,151,151
+153,12,22144,3322,18822,12400,no,.cache/exact_z_r12/153.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,153,153,153,153,153
+154,12,22144,3278,18866,6775,no,.cache/exact_z_r12/154.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,154,154,154,154,154
+155,12,22144,3310,18834,10894,no,.cache/exact_z_r12/155.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,155,155,155,155,155
+156,12,22144,3344,18800,10038,no,.cache/exact_z_r12/156.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,156,156,156,156,156
+157,12,22144,3298,18846,10246,no,.cache/exact_z_r12/157.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,157,157,157,157,157
+158,12,22144,3262,18882,15293,no,.cache/exact_z_r12/158.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,158,158,158,158,158
+159,12,22144,3054,19090,680,no,.cache/exact_z_r12/159.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,159,159,159,159,159
+173,12,22144,4112,18032,14966,no,.cache/exact_z_r12/173.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,173,173,173,173,173
+174,12,22144,4112,18032,14966,no,.cache/exact_z_r12/174.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,174,174,174,174,174
+175,12,22144,4424,17720,9854,no,.cache/exact_z_r12/175.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,175,175,175,175,175
+176,12,22144,4424,17720,9854,no,.cache/exact_z_r12/176.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,176,176,176,176,176
+177,12,22144,4238,17906,14810,no,.cache/exact_z_r12/177.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,177,177,177,177,177
+179,12,22144,3427,18717,13105,no,.cache/exact_z_r12/179.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,179,179,179,179,179
+236,12,22144,4364,17780,17780,yes,results/exact_z_r12/236.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,236,236,236,236,236
+243,12,22144,3225,18919,10244,no,.cache/exact_z_r12/243.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,243,243,243,243,243
+244,12,22144,3127,19017,7241,no,.cache/exact_z_r12/244.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,244,244,244,244,244
+245,12,22144,3208,18936,9764,no,.cache/exact_z_r12/245.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,245,245,245,245,245
+246,12,22144,2916,19228,524,no,.cache/exact_z_r12/246.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,246,246,246,246,246
+247,12,22144,3144,19000,13940,no,.cache/exact_z_r12/247.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,247,247,247,247,247
+248,12,22144,3230,18914,8091,no,.cache/exact_z_r12/248.txt.gz,2,rot 0 | ref 1,yes,2,,2,2,rot 0 | ref 1,yes,yes,yes,,248,248,248,248,248
+250,12,22144,3274,18870,15850,no,.cache/exact_z_r12/250.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,250,250,250,250,250
+251,12,22144,3241,18903,15883,no,.cache/exact_z_r12/251.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,251,251,251,251,251
+258,12,22144,3351,18793,12367,no,.cache/exact_z_r12/258.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,258,258,258,258,258
+343,12,22144,3235,18909,820,no,.cache/exact_z_r12/343.txt.gz,2,rot 0 | ref 6,yes,2,,2,2,rot 0 | ref 6,yes,yes,yes,,343,343,343,343,343
+345,12,22144,3286,18858,5846,no,.cache/exact_z_r12/345.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,345,345,345,345,345
+346,12,22144,3286,18858,5851,no,.cache/exact_z_r12/346.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,346,346,346,346,346
+347,12,22144,3236,18908,2753,no,.cache/exact_z_r12/347.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,347,347,347,347,347
+348,12,22144,3937,18207,8833,no,.cache/exact_z_r12/348.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,348,348,348,348,348
+351,12,22144,4002,18142,7986,no,.cache/exact_z_r12/351.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,351,351,351,351,351
+352,12,22144,4002,18142,7986,no,.cache/exact_z_r12/352.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,352,352,352,352,352
+353,12,22144,3627,18517,3074,no,.cache/exact_z_r12/353.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,353,353,353,353,353
+354,12,22144,3653,18491,2652,no,.cache/exact_z_r12/354.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,354,354,354,354,354
+356,12,22144,2788,19356,203,no,.cache/exact_z_r12/356.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,356,356,356,356,356
+357,12,22144,2778,19366,752,no,.cache/exact_z_r12/357.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,357,357,357,357,357
+358,12,22144,2763,19381,776,no,.cache/exact_z_r12/358.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,358,358,358,358,358
+359,12,22144,2780,19364,255,no,.cache/exact_z_r12/359.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,359,359,359,359,359
+360,12,22144,3376,18768,15849,no,.cache/exact_z_r12/360.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,360,360,360,360,360
+361,12,22144,3374,18770,14580,no,.cache/exact_z_r12/361.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,361,361,361,361,361
+362,12,22144,3331,18813,6825,no,.cache/exact_z_r12/362.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,362,362,362,362,362
+364,12,22144,3366,18778,14878,no,.cache/exact_z_r12/364.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,364,364,364,364,364
+365,12,22144,3350,18794,8177,no,.cache/exact_z_r12/365.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,365,365,365,365,365
+366,12,22144,3360,18784,12632,no,.cache/exact_z_r12/366.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,366,366,366,366,366
+367,12,22144,3373,18771,16159,no,.cache/exact_z_r12/367.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,367,367,367,367,367
+369,12,22144,3325,18819,12077,no,.cache/exact_z_r12/369.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,369,369,369,369,369
+370,12,22144,3311,18833,14885,no,.cache/exact_z_r12/370.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,370,370,370,370,370
+371,12,22144,3538,18606,4232,no,.cache/exact_z_r12/371.txt.gz,2,rot 0 | ref 6,yes,2,,2,2,rot 0 | ref 6,yes,yes,yes,,371,371,371,371,371
+372,12,22144,3580,18564,4234,no,.cache/exact_z_r12/372.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,372,372,372,372,372
+375,12,22144,4388,17756,10106,no,.cache/exact_z_r12/375.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,375,375,375,375,375
+376,12,22144,4388,17756,10106,no,.cache/exact_z_r12/376.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,376,376,376,376,376
+383,12,22144,4080,18064,18064,yes,results/exact_z_r12/383.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,383,383,383,383,383
+387,12,22144,3641,18503,12795,no,.cache/exact_z_r12/387.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,387,387,387,387,387
+388,12,22144,3598,18546,10142,no,.cache/exact_z_r12/388.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,388,388,388,388,388
+389,12,22144,3609,18535,16855,no,.cache/exact_z_r12/389.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,389,389,389,389,389
+390,12,22144,4548,17596,7529,no,.cache/exact_z_r12/390.txt.gz,2,rot 0 | ref 4,yes,2,,2,2,rot 0 | ref 4,yes,yes,yes,,390,390,390,390,390
+391,12,22144,4596,17548,17548,yes,results/exact_z_r12/391.txt.gz,2,rot 0 | ref 0,yes,2,,2,2,rot 0 | ref 0,yes,yes,yes,,391,391,391,391,391
+392,12,22144,4686,17458,17458,yes,results/exact_z_r12/392.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,392,392,392,392,392
+393,12,22144,4596,17548,17548,yes,results/exact_z_r12/393.txt.gz,2,rot 0 | rot 6,yes,2,,2,2,rot 0 | rot 6,yes,yes,yes,,393,393,393,393,393
+406,12,22144,3736,18408,12738,no,.cache/exact_z_r12/406.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,406,406,406,406,406
+407,12,22144,3648,18496,8568,no,.cache/exact_z_r12/407.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,407,407,407,407,407
+408,12,22144,3433,18711,3064,no,.cache/exact_z_r12/408.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,408,408,408,408,408
+409,12,22144,4051,18093,3438,no,.cache/exact_z_r12/409.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,409,409,409,409,409
+410,12,22144,2727,19417,43,no,.cache/exact_z_r12/410.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,410,410,410,410,410
+411,12,22144,2676,19468,239,no,.cache/exact_z_r12/411.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,411,411,411,411,411
+412,12,22144,2669,19475,329,no,.cache/exact_z_r12/412.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,412,412,412,412,412
+413,12,22144,3296,18848,9685,no,.cache/exact_z_r12/413.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,413,413,413,413,413
+414,12,22144,3288,18856,10031,no,.cache/exact_z_r12/414.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,414,414,414,414,414
+415,12,22144,3240,18904,15884,no,.cache/exact_z_r12/415.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,415,415,415,415,415
+416,12,22144,3230,18914,10373,no,.cache/exact_z_r12/416.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,416,416,416,416,416
+417,12,22144,3285,18859,13347,no,.cache/exact_z_r12/417.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,417,417,417,417,417
+418,12,22144,3218,18926,8392,no,.cache/exact_z_r12/418.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,418,418,418,418,418
+419,12,22144,3277,18867,11010,no,.cache/exact_z_r12/419.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,419,419,419,419,419
+420,12,22144,3164,18980,7570,no,.cache/exact_z_r12/420.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,420,420,420,420,420
+421,12,22144,3170,18974,13058,no,.cache/exact_z_r12/421.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,421,421,421,421,421
+422,12,22144,3243,18901,15985,no,.cache/exact_z_r12/422.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,422,422,422,422,422
+423,12,22144,3233,18911,9083,no,.cache/exact_z_r12/423.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,423,423,423,423,423
+426,12,22144,3239,18905,237,no,.cache/exact_z_r12/426.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,426,426,426,426,426
+428,12,22144,3260,18884,3860,no,.cache/exact_z_r12/428.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,428,428,428,428,428
+429,12,22144,3266,18878,9478,no,.cache/exact_z_r12/429.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,429,429,429,429,429
+430,12,22144,3161,18983,14091,no,.cache/exact_z_r12/430.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,430,430,430,430,430
+431,12,22144,3238,18906,10351,no,.cache/exact_z_r12/431.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,431,431,431,431,431
+432,12,22144,3010,19134,126,no,.cache/exact_z_r12/432.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,432,432,432,432,432
+433,12,22144,3235,18909,11398,no,.cache/exact_z_r12/433.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,433,433,433,433,433
+434,12,22144,2986,19158,270,no,.cache/exact_z_r12/434.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,434,434,434,434,434
+435,12,22144,2892,19252,702,no,.cache/exact_z_r12/435.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,435,435,435,435,435
+442,12,22144,3931,18213,3989,no,.cache/exact_z_r12/442.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,442,442,442,442,442
+443,12,22144,3888,18256,3838,no,.cache/exact_z_r12/443.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,443,443,443,443,443
+451,12,22144,3302,18842,11808,no,.cache/exact_z_r12/451.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,451,451,451,451,451
+452,12,22144,3290,18854,9385,no,.cache/exact_z_r12/452.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,452,452,452,452,452
+453,12,22144,3387,18757,11319,no,.cache/exact_z_r12/453.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,453,453,453,453,453
+462,12,22144,2981,19163,1266,no,.cache/exact_z_r12/462.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,462,462,462,462,462
+463,12,22144,3053,19091,724,no,.cache/exact_z_r12/463.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,463,463,463,463,463
+465,12,22144,3299,18845,15825,no,.cache/exact_z_r12/465.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,465,465,465,465,465
+482,12,22144,3712,18432,12790,no,.cache/exact_z_r12/482.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,482,482,482,482,482
+484,12,22144,3493,18651,14409,no,.cache/exact_z_r12/484.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,484,484,484,484,484
+485,12,22144,3638,18506,13999,no,.cache/exact_z_r12/485.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,485,485,485,485,485
+491,12,22144,4158,17986,17986,yes,results/exact_z_r12/491.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,491,491,491,491,491
+508,12,22144,3591,18553,15533,no,.cache/exact_z_r12/508.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,508,508,508,508,508
+523,12,22144,3559,18585,9298,no,.cache/exact_z_r12/523.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,523,523,523,523,523
+528,12,22144,3649,18495,12069,no,.cache/exact_z_r12/528.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,528,528,528,528,528
+556,12,22144,3214,18930,121,no,.cache/exact_z_r12/556.txt.gz,2,rot 0 | rot 6,yes,2,,2,2,rot 0 | rot 6,yes,yes,yes,,556,556,556,556,556
+557,12,22144,3151,18993,187,no,.cache/exact_z_r12/557.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,557,557,557,557,557
+560,12,22144,3637,18507,7764,no,.cache/exact_z_r12/560.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,560,560,560,560,560
+561,12,22144,3507,18637,9380,no,.cache/exact_z_r12/561.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,561,561,561,561,561
+573,12,22144,3862,18282,8460,no,.cache/exact_z_r12/573.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,573,573,573,573,573
+574,12,22144,3844,18300,3036,no,.cache/exact_z_r12/574.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,574,574,574,574,574
+575,12,22144,2669,19475,260,no,.cache/exact_z_r12/575.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,575,575,575,575,575
+576,12,22144,2677,19467,204,no,.cache/exact_z_r12/576.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,576,576,576,576,576
+577,12,22144,3233,18911,11993,no,.cache/exact_z_r12/577.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,577,577,577,577,577
+578,12,22144,3235,18909,8727,no,.cache/exact_z_r12/578.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,578,578,578,578,578
+579,12,22144,3195,18949,5916,no,.cache/exact_z_r12/579.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,579,579,579,579,579
+580,12,22144,3228,18916,8900,no,.cache/exact_z_r12/580.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,580,580,580,580,580
+581,12,22144,3268,18876,7810,no,.cache/exact_z_r12/581.txt.gz,2,rot 0 | ref 1,yes,2,,2,2,rot 0 | ref 1,yes,yes,yes,,581,581,581,581,581
+582,12,22144,3229,18915,11394,no,.cache/exact_z_r12/582.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,582,582,582,582,582
+591,12,22144,3486,18658,8622,no,.cache/exact_z_r12/591.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,591,591,591,591,591
+592,12,22144,3602,18542,15522,no,.cache/exact_z_r12/592.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,592,592,592,592,592
+598,12,22144,3127,19017,10377,no,.cache/exact_z_r12/598.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,598,598,598,598,598
+599,12,22144,3139,19005,10619,no,.cache/exact_z_r12/599.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,599,599,599,599,599
+600,12,22144,3144,19000,592,no,.cache/exact_z_r12/600.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,600,600,600,600,600
+606,12,22144,3608,18536,9044,no,.cache/exact_z_r12/606.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,606,606,606,606,606
+610,12,22144,3491,18653,12305,no,.cache/exact_z_r12/610.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,610,610,610,610,610
+611,12,22144,3632,18512,7389,no,.cache/exact_z_r12/611.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,611,611,611,611,611
+623,12,22144,3147,18997,11263,no,.cache/exact_z_r12/623.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,623,623,623,623,623
+624,12,22144,3130,19014,11488,no,.cache/exact_z_r12/624.txt.gz,1,rot 0,yes,1,,1,1,rot 0,yes,yes,yes,,624,624,624,624,624
+633,12,22144,3666,18478,17614,no,.cache/exact_z_r12/633.txt.gz,2,rot 0 | ref 2,yes,2,,2,2,rot 0 | ref 2,yes,yes,yes,,633,633,633,633,633
