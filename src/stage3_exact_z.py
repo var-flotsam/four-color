@@ -114,6 +114,29 @@ attempt says that its x is from that programme. If the programme has
 optimum 0 the attempt says so: that is a floating-point verdict that Z is
 larger than Z_0, to be reported, and no proof of it.
 
+The linear algebra (brief 10). The pivots of step 1 and the exact solves of
+steps 2 and 3 are done by src/float_modular.py: the pivots by elimination
+modulo two primes of about 21 bits in float64 arrays (exact arithmetic on
+whole numbers; the numpy matrix product does the work), accepted only if
+both primes give the same rows and columns, else found with python-flint
+modulo 2^61 - 1 as before (`pivots`); the solves by p-adic lifting with one
+inverse of A modulo a small prime that all solves of a row order share,
+each solution confirmed in whole numbers before it is used (`Lifting`).
+The pivots are the same sets and the solutions the same fractions as
+before, unless one of the primes misled; the vector files written are the
+same byte for byte (checked on every configuration of ring sizes 6 to 11
+and on 29 of ring size 12: notes/cloud-roundspeed.md). The record of a
+configuration says under `linear_algebra` which way its pivots were found
+and whether the float path gave up anywhere. Which path is taken
+(`fast_for`): up to ring size 12 (`FAST_UP_TO`) the float path; above it,
+where the float path has never been run, the old path (python-flint for the
+pivots, `fmpz_mat.solve` for every solve). EXACT_Z_LINEAR=flint in the
+environment gives the old path for every ring size, EXACT_Z_LINEAR=float
+the float path for every ring size. An error or a MemoryError in the float
+path is not the end of the configuration: the step is done again the old
+way and the record says so. (A hang inside the BLAS library cannot be
+caught here; `run` stops a step that uses no processor time.)
+
 The module imports on Windows: python-flint is imported where it is used,
 and the peak memory (Unix `resource`) is left empty where it cannot be read.
 """
@@ -140,6 +163,11 @@ ORDERS = ("sparse", "large y")
 # Failures of an attempt after which larger D are not tried in the same row order (see step 4 of the
 # module docstring): the checker's condition, as its text starts.
 NOT_FROM_ROUNDING = ("certificate: y >= 0 on N", "witness: Bx >= 0 on N")
+# The linear algebra: "float" (src/float_modular.py) or "flint" (as it was up to brief 9: pivots with python-flint
+# modulo `PRIME`, every exact solve by `fmpz_mat.solve`). Without EXACT_Z_LINEAR in the environment: float up to
+# ring size `FAST_UP_TO`, the largest at which the float path has been run and compared, flint above it.
+# EXACT_Z_LINEAR=flint or =float chooses one for every ring size.
+FAST_UP_TO = 12
 STALLED = 300                                                 # `run`: a step without processor time for so long is stopped
 COLUMNS = ("index", "ring", "nonextending", "z0_size", "source", "exact", "certificate", "witness",
            "certificate_denominator", "certificate_digits", "witness_denominator", "witness_digits",
@@ -287,6 +315,44 @@ def first_independent_rows(M, prime: int = PRIME, block: int = 0):
     return np.array(found, dtype=int)
 
 
+def fast_for(ring: int) -> bool:
+    """Whether the linear algebra of ring size `ring` is done by
+    src/float_modular.py: what EXACT_Z_LINEAR in the environment says
+    ("float" or "flint"; anything else is an error), and without it: up to
+    ring size `FAST_UP_TO` yes, above it no."""
+    asked = os.environ.get("EXACT_Z_LINEAR", "")
+    if asked not in ("", "float", "flint"):
+        raise ValueError(f"EXACT_Z_LINEAR={asked}: float or flint")
+    return asked == "float" or (asked == "" and ring <= FAST_UP_TO)
+
+
+def _gave_up(e: BaseException) -> str:
+    return f"{type(e).__name__}: {e}"[:300]
+
+
+def pivots(M, fast: bool = True):
+    """(P, C, how): the first independent rows of M and the first independent
+    columns of M[P], and how they were found. With `fast` by floating-point
+    elimination modulo two small primes (`agreed_profile` in
+    src/float_modular.py): both primes must give the same answer. Without
+    it, if the two primes differ, and if the float elimination ends in an
+    error (MemoryError included), by `first_independent_rows` and
+    `first_independent_columns` modulo `PRIME`."""
+    how = ""
+    if fast:
+        try:
+            from .float_modular import agreed_profile
+            P, C, primes = agreed_profile(M)
+            if P is not None:
+                return P, C, f"float64, modulo {primes[0]} and modulo {primes[1]}: the same"
+            how = f"float64 modulo {primes[0]} and modulo {primes[1]} differ, so: "
+        except Exception as e:                                # nothing of it is kept; the old way starts from M
+            P = C = None
+            how = f"float64 elimination gave up ({_gave_up(e)}), so: "
+    P = first_independent_rows(M)
+    return P, first_independent_columns(M[P]), how + "python-flint modulo 2^61 - 1"
+
+
 def row_order(B, fr, z, y, order: str):
     """The rows of Ext (`fr`) and Z_0 (`z`) in the order in which pivots are
     looked for. "sparse": all of them by number of ones, fewest first.
@@ -299,10 +365,22 @@ def row_order(B, fr, z, y, order: str):
     raise ValueError(order)
 
 
-def exact_solve(A, rhs):
+def exact_solve(A, rhs, lifting=None, transposed: bool = False):
     """The solution of A v = rhs for a square 0/1 matrix A and a list of
-    integers, as a list of (numerator, denominator) with Python integers.
-    Raises ZeroDivisionError if A is singular."""
+    integers, as a list of (numerator, denominator) in lowest terms with
+    Python integers. Raises ZeroDivisionError if A is singular.
+
+    With `lifting` (a `Lifting` of src/float_modular.py, made for the matrix
+    A or, if `transposed`, for the matrix whose transpose A is) the solve is
+    done by it, unless that matrix is singular modulo its prime or the
+    lifting ends in an error (MemoryError included): then the error is put
+    on `lifting.gave_up` and python-flint solves. The solution of an
+    invertible system is unique, so both ways give the same fractions."""
+    if lifting is not None and lifting.ready:
+        try:
+            return lifting.solve(rhs, transposed)
+        except Exception as e:
+            lifting.gave_up.append(_gave_up(e))
     from flint import fmpz_mat
     S = fmpz_mat(A.tolist()).solve(fmpz_mat(len(rhs), 1, [int(v) for v in rhs]))
     return [(int(S[i, 0].p), int(S[i, 0].q)) for i in range(len(rhs))]
@@ -359,12 +437,13 @@ def certificate_margins(M, A, P, C, y_rows, on_z) -> dict:
     return {D: float(v) for D, v in zip(LADDER, lowest)}
 
 
-def exact_certificate(M, A, P, C, rows, y_rows, D: int, size: int):
+def exact_certificate(M, A, P, C, rows, y_rows, D: int, size: int, lifting=None):
     """The certificate of step 2 of the module docstring for one D, as
-    (integers over all `size` colourings, denominator). Zero outside `rows`."""
+    (integers over all `size` colourings, denominator). Zero outside `rows`.
+    `lifting`: see `exact_solve` (made for A)."""
     F = np.setdiff1d(np.arange(M.shape[0]), P)
     free = [int(round(float(v) * D)) for v in y_rows[F]]
-    solved = exact_solve(A.T, [-s for s in _column_sums(M[F][:, C], free)])
+    solved = exact_solve(A.T, [-s for s in _column_sums(M[F][:, C], free)], lifting, True)
     pairs = [(0, 1)] * size
     for i, k in zip(rows[F].tolist(), free):
         pairs[i] = (k, D)
@@ -387,12 +466,12 @@ def witness_margins(B_o, M, A, P, C, x) -> dict:
     return {D: float(v) for D, v in zip(LADDER, (_times(B_o, x[:, None]) + _times(B_o, change)).min(axis=0))}
 
 
-def exact_witness(M, A, P, C, x, D: int):
+def exact_witness(M, A, P, C, x, D: int, lifting=None):
     """The witness of step 3 of the module docstring for one D, as (integers
-    over all partitions, denominator)."""
+    over all partitions, denominator). `lifting`: see `exact_solve` (made for A)."""
     rest = np.setdiff1d(np.arange(M.shape[1]), C)
     free = [int(round(float(v) * D)) for v in x[rest]]
-    solved = exact_solve(A, [-s for s in _column_sums(M[P][:, rest].T, free)])
+    solved = exact_solve(A, [-s for s in _column_sums(M[P][:, rest].T, free)], lifting)
     pairs = [(0, 1)] * M.shape[1]
     for j, k in zip(rest.tolist(), free):
         pairs[j] = (k, D)
@@ -627,16 +706,41 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
     if no_x:
         rec["attempts"].append(dict(side="witness", order="", D="", predicted_margin="",
                                     result="failed: the floating-point answer has no witness (x = 0)"))
+    fast, made = fast_for(ring), {}                           # made: the `Lifting` of the row order at hand
     for order in ORDERS:
         if good["certificate"] and (good["witness"] or not need_witness):
             break
         t = time.time()
         rows = row_order(B, fr, z, y, order)
         M = B[rows]
-        P = first_independent_rows(M)
-        C = first_independent_columns(M[P])
+        made.clear()                                          # the inverse of the row order before is given back here
+        P, C, how = pivots(M, fast)
         A = M[P][:, C]
         spent["pivots"] += time.time() - t
+        linear = dict(order=order, pivots=how, seconds_pivots=round(time.time() - t, 1))
+        rec.setdefault("linear_algebra", []).append(linear)
+        if "gave up" in how:
+            say(how + "python-flint")
+
+        def lifting(A=A, linear=linear, order=order):
+            """The `Lifting` of this A, made when the first exact solve asks for it (None with the old linear
+            algebra, and if making it ends in an error: python-flint solves then). Its time counts as time of
+            the solves."""
+            if fast and "it" not in made:
+                t = time.time()
+                try:
+                    from .float_modular import Lifting
+                    made["it"] = Lifting(A)
+                    linear.update(lifting_prime=made["it"].q, lifting_ready=made["it"].ready,
+                                  lifting_digits=made["it"].steps, lifting_gave_up=made["it"].gave_up)
+                except Exception as e:
+                    made["it"] = None
+                    linear.update(lifting_ready=False, lifting_gave_up=[_gave_up(e)])
+                    say(f"no lifting ({_gave_up(e)}): python-flint solves")
+                linear.update(seconds_inverse=round(time.time() - t, 1))
+                rec["peak_at"][f"inverse ({order})"] = _peak_mb()
+            return made.get("it")
+
         rec["peak_at"][f"pivots ({order})"] = _peak_mb()
         rec.update(rank=len(P), free_rows=M.shape[0] - len(P), free_columns=M.shape[1] - len(C))
         say(f"rows {order}: M {M.shape[0]} x {M.shape[1]}, rank {len(P)} modulo the prime, "
@@ -653,7 +757,7 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
                 margins = {D: -np.inf for D in LADDER}
             spent["fit"] += time.time() - t
             rounding("certificate", order, margins,
-                     lambda D: exact_certificate(M, A, P, C, rows, y[rows], D, len(ext)),
+                     lambda D: exact_certificate(M, A, P, C, rows, y[rows], D, len(ext), lifting()),
                      lambda numbers, den: check_certificate(B, ext_list, z0, numbers, den))
             rec["peak_at"][f"certificate ({order})"] = _peak_mb()
         if need_witness and not good["witness"] and not no_x:
@@ -669,7 +773,7 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
                 margins = {D: -np.inf for D in LADDER}
             spent["fit"] += time.time() - t
             rounding("witness", order, margins,
-                     lambda D: exact_witness(M, A, P, C, x, D),
+                     lambda D: exact_witness(M, A, P, C, x, D, lifting()),
                      lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0])
             rec["peak_at"][f"witness ({order})"] = _peak_mb()
         if need_witness and not good["witness"] and len(C) < M.shape[1]:
@@ -697,9 +801,10 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
                 spent["fit"] += time.time() - t
                 rounding("witness", source + f" (optimum {lp['optimum']:.6g} with |w| <= 1, {lp['variables']} "
                          f"variables, {lp['constraints']} constraints)", margins,
-                         lambda D: exact_witness(M, A, P, C, x_lp, D),
+                         lambda D: exact_witness(M, A, P, C, x_lp, D, lifting()),
                          lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0])
             rec["peak_at"][f"witness by kernel LP ({order})"] = _peak_mb()
+    made.clear()                                              # the checker in `finish` runs without the last inverse
 
     missing = [side for side in ("certificate", "witness")
                if not good[side] and (side == "certificate" or need_witness)]
