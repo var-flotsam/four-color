@@ -589,7 +589,7 @@ def outside_zero_attempt(B, ext, limit=None, attempts=None, only=None, box=None)
     return None, "; ".join(said), "", {}
 
 
-def _dense_ipm(G, rows, c, ub, b=None, tol=1e-9, maxit=IPM_ITERATIONS, limit=3000):
+def _dense_ipm(G, rows, c, ub, b=None, tol=1e-9, maxit=IPM_ITERATIONS, limit=3000, product_rows=None):
     """A small dense primal-dual interior-point method (Mehrotra's predictor and
     corrector) for
 
@@ -599,6 +599,15 @@ def _dense_ipm(G, rows, c, ub, b=None, tol=1e-9, maxit=IPM_ITERATIONS, limit=300
     colouring and few columns (d, the dimension of a null space), so the matrix
     of each step, A Theta A^T, is d x d: one product and one Cholesky
     factorisation per iteration.
+
+    Memory: that product, (G scaled by rows)^T G, needs a scaled copy of G,
+    and this copy is the largest allocation of the whole of `two_sided` when
+    Z_lo is small (measured; see notes/cloud-densemem.md). With
+    `product_rows` = n the product is summed over blocks of n rows of G
+    instead and the copy is n rows long. The sums are then added in another
+    order, so the numbers differ in their last digits from those of the one
+    product, and with them the path of the method; the default (None) is the
+    one product, as it always was.
 
     Returns a dict: v, lam (the multipliers of A v = b), status (a text; it
     starts with "optimal" if the tolerances were met), iterations, seconds and
@@ -650,7 +659,14 @@ def _dense_ipm(G, rows, c, ub, b=None, tol=1e-9, maxit=IPM_ITERATIONS, limit=300
             status = "time limit"
             break
         theta = 1.0 / (z / v + np.where(bd, q / p, 0.0))
-        M = (G * np.bincount(rows, weights=theta, minlength=k)[:, None]).T @ G
+        weight = np.bincount(rows, weights=theta, minlength=k)
+        if product_rows:
+            M = np.zeros((d, d))
+            for i in range(0, k, int(product_rows)):
+                part = G[i:i + int(product_rows)]
+                M += (part * weight[i:i + int(product_rows), None]).T @ part
+        else:
+            M = (G * weight[:, None]).T @ G
         M[np.diag_indices(d)] += 1e-13 * (1 + np.abs(np.diag(M)).max())
         try:
             factor = cho_factor(M)
@@ -714,13 +730,61 @@ def _exact_sums(pairs):
     return np.array([math.fsum(column) for column in np.array(parts).T])
 
 
+def _rows_fortran(G, index, step: int = 1024):
+    """The rows `index` of G as a new array in Fortran (column-major) order,
+    filled `step` rows at a time, so that no second copy of it exists while
+    it is made. LAPACK wants that order: scipy copies an array in the other
+    order before it calls, whatever `overwrite_a` says."""
+    index = np.asarray(index)
+    if index.dtype == bool:
+        index = np.flatnonzero(index)
+    out = np.empty((len(index), G.shape[1]), order="F")
+    for i in range(0, len(index), step):
+        out[i:i + step] = G[index[i:i + step]]
+    return out
+
+
+def _svd_given_up(a, full: bool = False):
+    """The singular value decomposition of `a` (with the full square
+    matrices if `full`), by the LAPACK routine that `scipy.linalg.svd` uses
+    (gesdd, with the work space it asks for), called directly. `a`, a
+    column-major float array, is destroyed, and besides it only what LAPACK
+    writes exists during the call. `scipy.linalg.svd` (1.18) returns its
+    matrices row-major and holds second copies while it turns them:
+    measured, three arrays of the size of `a` at once where this has two.
+    The numbers are the same (compared byte for byte through `two_sided`).
+    Returns (u, s, vt) column-major, as LAPACK wrote them; without `full`,
+    vt is turned row-major. If scipy does not offer the routine this way,
+    or if `a` has no rows or no columns (LAPACK's work-space query refuses
+    that; `two_sided` never asks for it), `scipy.linalg.svd` is used, which
+    returns empty matrices there."""
+    if not a.shape[0] or not a.shape[1]:
+        import scipy.linalg
+        return scipy.linalg.svd(a, full_matrices=full)
+    try:
+        from scipy.linalg import get_lapack_funcs
+        from scipy.linalg.lapack import _compute_lwork
+        gesdd, gesdd_lwork = get_lapack_funcs(("gesdd", "gesdd_lwork"), (a,))
+    except (ImportError, AttributeError, ValueError):
+        import scipy.linalg
+        return scipy.linalg.svd(a, full_matrices=full, overwrite_a=True)
+    lwork = _compute_lwork(gesdd_lwork, a.shape[0], a.shape[1], compute_uv=True, full_matrices=full)
+    u, s, vt, info = gesdd(a, compute_uv=1, lwork=lwork, full_matrices=int(full), overwrite_a=1)
+    if info > 0:
+        raise np.linalg.LinAlgError("SVD did not converge")
+    if info < 0:
+        raise ValueError(f"illegal value in argument {-info} of gesdd")
+    return u, s, vt if full else np.ascontiguousarray(vt)
+
+
 def _holds_to(error: float) -> float:
     """The size of opposite vector up to which a vector with this error sum
     still proves what it names (see `two_sided`): 1 / error."""
     return float("inf") if not error > 0 else 1.0 / error
 
 
-def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False, maxit=IPM_ITERATIONS, sparse=None):
+def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False, maxit=IPM_ITERATIONS, sparse=None,
+              product_rows=None):
     """Z from below and its complement from below, by one dense interior-point
     solve per round, each side with its own vector checked on the 0/1 matrix B.
 
@@ -784,6 +848,29 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False, maxit
     sits on the threshold of the scale rule: not complete dense, complete
     sparse). See notes/cloud-ring13-runnable.md.
 
+    Memory (notes/cloud-densemem.md). Four things are done so that less is
+    held at once. None of them changes a number of the answer: compared byte
+    for byte with the function as it was before, see the note for which
+    configurations and which of the two paths.
+      - B on Ext goes to its singular value decomposition column-major and
+        is given up to it, and LAPACK is called directly (`_svd_given_up`):
+        no copy of the matrix, none of the two square matrices.
+      - Of that decomposition only the rows and columns that are used are
+        kept (as copies; slices would keep the two full square matrices).
+      - After it, B on Ext and its transpose are scipy sparse matrices. They
+        are used only in `_exact_sums`, whose products with a 0/1 matrix
+        are exact in any order of addition.
+      - The two decompositions of `polished` and the one of `settled` work
+        on a column-major copy of their matrix that is given up to LAPACK
+        (`_rows_fortran`, `_svd_given_up`), and what is no longer needed is
+        freed before the next allocation: at most two arrays of the size of
+        G on Z_lo exist at a time, where there were up to six (counted
+        from the code and consistent with the one earlier ring-13 peak; the
+        number of arrays was not measured as such).
+    `product_rows` = n is handed to `_dense_ipm` (which see). It lowers the
+    memory of the interior-point steps and does change the numbers in their
+    last digits; the default None does not.
+
     What the checks are worth. The tolerances are absolute, the question is
     not, so each vector proves its set only against opposite vectors of
     bounded size:
@@ -836,25 +923,30 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False, maxit
       text              what each round did: cap, solver status, what was used
       seconds"""
     import scipy.linalg
+    import scipy.sparse
     t0 = time.time()
     non, fr = np.flatnonzero(~ext), np.flatnonzero(ext)
     k, m = len(non), B.shape[1]
     if sparse is None:
         sparse = 8.0 * k * m > SPARSE_COPY_FROM
     if sparse:
-        import scipy.sparse
         Bn = scipy.sparse.csr_matrix(B[non], dtype=float)
     else:
         Bn = B[non].astype(float)
-    Bf = B[fr].astype(float)
     rank = 0
     if len(fr):
-        left, sing, right = scipy.linalg.svd(Bf, full_matrices=True)
+        # column-major and given up to LAPACK: no copy of it
+        left, sing, right = _svd_given_up(B[fr].astype(float, order="F"), full=True)
         rank = int((sing > 1e-9 * sing[0]).sum()) if sing[0] > 0 else 0
         N = right[rank:].T.copy()
-        left, sing, right = left[:, :rank], sing[:rank], right[:rank]
+        # Copies of the parts that are used, so that the full square matrices (m x m and |Ext| x |Ext|) are
+        # freed: slices would keep them. Row-major, as scipy returns them: a column-major copy gave other last
+        # digits in the products below (tried).
+        left, sing, right = left[:, :rank].copy(order="C"), sing[:rank], right[:rank].copy(order="C")
     else:
         N = np.eye(m)
+    # From here on B on Ext is used only in `_exact_sums` (exact products): sparse, and so is its transpose.
+    Bf = scipy.sparse.csr_matrix(B[fr], dtype=float)
     G = Bn @ N
     d = N.shape[1]
     said = [f"{k} non-extending, rank on Ext {rank}, null space {d}"]
@@ -865,8 +957,11 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False, maxit
             print("   " + line, flush=True)
 
     BnT = scipy.sparse.csr_matrix(Bn.T) if sparse else np.ascontiguousarray(Bn.T)
-    BfT = np.ascontiguousarray(Bf.T)
-    g_size = float(np.sqrt((G * G).sum(axis=1).max())) if k and d else 0.0   # the longest row of G
+    BfT = scipy.sparse.csr_matrix(Bf.T)
+    # the longest row of G; the squares 4096 rows at a time (each row's sum is the same as before): G * G as a
+    # whole is a second array of the size of G
+    g_size = float(np.sqrt(max(float((G[i:i + 4096] * G[i:i + 4096]).sum(axis=1).max())
+                               for i in range(0, k, 4096)))) if k and d else 0.0
     ones = float(Bn.sum(axis=1).max()) if k and m else 0.0     # the most partitions a non-extending colouring fits
 
     def check_y(y):                                           # y on the non-extending colourings
@@ -894,14 +989,25 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False, maxit
         through singular value decompositions, not through the normal
         equations of the interior-point method). Only a candidate."""
         w = np.maximum(y[named], 1.0)
-        Gz = G[named]
-        _, sv, vt = scipy.linalg.svd(Gz, full_matrices=False)
+        # At most two arrays of the size of G[named] exist at any time in here (there were up to six:
+        # the rows, the unused U, the scaled product, scipy's copy of it, its U twice).
+        sv, vt = _svd_given_up(_rows_fortran(G, named))[1:]
         span = vt[sv > 1e-9 * sv[0]].T if len(sv) and sv[0] > 0 else np.zeros((d, 0))   # the row space of Gz
+        del vt
         if not span.shape[1]:
             out = np.zeros(k)
             out[named] = w
             return out
-        q, s2, v2 = scipy.linalg.svd(w[:, None] * (Gz @ span), full_matrices=False)
+        Gz = G[named]
+        scaled = Gz @ span
+        del Gz
+        scaled *= w[:, None]
+        scaled_f = np.asfortranarray(scaled)
+        del scaled
+        q, s2, v2 = _svd_given_up(scaled_f)
+        del scaled_f
+        q = np.ascontiguousarray(q)                           # row-major, as it always was in the products below
+        Gz = G[named]
         new = w.copy()
         for _ in range(3):
             new = new - w * (q @ ((v2 @ (span.T @ (Gz.T @ new))) / s2))
@@ -930,8 +1036,9 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False, maxit
         rows = in_z | (c["bx"] < 0)
         if not rows.any() or not d:
             return x, c, 0
-        _, sv, vt = scipy.linalg.svd(G[rows], full_matrices=False)
+        sv, vt = _svd_given_up(_rows_fortran(G, rows))[1:]
         span = vt[sv > ZERO * g_size].T                       # the rows of G on Z are often 0 but for rounding
+        del vt
         coords = N.T @ x
         moved = N @ (coords - span @ (span.T @ coords))
         low = float((Bn @ moved)[c["in_o"]].min()) if c["in_o"].any() else 1.0
@@ -977,7 +1084,7 @@ def two_sided(B, ext, cap=1e4, rounds=6, tol=1e-9, limit=None, show=False, maxit
             r = _dense_ipm(G, np.concatenate([und, und, known]),
                            np.concatenate([-np.ones(u), np.zeros(u + len(known))]),
                            np.concatenate([np.ones(u), np.full(u + len(known), now)]), tol=tol, maxit=maxit,
-                           limit=limit or 3000)
+                           limit=limit or 3000, product_rows=product_rows)
         else:                                                 # no equation at all: every y will do
             r = dict(v=np.concatenate([np.ones(u), np.zeros(u + len(known))]), lam=np.zeros(0),
                      status="no solve (the null space is 0)", iterations=0, seconds=0.0, pinf=0.0, dinf=0.0, gap=0.0)
