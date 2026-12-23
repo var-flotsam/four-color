@@ -122,7 +122,14 @@ up to ring size 12 so far; the two that failed at ring size 13, 460 and
 in floating point: the attempt then
 names the margin reached and the bound instead of an optimum; there only a
 bound of at most 1e-9 is the floating-point verdict, any other end without
-a positive margin says that no witness was found and no more.
+a positive margin says that no witness was found and no more. On that path
+the pivot columns of M[P] are chosen anew by a QR factorisation with column
+pivoting (`steady_columns`), for the programme and for the exact solve of
+its x: with the first independent columns the kernel basis of 460 has
+entries of 1e13, and the exact x built from the rounded free entries was
+far from the floating-point one (notes/cloud-witness-ring13.md). The exact
+solve and the checker are the same; only which entries are rounded and
+which are solved for differs.
 
 The linear algebra (brief 10). The pivots of step 1 and the exact solves of
 steps 2 and 3 are done by src/float_modular.py: the pivots by elimination
@@ -715,6 +722,30 @@ def interior_point_margin(G, box: float = 1.0, gap: float = LP_GAP, maxit: int =
     return best.pop("w"), best
 
 
+def steady_columns(MP):
+    """(columns, smallest): as many columns of MP (rows independent) as it
+    has rows, chosen by a QR factorisation with column pivoting in floating
+    point (the next column is always the one with the largest part outside
+    the span of those chosen), sorted; and the smallest pivot of that
+    factorisation relative to the largest. A proposal: that the square
+    matrix on these columns is invertible is for the exact solve to say.
+
+    Why: the pivot columns of `pivots` are the first independent ones,
+    whatever their condition. At ring size 13 (460, 457) the matrix A on
+    them has a floating-point condition number of 1e16 and more and the
+    kernel basis that belongs to them entries of 1e13: `np.linalg.solve`
+    with A gave a K that is not in the kernel, and a change of 1e-12 on the
+    free columns (the rounding at the largest D of the ladder) changes the
+    pivot columns of the exact x by more than the margin. On the columns
+    chosen here the basis has entries of size about 1 (measured: at most 2.4
+    on the eight configurations tried, 460 among them), so neither happens:
+    notes/cloud-witness-ring13.md."""
+    from scipy.linalg import qr
+    R, order = qr(MP.astype(float), mode="r", pivoting=True, overwrite_a=True)
+    d = np.abs(np.diag(R))
+    return np.sort(order[:MP.shape[0]]), float(d[-1] / d[0])
+
+
 def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: float = LP_GAP,
                       maxit: int = LP_MAXIT, say=None):
     """A floating-point witness that does not come from the cached dense
@@ -767,15 +798,21 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
     "interior": `interior_point_margin`, which needs G and a square matrix
     with as many rows as there are free columns; it stops at a w whose margin
     is within `gap` of an upper bound for the optimum, not at the optimum.
-    Any w with a positive margin gives a witness to round. Here K comes from
-    a floating-point solve with A as it did before 2026-12-22 (so its last
+    Any w with a positive margin gives a witness to round. Here the pivot
+    columns are not the C that is passed in but those of `steady_columns`
+    (pivoted QR of M[P], floating point), and K is the basis that belongs to
+    them, from a floating-point solve with the matrix on them (so its last
     digits, and with them the witness that is found, can differ with the
     linear-algebra library and its number of threads: what is said above for
-    "highs" does NOT hold on this path; notes/cloud-brief-10-integration.md)
-    and is then replaced by an orthonormal basis Q of the same space (QR of
-    K), so its programme has B_o Q in place of B_o K and the box on the
-    coordinates in Q: the same question (is there a witness), another
-    optimum. With K itself, whose entries reach 1e5 and more, the method
+    "highs" does NOT hold on this path; notes/cloud-brief-10-integration.md).
+    With C itself the solve was useless at ring size 13 (entries of K of
+    1e13: notes/cloud-witness-ring13.md). The columns are returned in
+    info["pivot_columns"], and the x that comes back must be rounded on the
+    other columns and solved exactly on these (`exact_witness` with them),
+    not with C. K is then replaced by an orthonormal basis Q of the same
+    space (QR of K), so its programme has B_o Q in place of B_o K and the
+    box on the coordinates in Q: the same question (is there a witness),
+    another optimum. With K itself, whose entries reach 1e5 and more, the method
     ended at a negative margin on configuration 410 of ring size 12 (dual
     residual stuck at 0.3). `_near_fractions` is not applied (the
     coordinates in Q are not entries of x).
@@ -791,7 +828,10 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
     bound for the optimum; "interior" only), iterations ("interior" only),
     status (the solver's message), seconds, largest_k (the largest entry of K
     in absolute value), k_denominator (the common denominator of the exact
-    K, as text; "highs" only). Raises numpy's LinAlgError if A is singular
+    K, as text; "highs" only), pivot_columns (the columns of
+    `steady_columns`, an array: the caller takes it out before the record
+    is written) and smallest_pivot (of that factorisation, relative;
+    both "interior" only, and only if M has a pivot). Raises numpy's LinAlgError if A is singular
     ("highs": exactly singular; "interior": as the floating-point solve sees
     it) and ValueError for another `method`."""
     t0 = time.time()
@@ -808,6 +848,10 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
     info["method"] = method
     if method == "interior":                                  # floating-point K, then Q: see the docstring
         from scipy.linalg import qr
+        if len(C):                                            # pivot columns for this path: see `steady_columns`
+            C, smallest = steady_columns(M[P])
+            rest, A = np.setdiff1d(np.arange(cols), C), M[P][:, C]
+            info.update(pivot_columns=C, smallest_pivot=smallest)
         K = np.zeros((cols, n))
         K[rest, np.arange(n)] = 1.0
         if len(C):
@@ -1109,6 +1153,9 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
             except np.linalg.LinAlgError as error:            # "highs": from the exact solve; "interior": from numpy's
                 x_lp, lp = None, dict(status=EXACTLY_SINGULAR if str(error) == EXACTLY_SINGULAR else
                                       "the pivot matrix is singular in floating point", optimum=None)
+            C_lp = lp.pop("pivot_columns", None)              # "interior": its own pivot columns (`steady_columns`)
+            if C_lp is not None:
+                lp["pivot_columns_kept"] = int(np.isin(C_lp, C).sum())
             rec.setdefault("kernel_lp", []).append(dict(order=order, **lp))
             say(f"kernel LP, rows {order}: {lp}")
             if x_lp is None:
@@ -1125,16 +1172,22 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
                 rec["attempts"].append(dict(side="witness", order=source, D="", predicted_margin="", result=why))
                 spent["fit"] += time.time() - t
             else:
+                # the columns that are solved for exactly: those of this row order, or the fallback's own (then
+                # python-flint solves: the `Lifting` at hand is of A)
+                A_w, C_w, lift = (A, C, lifting) if C_lp is None else (M[P][:, C_lp], C_lp, lambda: None)
                 try:
-                    margins = witness_margins(B[out], M, A, P, C, x_lp)
+                    margins = witness_margins(B[out], M, A_w, P, C_w, x_lp)
                 except np.linalg.LinAlgError:
                     margins = {D: -np.inf for D in LADDER}
                 spent["fit"] += time.time() - t
                 found = (f"optimum {lp['optimum']:.6g}" if lp.get("method", "highs") == "highs" else
                          f"margin {lp['optimum']:.6g}, at most {lp['bound']:.6g} possible, interior point,")
+                if C_lp is not None:
+                    found += (f" pivot columns by pivoted QR ({lp['pivot_columns_kept']} of {len(C)} as in this row "
+                              f"order, largest entry of the kernel basis {lp['largest_k']:.3g}),")
                 rounding("witness", source + f" ({found} with |w| <= 1, {lp['variables']} "
                          f"variables, {lp['constraints']} constraints)", margins,
-                         lambda D: exact_witness(M, A, P, C, x_lp, D, lifting()),
+                         lambda D: exact_witness(M, A_w, P, C_w, x_lp, D, lift()),
                          lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0])
             rec["peak_at"][f"witness by kernel LP ({order})"] = _peak_mb()
     made.clear()                                              # the checker in `finish` runs without the last inverse
