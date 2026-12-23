@@ -181,6 +181,8 @@ FAST_UP_TO = 12
 LP_DIRECT_ENTRIES = 500_000                                   # the witness fallback: a programme with more entries does not go to HiGHS
 LP_GAP = 0.01                                                 # ... and is solved until the margin is within this of the bound
 LP_MAXIT = 200                                                # ... in at most so many steps
+# the record of the witness fallback where the exact kernel basis ("highs") finds the pivot matrix singular
+EXACTLY_SINGULAR = "the pivot matrix is singular (exactly: the python-flint solve of the kernel basis says so)"
 STALLED = 300                                                 # `run`: a step without processor time for so long is stopped
 COLUMNS = ("index", "ring", "nonextending", "z0_size", "source", "exact", "certificate", "witness",
            "certificate_denominator", "certificate_digits", "witness_denominator", "witness_digits",
@@ -749,9 +751,18 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
     `_near_fractions`, so that a last-bit difference in the solver's output
     cannot change how an entry at a rounding tie is rounded (for D up to
     1000; not for a larger D). The exact K is a list of Python integers, one
-    per partition and free column: affordable because this path has few free
-    columns (at most `LP_DIRECT_ENTRIES` / rows of O), and the reason why it
-    is not used on the other path.
+    per partition and free column, and the exact B_o K one per row of O and
+    free column: the reason why they are not used on the other path. The
+    size limit bounds the second list only. The first is small where O is
+    large, which is every programme of this size in the tracked rows (rings
+    6 to 12: at most 94 free columns; of the 17 rows of ring 13 at 81c1a4f
+    none is of this size, and with their 57,142 rows of O or more one would
+    have at most 7). A configuration with a
+    few dozen rows of O and thousands of free columns would also come here,
+    with a K of several GB at ring 13 by arithmetic and a python-flint solve
+    with as many right-hand sides. None has been seen and nothing here
+    guards against it; under `run` the address-space limit would end such a
+    step with a MemoryError, not with a wrong result.
 
     "interior": `interior_point_margin`, which needs G and a square matrix
     with as many rows as there are free columns; it stops at a w whose margin
@@ -819,7 +830,7 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
     try:                                                      # "highs": exact K and exact B_o K
         N, den = kernel_basis(M, A, P, C)
     except ZeroDivisionError:
-        raise np.linalg.LinAlgError("the pivot matrix is singular")
+        raise np.linalg.LinAlgError(EXACTLY_SINGULAR)
     K = _as_floats(N, den)
     info.update(largest_k=float(np.abs(K).max()), k_denominator=str(den))
     G = _as_floats(_exact_times(B_o, N), den)
@@ -1095,8 +1106,9 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
             source = f"{order}; x from a linear programme in the kernel of M, not from the cached dense answer"
             try:
                 x_lp, lp = kernel_lp_witness(B[out], M, A, P, C, say=say if show else None)
-            except np.linalg.LinAlgError:
-                x_lp, lp = None, dict(status="the pivot matrix is singular in floating point", optimum=None)
+            except np.linalg.LinAlgError as error:            # "highs": from the exact solve; "interior": from numpy's
+                x_lp, lp = None, dict(status=EXACTLY_SINGULAR if str(error) == EXACTLY_SINGULAR else
+                                      "the pivot matrix is singular in floating point", optimum=None)
             rec.setdefault("kernel_lp", []).append(dict(order=order, **lp))
             say(f"kernel LP, rows {order}: {lp}")
             if x_lp is None:
