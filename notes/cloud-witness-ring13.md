@@ -416,8 +416,8 @@ four configurations and the forced ones.
   free columns. Whether the size follows the number of free columns was not
   tested. The 179 exact without this path have at most 561 digits and
   files of at most 8.4 MB. For 460 the entries have about 1,880 digits:
-  the pivoted QR prefers columns whose matrix has a large determinant, and
-  the denominator follows it. The file is 9,977,916 bytes (the forced runs at rings 11 and 12 show the same
+  a possible reason, not measured, is that the pivoted QR prefers columns whose
+  matrix has a large determinant, and the denominator follows it. The file is 9,977,916 bytes (the forced runs at rings 11 and 12 show the same
   growth: 181 to 637 digits against 18 to 137 before). A smaller
   witness could be had by a second exact step (round the exact x at a D of
   1e20 or so on the old free columns and solve on C: the vector that is
@@ -425,7 +425,7 @@ four configurations and the forced ones.
   Not written, not tried.
 - **Only the interior path of the fallback has the new columns.** The
   rounding of the cached x still uses C. For 460 and 457 that rounding
-  failed in both row orders before the fallback started, at the cost of one
+  failed in each row order tried, before the fallback of that order, at the cost of one
   exact solve each (about 5 minutes at ring 13). Using the new columns
   there too would change which entries are rounded for every
   configuration, and so every tracked file; not done.
@@ -452,10 +452,8 @@ four configurations and the forced ones.
   threads: the floats differ in the last digits, the witness file was the
   same each time (text hashes 4d0aadf411c2 and 411ae93eb472). Two cases
   at ring 11; nothing follows for ring 13.
-- `results/stage3_exact_z_r13.csv` is rewritten by `run` in the worktree it
-  runs in; it is **not committed here** (the integration note says that a
-  later merge must keep `brief-9`'s file). The two result lines are above,
-  the records in `.cache/exact_z_r13/460.json` and `457.json`.
+- (Corrected after the merge.) `results/stage3_exact_z_r13.csv` was not part
+  of the first patch; it is committed now, see "Ring 13 as a whole".
 
 ## After the merge (2026-12-23): two more reviews
 
@@ -536,8 +534,8 @@ in its dense solve. That says nothing about its Z.
 
 How the rows came here. 37 were computed on the machine of this session, 156
 by worker sessions with the code of `main` at the time, each on a machine of its own. A
-worker sent each csv line with the first 16 hex digits of its SHA-256; every
-line in the table was compared with that hash.
+worker sent each csv line with the first 16 hex digits of its SHA-256; each
+of the 156 lines was compared with its hash.
 
 What was checked, and what was not:
 
@@ -547,7 +545,11 @@ What was checked, and what was not:
   and each agreed with its row.
 - **The 156 files of the workers were not seen by this session** and the
   second checker has not run on them. They are in the archives the workers
-  sent to the owner, not in the repository; the rows have their hashes.
+  sent to the owner; the rows have their hashes. All 48 configurations with a
+  merge in the table below, and both "alone" ones, are among these 156.
+- No ring-13 vector file is in the repository, the 37 local ones included
+  (they are in this session's `.cache`). From a clone the rows cannot be
+  checked again without the files.
 - For all 193 rows, `nonextending` plus the number of extending colourings in
   the RSST data is 66,430, the number of colourings of the 13-cycle up to
   renaming.
@@ -556,16 +558,20 @@ What was checked, and what was not:
 
 The counts, in the terms of `notes/cloud-exact-z-small-rings.md`:
 
-| Ring size | Exact | At least one safe merge with all targets in Z | Alone (Z is all of N) | Outright |
+| Ring size | Exact | At least one merge that passes the safety test, all targets in Z | Alone (Z is all of N) | Outright |
 |---|---|---|---|---|
 | 11 | 81 of 81 | 48 | 9 | 0 |
 | 12 | 175 of 175 | 93 | 10 | 1 |
 | 13 | 193 of 194 | 48 | 2 (395, 396) | 0 |
 
 So the share with such a merge falls from 59% and 53% to 25%: for 145 of the
-193, no safe merge has all its target colourings in Z. These are statements
-about Z and target colourings. Whether a configuration is settled by a lemma
-is decided in `lemmas/`, not here.
+193, no merge that passes the safety test of Lemma C (in
+`lemmas/L004-counting-relations.md`) has all its target colourings in Z. The
+test is only sufficient, so a safe merge may be missing from the count, and
+the 145 are not evidence that a configuration is not reducible or that no
+other contract works. These are statements about Z and target colourings.
+Whether a configuration is settled by a lemma is decided in `lemmas/`;
+nothing here is added to a tally.
 
 - Z_0 has 171 to 57,781 colourings, median 2,358.
 - The dense floating-point answer was complete for 134 and incomplete for 59.
@@ -574,8 +580,9 @@ is decided in `lemmas/`, not here.
 - For 32 configurations the certificate failed in the first row order (rows
   sparse) and passed in the second. In 9 of them the
   dense answer was complete, so an incomplete one is not the only reason.
-- The exact steps took 112 hours of machine time in all (sum of the
-  `seconds` column; the dense solves come on top), with a peak of 7.7 GB.
+- The rounding stage of the runs behind the rows took 112 hours (sum of the
+  `seconds` column; dense solves and replaced runs not included), with a peak
+  of 7.5 GiB in that stage.
 
 ## How to repeat
 
