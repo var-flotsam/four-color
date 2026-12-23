@@ -1,51 +1,185 @@
-# Briefs for cloud sessions (written 2026-12-15; brief 6 added 2026-12-16, brief 7 on 2026-12-18)
+# Briefs for cloud sessions
 
-Briefs 1 to 7 have come back and are merged; none is open. A patch named `brief-8`
-(2026-12-21) also came back and is merged: no brief was written for it; the cloud
-session chose the work itself (exact check for ring sizes 6 to 11, a ring-13 probe).
-See `notes/cloud-exact-z-small-rings.md`. A patch named `brief-9` (2026-12-22), again
-without a written brief, made ring size 13 runnable; see
-`notes/cloud-ring13-runnable.md`. A patch named `brief-10` (2026-12-23, 32 commits, no
-written brief) brought ring-13 rows and nine side tasks; start with
-`notes/cloud-brief-10-integration.md`.
-Self-contained compute jobs for a cloud session that has **no access to
-GitHub**. The session gets the repository as the file `four-color.bundle`
-(made with `git bundle create four-color.bundle main`); unpack it with
-`git clone four-color.bundle four-color` and work in that folder. Results
-come back as patch files, one per brief.
+Written 2026-12-15; briefs added until 2026-12-18; the rules and the two
+prompts below revised 2026-12-23.
+
+**State.** Briefs 1 to 7 have come back and are merged. Patches `brief-8`
+(2026-12-21), `brief-9` (2026-12-22) and `brief-10` (2026-12-23) also came back
+and are merged; for them the cloud session chose the work itself and no brief
+was written. Their notes: `notes/cloud-exact-z-small-rings.md`,
+`notes/cloud-ring13-runnable.md`, `notes/cloud-brief-10-integration.md`. No
+written brief is open. Unfinished: the ring-13 batch (exact forced-zero sets of
+the 194 configurations). Briefs 1 to 7 are kept below as the record of what was
+asked; where they differ from the rules here, the rules here are the current
+ones.
+
+## Which kind of session
+
+Say in the first line of a brief which kind it is. The model and the effort
+level are chosen for the kind when the session is started.
+
+- **Reasoning**: a new method, a proof, a design, writing a brief, joining
+  results. It gets the goal, what has been ruled out and what a finished result
+  looks like; how to get there is its own decision.
+- **Compute**: long runs of code that is finished. It gets the exact commands
+  and changes no code. One session per slice of the work, since a ring-13 step
+  fills the memory of a machine.
+- **Review**: tries to refute one named claim or change. It must not be the
+  session that made it. For a claim that other work rests on, start two reviews
+  with the same text and different models: on 2026-12-23 two reviews of
+  `notes/cloud-witness-ring13.md` agreed on the main points and each found
+  defects that the other missed.
 
 ## Rules for every brief
 
-- Start from `main`. Read `CLAUDE.md`, `README.md`,
-  `lemmas/L004-counting-relations.md` and the top entries of `notes/log.md`
-  first.
+- Start from the current `main` and name the commit in the note. Without
+  GitHub access the source is the file `four-color.bundle`, made with
+  `git bundle create four-color.bundle main`; unpack it with
+  `git clone four-color.bundle four-color`.
+- Do not push, open a pull request or comment on GitHub. Reading GitHub is
+  allowed only where the prompt of the job gives the address of the repository
+  (the ring-13 workers and the reviews clone the public `main`); otherwise the
+  bundle is the source, not GitHub. If a hook of the session asks for a push,
+  this rule comes first.
+- Read `CLAUDE.md` first. A reasoning session also reads `README.md`,
+  `lemmas/L004-counting-relations.md` and the top entries of `notes/log.md`; a
+  compute or review session reads the notes that its prompt names.
 - Never report anything that code has not checked. Say what is exact and what
   is a floating-point solver verdict. "Not found within the time limit" is
-  never "does not exist". Keep failures and dead ends on record.
+  never "does not exist". Keep failures and dead ends on record. Whether a
+  configuration is covered is decided in `lemmas/`, not in a note.
+- A number in a note comes from a file: keep the log or the record that shows
+  it. A number read off a screen, or from a record that a later run replaced,
+  cannot be checked afterwards (this happened in brief 10).
+- Write an explanation as a finding only if it was measured. Otherwise write
+  that it was not measured.
 - Python in `src/`; run modules as `python -m src.<name>` from the repository
   root with the packages in `requirements.txt` installed.
-- The `.cache/` folder is not in the repository; cached linear-programme
-  results will be recomputed.
+- The `.cache/` folder is not in the repository; what it held is computed
+  again. Floating-point answers computed again can differ in the last digits,
+  and an exact vector file made from them can then be another file that is just
+  as exact. "Byte for byte the same" can be expected only from the same cached
+  answers.
+- `python -m src.stage3_merge_survey other RING ... check=dense` rewrites the
+  tracked `results/stage3_merge_survey_r*_other.csv`. After a run that is only
+  a test, restore them.
 - Other sessions work in parallel on other files. Touch only the files named
   in your brief. Do not edit `notes/log.md`, `README.md` or anything in
-  `lemmas/`.
-- Do not push anywhere and do not try to reach GitHub, not even to read
-  (brief 6 fetched from it): the bundle you were given is the source. Put each brief's work
-  on its own branch cut from `main` (`brief-1` … `brief-7`), commit it there
-  (commit messages end with
-  `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`), and deliver it
-  as one patch file made with
-  `git format-patch main..brief-N --stdout > brief-N.patch`.
-  The patch must contain everything the brief asks for (code, results files,
-  the note). Do not put files from `.cache/` in it.
-- Before making the patch, check that it applies: in a fresh
-  `git clone four-color.bundle check`, run `git am ../brief-N.patch`.
-- `python -m src.test_reducibility` must still print `ok`.
+  `lemmas/`: your account goes into your own note, and the log entry is written
+  when the patch is merged.
 - Check the machine's cores and memory first and choose worker counts that fit.
+  A container can restart: use commands that can be started again and resume,
+  and run nothing heavy beside a ring-13 step (9 to 12 GiB).
+- `python -m src.test_reducibility` must still print `ok` if code was changed.
+  It needs cache files that a fresh clone lacks (`.cache/sets_r*.npz`).
+  `python -m src.stage2_closure` writes them ring by ring; it can be stopped
+  after "ring 11 done" (about a minute on four cores), and the test then runs.
+  Run to the end it also rewrites `results/stage2_closure.csv`.
 - The patches are applied and the light checks are run on a Windows machine.
   Modules in `src/` must import there: no Unix-only import (`fcntl`,
   `resource`) at the top of a module; import it where it is used and do
   without it where it is missing.
+
+Delivery (a compute or review session delivers what its prompt says instead):
+
+- Work on a branch `brief-N` cut from `main` and commit there. End commit
+  messages with the `Co-Authored-By` line that your session gives you, so that
+  it names the model that did the work.
+- One patch file:
+  `git format-patch main..brief-N --stdout > brief-N.patch`. It contains
+  everything the brief asks for (code, results files, the note) and nothing
+  from `.cache/`.
+- Check that it applies: `git am` in a fresh clone of the source.
+- A patch above 900 kB is sent compressed (`gzip -k brief-N.patch`), with its
+  size and SHA-256 in the message: `brief-10.patch` arrived cut off at exactly
+  1,000,000 bytes.
+
+## Prompt for a compute worker (ring 13)
+
+Replace SLICE, the configurations and the name of the log. The workers of
+2026-12-22 were started with an earlier version of this text. What is new: the
+wait ends when a configuration finishes, rows are sent with a hash made from
+the file (one digit was once copied wrong), and a hook that asks for a push is
+answered in advance.
+
+    You are a compute worker for the Four Color Theorem project. You run
+    existing code on these configurations of ring size 13: CONFIGS. You send
+    the result rows to the session that started you ("@parent"), which merges
+    them with those of other workers. The code is finished and reviewed; the
+    value of your work is that the rows arrive complete and unaltered.
+
+    Setup: git clone https://github.com/var-flotsam/four-color (public; clone
+    anonymously, read only), branch main. Read notes/cloud-ring13-runnable.md
+    first.
+
+    What the verdicts mean
+    - "EXACT" comes from the exact checker and is a fact. "Dense complete / not
+      complete" is a floating-point verdict.
+    - "NO ANSWER" means that this run stopped at a limit. It says nothing about
+      whether exact vectors exist; report it as that and no more.
+
+    Limits of the job
+    - Do not commit, push, open a pull request or edit tracked files. The run
+      itself changes results/stage3_exact_z_r13.csv; leave that uncommitted,
+      also if a stop hook asks for a commit or push.
+    - If the code fails, report the failure with its log lines; do not patch it.
+    - Run nothing heavy beside the batch.
+
+    Steps
+    1. Install what is missing of numpy, scipy and python-flint and note the
+       versions. `python -m src.stage3_exact_z check 9` should end with "all
+       checked rows as stored".
+    2. mkdir -p .cache/logs && OMP_NUM_THREADS=4 nohup setsid python -m
+       src.stage3_exact_z run 13 CONFIGS memory=12.2 >> .cache/logs/SLICE.log
+       2>&1 &
+       (one line; 1 to 2 hours per configuration)
+    3. The container stops when the session goes idle, so keep this wait running
+       in the background (limit 2 hours); it returns when a configuration
+       finishes, when the driver exits, or after 115 minutes:
+       L=.cache/logs/SLICE.log; n=$(grep -cE "^configuration [0-9]+: " $L); s=0;
+       while [ $s -lt 6900 ] && pgrep -f "stage3_exact_z run 13" >/dev/null &&
+       [ "$(grep -cE '^configuration [0-9]+: ' $L)" = "$n" ]; do sleep 30;
+       s=$((s+30)); done; tail -4 $L
+       Start it again until the driver has exited. If the driver is gone early (a
+       container restart does this), start the batch command again; it resumes.
+    4. For each finished configuration N send "@parent" the output of:
+       head -1 results/stage3_exact_z_r13.csv
+       grep "^N,13," results/stage3_exact_z_r13.csv
+       grep "^N,13," results/stage3_exact_z_r13.csv | tr -d '\r\n' | sha256sum
+       Copy it exactly; the receiver compares the hash. If N has no row, send its
+       result line from the log.
+    5. When the driver has exited, run `python -m src.stage3_exact_z check 13`
+       and send "SLICE FINISHED" with the counts (exact / not exact / no
+       answer), every line of the log that is not exact or has no answer, the
+       last line of the check, seconds and peak memory per configuration from
+       .cache/exact_z_r13/*.run.json, the versions, and any restart or kill.
+    6. Make one tar of the slice's files in .cache/exact_z_r13/, deliver it to
+       the user, send its size and SHA-256 to "@parent", and stop.
+
+## Prompt for a reviewer
+
+Replace what is in capitals. Give the reviewer the claim and the files, not
+your own opinion of them.
+
+    Try to refute the following claim and to find defects in the code behind it:
+    CLAIM, IN THE WORDS OF THE NOTE. Work alone.
+
+    Setup: git clone https://github.com/var-flotsam/four-color (public,
+    anonymous, read only). Read CLAUDE.md, "Rules for every brief" in
+    notes/cloud-briefs.md, NOTE, and FUNCTIONS in MODULE.
+
+    Do not commit, push or edit tracked files; scratch scripts go outside the
+    repository. Exactness is decided by src/check_exact_z.py only. Experiments
+    at ring sizes up to 11 need under 2 GB and minutes; do not run ring 13.
+    Compute missing caches where that is cheap, otherwise say what would not run
+    and go on by reading.
+
+    Report, in at most 600 words: each finding with its severity (high: a result
+    is wrong; medium: a statement others rely on is wrong; low: wording or a
+    record), the place, what is wrong, and whether you RAN code (command and
+    deciding line of output) or only READ it. Report what you confirmed in one
+    line each. "No defect found" is a valid result. End with what you wanted to
+    check and could not. Send the report to "@parent".
 
 ## Brief 1 — Longer searches for small certificates, ring sizes 10 and 11
 
