@@ -109,15 +109,17 @@ again and leave the copy in results/ as it is: run `keep` again then.
 The witness fallback. If the cached x gives no witness (it is 0 where the
 dense answer was not complete, or its rounding failed), a floating-point x
 is computed afresh from a small linear programme in the kernel of M
-(`kernel_lp_witness`; its matrix is computed exactly, the programme is
-solved in floating point) and rounded and solved exactly as in step 3. The
+(`kernel_lp_witness`; the programme is solved in floating point, and where
+it goes to HiGHS its matrix is computed exactly) and rounded and solved
+exactly as in step 3. The
 attempt says that its x is from that programme. If the programme has
 optimum 0 the attempt says so: that is a floating-point verdict that Z is
 larger than Z_0, to be reported, and no proof of it. A small programme goes
 to HiGHS; one whose matrix has more than `LP_DIRECT_ENTRIES` entries (none
 up to ring size 12 so far; the two that failed at ring size 13, 460 and
 457, which have not been solved yet) is solved by
-`interior_point_margin`, in the memory of that matrix: the attempt then
+`interior_point_margin`, in the memory of that matrix, which is then made
+in floating point: the attempt then
 names the margin reached and the bound instead of an optimum; there only a
 bound of at most 1e-9 is the floating-point verdict, any other end without
 a positive margin says that no witness was found and no more.
@@ -725,24 +727,47 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
 
         maximise t   subject to   (B_o K) w >= t,   -box <= w <= box,   t <= 1
 
-    (optimum > 0: a witness; optimum 0: none). Solved here in floating point
-    (K by a floating-point solve with A), so the answer is a proposal for the
-    exact rounding and, where the optimum is 0, a floating-point verdict and
-    nothing more.
+    (optimum > 0: a witness; optimum 0: none). The programme is solved in
+    floating point, so the answer is a proposal for the exact rounding and,
+    where the optimum is 0, a floating-point verdict and nothing more.
 
-    Two solvers (`method`; "" chooses by size). "highs": HiGHS through scipy,
-    all constraints at once, to its optimum; taken when G = B_o K has at most
-    `LP_DIRECT_ENTRIES` entries. Measured, it needs 20 to 30 times the bytes
-    of G, which stopped ring size 13 (G of 1.6 GB). "interior":
-    `interior_point_margin`, which needs G and a square matrix with as many
-    rows as there are free columns; it stops at a w whose margin is within
-    `gap` of an upper bound for the optimum, not at the optimum. Any w with a
-    positive margin gives a witness to round. For "interior" the basis K is
-    first replaced by an orthonormal basis Q of the same space (QR of K), so
-    its programme has B_o Q in place of B_o K and the box on the coordinates
-    in Q: the same question (is there a witness), another optimum. With K
-    itself, whose entries reach 1e5 and more, the method ended at a negative
-    margin on configuration 410 of ring size 12 (dual residual stuck at 0.3).
+    Two solvers (`method`; "" chooses by size).
+
+    "highs": HiGHS through scipy, all constraints at once, to its optimum;
+    taken when G = B_o K has at most `LP_DIRECT_ENTRIES` entries. Measured,
+    HiGHS needs 20 to 30 times the bytes of G, which stopped ring size 13 (G
+    of 1.6 GB): notes/cloud-lpmem.md. On this path K and B_o K are computed
+    exactly (`kernel_basis`, `_exact_times`) and turned into floats entry by
+    entry, so the programme that the solver gets does not depend on the
+    linear-algebra library, its version or its number of threads. (Until
+    2026-12-22 K came from a floating-point solve with A, which at ring 12
+    was good to 6 or 7 digits only and differed with the number of threads;
+    where the optimum is not unique the solver then returned another optimal
+    point: notes/cloud-repro.md.) Which optimal point is returned, where
+    there are several, is the solver's choice and may change with its
+    version. The free entries of the point are passed through
+    `_near_fractions`, so that a last-bit difference in the solver's output
+    cannot change how an entry at a rounding tie is rounded (for D up to
+    1000; not for a larger D). The exact K is a list of Python integers, one
+    per partition and free column: affordable because this path has few free
+    columns (at most `LP_DIRECT_ENTRIES` / rows of O), and the reason why it
+    is not used on the other path.
+
+    "interior": `interior_point_margin`, which needs G and a square matrix
+    with as many rows as there are free columns; it stops at a w whose margin
+    is within `gap` of an upper bound for the optimum, not at the optimum.
+    Any w with a positive margin gives a witness to round. Here K comes from
+    a floating-point solve with A as it did before 2026-12-22 (so its last
+    digits, and with them the witness that is found, can differ with the
+    linear-algebra library and its number of threads: what is said above for
+    "highs" does NOT hold on this path; notes/cloud-brief-10-integration.md)
+    and is then replaced by an orthonormal basis Q of the same space (QR of
+    K), so its programme has B_o Q in place of B_o K and the box on the
+    coordinates in Q: the same question (is there a witness), another
+    optimum. With K itself, whose entries reach 1e5 and more, the method
+    ended at a negative margin on configuration 410 of ring size 12 (dual
+    residual stuck at 0.3). `_near_fractions` is not applied (the
+    coordinates in Q are not entries of x).
 
     Returns (x, info): x = K w / t (Q w / t for "interior") over all
     partitions, scaled so that the smallest (Bx) on O is 1, or None if the
@@ -754,7 +779,10 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
     status says so), bound (an upper
     bound for the optimum; "interior" only), iterations ("interior" only),
     status (the solver's message), seconds, largest_k (the largest entry of K
-    in absolute value)."""
+    in absolute value), k_denominator (the common denominator of the exact
+    K, as text; "highs" only). Raises numpy's LinAlgError if A is singular
+    ("highs": exactly singular; "interior": as the floating-point solve sees
+    it) and ValueError for another `method`."""
     t0 = time.time()
     cols = M.shape[1]
     rest = np.setdiff1d(np.arange(cols), C)
@@ -762,41 +790,59 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: 
     if len(rest) == 0 or B_o.shape[0] == 0:
         info["status"] = "nothing to solve (no free column, or O is empty)"
         return None, info
-    K = np.zeros((cols, len(rest)))
-    K[rest, np.arange(len(rest))] = 1.0
-    if len(C):
-        K[C] = np.linalg.solve(A.astype(float), -M[P][:, rest].astype(float))
-    info["largest_k"] = float(np.abs(K).max())
     n = len(rest)
     method = method or ("highs" if B_o.shape[0] * (n + 1) <= LP_DIRECT_ENTRIES else "interior")
+    if method not in ("highs", "interior"):
+        raise ValueError(method)
     info["method"] = method
-    if method == "interior":
+    if method == "interior":                                  # floating-point K, then Q: see the docstring
         from scipy.linalg import qr
-        K = qr(K, mode="economic", overwrite_a=True)[0]       # an orthonormal basis of the same space (see the docstring)
-    G = _times(B_o, K)
-    if method == "interior":
+        K = np.zeros((cols, n))
+        K[rest, np.arange(n)] = 1.0
+        if len(C):
+            K[C] = np.linalg.solve(A.astype(float), -M[P][:, rest].astype(float))
+        info["largest_k"] = float(np.abs(K).max())
+        K = qr(K, mode="economic", overwrite_a=True)[0]       # an orthonormal basis of the same space
+        G = _times(B_o, K)
         w, found = interior_point_margin(G, box, gap, maxit, say)
         info.update(status=found["status"], bound=found["bound"], iterations=found["iterations"],
                     seconds=round(time.time() - t0, 1))
         if w is None:
             return None, info
-    elif method == "highs":
-        from scipy.optimize import linprog
-        cost = np.zeros(n + 1)
-        cost[n] = -1.0                                        # maximise t
-        res = linprog(cost, A_ub=np.hstack([-G, np.ones((G.shape[0], 1))]), b_ub=np.zeros(G.shape[0]),
-                      bounds=[(-box, box)] * n + [(None, 1.0)], method="highs")
-        info.update(status=str(res.message).strip(), seconds=round(time.time() - t0, 1))
-        if res.x is None:
+        t = float((G @ w).min())                              # the margin as the solution has it, not as the solver says
+        info["optimum"] = min(t, 1.0)
+        if not t > 1e-9:
             return None, info
-        w = res.x[:n]
-    else:
-        raise ValueError(method)
-    t = float((G @ w).min())                                  # the margin as the solution has it, not as the solver says
-    info["optimum"] = min(t, 1.0) if method == "interior" else t
+        return K @ (w / t), info
+    from math import fsum
+    from scipy.optimize import linprog
+    try:                                                      # "highs": exact K and exact B_o K
+        N, den = kernel_basis(M, A, P, C)
+    except ZeroDivisionError:
+        raise np.linalg.LinAlgError("the pivot matrix is singular")
+    K = _as_floats(N, den)
+    info.update(largest_k=float(np.abs(K).max()), k_denominator=str(den))
+    G = _as_floats(_exact_times(B_o, N), den)
+    del N
+    cost = np.zeros(n + 1)
+    cost[n] = -1.0                                            # maximise t
+    res = linprog(cost, A_ub=np.hstack([-G, np.ones((G.shape[0], 1))]), b_ub=np.zeros(G.shape[0]),
+                  bounds=[(-box, box)] * n + [(None, 1.0)], method="highs")
+    info.update(status=str(res.message).strip(), seconds=round(time.time() - t0, 1))
+    if res.x is None:
+        return None, info
+    w = res.x[:n]
+    # the optimum as the solution has it, not as the solver says; each product rounded by itself and the sum
+    # taken by fsum, so that it does not depend on the order in which a library adds
+    weights = w.tolist()
+    t = min(fsum(g * v for g, v in zip(row, weights)) for row in G.tolist())
+    info["optimum"] = t
     if not t > 1e-9:
         return None, info
-    return K @ (w / t), info
+    free = _near_fractions(w / t)
+    x = K @ free
+    x[rest] = free                                            # as K has unit rows there; said so that it is exact
+    return x, info
 
 
 def _first_failure(conditions) -> str:
