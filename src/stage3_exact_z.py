@@ -113,7 +113,14 @@ is computed afresh from a small linear programme in the kernel of M
 solved in floating point) and rounded and solved exactly as in step 3. The
 attempt says that its x is from that programme. If the programme has
 optimum 0 the attempt says so: that is a floating-point verdict that Z is
-larger than Z_0, to be reported, and no proof of it.
+larger than Z_0, to be reported, and no proof of it. A small programme goes
+to HiGHS; one whose matrix has more than `LP_DIRECT_ENTRIES` entries (none
+up to ring size 12 so far; the two that failed at ring size 13, 460 and
+457, which have not been solved yet) is solved by
+`interior_point_margin`, in the memory of that matrix: the attempt then
+names the margin reached and the bound instead of an optimum; there only a
+bound of at most 1e-9 is the floating-point verdict, any other end without
+a positive margin says that no witness was found and no more.
 
 The linear algebra (brief 10). The pivots of step 1 and the exact solves of
 steps 2 and 3 are done by src/float_modular.py: the pivots by elimination
@@ -169,6 +176,9 @@ NOT_FROM_ROUNDING = ("certificate: y >= 0 on N", "witness: Bx >= 0 on N")
 # ring size `FAST_UP_TO`, the largest at which the float path has been run and compared, flint above it.
 # EXACT_Z_LINEAR=flint or =float chooses one for every ring size.
 FAST_UP_TO = 12
+LP_DIRECT_ENTRIES = 500_000                                   # the witness fallback: a programme with more entries does not go to HiGHS
+LP_GAP = 0.01                                                 # ... and is solved until the margin is within this of the bound
+LP_MAXIT = 200                                                # ... in at most so many steps
 STALLED = 300                                                 # `run`: a step without processor time for so long is stopped
 COLUMNS = ("index", "ring", "nonextending", "z0_size", "source", "exact", "certificate", "witness",
            "certificate_denominator", "certificate_digits", "witness_denominator", "witness_digits",
@@ -550,7 +560,159 @@ def _near_fractions(values, largest: int = 2000, near: float = 1e-9):
     return out
 
 
-def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0):
+def _largest_step(v, dv, keep: float) -> float:
+    """The largest step a <= 1 with v + a dv >= (1 - keep) v for the positive vector v."""
+    down = dv < 0
+    return min(1.0, keep * float((v[down] / -dv[down]).min())) if down.any() else 1.0
+
+
+def interior_point_margin(G, box: float = 1.0, gap: float = LP_GAP, maxit: int = LP_MAXIT, say=None):
+    """The programme of `kernel_lp_witness`,
+
+        maximise t   subject to   G w >= t,   -box <= w <= box,   -1 <= t <= 1
+
+    (the lower bound on t changes nothing: w = 0, t = 0 is allowed), by a
+    primal-dual interior-point method with predictor and corrector, written
+    for a dense G with many more rows than columns: the only large objects
+    are G itself and the square matrix G^T D G of the Newton step (as many
+    rows as G has columns), built from G in pieces. Floating point.
+
+    It starts from w = 0, t = -1/2 and keeps G w > t all the way. After every
+    step it knows two numbers: the margin min(1, min(G w)) of its w (the
+    value of the programme at w, so never above the bound), and an upper
+    bound for the optimum of the programme from its multipliers lam >= 0
+    (t sum(lam) <= lam . G w <= box |G^T lam|_1 for everything allowed; also
+    t <= 1). It stops when margin >= (1 - gap) bound and margin > 1e-9; when
+    the bound is at most 1e-9 (then no w has a margin above that: a
+    floating-point verdict); when the margin has grown by less than gap/100
+    of itself over five steps and the complementarity gap is below gap times
+    the margin (measured on ring size 11, configuration 124: the margin was
+    at the optimum HiGHS gives to 5 digits while the bound stayed 2 to 10
+    per cent above it, the multipliers being limited by the conditioning of
+    the Newton matrix); after `maxit` steps; or when no step is left, which
+    includes a Newton matrix that is not finite or cannot be factored (a G
+    with an entry that is not finite ends there at step 1). The status says
+    which. The w with the largest margin seen is returned.
+
+    Returns (w, info): info has margin, bound, iterations and status."""
+    from scipy.linalg import cho_factor, cho_solve, LinAlgError
+    m, n = G.shape
+    low = np.full(n + 1, -box)
+    low[n] = -1.0
+    high = np.full(n + 1, box)
+    high[n] = 1.0
+    z = np.zeros(n + 1)
+    z[n] = -0.5
+    total = m + 2 * (n + 1)
+    mu = 1.0 / total
+    s = np.full(m, 0.5)                                       # G w - t
+    a, b = high - z, z - low
+    lam, p, q = mu / s, mu / a, mu / b
+    best = dict(w=None, margin=-np.inf, bound=1.0, iterations=0, status="")
+    seen = []                                                 # the best margin after each step
+
+    def to_columns(v):                                        # [G, -1]^T v
+        return np.append(G.T @ v, -v.sum())
+
+    def from_columns(dz):                                     # [G, -1] dz
+        return G @ dz[:n] - dz[n]
+
+    for it in range(1, maxit + 1):
+        d = lam / s
+        H = np.zeros((n + 1, n + 1))
+        for c in range(0, m, 1024):                           # G^T D G in pieces
+            T = G[c:c + 1024] * np.sqrt(d[c:c + 1024])[:, None]
+            H[:n, :n] += T.T @ T
+        del T
+        H[:n, n] = H[n, :n] = -(G.T @ d)
+        H[n, n] = d.sum()
+        extra = p / a + q / b
+        H[np.diag_indices(n + 1)] += extra
+        if not np.isfinite(H).all():                          # no ridge mends that (and max() would hide a NaN from it)
+            best["status"] = f"interior point: the Newton matrix is not finite at step {it}"
+            return best.pop("w"), best
+        factor, ridge, largest = None, 0.0, float(np.abs(np.diag(H)).max())
+        for _ in range(20):                                   # the ridge grows tenfold: 20 rounds pass 1e6 times `largest`
+            try:
+                factor = cho_factor(H, lower=True, overwrite_a=False, check_finite=True)
+                break
+            except (LinAlgError, ValueError):
+                ridge = max(10 * ridge, 1e-12 * largest)
+                if not (np.isfinite(ridge) and 0 < ridge <= 1e6 * largest):
+                    break
+                H[np.diag_indices(n + 1)] += ridge
+        if factor is None:
+            best["status"] = f"interior point: the Newton matrix could not be factored at step {it}"
+            return best.pop("w"), best
+        del H
+
+        def direction(sigma_mu, cs, ca, cb):
+            rhs = to_columns((sigma_mu - cs) / s) - (sigma_mu - ca) / a + (sigma_mu - cb) / b
+            rhs[n] += 1.0
+            dz = cho_solve(factor, rhs)
+            for _ in range(2):                                # refined against the matrix as G gives it
+                dz += cho_solve(factor, rhs - (to_columns(d * from_columns(dz)) + extra * dz))
+            ds = from_columns(dz)
+            return (dz, ds, (sigma_mu - cs) / s - lam - d * ds, (sigma_mu - ca) / a - p + (p / a) * dz,
+                    (sigma_mu - cb) / b - q - (q / b) * dz)
+
+        dz, ds, dl, dp, dq = direction(0.0, 0.0, 0.0, 0.0)    # predictor
+        sp_ = min(_largest_step(s, ds, 1.0), _largest_step(a, -dz, 1.0), _largest_step(b, dz, 1.0))
+        sd_ = min(_largest_step(lam, dl, 1.0), _largest_step(p, dp, 1.0), _largest_step(q, dq, 1.0))
+        after = ((s + sp_ * ds) @ (lam + sd_ * dl) + (a - sp_ * dz) @ (p + sd_ * dp) + (b + sp_ * dz) @ (q + sd_ * dq)) / total
+        sigma = min(1.0, max(after / mu, 0.0) ** 3)
+        dz, ds, dl, dp, dq = direction(sigma * mu, dl * ds, -dp * dz, dq * dz)   # corrector
+        step_p = min(_largest_step(s, ds, 0.99), _largest_step(a, -dz, 0.99), _largest_step(b, dz, 0.99))
+        step_d = min(_largest_step(lam, dl, 0.99), _largest_step(p, dp, 0.99), _largest_step(q, dq, 0.99))
+        del factor
+        if not (np.isfinite(step_p) and np.isfinite(step_d) and np.isfinite(dz).all()) or max(step_p, step_d) < 1e-12:
+            best["status"] = f"interior point: no further step at step {it} (not finite, or shorter than 1e-12)"
+            break
+        z = z + step_p * dz
+        lam, p, q = lam + step_d * dl, p + step_d * dp, q + step_d * dq
+        Gw = G @ z[:n]
+        s, a, b = Gw - z[n], high - z, z - low
+        if not (s > 0).all():                                 # rounding only: G w > t was kept by the step length
+            z[n] = float(Gw.min()) - 1e-12 * max(1.0, float(np.abs(Gw).max()))
+            s, a, b = Gw - z[n], high - z, z - low
+        mu = (s @ lam + a @ p + b @ q) / total
+        margin = min(1.0, float(Gw.min()))                    # the value of the programme at w (t <= 1)
+        bound = min(1.0, box * float(np.abs(G.T @ lam).sum()) / float(lam.sum()))
+        best["iterations"] = it
+        best["bound"] = min(best["bound"], bound)
+        if margin > best["margin"]:
+            best.update(w=z[:n].copy(), margin=margin)
+        seen.append(best["margin"])
+        stalled = it > 5 and seen[-1] - seen[-6] <= 0.01 * gap * abs(seen[-1])
+        if say:
+            res = to_columns(lam) - p + q
+            res[n] += 1.0
+            say(f"interior point step {it}: margin {margin:.6g}, bound {bound:.6g}, steps {step_p:.3g} {step_d:.3g}, "
+                f"mu {mu:.3g}, dual residual {np.abs(res).max():.3g}")
+        if best["margin"] > 1e-9 and best["margin"] >= (1.0 - gap) * best["bound"]:
+            best["status"] = f"interior point: margin within {gap:g} of the bound after {it} steps"
+            break
+        if best["bound"] <= 1e-9:
+            best["status"] = f"interior point: the bound on the optimum is at most 1e-9 after {it} steps"
+            break
+        if best["margin"] > 1e-9 and stalled and total * mu <= gap * best["margin"]:
+            best["status"] = (f"interior point: stopped after {it} steps, the margin no longer grows and the "
+                              f"complementarity gap is below {gap:g} of it; the bound was not brought within {gap:g}")
+            break
+        if best["margin"] <= 1e-9 and stalled and total * mu <= 1e-9:
+            best["status"] = (f"interior point: stopped after {it} steps without a positive margin (complementarity "
+                              "gap below 1e-9); the bound is the verdict, not the margin")
+            break
+        if not (min(float(s.min()), float(a.min()), float(b.min())) > 0 and np.isfinite(mu)):
+            best["status"] = f"interior point: no further step after step {it} (a bound was reached in floating point)"
+            break
+    else:
+        best["status"] = f"interior point: stopped after {maxit} steps, margin not within {gap:g} of the bound"
+    return best.pop("w"), best
+
+
+def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0, method: str = "", gap: float = LP_GAP,
+                      maxit: int = LP_MAXIT, say=None):
     """A floating-point witness that does not come from the cached dense
     answer. Every witness is 0 on Z_0 (if a certificate y exists, (Bx).y = 0
     with y > 0 on Z_0 and Bx >= 0 on N forces it), so it lies in
@@ -563,30 +725,36 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0):
 
         maximise t   subject to   (B_o K) w >= t,   -box <= w <= box,   t <= 1
 
-    (optimum > 0: a witness; optimum 0: none). K and B_o K are computed
-    exactly (`kernel_basis`, `_exact_times`) and turned into floats entry by
-    entry, so the programme that the solver gets does not depend on the
-    linear-algebra library, its version or its number of threads. (Until
-    2026-12-22 K came from a floating-point solve with A, which at ring 12
-    was good to 6 or 7 digits only and differed with the number of threads;
-    where the optimum is not unique the solver then returned another optimal
-    point: notes/cloud-repro.md.) The programme itself is solved in floating
-    point (HiGHS through scipy), so the answer is a proposal for the exact
-    rounding and, where the optimum is 0, a floating-point verdict and
-    nothing more. Which optimal point is returned, where there are several,
-    is the solver's choice and may change with its version. The free entries
-    of the point are passed through `_near_fractions`, so that a last-bit
-    difference in the solver's output cannot change how an entry at a
-    rounding tie is rounded (for D up to 1000; not for a larger D).
+    (optimum > 0: a witness; optimum 0: none). Solved here in floating point
+    (K by a floating-point solve with A), so the answer is a proposal for the
+    exact rounding and, where the optimum is 0, a floating-point verdict and
+    nothing more.
 
-    Returns (x, info): x = K w / t over all partitions, scaled so that the
-    smallest (Bx) on O is 1, or None if the optimum is not above 1e-9; info:
-    variables, constraints, optimum, status (the solver's message), seconds,
-    largest_k (the largest entry of K in absolute value), k_denominator (the
-    common denominator of K, as text). Raises numpy's LinAlgError if A is
-    singular."""
-    from math import fsum
-    from scipy.optimize import linprog
+    Two solvers (`method`; "" chooses by size). "highs": HiGHS through scipy,
+    all constraints at once, to its optimum; taken when G = B_o K has at most
+    `LP_DIRECT_ENTRIES` entries. Measured, it needs 20 to 30 times the bytes
+    of G, which stopped ring size 13 (G of 1.6 GB). "interior":
+    `interior_point_margin`, which needs G and a square matrix with as many
+    rows as there are free columns; it stops at a w whose margin is within
+    `gap` of an upper bound for the optimum, not at the optimum. Any w with a
+    positive margin gives a witness to round. For "interior" the basis K is
+    first replaced by an orthonormal basis Q of the same space (QR of K), so
+    its programme has B_o Q in place of B_o K and the box on the coordinates
+    in Q: the same question (is there a witness), another optimum. With K
+    itself, whose entries reach 1e5 and more, the method ended at a negative
+    margin on configuration 410 of ring size 12 (dual residual stuck at 0.3).
+
+    Returns (x, info): x = K w / t (Q w / t for "interior") over all
+    partitions, scaled so that the smallest (Bx) on O is 1, or None if the
+    margin of w is not above 1e-9;
+    info: variables, constraints, method, optimum (for "highs" the smallest
+    entry of G w for the w that was found, which is the optimum; for
+    "interior" that entry or 1 if it is larger, the value of the programme
+    at w: NOT the optimum, only at least (1 - gap) times `bound` if the
+    status says so), bound (an upper
+    bound for the optimum; "interior" only), iterations ("interior" only),
+    status (the solver's message), seconds, largest_k (the largest entry of K
+    in absolute value)."""
     t0 = time.time()
     cols = M.shape[1]
     rest = np.setdiff1d(np.arange(cols), C)
@@ -594,34 +762,41 @@ def kernel_lp_witness(B_o, M, A, P, C, box: float = 1.0):
     if len(rest) == 0 or B_o.shape[0] == 0:
         info["status"] = "nothing to solve (no free column, or O is empty)"
         return None, info
-    try:
-        N, den = kernel_basis(M, A, P, C)
-    except ZeroDivisionError:
-        raise np.linalg.LinAlgError("the pivot matrix is singular")
-    K = _as_floats(N, den)
-    info.update(largest_k=float(np.abs(K).max()), k_denominator=str(den))
-    G = _as_floats(_exact_times(B_o, N), den)
-    del N
+    K = np.zeros((cols, len(rest)))
+    K[rest, np.arange(len(rest))] = 1.0
+    if len(C):
+        K[C] = np.linalg.solve(A.astype(float), -M[P][:, rest].astype(float))
+    info["largest_k"] = float(np.abs(K).max())
     n = len(rest)
-    cost = np.zeros(n + 1)
-    cost[n] = -1.0                                            # maximise t
-    res = linprog(cost, A_ub=np.hstack([-G, np.ones((G.shape[0], 1))]), b_ub=np.zeros(G.shape[0]),
-                  bounds=[(-box, box)] * n + [(None, 1.0)], method="highs")
-    info.update(status=str(res.message).strip(), seconds=round(time.time() - t0, 1))
-    if res.x is None:
-        return None, info
-    w = res.x[:n]
-    # the optimum as the solution has it, not as the solver says; each product rounded by itself and the sum
-    # taken by fsum, so that it does not depend on the order in which a library adds
-    weights = w.tolist()
-    t = min(fsum(g * v for g, v in zip(row, weights)) for row in G.tolist())
-    info["optimum"] = t
+    method = method or ("highs" if B_o.shape[0] * (n + 1) <= LP_DIRECT_ENTRIES else "interior")
+    info["method"] = method
+    if method == "interior":
+        from scipy.linalg import qr
+        K = qr(K, mode="economic", overwrite_a=True)[0]       # an orthonormal basis of the same space (see the docstring)
+    G = _times(B_o, K)
+    if method == "interior":
+        w, found = interior_point_margin(G, box, gap, maxit, say)
+        info.update(status=found["status"], bound=found["bound"], iterations=found["iterations"],
+                    seconds=round(time.time() - t0, 1))
+        if w is None:
+            return None, info
+    elif method == "highs":
+        from scipy.optimize import linprog
+        cost = np.zeros(n + 1)
+        cost[n] = -1.0                                        # maximise t
+        res = linprog(cost, A_ub=np.hstack([-G, np.ones((G.shape[0], 1))]), b_ub=np.zeros(G.shape[0]),
+                      bounds=[(-box, box)] * n + [(None, 1.0)], method="highs")
+        info.update(status=str(res.message).strip(), seconds=round(time.time() - t0, 1))
+        if res.x is None:
+            return None, info
+        w = res.x[:n]
+    else:
+        raise ValueError(method)
+    t = float((G @ w).min())                                  # the margin as the solution has it, not as the solver says
+    info["optimum"] = min(t, 1.0) if method == "interior" else t
     if not t > 1e-9:
         return None, info
-    free = _near_fractions(w / t)
-    x = K @ free
-    x[rest] = free                                            # as K has unit rows there; said so that it is exact
-    return x, info
+    return K @ (w / t), info
 
 
 def _first_failure(conditions) -> str:
@@ -873,17 +1048,23 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
             t = time.time()
             source = f"{order}; x from a linear programme in the kernel of M, not from the cached dense answer"
             try:
-                x_lp, lp = kernel_lp_witness(B[out], M, A, P, C)
+                x_lp, lp = kernel_lp_witness(B[out], M, A, P, C, say=say if show else None)
             except np.linalg.LinAlgError:
                 x_lp, lp = None, dict(status="the pivot matrix is singular in floating point", optimum=None)
             rec.setdefault("kernel_lp", []).append(dict(order=order, **lp))
             say(f"kernel LP, rows {order}: {lp}")
             if x_lp is None:
-                rec["attempts"].append(dict(
-                    side="witness", order=source, D="", predicted_margin="",
-                    result=f"failed: the linear programme gave no x with Bx > 0 on O (floating point; optimum "
+                if lp.get("method") == "interior":            # its number is the best margin found, not the optimum
+                    why = (f"failed: the interior-point method gave no x with Bx > 0 on O (floating point; best margin "
+                           f"found {lp.get('optimum')}, upper bound for the optimum {lp['bound']:.6g}, solver: "
+                           f"{lp.get('status')}). Only a bound of at most 1e-9 is a floating-point verdict that Z is "
+                           "larger than Z_0, and not a proof; with a larger bound no witness was found, which does "
+                           "not say that there is none")
+                else:
+                    why = (f"failed: the linear programme gave no x with Bx > 0 on O (floating point; optimum "
                            f"{lp.get('optimum')}, solver: {lp.get('status')}). If the optimum is 0 this is a "
-                           "floating-point verdict that Z is larger than Z_0, not a proof"))
+                           "floating-point verdict that Z is larger than Z_0, not a proof")
+                rec["attempts"].append(dict(side="witness", order=source, D="", predicted_margin="", result=why))
                 spent["fit"] += time.time() - t
             else:
                 try:
@@ -891,7 +1072,9 @@ def exact_z(ring: int, config: int, store: str = "", show: bool = False) -> dict
                 except np.linalg.LinAlgError:
                     margins = {D: -np.inf for D in LADDER}
                 spent["fit"] += time.time() - t
-                rounding("witness", source + f" (optimum {lp['optimum']:.6g} with |w| <= 1, {lp['variables']} "
+                found = (f"optimum {lp['optimum']:.6g}" if lp.get("method", "highs") == "highs" else
+                         f"margin {lp['optimum']:.6g}, at most {lp['bound']:.6g} possible, interior point,")
+                rounding("witness", source + f" ({found} with |w| <= 1, {lp['variables']} "
                          f"variables, {lp['constraints']} constraints)", margins,
                          lambda D: exact_witness(M, A, P, C, x_lp, D, lifting()),
                          lambda numbers, den: check_witness(B, ext_list, z0, numbers, den)[0])
