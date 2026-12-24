@@ -28,7 +28,13 @@ were also tested with separate programs. The reviewer found no gap in a proof. A
 - outside this file: in `notes/merge-chains-proofs.md` the rule for lists of cases and the layout of the
   evidence for merges; `src/check_merge_chains.py` now also compares the rows of the lemmas with
   `results/merge_chains.csv`; `src/import_merge_chains.py` now keeps the certificates named in
-  `results/merge_chains_choices.csv`; `src/write_merge_chains.py`; `src/test_merge_chains.py`. The certificates are the same.
+  `results/merge_chains_choices.csv`; `src/write_merge_chains.py`; `src/test_merge_chains.py`. The certificates were the same then.
+
+**Added or changed later on 2026-12-24, not reviewed:** the certificates of ring size 14 and the shorter ones of
+ring sizes 10 to 13; the paragraph of numbers and the passage on the search with more contracts; the remarks
+after Lemma 11 on k = 7, on prime k and on the number of least families; the entry on Keller and Perles; the tests
+of these things and the longer range k ≤ 7 of the older ones; the section Check. The reviews saw only the certificates
+of ring sizes 6 to 13 as they were before. Lemmas, theorems and their proofs are unchanged.
 
 The defects found in the first round were in remarks, wording and records too; their mending was not
 reviewed as such. The programs of the reviews are not in the repository; tests of the same kind are in
@@ -327,7 +333,7 @@ combinatorial half; the planarity of the drawing is used in Lemma 3 only.
 
 ## Short steps
 
-A step that names a swap for each pattern needs 2, 5, 14, 42, 132 lines for k = 2, 3, 4, 5, 6. This
+A step that names a swap for each pattern needs 2, 5, 14, 42, 132, 429 lines for k = 2, 3, 4, 5, 6, 7. This
 section shows that k lines can do. It is about positions and change edges only; the graph H
 enters through Theorem 1 alone. Fix a ring colouring κ and a split with 2k change edges, k ≥ 1.
 
@@ -417,7 +423,20 @@ needs a member for each of them. ∎
 *Larger sets D.* A set D of four or more change edges gives swaps that no pair gives, and
 such swaps are used. They do not make a step shorter for k ≤ 6: listing all patterns by
 computer shows that no sufficient family has fewer than k members for k = 2, …, 6. This is checked,
-not proved here, and nothing is said about k ≥ 7.
+not proved here.
+
+*When k is a prime number* there is a proof, and ring size 14 needs the case k = 7. Suppose an admissible D fits two
+of the patterns m_c and m_{c′} of the last proof, c ≠ c′. Then D is mapped to itself by x ↦ c−x and by x ↦ c′−x, so also
+by doing one after the other, which is x ↦ x + s with s = c′−c, an even number that is not 0 mod 2k. As k is a prime,
+the multiples of s are all the even numbers mod 2k. So D contains all x of one parity or none of them. The map x ↦ c−x
+exchanges the parities, because c is odd. So D is empty or contains all change edges, and is not admissible. Hence each
+D fits at most one of the k patterns m_c, and a sufficient family has at least k members, also with larger sets D.
+Nothing is said here about k ≥ 8 that is not a prime; such k need a ring size of at least 16.
+
+*How many least families there are.* For k = 2, …, 8 the computer finds 4, 12, 32, 80, 192, 448, 1024 sufficient
+families that consist of k pairs, that is k·2^(k−1) each time. According to the extracts seen, Keller and Perles
+prove this number for every k (see the end of this draft). With larger sets D there are further families of k
+members, for instance the one in the worked example.
 
 ## Derivations
 
@@ -799,7 +818,7 @@ The derivation stored in `results/merge_chains/` may use another family of the s
 - That windows suffice (part of Lemma 10) and that k is least (Lemma 11) are known in another language: C. Keller
   and M. A. Perles, *On the smallest sets blocking simple perfect matchings in a convex geometric
   graph*, Israel J. Math. 187 (2012), 465–484 (arXiv 0911.3350). For 2k points on a circle they describe all the smallest
-  sets of pairs that meet every non-crossing perfect matching, and call them *blockers*. (Found on
+  sets of pairs that meet every non-crossing perfect matching, call them *blockers*, and count k·2^(k−1) of them. (Found on
   2026-12-24 by a web search and seen only in extracts, not read in full. The proofs here do not depend on it.)
 - Configuration 8 already has a proof in L005, by a counting identity.
 
@@ -819,17 +838,57 @@ points elsewhere, but the likely places (Birkhoff 1913, Bernhart 1948, Whitney a
   below). The shortest are printed in `notes/merge-chains-proofs.md`.
 
 All 633 configurations are known to be reducible (RSST). What this draft adds is the form of the proofs, not the
-fact.
+fact. The certificates are certificates and not coverage: that each of the 633 configurations has one does not add a
+single configuration to what this project counts as covered. That is decided in `lemmas/` alone.
 
 **Numbers. (This is the only paragraph of the draft that changes with the certificates.)** Source:
 `results/merge_chains.csv`; `src/test_merge_chain_lemmas.py` compares the paragraph with that table and
-fails if they differ. 496 configurations of ring sizes 6 to 13 have a derivation that the checker accepts;
-149 of these derivations are stored in the repository. The other 347 are in separate files outside it, and
+fails if they differ. 633 configurations of ring sizes 6 to 14 have a derivation that the checker accepts;
+149 of these derivations are stored in the repository. The other 484 are in separate files outside it, and
 their rows can be checked again only with those files. With the lines that justify the reducer 15 proofs
 have at most 100 lines and 118 at most 500, and all of these are stored in the repository. The shortest
-proof has 15 lines, the longest one in the repository 2602, and the longest of all 60509.
+proof has 15 lines, the longest one in the repository 2515, and the longest of all 116224.
 Each member of a family is one line; a comparison of a family with all patterns is not
 counted. The proofs are those found, not shown to be shortest.
+
+**The search with more contracts (2026-12-24).** The first certificates came from a search that did not look for
+contracts. It was given the one of RSST's file and in a few cases another one: of the 169 contracts it ended
+with, 159 are RSST's. A second search listed the sets of one to four edges that can serve as a contract, gave
+each a score that estimates the work left, and tried the best ones. It started from the certificate known
+before, tried merges too, and went on improving. The table counts lines with those that justify the reducer, so
+for a contract also its contracted colourings (the colourings of the free completion with the edges of X
+collapsed). Before and after, for each configuration: `results/merge_chains_contract_search.csv`. In the table
+"another" means another reducer of the same kind.
+
+| Ring sizes | Reducer before | Configurations | Shorter | By another | By the other kind | Sum before | Sum after | Median before | Median after |
+|---|---|---|---|---|---|---|---|---|---|
+| 6 to 13 | merge | 373 | 189 | 15 | 1 | 629338 | 610332 | 909 | 909 |
+| 6 to 13 | contract | 123 | 103 | 84 | 0 | 2943002 | 1544693 | 17375 | 13437 |
+| 14 | merge | 89 | 89 | 15 | 1 | 1511942 | 1127856 | 10781 | 9363 |
+| 14 | contract | 46 | 46 | 37 | 0 | 5776090 | 2875147 | 126920 | 59970 |
+
+- *What it gained.* Many proofs became shorter; most of the lines saved are in proofs that had a contract. From
+  ring size 8 on every configuration also had more search time than before, so the table does not show how much
+  is due to the new contracts alone. (Ring sizes 6 and 7 were not searched again.)
+- *What it did not gain.* At ring sizes 6 to 13 no configuration passed one of the limits 128, 200, 300 and 500
+  lines because of this search: 23, 41, 64 and 118 configurations are within them before and after, and without
+  the lines that justify the reducer 25, 44, 66 and 126. The proofs short enough to be read are the same
+  configurations as before.
+- *Ring size 14.* All 137 configurations of ring size 14 have a certificate now; configurations 318 and 613 had
+  none before. The shortest has 794 lines, the median is 18938 and the longest has 116224. By the report of the
+  search, the first one found no usable reducer for 318 and 613 because it stopped too early when it computed
+  which colourings can be removed at all.
+- *What was not searched.* The lists hold up to 123458 sets of edges for one configuration, and only the best
+  ones by score were tried. None was tried where all scores were much worse than that of the best merge; at ring
+  sizes 12 to 14 a sample of the colourings sometimes decided this. By the logs of the search no contract from
+  the list was tried for 6 of 81, 106 of 175, 107 of 194 and 70 of 137 configurations of ring sizes 11, 12, 13
+  and 14. All of these had a merge already. The others got at most 150 contracts each (at most 24 at ring size
+  14), and those with little promise were dropped after a first attempt or before it. Each run had a time limit.
+  So a shorter proof with an untried contract, or with more time, is not excluded, and no lower bound is
+  claimed.
+- *The programs* of this search are not in the repository; `src/merge_chain_search.cpp` is the earlier one, and
+  it cannot make steps with 7 pairs of change edges, which 135 of the 137 certificates of ring size 14 contain.
+  No program that searches has to be trusted: the checker decides.
 
 ## Covers
 
@@ -840,7 +899,7 @@ None. Whether a configuration counts is decided in `lemmas/`, not here.
 - *By computer*, `python -m src.test_merge_chain_lemmas` (output kept in
   `results/merge_chain_lemma_tests.txt`):
   - the facts about the 633 free completions used in the Setting;
-  - Lemma 4 for every division into non-crossing classes, k = 1, …, 6 (complete for these k), and that each
+  - Lemma 4 for every division into non-crossing classes, k = 1, …, 7 (complete for these k), and that each
     time every window and every fan (k ≥ 2) has a member D for which U(D) is a union of classes;
   - Theorem 1 on 400 random connected plane graphs with at most 8 vertices, the ring being the
     boundary walk of a face, of length 6 to 9. Only walks that pass some vertex twice were
@@ -850,8 +909,11 @@ None. Whether a configuration counts is decided in `lemmas/`, not here.
   - Lemma 9 on the same 400 graphs, for every colouring in S (up to renaming), split, window and fan, none counted
     twice: 137,660 cases, no exception. In 104,233 of them only one member of the family leads into S, so the family without it would
     have given a false step;
-  - the statements about end edges and Lemmas 8, 10 and 11 with all patterns, k = 1, …, 6 (complete for these k), and
-    that for k = 2, …, 6 larger sets D give no sufficient family with fewer than k members;
+  - the statements about end edges and Lemmas 8, 10 and 11 with all patterns, k = 1, …, 7 (complete for these k), and
+    that for k = 2, …, 6 larger sets D give no sufficient family with fewer than k members; for k = 2, 3, 5, 7 that no
+    admissible D fits two of the patterns m_c;
+  - the number k·2^(k−1) of sufficient families of k pairs, k = 2, …, 8; for k ≤ 5 every set of k pairs was tried, for
+    larger k every choice of one pair from each m_c, which is enough by the proof of Lemma 11;
   - Lemma 6 on 85 internally 6-connected triangulations with 12 to 27 vertices, for every circuit of
     length 3 to 5. No exception. If the clause about facing in (X3) is left out, there are 5,850;
   - the tables of the worked example, read from this file: the neighbours against
@@ -859,7 +921,8 @@ None. Whether a configuration counts is decided in `lemmas/`, not here.
     every extension on every edge, every swap with its result, and that in each of the four cases for the
     partner of e₂ the set D fits every pattern of that case; and the safety of τ with `partition_is_safe`;
   - what is said about C′ for configurations 3, 4 and 8;
-  - the paragraph of numbers.
+  - the paragraph of numbers, and the table and the numbers of lines and configurations in the passage on the search with more
+    contracts. (How many steps with 7 pairs the certificates contain, and what the search did, is not tested there.)
 - A random test is evidence, not proof. The proofs of Lemmas 1 to 11 and Theorems 1 to 4 are not
   formalized. No test can try Theorems 3 and 4 as a whole, since there is no counterexample.
 - *Before this can become a lemma:* a review of the changes listed at the top, and a

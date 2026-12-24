@@ -48,7 +48,7 @@ def ends_of(at, r: int) -> tuple[int, ...]:
 
 
 def known_cases(cfgs) -> None:
-    assert [len(bracket_words(2 * k)) for k in range(6)] == [1, 1, 2, 5, 14, 42]
+    assert [len(bracket_words(2 * k)) for k in range(8)] == [1, 1, 2, 5, 14, 42, 132, 429]
     assert chords("(())()") == [(1, 2), (0, 3), (4, 5)]
     assert len(ring_words(6)) == 31 and standard("cacb") == "abac"
     # the 41 colourings of L006, counted there by hand; the 5 of the diamond in L004
@@ -82,16 +82,17 @@ def known_cases(cfgs) -> None:
 
 
 def families() -> None:
-    """Swaps and families against the list of all matchings, for 2 to 12 change edges."""
-    for n in range(2, 13, 2):
+    """Swaps and families against the list of all matchings, for 2 to 14 change edges (ring size 14 has no more)."""
+    for n in range(2, 15, 2):
         m = n // 2
         every = [{x: y for a, b in chords(w) for x, y in ((a, b), (b, a))} for w in sorted(bracket_words(n))]
-        assert len(every) == len(matchings(n)) == [1, 2, 5, 14, 42, 132][m - 1]
+        assert len(every) == len(matchings(n)) == [1, 2, 5, 14, 42, 132, 429][m - 1]
         arcs = lambda d: sum(1 << x for i, j in zip(d[::2], d[1::2]) for x in range(i + 1, j + 1))
         for size in range(2, n, 2):                        # allowed exactly if the ends are matched among themselves
             for d in combinations(range(n), size):
+                at = arcs(d)
                 for joined, blocks in zip(every, matchings(n)):
-                    assert allows(blocks, arcs(d)) == all(joined[x] in d for x in d)
+                    assert allows(blocks, at) == all(joined[x] in d for x in d)
         if m == 1:
             continue
         neighbours = [tuple(sorted((x, (x + 1) % n))) for x in range(n)]

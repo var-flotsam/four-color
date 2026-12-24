@@ -7,7 +7,7 @@ uses fixed random seeds. The tests on random graphs are evidence, not proof; the
 Lemmas 4, 8, 10 and 11 list all cases for the numbers of change edges they name.
 
   1. The facts about the 633 free completions that the draft states as properties of the data.
-  2. Lemma 4 for every division of 2k arcs into classes, k = 1, ..., 6, and that every window and
+  2. Lemma 4 for every division of 2k arcs into classes, k = 1, ..., 7, and that every window and
      every fan has a member whose swap takes only whole classes.
   3. Theorem 1 and Lemma 9 on random plane graphs, the ring being the boundary walk of a face.
      Only walks that pass some vertex twice are kept. Controls: random closed walks that bound
@@ -16,8 +16,10 @@ Lemmas 4, 8, 10 and 11 list all cases for the numbers of change edges they name.
      choice of all but one of its edges as Y. Controls: conditions left out.
   5. The tables of the worked example (configuration 8), read from the draft.
   6. What the draft says about the largest consistent set C' of configurations 3, 4 and 8.
-  7. Short steps: end edges and Lemmas 8, 10 and 11 with all patterns, k = 1, ..., 6.
+  7. Short steps: end edges and Lemmas 8, 10 and 11 with all patterns, k = 1, ..., 7; the least size of a
+     sufficient family; the number of least families of pairs, k = 2, ..., 8.
   8. The paragraph of numbers in the draft against results/merge_chains.csv.
+  9. The passage on the contract search against results/merge_chains_contract_search.csv.
 """
 from __future__ import annotations
 
@@ -29,6 +31,7 @@ from functools import cache
 from itertools import combinations, product
 from math import comb
 from pathlib import Path
+from statistics import median
 
 from .check_lemma_C import faces_of, generate
 from .counting import proper_noncrossing
@@ -38,6 +41,7 @@ from .stage3_small_identities import partition_is_safe, surely_distinct_simple
 ROOT = Path(__file__).resolve().parent.parent
 DRAFT = ROOT / "notes" / "draft-L007-merge-then-chains.md"
 TABLE = ROOT / "results" / "merge_chains.csv"
+SEARCH = ROOT / "results" / "merge_chains_contract_search.csv"
 SPLITS = ("ab|cd", "ac|bd", "ad|bc")
 
 
@@ -109,27 +113,41 @@ def divisions(n: int):
     return grow([])
 
 
+def non_crossing_divisions(n: int):
+    """The same without those in which two classes cross; a crossing is noticed when its last arc is added."""
+    def grow(labels):
+        if len(labels) == n:
+            yield tuple(labels)
+            return
+        for x in range(max(labels, default=-1) + 2):
+            mine = [j for j, y in enumerate(labels) if y == x]
+            if all((j - len(labels)) % 2 == 0 for j in mine) and not any(
+                    set(labels[:j]) & set(labels[j + 1:]) - {x} for j in mine):
+                yield from grow(labels + [x])
+    return grow([])
+
+
 def crosses(label) -> bool:
     return any(label[a] == label[c] != label[b] == label[d] for a, b, c, d in combinations(range(len(label)), 4))
 
 
 def lemma_4() -> None:
     counts = []
-    for k in range(1, 7):
+    for k in range(1, 8):
         n = 2 * k
+        if k < 7:                                          # the shorter list is right: compare with the definition
+            assert list(non_crossing_divisions(n)) == [label for label in divisions(n) if not crosses(label)]
         families = [[positions(D, n) for D in F] for F in windows(k) + fans(k)] if k > 1 else []
         # change edge i lies between arcs i and i + 1; a pair (e, f) separates e+1..f from the rest
         blocks = [[tuple(e < i <= f for e, f in m) for i in range(n)] for m in pairings(n)]
         done = 0
-        for label in divisions(n):
-            if crosses(label):
-                continue
+        for label in non_crossing_divisions(n):
             same = [(i, j) for i, j in combinations(range(n), 2) if label[i] == label[j]]
             assert any(all(b[i] == b[j] for i, j in same) for b in blocks), label
             assert all(any(all(U[i] == U[j] for i, j in same) for U in F) for F in families), label
             done += 1
         counts.append(done)
-    print("2. Lemma 4 holds for all divisions into non-crossing classes, k = 1, ..., 6:", counts,
+    print("2. Lemma 4 holds for all divisions into non-crossing classes, k = 1, ..., 7:", counts,
           "and each time every window and every fan (k > 1) has a member that cuts no class")
 
 
@@ -283,7 +301,7 @@ def lemma_6(walks: int = 40) -> None:
 def example(cfgs) -> None:
     text = DRAFT.read_text(encoding="utf-8")
     rows = [[x.strip() for x in line.strip("|").split("|")]
-            for line in text[text.index("## Worked example"):].splitlines() if line.startswith("|")]
+            for line in text[text.index("## Worked example"):text.index("## What is known and what is new")].splitlines() if line.startswith("|")]
     number = lambda s: [int(x) for x in re.findall(r"\d+", s)]
     c = cfgs[7]
     r = c.r
@@ -419,9 +437,56 @@ def every_pairing(points):
             yield ((points[0], points[j]),) + rest
 
 
+def least_families(k: int) -> set[frozenset]:
+    """All sufficient families of k pairs. The k patterns m_c of Lemma 11 have no pair in common, so such a family has
+    exactly one pair of each m_c; these choices are tried one after another."""
+    n = 2 * k
+    patterns = pairings(n)
+    everything = (1 << len(patterns)) - 1
+    mask = {D: 0 for D in combinations(range(n), 2)}
+    for t, m in enumerate(patterns):
+        for D in m:
+            mask[D] |= 1 << t
+    classes = [sorted({tuple(sorted((x, (c - x) % n))) for x in range(n)}) for c in range(1, n, 2)]
+    rest = [0] * (k + 1)                                   # rest[i]: patterns that some pair of the classes i, i+1, ... fits
+    for i in range(k - 1, -1, -1):
+        rest[i] = rest[i + 1]
+        for D in classes[i]:
+            rest[i] |= mask[D]
+    largest = max(mask.values(), key=int.bit_count).bit_count()
+    out = set()
+
+    def grow(chosen, left):
+        i = len(chosen)
+        if i == k:
+            if not left:
+                out.add(frozenset(chosen))
+            return
+        if left & ~rest[i] or left.bit_count() > (k - i) * largest:
+            return
+        for D in classes[i]:
+            grow(chosen + [D], left & ~mask[D])
+    grow([], everything)
+    return out
+
+
+def count_least_families() -> None:
+    """Keller and Perles: k * 2^(k-1) least families of pairs. For k <= 5 also by trying every set of k pairs."""
+    counts = []
+    for k in range(2, 9):
+        found = least_families(k)
+        assert all(set(F) in map(set, found) for F in windows(k) + fans(k)) and len(found) == k * 2 ** (k - 1), (k, len(found))
+        if k <= 5:
+            sets = [frozenset(m) for m in pairings(2 * k)]
+            assert found == {frozenset(F) for F in combinations(combinations(range(2 * k), 2), k)
+                             if all(not m.isdisjoint(F) for m in sets)}
+        counts.append(len(found))
+    print("   sufficient families of k pairs, k = 2, ..., 8:", counts, "= k * 2^(k-1) each time")
+
+
 def short_steps() -> None:
     lines = []
-    for k in range(1, 7):
+    for k in range(1, 8):
         n = 2 * k
         patterns = pairings(n)
         plain = {m for m in every_pairing(tuple(range(n)))
@@ -451,8 +516,14 @@ def short_steps() -> None:
         assert len(parallel) == k and all(frozenset(q) in known for q in parallel)
         assert all(not p & q for p, q in combinations(parallel, 2))
         assert least_cover([w for D, w in mask.items() if len(D) == 2], len(patterns)) == k
-        lines.append(f"k = {k}: {len(patterns)} patterns, least family {least_cover(list(mask.values()), len(patterns))}")
-        assert lines[-1].endswith(f" {k}")
+        among = [[i for i, q in enumerate(parallel) if fits(D, q)] for D in mask]
+        if k in (2, 3, 5, 7):                                  # the remark on prime k: then k members are needed
+            assert max(map(len, among)) == 1
+            least = k
+        if k < 7:
+            least = least_cover(list(mask.values()), len(patterns))
+        lines.append(f"k = {k}: {len(patterns)} patterns, least family {least}")
+        assert least == k
     renamed = 0
     for r in range(3, 9):                                      # which swaps only rename the colours
         for w in {standard(q) for q in product("abcd", repeat=r) if all(q[i] != q[i - 1] for i in range(r))}:
@@ -466,9 +537,10 @@ def short_steps() -> None:
                         assert one == two and (one == w) == (size in (0, len(change))), (w, split, D, one, two)
                         renamed += one == w
     assert renamed
-    print("7. short steps: Lemma 8 holds for all even sets of change edges, k = 1, ..., 6; all windows and fans are sufficient; "
+    print("7. short steps: Lemma 8 holds for all even sets of change edges, k = 1, ..., 7; all windows and fans are sufficient; "
           "no family of pairs has fewer than k members, and none with larger admissible sets either: " + "; ".join(lines)
           + ". For ring sizes 3 to 8 a swap only renames the colours exactly if it has no end edge or all change edges")
+    count_least_families()
 
 
 # 8 ------------------------------------------------------------------------
@@ -495,6 +567,63 @@ def numbers() -> None:
     print("8. numbers in the draft agree with results/merge_chains.csv: " + right)
 
 
+# 9 ------------------------------------------------------------------------
+
+def contract_search(cfgs) -> None:
+    """The passage of the draft on the search with more contracts: certificates before and after it."""
+    with SEARCH.open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    with TABLE.open(encoding="utf-8", newline="") as file:
+        now = {q["index"]: q for q in csv.DictReader(file) if q["checker"] == "accepted"}
+    assert len(rows) == len(now) == len({q["index"] for q in rows})
+    size = lambda q, when: int(q["total_with_justification_" + when])
+    kind = lambda q, when: q["reducer_" + when].split()[0]
+    for q in rows:
+        here = now[q["index"]]
+        assert here["ring"] == q["ring"] and int(here["total_with_justification"]) <= size(q, "after")
+        if here["fingerprint"] == q["fingerprint_after"]:
+            assert all(here[x] == q[x + "_after"] for x in ("reducer", "total", "total_with_justification"))
+        assert not q["reducer_before"] or size(q, "after") <= size(q, "before")
+        assert (q["fingerprint_before"] == q["fingerprint_after"]) == (q["reducer_before"] != "" and size(q, "before") == size(q, "after"))
+    first = [q["index"] for q in rows if not q["reducer_before"]]
+    old = [q for q in rows if q["reducer_before"]]
+    small, large = ([q for q in old if (int(q["ring"]) < 14) == side] for side in (True, False))
+    said = []
+    number = lambda x: f"{x:g}" if x < 10 ** 5 else str(int(x))
+    for group in (small, large):
+        for one in ("merge", "contract"):
+            part = [q for q in group if kind(q, "before") == one]
+            shorter = [q for q in part if size(q, "after") < size(q, "before")]
+            another = [q for q in shorter if kind(q, "after") == one and q["reducer_after"] != q["reducer_before"]]
+            other_kind = [q for q in shorter if kind(q, "after") != one]
+            said.append(f"| {'6 to 13' if group is small else '14'} | {one} | {len(part)} | {len(shorter)} | {len(another)} | {len(other_kind)} | "
+                        + " | ".join(f"{number(f(size(q, 'before') for q in part))} | {number(f(size(q, 'after') for q in part))}" for f in (sum, median)) + " |")
+    counts = []
+    for limit in (128, 200, 300, 500):
+        for column in ("total_", "total_with_justification_"):
+            before, after = ({q["index"] for q in small if int(q[column + when]) <= limit} for when in ("before", "after"))
+            assert before == after, (limit, column)
+            counts.append(len(after))
+    said.append("At ring sizes 6 to 13 no configuration passed one of the limits 128, 200, 300 and 500 lines because of this search: "
+                f"{counts[1]}, {counts[3]}, {counts[5]} and {counts[7]} configurations are within them before and after, and without the lines "
+                f"that justify the reducer {counts[0]}, {counts[2]}, {counts[4]} and {counts[6]}.")
+    contracts = [q for q in old if kind(q, "before") == "contract"]
+    own = lambda q: "contract " + " ".join("-".join(map(str, e)) for e in sorted(sorted(e) for e in cfgs[int(q["index"]) - 1].contract or ()))
+    said.append(f"of the {len(contracts)} contracts it ended with, {sum(own(q) == q['reducer_before'] for q in contracts)} are RSST's.")
+    ring = [q for q in rows if q["ring"] == "14"]
+    values = sorted(size(q, "after") for q in ring)
+    said.append(f"All {len(ring)} configurations of ring size 14 have a certificate now; configurations {' and '.join(first)} had none before. The "
+                f"shortest has {values[0]} lines, the median is {number(median(values))} and the longest has {values[-1]}.")
+    none = [sum(q["contracts_tried"] == "0" for q in rows if q["ring"] == str(r)) for r in (11, 12, 13, 14)]
+    of = [sum(q["ring"] == str(r) for q in rows) for r in (11, 12, 13, 14)]
+    said.append("By the logs of the search no contract from the list was tried for "
+                + ", ".join(f"{a} of {b}" for a, b in zip(none[:3], of)) + f" and {none[3]} of {of[3]} configurations of ring sizes 11, 12, 13 and 14.")
+    text = " ".join(DRAFT.read_text(encoding="utf-8").split())
+    missing = [x for x in said if x not in text]
+    assert not missing, "the passage on the contract search differs from its table, which gives:\n" + "\n".join(missing)
+    print(f"9. the passage on the contract search agrees with {SEARCH.name} ({len(rows)} configurations): " + " ".join(said[4:]))
+
+
 def main() -> None:
     if not __debug__:
         raise SystemExit("the tests are assert statements: run without python -O")
@@ -507,6 +636,7 @@ def main() -> None:
     consistent_sets(cfgs)
     short_steps()
     numbers()
+    contract_search(cfgs)
     print("ok")
 
 

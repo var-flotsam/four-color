@@ -18,6 +18,16 @@ Briefs 1 to 7 are kept below as the record of what was
 asked; where they differ from the rules here, the rules here are the current
 ones.
 
+`brief-15` (2026-12-24) continues `brief-14`. The merge-and-chain certificates now
+reach all ring sizes, 6 to 14: each of the 633 configurations has one that
+`src/check_merge_chains.py` accepts. 149 are in `results/merge_chains/`, the other
+484 (rings 12 to 14) in separate zip files that came with the patch. A search that also
+tries contracts other than RSST's made many long proofs shorter, but no
+configuration of ring size 6 to 13 passed 128, 200, 300 or 500 lines because of it; the
+numbers, and what was not searched, are in the draft
+(`notes/draft-L007-merge-then-chains.md`). These are certificates, not coverage: all
+633 configurations are known to be reducible, and coverage is decided in `lemmas/`.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort

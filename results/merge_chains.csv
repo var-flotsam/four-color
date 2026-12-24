@@ -22,9 +22,9 @@ index,ring,proof,reducer,allowed,extension_lines,steps,swap_lines,list_steps,oth
 19,10,merge-chains,merge 1~3~5~7~9,41,41,0,0,0,0,10,0,10,41,51,accepted,repository,72bcaade4f19
 28,10,merge-chains,merge 1~5~9 2~4 6~8,41,82,27,105,9,0,21,0,21,187,208,accepted,repository,6f8c4bce6fc4
 29,10,merge-chains,contract 1-11 3-13 5-13 7-11,108,122,67,265,36,0,5,216,221,387,608,accepted,repository,562b49816afb
-30,10,merge-chains,merge 1~9 2~4 5~8,54,77,28,99,17,0,15,0,15,176,191,accepted,repository,25e5dd5f122c
+30,10,merge-chains,merge 1~9 2~4 5~8,54,75,28,98,13,0,15,0,15,173,188,accepted,repository,e0ab7ecd2bf0
 31,10,merge-chains,merge 1~3~5~7 8~10,41,61,32,118,19,0,15,0,15,179,194,accepted,repository,058451c56e0f
-32,10,merge-chains,merge 1~6~9 3~5,54,112,82,284,34,0,10,0,10,396,406,accepted,repository,229493c4762c
+32,10,merge-chains,merge 1~6~9 3~5,54,105,79,278,34,0,10,0,10,383,393,accepted,repository,c20d23e9cd02
 33,10,merge-chains,merge 2~10 3~5~7~9,41,67,20,88,15,0,15,2,17,155,172,accepted,repository,c0c45a09c3ba
 34,10,merge-chains,contract 5-13 7-13 10-16 11-13,120,155,73,253,31,0,5,240,245,408,653,accepted,repository,715ceb464a17
 35,10,merge-chains,merge 2~5~7~9,54,81,71,242,28,0,6,0,6,323,329,accepted,repository,6a29f6a97c57
@@ -40,114 +40,114 @@ index,ring,proof,reducer,allowed,extension_lines,steps,swap_lines,list_steps,oth
 117,10,merge-chains,merge 1~4~9 5~7,54,95,42,146,23,0,10,0,10,241,251,accepted,repository,917e225f9455
 325,10,merge-chains,merge 1~3~7~9 4~6,41,55,36,136,19,0,15,0,15,191,206,accepted,repository,95cc2f257c05
 326,10,merge-chains,merge 1~3 4~8~10 5~7,41,78,24,93,10,0,21,0,21,171,192,accepted,repository,43782bc00e61
-327,10,merge-chains,merge 1~4~7~9,54,96,62,217,27,0,6,2,8,313,321,accepted,repository,375fb9dff671
+327,10,merge-chains,merge 1~4~7~9,54,95,60,211,27,0,6,2,8,306,314,accepted,repository,0ba44d65958d
 328,10,merge-chains,contract 2-11 11-12 11-14 11-16,128,214,149,543,93,0,5,128,133,757,890,accepted,repository,bbf9dfbc549b
 329,10,merge-chains,merge 1~3~5 6~10 7~9,41,66,25,100,17,0,21,0,21,166,187,accepted,repository,d1ffa2f57bea
 344,10,merge-chains,merge 1~3~7~9 4~6,41,52,8,33,7,0,15,0,15,85,100,accepted,repository,7be54868051c
 567,10,merge-chains,merge 1~3~5 7~10,54,81,29,103,16,0,10,0,10,184,194,accepted,repository,2d51907f3a19
 15,11,merge-chains,merge 1~10 2~4~6~8,81,171,80,328,50,0,15,1,16,499,515,accepted,repository,115ee18a2bb2
-16,11,merge-chains,merge 2~4 5~7~9~11,81,124,67,251,39,0,15,0,15,375,390,accepted,repository,45f2bed4d48a
-17,11,merge-chains,merge 2~4~6 7~9~11,81,119,48,222,38,0,15,0,15,341,356,accepted,repository,8a9552e47d73
+16,11,merge-chains,merge 2~4 5~7~9~11,81,123,68,251,39,0,15,0,15,374,389,accepted,repository,5c3562c76cb6
+17,11,merge-chains,merge 2~4~6 7~9~11,81,111,48,221,38,0,15,0,15,332,347,accepted,repository,d068f00f5fb8
 18,11,merge-chains,merge 1~3~8~10 5~7,81,119,55,222,42,0,15,0,15,341,356,accepted,repository,7f1d8561afed
 21,11,merge-chains,merge 1~4~6~8~10,81,81,5,19,2,0,10,0,10,100,110,accepted,repository,f3114cc4d7ac
 39,11,merge-chains,merge 1~3~10 4~6~8,81,145,73,284,41,0,15,0,15,429,444,accepted,repository,ed13903e2fe6
-40,11,merge-chains,contract 1-12 3-14 5-14 7-12,252,327,241,939,144,0,5,288,293,1266,1559,accepted,repository,7089eac69677
+40,11,merge-chains,contract 1-12 3-14 5-14 7-12,252,316,237,922,138,0,5,288,293,1238,1531,accepted,repository,5515b9e8d024
 41,11,merge-chains,merge 1~8~10 2~4~6,81,136,59,233,38,0,15,0,15,369,384,accepted,repository,9b9bf8d2b18c
-42,11,merge-chains,merge 1~5 2~4 6~8 9~11,81,169,90,385,64,0,28,0,28,554,582,accepted,repository,27cc8994616f
+42,11,merge-chains,merge 1~5 2~4 6~8~10,81,159,95,391,63,0,21,0,21,550,571,accepted,repository,6cf7e4791da5
 43,11,merge-chains,merge 1~10 2~4 5~7~9,81,169,71,277,42,0,21,0,21,446,467,accepted,repository,31b07bba4713
-44,11,merge-chains,merge 1~3~5 6~8 9~11,81,164,57,243,41,0,21,0,21,407,428,accepted,repository,d3275f9f8c48
-47,11,merge-chains,merge 1~3~10 4~6~8,81,208,120,495,79,0,15,1,16,703,719,accepted,repository,b734bda7daca
-49,11,merge-chains,merge 1~3~5~7~10,81,102,74,281,41,0,10,0,10,383,393,accepted,repository,a0327c72a4bc
-50,11,merge-chains,merge 1~3~6~8~10,81,107,77,292,43,0,10,0,10,399,409,accepted,repository,5ad87470375e
+44,11,merge-chains,merge 1~3~5 6~8 9~11,81,158,54,231,42,0,21,0,21,389,410,accepted,repository,f4c5e610fb90
+47,11,merge-chains,merge 1~3~10 4~6~8,81,207,119,495,79,0,15,1,16,702,718,accepted,repository,b2254badba34
+49,11,merge-chains,merge 1~3~5~7~10,81,98,70,275,42,0,10,0,10,373,383,accepted,repository,78fa1b7019cd
+50,11,merge-chains,merge 1~3~6~8~10,81,104,77,291,43,0,10,0,10,395,405,accepted,repository,fc4eddfaefde
 51,11,merge-chains,merge 3~5~7~9~11,81,143,41,167,25,0,10,0,10,310,320,accepted,repository,faabb67f02ae
 52,11,merge-chains,contract 1-12 4-15 6-15 12-16,360,375,132,521,84,0,5,840,845,896,1741,accepted,repository,ae5de084deac
 53,11,merge-chains,merge 1~3~5 7~9~11,81,140,61,246,38,0,15,0,15,386,401,accepted,repository,ef4909f89e32
-54,11,merge-chains,merge 1~5~7~10 2~4,81,167,107,439,69,0,15,0,15,606,621,accepted,repository,2383186edaac
+54,11,merge-chains,merge 1~5~7~10 2~4,81,163,107,441,70,0,15,0,15,604,619,accepted,repository,7d2fc0472726
 55,11,merge-chains,merge 1~3~5 7~11 8~10,81,142,67,283,45,0,21,1,22,425,447,accepted,repository,b9e2462341c1
-56,11,merge-chains,merge 2~4 5~7~9~11,81,150,88,358,59,0,15,2,17,508,525,accepted,repository,80b37088dbf2
+56,11,merge-chains,merge 2~4 5~7~9~11,81,151,88,356,58,0,15,2,17,507,524,accepted,repository,1dee53c4964e
 57,11,merge-chains,merge 2~4~6~8~10,81,88,65,241,41,0,10,1,11,329,340,accepted,repository,2ca991247e9c
-58,11,merge-chains,merge 1~4~6~8~10,81,185,117,472,75,0,10,1,11,657,668,accepted,repository,244cba0ad012
-59,11,merge-chains,merge 1~3~6~8~10,81,117,76,280,43,0,10,0,10,397,407,accepted,repository,49aefce49d6a
+58,11,merge-chains,merge 1~4~6~8~10,81,182,117,474,74,0,10,1,11,656,667,accepted,repository,4b8db11de46a
+59,11,merge-chains,merge 1~3~5~10 6~8,81,148,60,243,36,0,15,0,15,391,406,accepted,repository,4c2b4b2cd706
 60,11,merge-chains,contract 7-15 8-18 12-15 16-18,448,554,190,741,123,0,5,512,517,1295,1812,accepted,repository,64e29b4b9c4f
-61,11,merge-chains,merge 1~3~8~10 5~7,81,145,63,265,43,0,15,0,15,410,425,accepted,repository,8b6691eaec6f
+61,11,merge-chains,merge 1~3~8~10 5~7,81,126,55,235,40,0,15,0,15,361,376,accepted,repository,2cbd18e2daa6
 70,11,merge-chains,merge 1~3~5~7 9~11,81,89,35,130,18,0,15,0,15,219,234,accepted,repository,c7a3794b6b06
 71,11,merge-chains,merge 1~3~5~7 8~10,81,89,36,131,18,0,15,0,15,220,235,accepted,repository,8c270ab851b6
 72,11,merge-chains,merge 1~6~8~10 3~5,81,104,16,65,7,0,15,0,15,169,184,accepted,repository,884770b7a08b
 78,11,merge-chains,merge 3~5~7~9~11,81,93,22,94,15,0,10,2,12,187,199,accepted,repository,6587d368e5d1
 82,11,merge-chains,merge 2~4~6~8 9~11,81,91,5,21,4,0,15,0,15,112,127,accepted,repository,7fcda61ff548
 105,11,merge-chains,merge 1~3~5~7 9~11,81,95,9,34,5,0,15,0,15,129,144,accepted,repository,68bd8c8e8fff
-114,11,merge-chains,merge 2~8 3~5~7 9~11,81,189,80,341,53,0,21,0,21,530,551,accepted,repository,cf2bf7284a79
+114,11,merge-chains,merge 1~3~5~7 9~11,81,169,88,357,58,0,15,0,15,526,541,accepted,repository,9f0230dfb5c6
 115,11,merge-chains,merge 1~3 4~6~8 9~11,81,110,24,96,17,0,21,0,21,206,227,accepted,repository,6887dbadb177
-116,11,merge-chains,merge 1~6~8~10 3~5,81,311,198,787,115,0,15,0,15,1098,1113,accepted,repository,137fbe07f632
-118,11,merge-chains,merge 1~3~5~10 6~8,81,152,65,264,42,0,15,2,17,416,433,accepted,repository,781bdf905c0a
+116,11,merge-chains,merge 1~6~8~10 3~5,81,287,189,744,113,0,15,0,15,1031,1046,accepted,repository,51e63674f512
+118,11,merge-chains,merge 1~3~5~10 6~8,81,147,65,268,43,0,15,2,17,415,432,accepted,repository,89087123d362
 119,11,merge-chains,merge 1~3~5 6~8 9~11,81,135,55,214,34,0,21,0,21,349,370,accepted,repository,c9c518523f8c
-120,11,merge-chains,merge 1~3~5~8~10,81,190,75,310,49,0,10,2,12,500,512,accepted,repository,392b933fffaf
+120,11,merge-chains,merge 1~3~5~8~10,81,193,71,299,46,0,10,2,12,492,504,accepted,repository,ccf933cf1448
 121,11,merge-chains,merge 2~4 5~7~9~11,81,131,33,144,22,0,15,0,15,275,290,accepted,repository,fb22b74adc56
-122,11,merge-chains,merge 1~5~10 2~4 7~9,81,167,84,366,65,0,21,0,21,533,554,accepted,repository,02b468e3a40a
-123,11,merge-chains,merge 1~10 2~4~6~8,81,132,81,318,53,0,15,0,15,450,465,accepted,repository,6046e0538b30
+122,11,merge-chains,merge 1~5~10 2~4 7~9,81,165,83,366,65,0,21,0,21,531,552,accepted,repository,270aeaa9e18c
+123,11,merge-chains,merge 1~10 2~4~6~8,81,132,79,310,50,0,15,0,15,442,457,accepted,repository,d896f6b5c9dc
 124,11,merge-chains,contract 1-18 7-15 9-15 12-15,288,372,151,614,101,0,5,336,341,986,1327,accepted,repository,ed9cae001653
-125,11,merge-chains,merge 1~10 2~4~6~8,81,130,82,318,53,0,15,0,15,448,463,accepted,repository,605a70cd36ce
-126,11,merge-chains,merge 1~6 3~5 7~9~11,81,273,126,526,75,0,21,0,21,799,820,accepted,repository,bd75458ce337
+125,11,merge-chains,merge 1~4~6~8~10,81,126,84,316,49,0,10,0,10,442,452,accepted,repository,2b202a8b0d1f
+126,11,merge-chains,merge 1~6 3~5 7~9~11,81,269,123,513,72,0,21,0,21,782,803,accepted,repository,131908d5122b
 130,11,merge-chains,merge 1~3~8~10 5~7,81,114,53,198,32,0,15,0,15,312,327,accepted,repository,7f32e020ac33
 134,11,merge-chains,merge 1~8~10 2~4 5~7,81,90,11,48,10,0,21,0,21,138,159,accepted,repository,ad27aa45e7d7
-135,11,merge-chains,merge 1~6~8~10 2~4,81,159,77,307,45,0,15,0,15,466,481,accepted,repository,b27cd765e283
+135,11,merge-chains,merge 1~6~8~10 2~4,81,154,73,297,40,0,15,0,15,451,466,accepted,repository,cf186e4ec72b
 136,11,merge-chains,merge 2~4~6~8~10,81,117,45,171,25,0,10,0,10,288,298,accepted,repository,4cd5c994d3de
 202,11,merge-chains,merge 1~6~8~10 3~5,81,97,19,71,10,0,15,0,15,168,183,accepted,repository,6c80f7b912c7
 242,11,merge-chains,merge 1~8~10 2~4 5~7,81,116,30,130,24,0,21,0,21,246,267,accepted,repository,66ceade2d30a
-330,11,merge-chains,contract 1-12 6-12 8-17 10-17,252,334,285,1100,163,0,5,324,329,1434,1763,accepted,repository,8515d969f5eb
-331,11,merge-chains,merge 1~3~8~10 5~7,81,122,58,236,40,0,15,0,15,358,373,accepted,repository,388c514ac696
+330,11,merge-chains,contract 1-12 6-12 8-17 10-17,252,302,254,997,158,0,5,324,329,1299,1628,accepted,repository,26f0150c8bfc
+331,11,merge-chains,merge 1~3~8~10 5~7,81,118,58,231,38,0,15,0,15,349,364,accepted,repository,ad6e808a2490
 332,11,merge-chains,merge 1~3 4~6~8 9~11,81,142,64,261,44,0,21,0,21,403,424,accepted,repository,1e2bc6757ceb
 333,11,merge-chains,merge 1~3 4~6~9~11,81,126,39,156,24,0,15,1,16,282,298,accepted,repository,e7278440b652
 334,11,merge-chains,contract 8-16 10-16 12-16,300,548,318,1258,241,0,3,312,315,1806,2121,accepted,repository,17f626484ae1
 335,11,merge-chains,merge 1~3~5~8~10,81,166,73,299,51,0,10,1,11,465,476,accepted,repository,8b485e02f566
-336,11,merge-chains,contract 6-15 8-15 11-17 12-15,300,386,162,604,90,0,5,720,725,990,1715,accepted,repository,2a555f7b076a
+336,11,merge-chains,contract 6-15 8-15 11-18 12-15,300,371,164,609,90,0,5,720,725,980,1705,accepted,repository,116145a83d01
 337,11,merge-chains,merge 1~3~5 6~8~10,81,146,59,241,41,0,15,0,15,387,402,accepted,repository,b722abedffcf
-338,11,merge-chains,merge 1~3~5~10 7~9,81,201,87,371,59,0,15,0,15,572,587,accepted,repository,9b35016353b2
+338,11,merge-chains,merge 1~3~5~10 7~9,81,201,87,369,60,0,15,0,15,570,585,accepted,repository,4f9dbed43577
 339,11,merge-chains,contract 5-14 8-16 10-16 12-16,300,409,170,642,93,0,5,720,725,1051,1776,accepted,repository,8b6571a6166f
 340,11,merge-chains,merge 1~8~10 2~4 5~7,81,148,77,323,53,0,21,0,21,471,492,accepted,repository,889f184ab229
-341,11,merge-chains,merge 2~4~6~8~10,81,133,92,348,50,0,10,0,10,481,491,accepted,repository,16b1b7a4a21f
-342,11,merge-chains,contract 7-15 9-15 12-15,360,536,216,854,127,0,3,840,843,1390,2233,accepted,repository,0a33606d7fb5
+341,11,merge-chains,merge 1~4~6~8~10,81,132,90,345,49,0,10,0,10,477,487,accepted,repository,0cce596c9f29
+342,11,merge-chains,contract 7-15 9-15 12-15,360,537,216,851,128,0,3,840,843,1388,2231,accepted,repository,fd348a984c70
 349,11,merge-chains,merge 1~6~8~10 2~5,81,87,12,50,8,0,15,1,16,137,153,accepted,repository,a217a00c8415
 350,11,merge-chains,merge 1~6~8~10 2~5,81,91,12,48,8,0,15,1,16,139,155,accepted,repository,7a1130c9aaac
 355,11,merge-chains,merge 1~3 4~6~8 9~11,81,93,14,48,6,0,21,0,21,141,162,accepted,repository,6dc68a376461
 363,11,merge-chains,merge 1~3~5~8~10,81,112,29,126,23,0,10,3,13,238,251,accepted,repository,93faac7f311c
 368,11,merge-chains,merge 1~8~10 2~4 5~7,81,103,28,116,21,0,21,0,21,219,240,accepted,repository,6b15a07f67a1
 402,11,merge-chains,merge 1~3~5 7~9~11,81,162,77,316,55,0,15,0,15,478,493,accepted,repository,18c4b4540cc1
-403,11,merge-chains,merge 1~6~8~10 3~5,81,150,90,343,51,0,15,0,15,493,508,accepted,repository,fed20537b3c5
-404,11,merge-chains,contract 2-12 12-13 12-15 12-17,320,561,423,1652,238,0,5,384,389,2213,2602,accepted,repository,879534fe45f2
-405,11,merge-chains,merge 1~8~10 2~7 3~5,81,135,43,177,25,0,21,0,21,312,333,accepted,repository,17729ebaa2fc
+403,11,merge-chains,merge 1~6~8~10 3~5,81,149,89,339,53,0,15,0,15,488,503,accepted,repository,8543a3cddcc3
+404,11,merge-chains,contract 2-12 12-13 12-15 12-17,320,546,408,1580,237,0,5,384,389,2126,2515,accepted,repository,e2cd6f405c23
+405,11,merge-chains,merge 1~8~10 2~7 3~5,81,136,40,171,22,0,21,0,21,307,328,accepted,repository,f41e22149cf9
 424,11,merge-chains,merge 1~10 2~9 3~5 6~8,81,148,44,185,33,0,28,0,28,333,361,accepted,repository,f7e8d9305076
 425,11,merge-chains,merge 1~6~8~10 3~5,81,121,67,254,39,0,15,0,15,375,390,accepted,repository,6b5403e179d2
 427,11,merge-chains,merge 1~3~5~10 6~8,81,169,78,314,51,0,15,0,15,483,498,accepted,repository,b541c9871447
 568,11,merge-chains,merge 1~3~10 4~6~8,81,101,48,196,35,0,15,0,15,297,312,accepted,repository,9638abb5e626
 569,11,merge-chains,merge 1~3 4~6~8 9~11,81,125,73,284,43,0,21,0,21,409,430,accepted,repository,81ceb98fd412
-570,11,merge-chains,merge 1~3~5 6~8~10,81,220,94,382,58,0,15,0,15,602,617,accepted,repository,990aba0b781a
+570,11,merge-chains,merge 1~3~5 6~8~10,81,209,91,369,57,0,15,0,15,578,593,accepted,repository,24283dd8917f
 571,11,merge-chains,merge 1~3~5~10 7~9,81,165,72,294,51,0,15,0,15,459,474,accepted,repository,0ab8146dd9c9
-572,11,merge-chains,merge 1~3~5~8~10,81,110,40,174,32,0,10,1,11,284,295,accepted,repository,193d42c6caf3
+572,11,merge-chains,merge 1~3~5~8~10,81,104,38,169,30,0,10,1,11,273,284,accepted,repository,a3bdba2b4cd6
 583,11,merge-chains,merge 1~3~8~10 4~7,81,109,31,116,16,0,15,0,15,225,240,accepted,repository,b7b452e79d70
 622,11,merge-chains,merge 1~3~5~10 6~9,81,136,53,217,34,0,15,0,15,353,368,accepted,repository,fa41b0d649ee
-20,12,merge-chains,merge 1~3~8 5~7 9~11,162,338,183,773,120,0,21,0,21,1111,1132,accepted,separate file,858a67ed45bd
+20,12,merge-chains,merge 1~3~8 5~7 9~11,162,336,183,771,118,0,21,0,21,1107,1128,accepted,separate file,346da7ed96c8
 22,12,merge-chains,merge 3~5~7~12 8~10,162,301,88,384,62,0,15,0,15,685,700,accepted,separate file,ad8232e04c5a
-62,12,merge-chains,merge 1~6~11 3~5 7~9,162,437,225,945,154,0,21,0,21,1382,1403,accepted,separate file,5bffecd90d76
-63,12,merge-chains,merge 2~4 5~12 6~8 9~11,162,540,247,1096,181,0,28,0,28,1636,1664,accepted,separate file,e28f24e28c99
-64,12,merge-chains,contract 1-13 3-15 5-15 7-13,630,835,557,2461,425,0,5,900,905,3296,4201,accepted,separate file,c5c0fb4c0ca0
-65,12,merge-chains,merge 1~3~9~11 4~6~8,122,373,186,889,151,0,21,0,21,1262,1283,accepted,separate file,c38571f710d8
-66,12,merge-chains,merge 1~11 2~7~9 4~6,162,397,182,778,131,0,21,0,21,1175,1196,accepted,separate file,959a84eee276
+62,12,merge-chains,merge 1~6~11 3~5 7~9,162,423,222,929,156,0,21,0,21,1352,1373,accepted,separate file,d267bba0d946
+63,12,merge-chains,merge 2~4 5~12 6~8 9~11,162,494,230,995,165,0,28,0,28,1489,1517,accepted,separate file,8086896ecc5a
+64,12,merge-chains,contract 1-13 3-15 5-15 7-13,630,797,550,2440,416,0,5,900,905,3237,4142,accepted,separate file,8beb68bbdeeb
+65,12,merge-chains,merge 1~3~9~11 4~6~8,122,360,176,843,145,0,21,0,21,1203,1224,accepted,separate file,bc96bd80b2cc
+66,12,merge-chains,merge 1~11 2~7~9 4~6,162,376,175,737,123,0,21,0,21,1113,1134,accepted,separate file,04d0426ef906
 67,12,merge-chains,merge 1~4 5~7~9 10~12,162,265,153,613,111,0,21,0,21,878,899,accepted,separate file,a60fc95311cf
-68,12,merge-chains,merge 2~9 4~6~8 10~12,162,313,144,655,111,0,21,0,21,968,989,accepted,separate file,206f7a3b632b
-69,12,merge-chains,merge 1~5~7~9~11 2~4,122,213,109,500,89,0,21,0,21,713,734,accepted,separate file,9208075a390d
-73,12,merge-chains,contract 13-18,2267,2295,2259,9788,1548,0,1,2708,2709,12083,14792,accepted,separate file,3be57588ed2d
-74,12,merge-chains,contract 15-16,2252,2271,2231,9566,1506,0,1,2692,2693,11837,14530,accepted,separate file,d5f8570c86de
-75,12,merge-chains,merge 1~6~8~11 2~4,162,661,412,1801,281,0,15,0,15,2462,2477,accepted,separate file,a9cdb4d14cfb
+68,12,merge-chains,merge 2~9 4~6~8 10~12,162,316,142,638,114,0,21,0,21,954,975,accepted,separate file,e8af7863b5c2
+69,12,merge-chains,merge 1~5~7~9~11 2~4,122,202,110,491,89,0,21,0,21,693,714,accepted,separate file,96d0284de787
+73,12,merge-chains,contract 1-13 5-16 7-16 13-17,864,1181,872,3742,608,0,5,1176,1181,4923,6104,accepted,separate file,ce0333eec7a3
+74,12,merge-chains,contract 5-15 7-15 13-15,912,1437,682,2981,470,0,3,1344,1347,4418,5765,accepted,separate file,4aaf883d71ff
+75,12,merge-chains,merge 1~6~8~11 2~4,162,551,359,1554,242,0,15,0,15,2105,2120,accepted,separate file,8d4335316c9f
 76,12,merge-chains,merge 2~5~7~9~11,162,306,127,538,95,0,10,0,10,844,854,accepted,separate file,5c7690c9265a
 79,12,merge-chains,merge 1~3~5~7 8~12 9~11,122,274,99,477,77,0,28,1,29,751,780,accepted,separate file,d5c53c3822d9
-80,12,merge-chains,contract 13-18,2769,2625,1614,6854,1100,0,1,3546,3547,9479,13026,accepted,separate file,d0df9a7fd4fd
+80,12,merge-chains,contract 1-13 4-16 6-16 13-17,900,894,308,1362,226,0,5,2400,2405,2256,4661,accepted,separate file,ed8fec1b719f
 81,12,merge-chains,merge 1~9~11 2~8 3~5~7,122,258,90,423,68,0,28,0,28,681,709,accepted,separate file,4fda40f1efe6
-84,12,merge-chains,merge 1~3~5~7 8~10~12,122,292,145,720,124,0,21,0,21,1012,1033,accepted,separate file,21ba2e4159fc
+84,12,merge-chains,merge 1~3~5~7 8~10~12,122,293,139,706,120,0,21,0,21,999,1020,accepted,separate file,55ac1bd8adff
 85,12,merge-chains,merge 1~3~5~7 8~12 9~11,122,223,82,423,69,0,28,1,29,646,675,accepted,separate file,48100ca8e771
-86,12,merge-chains,merge 1~3~5~7 8~10~12,122,294,123,643,99,0,21,0,21,937,958,accepted,separate file,dd310ec00c7c
-89,12,merge-chains,merge 1~11 2~5~7~9,162,254,108,441,67,0,15,1,16,695,711,accepted,separate file,95f7b240db8a
-90,12,merge-chains,merge 1~11 2~5~7~9,162,376,166,717,117,0,15,1,16,1093,1109,accepted,separate file,121f31c6b602
+86,12,merge-chains,merge 1~3~5~7 8~10~12,122,291,125,634,99,0,21,0,21,925,946,accepted,separate file,c63d1ba03177
+89,12,merge-chains,merge 1~11 2~5~7~9,162,248,111,446,68,0,15,1,16,694,710,accepted,separate file,a7a13eb77307
+90,12,merge-chains,merge 1~11 2~5~7~9,162,370,167,709,118,0,15,1,16,1079,1095,accepted,separate file,54cc92025e9c
 92,12,merge-chains,merge 1~5~7~9~11 2~4,122,140,45,186,35,0,21,0,21,326,347,accepted,repository,978793f03000
 93,12,merge-chains,merge 1~5~7~9~11 2~4,122,140,45,184,35,0,21,0,21,324,345,accepted,repository,37e113917afd
 94,12,merge-chains,merge 1~9~11 2~5~7,162,207,64,243,39,0,15,0,15,450,465,accepted,repository,acf4637d0c1f
@@ -155,75 +155,75 @@ index,ring,proof,reducer,allowed,extension_lines,steps,swap_lines,list_steps,oth
 98,12,merge-chains,merge 1~9~11 2~4~6~8,122,143,25,115,22,0,21,0,21,258,279,accepted,repository,399bb122e2af
 99,12,merge-chains,merge 1~3~5~7~9~11,122,122,0,0,0,0,15,0,15,122,137,accepted,repository,38694425e48b
 100,12,merge-chains,merge 1~3~5~7~9~11,122,122,1,6,1,0,15,0,15,128,143,accepted,repository,cba6d5c32d0b
-109,12,merge-chains,merge 1~9 2~4~6~8 10~12,122,146,14,61,12,0,28,0,28,207,235,accepted,repository,49a1c1ccb289
-127,12,merge-chains,merge 1~3~5~11 6~8~10,122,444,215,969,153,0,21,0,21,1413,1434,accepted,separate file,53421e14db5d
+109,12,merge-chains,merge 1~11 2~4~6~8~10,122,147,14,62,12,0,21,0,21,209,230,accepted,repository,acd471b6f087
+127,12,merge-chains,merge 1~3~5~11 6~8~10,122,402,194,894,146,0,21,0,21,1296,1317,accepted,separate file,375cb7ba8067
 128,12,merge-chains,contract 1-13 3-15 5-15 7-13,648,812,528,2376,409,0,5,936,941,3188,4129,accepted,separate file,e8cee0769f83
-129,12,merge-chains,merge 1~8 2~4 5~7 9~11,162,392,228,985,169,0,28,0,28,1377,1405,accepted,separate file,e73c281565e4
+129,12,merge-chains,merge 1~3~8 5~7 9~11,162,332,211,913,157,0,21,0,21,1245,1266,accepted,separate file,b00dd7a86cc6
 131,12,merge-chains,merge 2~5~7~9 10~12,162,370,185,807,128,0,15,1,16,1177,1193,accepted,separate file,446240ced6d6
 132,12,merge-chains,merge 1~3 4~7~9 10~12,162,399,255,1090,177,0,21,0,21,1489,1510,accepted,separate file,c9051c695623
-133,12,merge-chains,merge 1~5~11 2~4 6~8~10,122,256,118,578,102,0,28,1,29,834,863,accepted,separate file,18d6d7b7b95d
-137,12,merge-chains,contract 13-16,2106,2174,2669,11515,1775,0,1,2328,2329,13689,16018,accepted,separate file,c0d3b7351183
-138,12,merge-chains,contract 7-16 15-16 16-17,1200,1974,1476,6471,1011,0,3,1456,1459,8445,9904,accepted,separate file,083bd6be4c19
-139,12,merge-chains,contract 13-18,2170,2221,2336,10002,1556,0,1,2568,2569,12223,14792,accepted,separate file,87b1c0f95162
-140,12,merge-chains,contract 7-16 9-16 13-16,1008,1345,1075,4638,772,0,3,1344,1347,5983,7330,accepted,separate file,7749dff6ad86
-141,12,merge-chains,contract 16-17,2186,2280,1984,8705,1414,0,1,2552,2553,10985,13538,accepted,separate file,2a78919eaddc
-142,12,merge-chains,contract 13-16,2030,2170,2970,12912,1972,0,1,2292,2293,15082,17375,accepted,separate file,5bddc171c678
-143,12,merge-chains,merge 1~3~11 4~6~9,162,906,627,2739,436,0,15,1,16,3645,3661,accepted,separate file,6ec7abacd0c9
-144,12,merge-chains,merge 1~6~8 2~4 10~12,162,1029,689,3138,479,0,21,0,21,4167,4188,accepted,separate file,f32927168bd6
-145,12,merge-chains,contract 1-18 7-16 13-16 17-18,1000,1670,1620,7150,1166,0,5,1248,1253,8820,10073,accepted,separate file,99ab3c89e8f9
-146,12,merge-chains,contract 13-18,2660,2494,1615,6945,1113,0,1,3380,3381,9439,12820,accepted,separate file,db528b36eff5
+133,12,merge-chains,merge 1~5~11 2~4 6~8~10,122,253,115,565,100,0,28,1,29,818,847,accepted,separate file,e752780eba9a
+137,12,merge-chains,contract 2-14 3-15 5-15 13-15,960,1602,939,4142,674,0,5,1044,1049,5744,6793,accepted,separate file,243934b428dd
+138,12,merge-chains,contract 7-16 15-16 16-17,1200,1992,1439,6291,985,0,3,1456,1459,8283,9742,accepted,separate file,4875b9ddcf04
+139,12,merge-chains,contract 1-18 11-18 17-18,840,1476,779,3406,526,0,3,1152,1155,4882,6037,accepted,separate file,b72bed5a70d2
+140,12,merge-chains,contract 7-16 9-16 13-16 17-19,864,1112,939,4007,671,0,5,1176,1181,5119,6300,accepted,separate file,af38627a8be6
+141,12,merge-chains,contract 4-14 5-15 7-15 13-15,768,1230,565,2393,387,0,5,816,821,3623,4444,accepted,separate file,c49655c60b43
+142,12,merge-chains,contract 3-14 4-15 6-15 13-15,936,1748,1147,5094,793,0,5,1032,1037,6842,7879,accepted,separate file,396d72b98383
+143,12,merge-chains,merge 1~3~11 4~6~9,162,861,602,2617,413,0,15,1,16,3478,3494,accepted,separate file,390d8997bd98
+144,12,merge-chains,merge 1~6~8 2~4 10~12,162,964,633,2892,440,0,21,0,21,3856,3877,accepted,separate file,d189071d6fe9
+145,12,merge-chains,contract 1-18 7-16 13-16 17-18,1000,1680,1591,7024,1129,0,5,1248,1253,8704,9957,accepted,separate file,ecd170d3d9a2
+146,12,merge-chains,contract 1-13 4-16 6-16 13-17,840,872,296,1330,201,0,5,2160,2165,2202,4367,accepted,separate file,ca25482da222
 147,12,merge-chains,merge 1~5 2~4 6~8~10~12,122,371,166,837,133,0,28,0,28,1208,1236,accepted,separate file,684df0bc77b0
-148,12,merge-chains,merge 1~4~6 7~9~11,162,423,243,1021,166,0,15,0,15,1444,1459,accepted,separate file,dc65f170a966
+148,12,merge-chains,merge 1~4~6 7~9~11,162,408,238,998,151,0,15,0,15,1406,1421,accepted,separate file,43c00de8208d
 149,12,merge-chains,merge 1~6~9~11 2~4,162,465,213,927,158,0,15,2,17,1392,1409,accepted,separate file,7d86fb4ff2b5
 150,12,merge-chains,merge 1~3~5~7~9~11,122,135,68,274,47,0,15,0,15,409,424,accepted,repository,d17a5ce142de
-151,12,merge-chains,merge 1~3~5~7 8~10~12,122,217,65,326,57,0,21,0,21,543,564,accepted,separate file,77c071274666
+151,12,merge-chains,merge 1~3~5~7 8~10~12,122,213,66,328,56,0,21,0,21,541,562,accepted,separate file,221cf875136a
 153,12,merge-chains,merge 1~9~11 2~4~6~8,122,232,115,546,92,0,21,0,21,778,799,accepted,separate file,d1878cc1f6fa
-154,12,merge-chains,merge 1~3~10 4~6~8,162,335,188,800,133,0,15,0,15,1135,1150,accepted,separate file,0c9cd77f299b
-155,12,merge-chains,merge 2~12 3~5~7~9~11,122,410,135,661,106,0,21,2,23,1071,1094,accepted,separate file,987910f5a3c4
-156,12,merge-chains,merge 1~5~7~9~11 2~4,122,402,195,923,145,0,21,1,22,1325,1347,accepted,separate file,a217270ca3da
-157,12,merge-chains,merge 1~3~5 7~12 9~11,162,397,178,768,123,0,21,0,21,1165,1186,accepted,separate file,07d7474733e3
-158,12,merge-chains,merge 1~3~5~7~11 8~10,122,280,139,623,105,0,21,3,24,903,927,accepted,separate file,24d91461941e
-159,12,merge-chains,contract 1-13 3-13 13-15,1152,1193,832,3413,575,0,3,1512,1515,4606,6121,accepted,separate file,7679b50d572a
+154,12,merge-chains,merge 1~3~10 4~6~8,162,339,188,793,131,0,15,0,15,1132,1147,accepted,separate file,f3207d3e9866
+155,12,merge-chains,merge 2~12 3~5~7~9~11,122,401,132,648,103,0,21,2,23,1049,1072,accepted,separate file,767dd626f1f7
+156,12,merge-chains,merge 1~5~7~9~11 2~4,122,397,201,919,149,0,21,1,22,1316,1338,accepted,separate file,00913b624db2
+157,12,merge-chains,merge 1~3~5 7~12 9~11,162,395,177,768,121,0,21,0,21,1163,1184,accepted,separate file,ef2db84499a8
+158,12,merge-chains,merge 1~3~5~7~11 8~10,122,281,135,612,103,0,21,3,24,893,917,accepted,separate file,f3974f3437d3
+159,12,merge-chains,contract 1-13 3-13 11-19 13-15,864,1097,728,2992,493,0,5,1848,1853,4089,5942,accepted,separate file,47ac0dba351f
 173,12,merge-chains,merge 1~10 2~5~7~9,162,238,119,466,71,0,15,1,16,704,720,accepted,separate file,426862320365
 174,12,merge-chains,merge 1~9~11 2~5~7,162,221,81,333,56,0,15,0,15,554,569,accepted,separate file,80ca7406d201
 175,12,merge-chains,merge 2~4~11 6~8~10,162,227,79,350,62,0,15,1,16,577,593,accepted,separate file,7d75eafab16a
 176,12,merge-chains,merge 1~9~11 2~4~6~8,122,157,63,291,54,0,21,1,22,448,470,accepted,repository,05161b9f6839
 177,12,merge-chains,merge 1~5~7~9~11 2~4,122,162,29,130,21,0,21,1,22,292,314,accepted,repository,8aa599440e47
-179,12,merge-chains,merge 2~5~7~9~11,162,307,159,690,116,0,10,0,10,997,1007,accepted,separate file,f217275bdb46
+179,12,merge-chains,merge 2~5~7~9~11,162,310,159,683,111,0,10,0,10,993,1003,accepted,separate file,2cbe8be44423
 236,12,merge-chains,merge 1~3~5~7 8~12 9~11,122,138,14,66,12,0,28,1,29,204,233,accepted,repository,b7bbd755eb49
-243,12,merge-chains,merge 2~4~9~11 6~8,162,427,212,923,146,0,15,0,15,1350,1365,accepted,separate file,4b89013df139
+243,12,merge-chains,merge 2~4~9~11 6~8,162,420,210,917,144,0,15,0,15,1337,1352,accepted,separate file,e705041b0ee3
 244,12,merge-chains,merge 1~9~11 3~6~8,162,372,191,843,145,0,15,0,15,1215,1230,accepted,separate file,ef5941009cc3
-245,12,merge-chains,merge 1~4~6~8~10,162,480,304,1297,198,0,10,0,10,1777,1787,accepted,separate file,65c03c0eb470
-246,12,merge-chains,contract 1-13 3-13 13-16,1008,1280,734,3299,542,0,3,2592,2595,4579,7174,accepted,separate file,12191ae1ad00
+245,12,merge-chains,merge 1~4~6~8~10,162,477,292,1249,192,0,10,0,10,1726,1736,accepted,separate file,f9cbb89b571c
+246,12,merge-chains,contract 1-13 3-13 13-16 14-15,840,1011,470,2211,358,0,5,2160,2165,3222,5387,accepted,separate file,5db8e0e0936a
 247,12,merge-chains,merge 1~3~9~11 4~6~8,122,332,128,620,101,0,21,0,21,952,973,accepted,separate file,9a9628161e57
 248,12,merge-chains,merge 1~3~5~7 8~10~12,122,503,222,1049,161,0,21,0,21,1552,1573,accepted,separate file,29a21eee951d
-250,12,merge-chains,merge 2~5~7~9~11,162,276,181,749,132,0,10,0,10,1025,1035,accepted,separate file,90e5b2775f4d
-251,12,merge-chains,merge 2~5~7~9~11,162,314,208,864,139,0,10,0,10,1178,1188,accepted,separate file,64ea05bd72cf
-258,12,merge-chains,merge 2~4~6~9~11,162,339,202,837,135,0,10,0,10,1176,1186,accepted,separate file,7f6a56540cae
-343,12,merge-chains,merge 1~11 2~5~7~9,162,475,230,980,165,0,15,0,15,1455,1470,accepted,separate file,ece89efd5314
-345,12,merge-chains,merge 1~3 4~6~8~10~12,122,368,181,856,144,0,21,0,21,1224,1245,accepted,separate file,087a77925eb7
-346,12,merge-chains,merge 1~3~9~11 4~6~8,122,353,166,798,132,0,21,0,21,1151,1172,accepted,separate file,fc30337316d3
-347,12,merge-chains,contract 1-13 3-15 5-15 7-13,576,722,531,2346,400,0,5,1152,1157,3068,4225,accepted,separate file,c8f4625cdb0d
+250,12,merge-chains,merge 2~5~7~9~11,162,259,178,732,129,0,10,0,10,991,1001,accepted,separate file,d9f94f25575d
+251,12,merge-chains,merge 2~5~7~9~11,162,317,198,826,130,0,10,0,10,1143,1153,accepted,separate file,3116b45e08f8
+258,12,merge-chains,merge 1~4~6~9~11,162,316,195,814,136,0,10,0,10,1130,1140,accepted,separate file,f74156bc46bd
+343,12,merge-chains,merge 1~11 2~5~7~9,162,422,218,914,146,0,15,0,15,1336,1351,accepted,separate file,64b58c124c8b
+345,12,merge-chains,merge 1~3 4~6~8~10~12,122,368,177,846,142,0,21,0,21,1214,1235,accepted,separate file,5ce178905352
+346,12,merge-chains,merge 1~3~9~11 4~6~8,122,352,164,788,133,0,21,0,21,1140,1161,accepted,separate file,cb6fb23114b2
+347,12,merge-chains,contract 1-13 3-15 5-15 7-13,576,722,527,2317,405,0,5,1152,1157,3039,4196,accepted,separate file,113728d752c4
 348,12,merge-chains,merge 1~3~5~7 8~12 9~11,122,219,87,378,62,0,28,1,29,597,626,accepted,separate file,6aebd958b3cb
 351,12,merge-chains,merge 1~3~6~8 10~12,162,255,128,534,96,0,15,0,15,789,804,accepted,separate file,70ef6b9f2183
 352,12,merge-chains,merge 1~3~6~8 9~11,162,242,123,509,92,0,15,0,15,751,766,accepted,separate file,22669b6e5f31
-353,12,merge-chains,merge 3~5~7~10~12,162,456,169,753,121,0,10,1,11,1209,1220,accepted,separate file,355217a48311
-354,12,merge-chains,contract 15-16,2863,2630,1844,7730,1217,0,1,4152,4153,10360,14513,accepted,separate file,64886f1c3ba9
-356,12,merge-chains,contract 13-16,2106,2242,2445,10668,1756,0,1,2328,2329,12910,15239,accepted,separate file,0f425cc931d4
-357,12,merge-chains,contract 7-16 9-16 13-16,1008,1476,762,3261,532,0,3,1344,1347,4737,6084,accepted,separate file,0a5af68ca401
-358,12,merge-chains,contract 7-16 9-16 13-16,864,1569,853,3718,600,0,3,1176,1179,5287,6466,accepted,separate file,f1a171eebc34
-359,12,merge-chains,contract 15-16,2203,2205,2246,9678,1588,0,1,2380,2381,11883,14264,accepted,separate file,3aab87a5fb29
-360,12,merge-chains,merge 1~3~9~11 4~7,162,299,99,416,71,0,15,0,15,715,730,accepted,separate file,c764866efb18
-361,12,merge-chains,merge 1~3 4~7 8~10~12,162,334,141,629,112,0,21,0,21,963,984,accepted,separate file,98256eaa0686
-362,12,merge-chains,contract 16-17,2632,2506,1622,6954,1104,0,1,3320,3321,9460,12781,accepted,separate file,5839abd694e8
-364,12,merge-chains,merge 1~3~5~7~9~11,122,194,114,521,89,0,15,1,16,715,731,accepted,separate file,348f5970aa7d
-365,12,merge-chains,contract 16-17,2664,2499,1662,7103,1193,0,1,3168,3169,9602,12771,accepted,separate file,db94cb04f926
-366,12,merge-chains,merge 1~3~9~11 4~6~8,122,253,108,540,93,0,21,2,23,793,816,accepted,separate file,9f0f438bfffb
+353,12,merge-chains,merge 3~5~7~10~12,162,432,147,660,110,0,10,1,11,1092,1103,accepted,separate file,ac15fbdd3711
+354,12,merge-chains,contract 3-15 5-15 8-17 13-15,840,1163,487,2047,310,0,5,2160,2165,3210,5375,accepted,separate file,1e3ca2822549
+356,12,merge-chains,contract 7-17 9-17 13-17,900,1520,857,3710,593,0,3,1092,1095,5230,6325,accepted,separate file,d85c671e9f55
+357,12,merge-chains,contract 7-16 9-16 12-18 13-16,720,1274,701,3003,481,0,5,1680,1685,4277,5962,accepted,separate file,770a8b2a54cb
+358,12,merge-chains,contract 7-16 9-16 11-19 13-16,720,1237,826,3495,572,0,5,1008,1013,4732,5745,accepted,separate file,a9d00a650460
+359,12,merge-chains,contract 5-15 7-15 10-17 13-15,600,1069,715,3048,500,0,5,1200,1205,4117,5322,accepted,separate file,a3dbefb36f76
+360,12,merge-chains,merge 1~3~9~11 4~7,162,287,96,403,69,0,15,0,15,690,705,accepted,separate file,18d3e269abb8
+361,12,merge-chains,merge 1~3 4~7 8~10~12,162,332,139,613,104,0,21,0,21,945,966,accepted,separate file,8401d7a870ac
+362,12,merge-chains,contract 6-16 8-16 10-19 13-16,750,844,294,1231,199,0,5,2088,2093,2075,4168,accepted,separate file,aa02d426724c
+364,12,merge-chains,merge 1~3~5~7~9~11,122,189,112,508,88,0,15,1,16,697,713,accepted,separate file,719dfd7ac4f0
+365,12,merge-chains,contract 3-14 5-14 8-16 13-16,900,1043,590,2574,431,0,5,1440,1445,3617,5062,accepted,separate file,545aa3515c7c
+366,12,merge-chains,merge 1~3~9~11 4~6~8,122,237,101,523,86,0,21,2,23,760,783,accepted,separate file,40f3829a4a08
 367,12,merge-chains,merge 1~3~5~7~9~11,122,158,99,374,54,0,15,0,15,532,547,accepted,separate file,224526a50705
 369,12,merge-chains,merge 1~3~8~11 5~7,162,353,146,608,96,0,15,0,15,961,976,accepted,separate file,2fe583ae4c1b
 370,12,merge-chains,merge 1~3~5~9~11 6~8,122,261,104,501,89,0,21,1,22,762,784,accepted,separate file,8aa768d36a0d
 371,12,merge-chains,contract 1-13 3-15 5-15 7-13,666,703,483,2208,390,0,5,1116,1121,2911,4032,accepted,separate file,ce67935a9598
-372,12,merge-chains,contract 1-13 3-15 5-15 7-13,738,684,539,2284,397,0,5,972,977,2968,3945,accepted,separate file,ee7125cc59e2
+372,12,merge-chains,contract 1-13 3-15 5-15 7-13,738,690,543,2275,398,0,5,972,977,2965,3942,accepted,separate file,2fb4de5d32bb
 375,12,merge-chains,merge 1~3~6~8 9~11,162,249,79,349,67,0,15,0,15,598,613,accepted,separate file,f13c85b9d94f
 376,12,merge-chains,merge 1~3~9~11 4~6~8,122,165,66,294,53,0,21,0,21,459,480,accepted,repository,4eecd0030df7
 383,12,merge-chains,merge 1~11 2~4~6~8~10,122,148,16,79,15,0,21,0,21,227,248,accepted,repository,8762b30ae06a
@@ -236,265 +236,402 @@ index,ring,proof,reducer,allowed,extension_lines,steps,swap_lines,list_steps,oth
 393,12,merge-chains,merge 2~5~7 8~12 9~11,162,210,74,293,44,0,21,0,21,503,524,accepted,separate file,b15c4bf13be4
 406,12,merge-chains,merge 1~3~5~7~11 8~10,122,252,110,507,83,0,21,0,21,759,780,accepted,separate file,c3e04234ae6c
 407,12,merge-chains,merge 1~9~11 2~4~6~8,122,185,97,435,79,0,21,0,21,620,641,accepted,separate file,28befa9b59a3
-408,12,merge-chains,merge 1~3~9 4~6~8 10~12,122,337,146,737,120,0,28,0,28,1074,1102,accepted,separate file,ef5edf58cac6
+408,12,merge-chains,merge 1~3~9 4~6~8 10~12,122,341,144,716,115,0,28,0,28,1057,1085,accepted,separate file,b758e4c79f7d
 409,12,merge-chains,merge 1~3 4~10~12 5~7~9,122,227,79,353,62,0,28,0,28,580,608,accepted,separate file,7780e484f9c5
-410,12,merge-chains,contract 1-13 3-13 13-17,1008,1450,1241,5223,836,0,3,1512,1515,6673,8188,accepted,separate file,fb342222da9f
-411,12,merge-chains,contract 13-16,2098,2152,2394,10505,1716,0,1,2364,2365,12657,15022,accepted,separate file,58423656e415
-412,12,merge-chains,contract 13-16,2106,2173,2204,9577,1559,0,1,2328,2329,11750,14079,accepted,separate file,863ed92512e1
-413,12,merge-chains,merge 1~3~5 7~10~12,162,462,270,1146,185,0,15,0,15,1608,1623,accepted,separate file,08db2ad74c78
-414,12,merge-chains,merge 1~3~5 7~9~12,162,441,233,993,150,0,15,1,16,1434,1450,accepted,separate file,6c23fd0c8d25
+410,12,merge-chains,contract 1-13 3-13 6-16 13-17,720,1370,1019,4333,701,0,5,1680,1685,5703,7388,accepted,separate file,8e032962f041
+411,12,merge-chains,contract 3-14 5-15 7-15 13-15,768,1480,819,3606,562,0,5,816,821,5086,5907,accepted,separate file,a91eed588b6a
+412,12,merge-chains,contract 5-15 7-15 13-15 16-17,744,1309,670,2902,476,0,5,984,989,4211,5200,accepted,separate file,fedd0ce0246a
+413,12,merge-chains,merge 1~3~5 7~10~12,162,447,267,1144,184,0,15,0,15,1591,1606,accepted,separate file,f5cb3ac7ff90
+414,12,merge-chains,merge 1~3~7~9~11 4~6,122,391,174,830,136,0,21,0,21,1221,1242,accepted,separate file,76adf62c7964
 415,12,merge-chains,merge 2~7~9 3~5 10~12,162,433,183,787,123,0,21,0,21,1220,1241,accepted,separate file,0a92443cef65
-416,12,merge-chains,merge 1~3~9~11 4~7,162,368,142,611,114,0,15,0,15,979,994,accepted,separate file,c010c729ea82
-417,12,merge-chains,merge 1~7~9~11 3~6,162,373,183,815,147,0,15,0,15,1188,1203,accepted,separate file,c6d9f999cc54
-418,12,merge-chains,merge 3~6~8~10~12,162,347,140,604,95,0,10,2,12,951,963,accepted,separate file,72421117113a
-419,12,merge-chains,merge 1~3~6~8~11,162,516,320,1348,210,0,10,0,10,1864,1874,accepted,separate file,0161f01ab7a6
-420,12,merge-chains,merge 1~3~10 4~6~8,162,371,165,710,115,0,15,0,15,1081,1096,accepted,separate file,197a0d41f0f9
-421,12,merge-chains,merge 1~3~9~11 4~6~8,122,285,98,475,78,0,21,0,21,760,781,accepted,separate file,62d08be51a07
-422,12,merge-chains,merge 1~3~5~8 10~12,162,331,160,699,128,0,15,2,17,1030,1047,accepted,separate file,fecc50afc51c
-423,12,merge-chains,merge 1~3 4~6~8~10~12,122,356,135,633,101,0,21,4,25,989,1014,accepted,separate file,c1e01e7ad9e1
-426,12,merge-chains,merge 1~6~11 3~5 8~10,162,661,375,1660,257,0,21,0,21,2321,2342,accepted,separate file,965de8a1f4c9
-428,12,merge-chains,contract 16-17,2568,2401,1659,7068,1159,0,1,3054,3055,9469,12524,accepted,separate file,e3f0464b6f93
+416,12,merge-chains,merge 1~3~9~11 4~7,162,372,140,601,112,0,15,0,15,973,988,accepted,separate file,e6a9bf2262f8
+417,12,merge-chains,merge 1~7~9~11 3~6,162,365,183,799,147,0,15,0,15,1164,1179,accepted,separate file,8be3df1b7026
+418,12,merge-chains,merge 3~6~8~10~12,162,343,138,598,93,0,10,2,12,941,953,accepted,separate file,9f189d2507db
+419,12,merge-chains,merge 1~3~6~8~10,162,446,289,1220,199,0,10,0,10,1666,1676,accepted,separate file,1f1739c16583
+420,12,merge-chains,merge 1~3~10 4~6~8,162,361,164,711,114,0,15,0,15,1072,1087,accepted,separate file,7ec732335a06
+421,12,merge-chains,merge 1~3~9~11 4~6~8,122,292,97,467,78,0,21,0,21,759,780,accepted,separate file,ecd3ddf58431
+422,12,merge-chains,merge 1~3~5~8 10~12,162,318,157,679,121,0,15,2,17,997,1014,accepted,separate file,b0babfec8e24
+423,12,merge-chains,merge 1~3 4~6~8~10~12,122,334,128,608,95,0,21,4,25,942,967,accepted,separate file,d54f1e02bee9
+426,12,merge-chains,merge 1~3~6~9~11,162,545,354,1492,236,0,10,0,10,2037,2047,accepted,separate file,096ae2125f9f
+428,12,merge-chains,contract 9-17 12-20 13-17 17-20,840,1145,643,2733,467,0,5,2112,2117,3878,5995,accepted,separate file,ec25ced15555
 429,12,merge-chains,merge 1~3~5~7~9~11,122,249,110,497,83,0,15,1,16,746,762,accepted,separate file,3069e0543fac
-430,12,merge-chains,merge 1~9~11 2~5~7,162,340,211,898,152,0,15,0,15,1238,1253,accepted,separate file,1c2827748954
-431,12,merge-chains,merge 1~4~6 8~10~12,162,499,304,1342,216,0,15,0,15,1841,1856,accepted,separate file,f246d6e172c4
-432,12,merge-chains,merge 1~3~5~8~10,162,926,660,2922,457,0,10,0,10,3848,3858,accepted,separate file,82d39e7dad5a
-433,12,merge-chains,merge 1~3~8 4~6 9~11,162,444,218,940,153,0,21,0,21,1384,1405,accepted,separate file,3992bbd0f43b
-434,12,merge-chains,merge 3~5~7~10~12,162,580,370,1574,254,0,10,2,12,2154,2166,accepted,separate file,6070c07a10b0
-435,12,merge-chains,contract 6-16 8-16 13-16,840,1437,611,2763,420,0,3,2160,2163,4200,6363,accepted,separate file,bd07a7afbbfb
-442,12,merge-chains,merge 1~3~5~8 10~12,162,287,137,602,105,0,15,0,15,889,904,accepted,separate file,1cb2f9ac3014
+430,12,merge-chains,merge 1~9~11 2~5~7,162,336,210,887,149,0,15,0,15,1223,1238,accepted,separate file,6557c4c6b83e
+431,12,merge-chains,merge 1~4~6 8~10~12,162,479,289,1287,209,0,15,0,15,1766,1781,accepted,separate file,1d2423ba33ac
+432,12,merge-chains,merge 1~3~6~8~10,162,895,594,2604,411,0,10,0,10,3499,3509,accepted,separate file,8be7e20349ef
+433,12,merge-chains,merge 1~3~8 4~6 9~11,162,439,215,931,154,0,21,0,21,1370,1391,accepted,separate file,291172e03a38
+434,12,merge-chains,merge 3~5~7~10~12,162,575,364,1559,254,0,10,2,12,2134,2146,accepted,separate file,1ef42da46f71
+435,12,merge-chains,contract 6-16 8-16 13-16,840,1417,588,2626,402,0,3,2160,2163,4043,6206,accepted,separate file,3a9764c7ab8b
+442,12,merge-chains,merge 1~3~5~8 10~12,162,297,127,578,103,0,15,0,15,875,890,accepted,separate file,cad286d56d68
 443,12,merge-chains,merge 1~3~5~8 10~12,162,279,135,555,92,0,15,0,15,834,849,accepted,separate file,e0cb85caf950
-451,12,merge-chains,merge 1~3~5~9~11 6~8,122,224,60,299,52,0,21,3,24,523,547,accepted,separate file,092a134a2578
-452,12,merge-chains,contract 2-13 13-16,1776,1909,2412,10195,1526,0,2,3080,3082,12104,15186,accepted,separate file,faaf32fe094d
-453,12,merge-chains,merge 1~3~5~11 6~8~10,122,221,80,410,71,0,21,1,22,631,653,accepted,separate file,da729f9745bf
-462,12,merge-chains,contract 7-16 9-16 13-16,1008,1118,541,2371,429,0,3,2856,2859,3489,6348,accepted,separate file,e0f5a0650685
-463,12,merge-chains,contract 7-16 9-16 13-16,1152,1266,890,3693,618,0,3,1512,1515,4959,6474,accepted,separate file,20aecd7caba7
-465,12,merge-chains,merge 1~3~5~8~11,162,399,229,988,173,0,10,1,11,1387,1398,accepted,separate file,703f7e3321d3
+451,12,merge-chains,merge 1~3~5~9~11 6~8,122,224,60,297,53,0,21,3,24,521,545,accepted,separate file,20df21376f99
+452,12,merge-chains,contract 2-13 13-14 13-16 13-18,800,1556,1071,4724,715,0,5,832,837,6280,7117,accepted,separate file,f80fe9b253f4
+453,12,merge-chains,merge 1~3~5~11 6~8~10,122,216,78,401,69,0,21,1,22,617,639,accepted,separate file,ca7b6bd3c526
+462,12,merge-chains,contract 7-16 9-16 10-20 13-16,720,936,307,1347,243,0,5,840,845,2283,3128,accepted,separate file,e679af5408af
+463,12,merge-chains,contract 7-16 9-16 11-19 13-16,864,1070,764,3180,524,0,5,2016,2021,4250,6271,accepted,separate file,a1262b85363a
+465,12,merge-chains,merge 1~3~5~8~11,162,364,215,916,166,0,10,1,11,1280,1291,accepted,separate file,be2bd84e30ff
 482,12,merge-chains,merge 1~11 2~10 3~5~7~9,122,235,61,280,53,0,28,1,29,515,544,accepted,separate file,b44d3b1e223d
-484,12,merge-chains,merge 1~3~9~11 4~6~8,122,192,50,250,46,0,21,0,21,442,463,accepted,repository,cc00f171d106
+484,12,merge-chains,merge 1~3~9~11 4~6~8,122,193,50,246,44,0,21,0,21,439,460,accepted,repository,8f96d3dde53d
 485,12,merge-chains,merge 1~3~5~7~9~11,122,169,52,247,40,0,15,3,18,416,434,accepted,repository,16bf437a3411
 491,12,merge-chains,merge 1~9~11 3~5~8,162,235,94,393,64,0,15,0,15,628,643,accepted,separate file,34138f9bc812
-508,12,merge-chains,merge 1~3~6~9~11,162,243,176,702,123,0,10,1,11,945,956,accepted,separate file,fc47b10eb0bc
-523,12,merge-chains,merge 1~7~9~11 2~4~6,122,197,58,299,54,0,21,0,21,496,517,accepted,repository,ccdb5939d6e5
-528,12,merge-chains,merge 1~3~6~8~10,162,267,172,691,113,0,10,0,10,958,968,accepted,separate file,bfb9a01ad52e
-556,12,merge-chains,merge 2~7~9~11 3~5,162,613,288,1265,200,0,15,0,15,1878,1893,accepted,separate file,ce82f8470630
-557,12,merge-chains,contract 9-17 13-17,1680,1838,2483,10339,1571,0,2,2520,2522,12177,14699,accepted,separate file,6481677c8948
-560,12,merge-chains,merge 1~3~5~11 6~8~10,122,189,73,359,58,0,21,1,22,548,570,accepted,separate file,42a13cf139fe
-561,12,merge-chains,merge 1~3~5~11 6~8~10,122,244,90,426,69,0,21,1,22,670,692,accepted,separate file,a469ebcc024b
+508,12,merge-chains,merge 1~3~6~9~11,162,229,170,674,119,0,10,1,11,903,914,accepted,separate file,c97d906cb11b
+523,12,merge-chains,merge 1~7~9~11 2~4~6,122,196,58,296,54,0,21,0,21,492,513,accepted,repository,162e43a6c400
+528,12,merge-chains,merge 1~3~6~8~10,162,264,172,691,115,0,10,0,10,955,965,accepted,separate file,4008fe8917b4
+556,12,merge-chains,merge 2~7~9~11 3~5,162,611,280,1227,194,0,15,0,15,1838,1853,accepted,separate file,fa74e33148fd
+557,12,merge-chains,contract 9-17 13-17 17-19 17-20,768,1539,1110,4887,764,0,5,896,901,6426,7327,accepted,separate file,8c56b7d1516c
+560,12,merge-chains,merge 1~3~5~11 6~8~10,122,188,71,349,60,0,21,1,22,537,559,accepted,separate file,d08d06f03426
+561,12,merge-chains,merge 1~3~5~11 6~8~10,122,243,91,424,66,0,21,1,22,667,689,accepted,separate file,c111f3a77ac9
 573,12,merge-chains,merge 1~3~6~8 9~11,162,305,148,628,118,0,15,0,15,933,948,accepted,separate file,69c67b53d20e
 574,12,merge-chains,merge 1~3 4~6~10~12 7~9,122,234,96,448,67,0,28,0,28,682,710,accepted,separate file,aa40f5789a45
-575,12,merge-chains,contract 7-17 9-17 13-17,864,1705,1133,4932,794,0,3,1176,1179,6637,7816,accepted,separate file,944d718f7009
-576,12,merge-chains,contract 13-16,2046,2134,2269,9693,1575,0,1,2840,2841,11827,14668,accepted,separate file,a24e6ccd52b1
-577,12,merge-chains,merge 1~3~5~9~11 6~8,122,347,164,779,131,0,21,1,22,1126,1148,accepted,separate file,195aab89e167
-578,12,merge-chains,merge 1~3~7~9~11 4~6,122,387,162,814,126,0,21,0,21,1201,1222,accepted,separate file,619a749f19f2
-579,12,merge-chains,contract 13-17,2276,2154,1808,7966,1318,0,1,3168,3169,10120,13289,accepted,separate file,789f451964f1
-580,12,merge-chains,merge 1~3~9~11 4~6~8,122,377,158,770,125,0,21,0,21,1147,1168,accepted,separate file,505ea867e081
-581,12,merge-chains,merge 1~3~5~7~11 8~10,122,313,160,730,113,0,21,1,22,1043,1065,accepted,separate file,48c9bd10580a
-582,12,merge-chains,merge 1~3~5~8~11,162,318,189,788,141,0,10,1,11,1106,1117,accepted,separate file,8e984c9e9c9b
-591,12,merge-chains,merge 1~3~5~9~11 6~8,122,228,65,336,54,0,21,1,22,564,586,accepted,separate file,0d3fae52c726
+575,12,merge-chains,contract 7-17 9-17 13-17,864,1631,1041,4529,729,0,3,1176,1179,6160,7339,accepted,separate file,954ced552999
+576,12,merge-chains,contract 5-15 7-15 13-15 16-17,744,1383,697,2987,482,0,5,984,989,4370,5359,accepted,separate file,76494440d05f
+577,12,merge-chains,merge 1~3~5~9~11 6~8,122,331,156,752,122,0,21,1,22,1083,1105,accepted,separate file,688bde997c09
+578,12,merge-chains,merge 1~3~7~9~11 4~6,122,392,158,796,120,0,21,0,21,1188,1209,accepted,separate file,b458513472af
+579,12,merge-chains,contract 6-16 8-16 9-17 13-16,840,1103,300,1317,208,0,5,1296,1301,2420,3721,accepted,separate file,281228ffda1c
+580,12,merge-chains,merge 1~3~9~11 4~6~8,122,370,161,770,123,0,21,0,21,1140,1161,accepted,separate file,32e7949ba8f7
+581,12,merge-chains,merge 2~4~8~10~12 5~7,122,301,157,698,113,0,21,1,22,999,1021,accepted,separate file,fb67c8c0e8f7
+582,12,merge-chains,merge 1~3~5~8~11,162,309,187,784,139,0,10,1,11,1093,1104,accepted,separate file,b13b12129934
+591,12,merge-chains,merge 1~3~5~9~11 6~8,122,229,64,329,50,0,21,1,22,558,580,accepted,separate file,47f68439c2dd
 592,12,merge-chains,merge 1~9~11 2~5~7,162,222,139,573,103,0,15,0,15,795,810,accepted,separate file,58f45b8f4ed7
-598,12,merge-chains,merge 1~3 4~7 8~10~12,162,408,190,805,134,0,21,0,21,1213,1234,accepted,separate file,0b656428310f
-599,12,merge-chains,merge 1~4~7~9~11,162,376,223,941,165,0,10,2,12,1317,1329,accepted,separate file,e0b11b7f34e9
-600,12,merge-chains,merge 1~3~5~11 6~8~10,122,392,160,789,120,0,21,0,21,1181,1202,accepted,separate file,0748369056d3
+598,12,merge-chains,merge 1~3 4~7 8~10~12,162,401,188,800,134,0,21,0,21,1201,1222,accepted,separate file,b09f0209a0e5
+599,12,merge-chains,merge 1~4~7~9~11,162,361,220,931,163,0,10,2,12,1292,1304,accepted,separate file,05009317ce61
+600,12,merge-chains,merge 1~3~5~11 6~8~10,122,390,159,778,120,0,21,0,21,1168,1189,accepted,separate file,393c79c47314
 606,12,merge-chains,merge 1~3~7~9~11 4~6,122,282,94,442,66,0,21,0,21,724,745,accepted,separate file,d76bf6f75df0
 610,12,merge-chains,merge 1~3~5~11 6~8~10,122,218,85,398,63,0,21,0,21,616,637,accepted,separate file,462d1832d7ae
 611,12,merge-chains,merge 1~3~5~11 6~8~10,122,199,76,381,68,0,21,0,21,580,601,accepted,separate file,55ff1796c730
 623,12,merge-chains,merge 1~4~6~9~11,162,262,196,818,146,0,10,1,11,1080,1091,accepted,separate file,94a3068b37ce
 624,12,merge-chains,merge 1~11 3~5~8~10,162,351,198,815,131,0,15,0,15,1166,1181,accepted,separate file,9866e583d656
-633,12,merge-chains,merge 1~3~5~8~11,162,300,124,551,100,0,10,0,10,851,861,accepted,separate file,68870782c333
+633,12,merge-chains,merge 1~3~5~8~11,162,302,124,542,99,0,10,0,10,844,854,accepted,separate file,fc0b358dd3b9
 23,13,merge-chains,merge 1~3~8 5~7 9~11~13,243,1101,581,2866,472,0,28,0,28,3967,3995,accepted,separate file,43b8026ffe14
 83,13,merge-chains,contract 1-14 3-16 5-16 7-14,1404,2539,1970,9453,1576,0,5,1512,1517,11992,13509,accepted,separate file,349348045917
 87,13,merge-chains,merge 1~10~12 2~6 7~9,567,1111,613,3025,495,0,21,0,21,4136,4157,accepted,separate file,eb662607f842
-88,13,merge-chains,merge 1~5 2~4 6~8~10 11~13,243,573,218,1029,185,0,36,0,36,1602,1638,accepted,separate file,398076d7d3ee
-91,13,merge-chains,merge 1~10~12 2~4 5~7~9,243,542,148,760,125,0,28,0,28,1302,1330,accepted,separate file,c88f59a2f1e2
-95,13,merge-chains,contract 14-19,5826,5981,5532,26293,4221,0,1,7518,7519,32274,39793,accepted,separate file,1f945c8ad8da
+88,13,merge-chains,merge 1~5 2~4 6~8~10 11~13,243,502,198,938,165,0,36,0,36,1440,1476,accepted,separate file,b8386c799824
+91,13,merge-chains,merge 1~10~12 2~4 5~7~9,243,529,141,727,116,0,28,0,28,1256,1284,accepted,separate file,c8ab9ac239dd
+95,13,merge-chains,contract 1-14 2-15 14-16 14-18,2400,4191,1977,9730,1557,0,5,3840,3845,13921,17766,accepted,separate file,7fdf688db06c
 96,13,merge-chains,merge 1~3~5~7~12 9~11,243,827,397,1884,315,0,21,0,21,2711,2732,accepted,separate file,8e694c921105
 101,13,merge-chains,merge 1~6~8~10~12 2~4,243,637,334,1574,259,0,21,0,21,2211,2232,accepted,separate file,2098cbbcf1aa
-102,13,merge-chains,merge 2~4~6~8 9~11~13,243,689,309,1586,261,0,21,0,21,2275,2296,accepted,separate file,317d28974af8
-103,13,merge-chains,merge 1~3~5~7~9 11~13,243,1051,467,2262,377,0,21,0,21,3313,3334,accepted,separate file,5c0e210dab15
-104,13,merge-chains,merge 1~9~12 2~4~7,324,3544,2707,13149,2053,0,15,0,15,16693,16708,accepted,separate file,2a6af4746500
+102,13,merge-chains,merge 2~4~6~8 9~11~13,243,645,310,1555,268,0,21,0,21,2200,2221,accepted,separate file,0272228ed5b5
+103,13,merge-chains,merge 1~3~5~7~9 11~13,243,1010,461,2228,369,0,21,0,21,3238,3259,accepted,separate file,1735d2def0cd
+104,13,merge-chains,merge 1~9~12 2~4~7,324,3568,2681,13081,2038,0,15,0,15,16649,16664,accepted,separate file,5796d25a6a50
 106,13,merge-chains,merge 1~3~8~10~12 5~7,243,364,184,798,138,0,21,0,21,1162,1183,accepted,separate file,abdb0c1cc34e
 107,13,merge-chains,merge 1~6~8~10~12 2~4,243,260,89,344,61,0,21,0,21,604,625,accepted,separate file,ccea7b9011d4
 108,13,merge-chains,merge 1~6~8~10~12 2~4,243,257,89,344,61,0,21,0,21,601,622,accepted,separate file,0e28c8fd816a
 152,13,merge-chains,contract 1-14 3-16 5-16 7-14,1368,2410,1709,8236,1392,0,5,2016,2021,10646,12667,accepted,separate file,5f3e9d7d27f2
-160,13,merge-chains,merge 1~3~5 6~8 9~11~13,243,980,437,2053,340,0,28,0,28,3033,3061,accepted,separate file,6a6a5554bf4c
-161,13,merge-chains,merge 1~3~5 6~8 9~13 10~12,243,1011,478,2340,370,0,36,0,36,3351,3387,accepted,separate file,9b1a5bf1a647
-162,13,merge-chains,merge 1~3 4~7~9~11~13,243,1673,844,4299,679,0,21,2,23,5972,5995,accepted,separate file,dd5545832318
+160,13,merge-chains,merge 1~3~5 6~8 9~11~13,243,899,375,1811,301,0,28,0,28,2710,2738,accepted,separate file,9a6f18cb9026
+161,13,merge-chains,merge 1~3~5 6~8 9~13 10~12,243,939,454,2240,349,0,36,0,36,3179,3215,accepted,separate file,2801c28314c9
+162,13,merge-chains,merge 1~3 4~7~9~11~13,243,1549,782,4019,637,0,21,2,23,5568,5591,accepted,separate file,beb06a85adf7
 163,13,merge-chains,merge 1~3~10~12 4~9 6~8,243,1867,943,4754,756,0,28,0,28,6621,6649,accepted,separate file,42b68e798301
 164,13,merge-chains,merge 1~3~12 4~6 7~9~11,243,795,292,1431,235,0,28,0,28,2226,2254,accepted,separate file,39e5f8a787aa
-165,13,merge-chains,merge 1~8~10~12 2~4 5~7,243,651,258,1244,214,0,28,0,28,1895,1923,accepted,separate file,9d4c7d1c8cdf
-166,13,merge-chains,merge 1~3~7~12 4~6 8~10,243,929,456,2313,373,0,28,0,28,3242,3270,accepted,separate file,b04f4d403838
-167,13,merge-chains,merge 1~3~5 6~8~10 11~13,243,823,328,1624,271,0,28,1,29,2447,2476,accepted,separate file,73a6c3890dbf
-168,13,merge-chains,merge 1~6~8 2~4 9~11~13,243,671,313,1525,270,0,28,1,29,2196,2225,accepted,separate file,f8a2cc5db445
-169,13,merge-chains,merge 1~5~7~12 2~4 8~10,243,1101,567,2824,465,0,28,0,28,3925,3953,accepted,separate file,70c8c31cc24e
-170,13,merge-chains,merge 2~5~10 7~9 11~13,324,1073,501,2420,408,0,21,2,23,3493,3516,accepted,separate file,c55a92ee8928
-171,13,merge-chains,merge 1~10~12 2~4 5~7~9,243,657,225,1165,184,0,28,0,28,1822,1850,accepted,separate file,759b9281e6fb
-172,13,merge-chains,contract 18-22,7397,7015,4726,21856,3558,0,1,11184,11185,28871,40056,accepted,separate file,ef9535684b17
-178,13,merge-chains,merge 1~7~9~12 3~6,324,3898,3145,15294,2416,0,15,0,15,19192,19207,accepted,separate file,5f8e33205b7f
-180,13,merge-chains,merge 1~5~7~12 2~4 8~10,243,1578,815,4198,627,0,28,0,28,5776,5804,accepted,separate file,62627e74a3b6
-181,13,merge-chains,merge 1~5~7~12 2~4 9~11,243,1416,725,3776,582,0,28,0,28,5192,5220,accepted,separate file,d42e221165ae
-182,13,merge-chains,contract 14-20,5584,5784,6433,30560,4823,0,1,7108,7109,36344,43453,accepted,separate file,17ec0ab090c4
+165,13,merge-chains,merge 1~8~10~12 2~4 5~7,243,649,257,1237,213,0,28,0,28,1886,1914,accepted,separate file,61ab7a9542b8
+166,13,merge-chains,merge 1~3~7~12 4~6 8~10,243,888,428,2160,351,0,28,0,28,3048,3076,accepted,separate file,cf2810153684
+167,13,merge-chains,merge 1~3~5 6~8~10 11~13,243,788,313,1568,260,0,28,1,29,2356,2385,accepted,separate file,99605922375d
+168,13,merge-chains,merge 1~6~8 2~4 9~11~13,243,635,292,1421,245,0,28,1,29,2056,2085,accepted,separate file,59837bab99af
+169,13,merge-chains,merge 1~5~7~12 2~4 8~10,243,1047,519,2629,431,0,28,0,28,3676,3704,accepted,separate file,f19f249d0893
+170,13,merge-chains,merge 2~5~10 7~9 11~13,324,1062,482,2352,400,0,21,2,23,3414,3437,accepted,separate file,de1b8ceb498c
+171,13,merge-chains,merge 1~10~12 2~4 5~7~9,243,624,202,1056,166,0,28,0,28,1680,1708,accepted,separate file,6d81704c38fe
+172,13,merge-chains,contract 6-17 8-22 10-22 19-22,2040,2938,1167,5502,916,0,5,5760,5765,8440,14205,accepted,separate file,859b9c16c652
+178,13,merge-chains,contract 1-19 10-21 12-19 18-19,2364,4118,2205,10611,1679,0,5,2904,2909,14729,17638,accepted,separate file,ce262f87deb7
+180,13,merge-chains,merge 1~5~7~12 2~4 8~10,243,1501,775,3982,600,0,28,0,28,5483,5511,accepted,separate file,8298fa017c99
+181,13,merge-chains,merge 1~5~7~12 2~4 9~11,243,1400,697,3647,559,0,28,0,28,5047,5075,accepted,separate file,c69529622ca9
+182,13,merge-chains,contract 1-20 12-20 19-20,2124,3852,2043,9920,1548,0,3,3240,3243,13772,17015,accepted,separate file,377f6d7340a6
 183,13,merge-chains,merge 1~6~8~10~12 2~4,243,1343,635,3189,502,0,21,0,21,4532,4553,accepted,separate file,a72906eda9af
 184,13,merge-chains,merge 2~4~6~8~10~12,243,1170,575,2822,466,0,15,0,15,3992,4007,accepted,separate file,85633acefa1f
-185,13,merge-chains,merge 3~6~8~13 9~11,324,1402,711,3337,587,0,15,2,17,4739,4756,accepted,separate file,63adc539d05c
-186,13,merge-chains,merge 1~12 2~4~6~8~10,243,885,397,1981,328,0,21,0,21,2866,2887,accepted,separate file,de7c657240bc
-187,13,merge-chains,contract 1-19 14-17 18-19,3200,4815,5381,26218,4287,0,3,3536,3539,31033,34572,accepted,separate file,93b750761c26
-188,13,merge-chains,merge 1~10~12 2~4~6~8,243,1119,479,2317,389,0,21,0,21,3436,3457,accepted,separate file,8a34de263aed
+185,13,merge-chains,merge 3~6~8~13 9~11,324,1347,698,3281,569,0,15,2,17,4628,4645,accepted,separate file,f88cb913e06a
+186,13,merge-chains,merge 1~12 2~4~6~8~10,243,826,379,1890,309,0,21,0,21,2716,2737,accepted,separate file,3d0d6296687b
+187,13,merge-chains,contract 1-14 6-16 14-16 14-18,1800,4101,3415,16468,2683,0,5,5760,5765,20569,26334,accepted,separate file,eb691f85d97a
+188,13,merge-chains,merge 1~10~12 2~4~6~8,243,1074,445,2170,363,0,21,0,21,3244,3265,accepted,separate file,cc1e3679c32b
 189,13,merge-chains,merge 1~3~5~7~12 9~11,243,853,430,2088,347,0,21,0,21,2941,2962,accepted,separate file,49df106f3802
-190,13,merge-chains,merge 1~3~5~7~12 9~11,243,835,381,1803,304,0,21,0,21,2638,2659,accepted,separate file,71f7efca76a4
-191,13,merge-chains,merge 1~3 5~7~9~11~13,243,699,270,1314,212,0,21,0,21,2013,2034,accepted,separate file,f3247b6e547e
-192,13,merge-chains,contract 14-20,5665,6059,6777,32225,5215,0,1,6484,6485,38284,44769,accepted,separate file,00e5e2cdb7b8
+190,13,merge-chains,merge 1~3~5~7~12 9~11,243,807,379,1781,304,0,21,0,21,2588,2609,accepted,separate file,3d5048bdc3d5
+191,13,merge-chains,merge 1~3 5~7~9~11~13,243,695,270,1312,211,0,21,0,21,2007,2028,accepted,separate file,fce44798034b
+192,13,merge-chains,contract 1-20 5-17 12-20 19-20,1716,3711,2634,12618,2019,0,5,2400,2405,16329,18734,accepted,separate file,12ca0f169890
 193,13,merge-chains,contract 7-16 8-17 14-16 17-18,2304,3397,1894,8736,1490,0,5,3136,3141,12133,15274,accepted,separate file,83ccf0523abc
-194,13,merge-chains,contract 1-14 14-15 14-18 16-17,2496,5061,5029,24249,3827,0,5,3024,3029,29310,32339,accepted,separate file,897171e7d607
-195,13,merge-chains,contract 16-17,5541,5862,6410,30508,4820,0,1,7052,7053,36370,43423,accepted,separate file,d7ae235ddff2
+194,13,merge-chains,contract 1-14 6-17 8-17 14-18,2016,3667,3077,14675,2360,0,5,3024,3029,18342,21371,accepted,separate file,a4b488262b93
+195,13,merge-chains,contract 8-17 9-20 14-17 18-20,2240,4683,3933,19435,3068,0,5,3456,3461,24118,27579,accepted,separate file,984c021ecdf2
 196,13,merge-chains,merge 1~3~5~7~9~12,243,2661,1634,8050,1233,0,15,2,17,10711,10728,accepted,separate file,15418611dc1f
-197,13,merge-chains,contract 17-20,5667,5915,6615,31346,5031,0,1,6416,6417,37261,43678,accepted,separate file,c29f6d6fa661
-198,13,merge-chains,contract 17-18,5634,5759,4969,23576,3902,0,1,7020,7021,29335,36356,accepted,separate file,f9ca1446ff19
-199,13,merge-chains,contract 8-17 9-20 14-17 18-20,2400,3939,2075,10030,1604,0,5,3840,3845,13969,17814,accepted,separate file,4bb21b93bba4
-200,13,merge-chains,merge 1~12 2~4~6~8 9~11,243,1716,901,4477,715,0,28,0,28,6193,6221,accepted,separate file,ed68892a7f1a
-201,13,merge-chains,contract 1-14 3-14 14-16,2304,3493,2401,11709,1869,0,3,4032,4035,15202,19237,accepted,separate file,876102431ea1
-204,13,merge-chains,contract 14-18,5878,6363,7066,33765,5414,0,1,8400,8401,40128,48529,accepted,separate file,1528059302f0
-205,13,merge-chains,contract 14-17,5749,5899,6547,30449,4778,0,1,8406,8407,36348,44755,accepted,separate file,f23a1a48cca8
+197,13,merge-chains,contract 8-20 10-20 11-21 18-20,2268,4168,2473,12041,1886,0,5,2952,2957,16209,19166,accepted,separate file,6b301c3f366b
+198,13,merge-chains,contract 8-17 10-21 17-18 18-21,1968,3090,1395,6553,1088,0,5,4512,4517,9643,14160,accepted,separate file,354804b3c1d7
+199,13,merge-chains,contract 8-17 9-20 14-17 18-20,2400,3948,2071,9973,1603,0,5,3840,3845,13921,17766,accepted,separate file,38ce9b8e9ec4
+200,13,merge-chains,merge 1~12 2~4~6~8 9~11,243,1733,892,4444,703,0,28,0,28,6177,6205,accepted,separate file,c4ef011e70a4
+201,13,merge-chains,contract 1-14 3-14 14-16 18-20,1944,3097,2203,10491,1698,0,5,4536,4541,13588,18129,accepted,separate file,11d2fd0015e0
+204,13,merge-chains,contract 1-19 11-22 13-22 18-19,2436,3399,1992,9336,1461,0,5,2760,2765,12735,15500,accepted,separate file,22802deda498
+205,13,merge-chains,contract 1-19 9-18 12-19 14-18,2340,2520,938,4455,730,0,5,5160,5165,6975,12140,accepted,separate file,beb438cd0853
 206,13,merge-chains,merge 2~4~6~8 9~11~13,243,436,211,1037,174,0,21,0,21,1473,1494,accepted,separate file,e167bb41e80e
-208,13,merge-chains,merge 1~10~12 3~5~7~9,243,468,152,725,133,0,21,0,21,1193,1214,accepted,separate file,a6ae7dedc2f9
-209,13,merge-chains,merge 1~8~10~12 3~5~7,243,530,225,1075,189,0,21,0,21,1605,1626,accepted,separate file,c635815ef09c
+208,13,merge-chains,merge 1~10~12 3~5~7~9,243,456,147,705,131,0,21,0,21,1161,1182,accepted,separate file,e10b2e4c8460
+209,13,merge-chains,merge 1~8~10~12 3~5~7,243,533,222,1071,190,0,21,0,21,1604,1625,accepted,separate file,05cbb6d6fa7b
 210,13,merge-chains,merge 1~3~9~11 4~8 5~7,243,1110,526,2507,419,0,28,1,29,3617,3646,accepted,separate file,3d4c17b92a91
 211,13,merge-chains,merge 1~8~10~12 2~4~6,243,598,252,1326,225,0,21,0,21,1924,1945,accepted,separate file,83ec043845a8
-212,13,merge-chains,merge 1~12 2~10 3~5~7~9,243,930,439,2289,360,0,28,0,28,3219,3247,accepted,separate file,019d4c17bc5e
-214,13,merge-chains,merge 1~9 2~5~7 11~13,324,872,409,1948,322,0,21,0,21,2820,2841,accepted,separate file,5edc60e7dbaa
-218,13,merge-chains,merge 2~4~6~8~10~12,243,681,224,1081,188,0,15,0,15,1762,1777,accepted,separate file,35bcc00216d8
-220,13,merge-chains,merge 1~3~5~7~9 11~13,243,336,157,674,122,0,21,0,21,1010,1031,accepted,separate file,31566e27f662
+212,13,merge-chains,merge 1~12 2~10 3~5~7~9,243,931,439,2245,351,0,28,0,28,3176,3204,accepted,separate file,19a0ac3568e9
+214,13,merge-chains,merge 1~9 2~5~7 11~13,324,881,421,1934,324,0,21,0,21,2815,2836,accepted,separate file,7e754a49dbd5
+218,13,merge-chains,merge 2~4~6~8~10~12,243,663,225,1067,183,0,15,0,15,1730,1745,accepted,separate file,3e4dccfb9ea7
+220,13,merge-chains,merge 1~3~5~7~9 11~13,243,327,151,649,117,0,21,0,21,976,997,accepted,separate file,0db3e0dc249c
 249,13,merge-chains,merge 1~10~12 2~8 3~5~7,243,1116,442,2259,379,0,28,0,28,3375,3403,accepted,separate file,d285d4b5e3ac
-252,13,merge-chains,merge 1~3~5~7 9~11~13,243,1668,819,4127,659,0,21,0,21,5795,5816,accepted,separate file,f6bc78341fc0
-253,13,merge-chains,contract 14-18,5258,5850,8742,42124,6496,0,1,6064,6065,47974,54039,accepted,separate file,baea27c36f01
+252,13,merge-chains,merge 1~3~5~7 9~11~13,243,1586,775,3919,618,0,21,0,21,5505,5526,accepted,separate file,5f53e707ce93
+253,13,merge-chains,contract 1-19 11-21 12-19 18-19,2148,4731,3360,16684,2557,0,5,2880,2885,21415,24300,accepted,separate file,f814cf88311d
 254,13,merge-chains,contract 6-18 8-18 18-19,2592,3962,2952,14294,2278,0,3,4368,4371,18256,22627,accepted,separate file,748c4fb9b649
-255,13,merge-chains,contract 14-18,5258,5848,8643,41355,6392,0,1,6064,6065,47203,53268,accepted,separate file,e64f8853b470
+255,13,merge-chains,contract 10-19 12-19 14-19,2370,5136,4308,21270,3176,0,3,2724,2727,26406,29133,accepted,separate file,94423059e46b
 256,13,merge-chains,merge 1~3~5~12 6~8 9~11,243,1372,649,3182,523,0,28,0,28,4554,4582,accepted,separate file,f5a474fa6a3e
-257,13,merge-chains,contract 14-17,5256,5870,9451,44803,6898,0,1,5964,5965,50673,56638,accepted,separate file,529d701f12f1
-259,13,merge-chains,merge 1~6~8 2~4 9~11~13,243,3082,1922,9686,1531,0,28,0,28,12768,12796,accepted,separate file,fbab45690973
-260,13,merge-chains,contract 14-17,5614,5880,6172,29494,4777,0,1,6664,6665,35374,42039,accepted,separate file,aba261e8f4d7
+257,13,merge-chains,contract 1-19 9-18 11-18 14-18,2340,5106,5067,24828,3778,0,5,3096,3101,29934,33035,accepted,separate file,0d93902dd1d7
+259,13,merge-chains,merge 1~6~8 2~4 9~11~13,243,2828,1687,8481,1344,0,28,0,28,11309,11337,accepted,separate file,32a4e3dfe71f
+260,13,merge-chains,contract 4-16 6-16 7-20 14-16,2004,4400,3291,16091,2642,0,5,2520,2525,20491,23016,accepted,separate file,e08eab864047
 261,13,merge-chains,contract 8-17 10-17 14-17,2352,3957,3166,15394,2431,0,3,3456,3459,19351,22810,accepted,separate file,1ca002fd13bf
-262,13,merge-chains,contract 14-17,5610,5806,5958,29033,4643,0,1,6776,6777,34839,41616,accepted,separate file,30d36446aa77
-263,13,merge-chains,contract 8-17 14-17 17-20,2800,5378,5020,24907,3789,0,3,3744,3747,30285,34032,accepted,separate file,25886999effb
-264,13,merge-chains,merge 3~5~7~9~11~13,243,2368,1206,6141,975,0,15,3,18,8509,8527,accepted,separate file,6aab9730e841
-265,13,merge-chains,merge 2~8~10 3~5~7 11~13,243,2725,1576,7885,1263,0,28,0,28,10610,10638,accepted,separate file,f8c522dc5f22
-266,13,merge-chains,contract 1-14 3-14 14-16,2592,3948,2970,14197,2289,0,3,4368,4371,18145,22516,accepted,separate file,52c8aac9e837
-267,13,merge-chains,merge 1~9~11 2~4~7,324,1379,697,3408,568,0,15,0,15,4787,4802,accepted,separate file,b9df3393e819
-268,13,merge-chains,merge 1~8~10~12 2~4~6,243,695,292,1429,246,0,21,0,21,2124,2145,accepted,separate file,62f8d974b47f
+262,13,merge-chains,contract 8-20 10-20 16-17 18-20,1968,3541,1637,7954,1262,0,5,2256,2261,11495,13756,accepted,separate file,f59b0fa409ee
+263,13,merge-chains,contract 8-17 14-17 17-20,2800,5230,4605,22925,3533,0,3,3744,3747,28155,31902,accepted,separate file,0ba14cfb43e5
+264,13,merge-chains,merge 3~5~7~9~11~13,243,2221,1065,5421,877,0,15,3,18,7642,7660,accepted,separate file,ce0faa9606f8
+265,13,merge-chains,merge 2~8~10 3~5~7 11~13,243,2478,1375,6879,1103,0,28,0,28,9357,9385,accepted,separate file,659b1d755067
+266,13,merge-chains,contract 1-14 3-14 10-20 14-16,1944,3415,2342,11213,1800,0,5,4536,4541,14628,19169,accepted,separate file,445475d3ffc2
+267,13,merge-chains,merge 1~9~11 2~4~7,324,1244,643,3151,526,0,15,0,15,4395,4410,accepted,separate file,0e104f631009
+268,13,merge-chains,merge 1~8~10~12 2~4~6,243,683,289,1423,241,0,21,0,21,2106,2127,accepted,separate file,bc18f83be0a8
 269,13,merge-chains,merge 1~10~12 2~4~6~8,243,606,273,1261,227,0,21,0,21,1867,1888,accepted,separate file,bdf145b10c34
-271,13,merge-chains,contract 1-14 3-14 14-17,2520,2792,1350,6663,1093,0,3,6912,6915,9455,16370,accepted,separate file,59abad86e320
-272,13,merge-chains,merge 1~8~10~12 3~5~7,243,636,269,1367,230,0,21,0,21,2003,2024,accepted,separate file,b80867bde4f9
-273,13,merge-chains,merge 1~10~12 2~8 3~5~7,243,948,331,1677,261,0,28,0,28,2625,2653,accepted,separate file,eb6abe330eba
-274,13,merge-chains,merge 2~4~6 7~9~11~13,243,656,250,1216,207,0,21,0,21,1872,1893,accepted,separate file,84566df05e47
+271,13,merge-chains,contract 1-14 3-14 4-19 14-17,1680,2433,931,4684,716,0,5,2304,2309,7117,9426,accepted,separate file,1b46932159c6
+272,13,merge-chains,merge 1~8~10~12 3~5~7,243,637,262,1339,223,0,21,0,21,1976,1997,accepted,separate file,6dc1e8cca031
+273,13,merge-chains,merge 1~10~12 2~8 3~5~7,243,889,312,1593,257,0,28,0,28,2482,2510,accepted,separate file,23c81553e2d5
+274,13,merge-chains,merge 2~4~6 7~9~11~13,243,653,247,1211,200,0,21,0,21,1864,1885,accepted,separate file,c892980f9c42
 275,13,merge-chains,merge 1~3~10~12 4~9 5~7,243,1010,437,2188,363,0,28,0,28,3198,3226,accepted,separate file,f97fd6d83199
-276,13,merge-chains,merge 1~3~10~12 4~8 5~7,243,709,304,1523,257,0,28,0,28,2232,2260,accepted,separate file,5ac634de9010
-285,13,merge-chains,merge 2~4~6~11~13 7~9,243,791,338,1718,275,0,21,2,23,2509,2532,accepted,separate file,dcd866d0301f
+276,13,merge-chains,merge 1~10~12 2~8 3~5~7,243,742,234,1221,200,0,28,0,28,1963,1991,accepted,separate file,463577133414
+285,13,merge-chains,merge 2~4~6~11~13 7~9,243,747,328,1657,259,0,21,2,23,2404,2427,accepted,separate file,67eebee2f242
 373,13,merge-chains,merge 1~3~5~7 9~11~13,243,973,497,2419,416,0,21,0,21,3392,3413,accepted,separate file,00d2416653bd
-374,13,merge-chains,merge 1~3~5~7~12 9~11,243,1042,458,2222,359,0,21,0,21,3264,3285,accepted,separate file,c46e8eb09cc7
-377,13,merge-chains,contract 17-18,5545,6027,6594,31550,4898,0,1,7000,7001,37577,44578,accepted,separate file,16ebc364895e
-378,13,merge-chains,contract 17-18,5514,6003,6507,30851,4893,0,1,6956,6957,36854,43811,accepted,separate file,dca4b58a4314
-379,13,merge-chains,contract 14-17,5311,5737,6336,30234,4981,0,1,6388,6389,35971,42360,accepted,separate file,94890118bf44
-380,13,merge-chains,merge 1~4~6~9~12,324,3519,2554,12502,1973,0,10,1,11,16021,16032,accepted,separate file,084518f7bbaf
-381,13,merge-chains,merge 1~6~8~12 2~4 9~11,243,2032,1030,5137,806,0,28,0,28,7169,7197,accepted,separate file,51b355fcd23e
-382,13,merge-chains,contract 17-18,5690,5872,5593,26480,4408,0,1,6392,6393,32352,38745,accepted,separate file,382df60d962e
-384,13,merge-chains,merge 1~3~5~7 8~10~12,243,502,259,1241,214,0,21,0,21,1743,1764,accepted,separate file,3e6da672ded3
+374,13,merge-chains,merge 1~3~5~7~12 9~11,243,863,383,1849,308,0,21,0,21,2712,2733,accepted,separate file,179a958caf3a
+377,13,merge-chains,contract 6-17 8-17 14-17,2220,3227,1456,7039,1090,0,3,3960,3963,10266,14229,accepted,separate file,a9493f6eedbc
+378,13,merge-chains,contract 6-17 8-17 14-17 15-16,2280,3650,1725,8403,1331,0,5,4032,4037,12053,16090,accepted,separate file,c04f6af26f16
+379,13,merge-chains,contract 3-15 5-16 7-16 14-16,1944,3791,1890,8967,1397,0,5,2208,2213,12758,14971,accepted,separate file,2a7bf3a7401a
+380,13,merge-chains,merge 1~4~6~9~12,324,3503,2538,12459,1971,0,10,1,11,15962,15973,accepted,separate file,1c7bd2a5c2d4
+381,13,merge-chains,merge 1~6~8~12 2~4 9~11,243,1951,985,4973,787,0,28,0,28,6924,6952,accepted,separate file,341d36ac37dc
+382,13,merge-chains,contract 9-18 10-21 14-18 19-21,2368,4135,2126,10212,1706,0,5,3072,3077,14347,17424,accepted,separate file,7014b521ca26
+384,13,merge-chains,merge 1~3~5~7 8~10~12,243,493,254,1221,210,0,21,0,21,1714,1735,accepted,separate file,427e16b59431
 385,13,merge-chains,merge 1~3 4~6~8 9~11~13,243,538,258,1256,213,0,28,0,28,1794,1822,accepted,separate file,888593945549
-386,13,merge-chains,merge 1~10~12 3~5~7~9,243,422,142,693,121,0,21,0,21,1115,1136,accepted,separate file,c814de1337a4
-395,13,merge-chains,merge 2~4~6~8~13 10~12,243,326,77,328,58,0,21,0,21,654,675,accepted,separate file,db3f57b596ac
+386,13,merge-chains,merge 1~10~12 3~5~7~9,243,416,139,680,118,0,21,0,21,1096,1117,accepted,separate file,1b80f7d5747a
+395,13,merge-chains,merge 1~10~12 2~4~6~8,243,318,59,309,50,0,21,0,21,627,648,accepted,separate file,fa85b247067a
 396,13,merge-chains,merge 1~3~5~7~9 10~12,243,262,12,51,8,0,21,0,21,313,334,accepted,repository,5778a2a0a74f
 397,13,merge-chains,merge 2~4~6~8~10 11~13,243,303,64,295,57,0,21,0,21,598,619,accepted,separate file,2ca7676f7a68
 400,13,merge-chains,merge 1~6~8~10~12 2~4,243,267,116,476,86,0,21,0,21,743,764,accepted,separate file,a24a255195f8
-436,13,merge-chains,merge 1~3~5 6~8~10 11~13,243,754,365,1799,302,0,28,0,28,2553,2581,accepted,separate file,29b5aad27795
-437,13,merge-chains,merge 1~3~9 4~6~8 10~12,243,1381,702,3493,557,0,28,0,28,4874,4902,accepted,separate file,dfebe0afc856
-438,13,merge-chains,merge 1~3~7 4~6 8~10~12,243,855,340,1755,276,0,28,0,28,2610,2638,accepted,separate file,8b21f0544e53
-439,13,merge-chains,merge 1~3~10~12 4~6~8,243,1041,457,2245,378,0,21,0,21,3286,3307,accepted,separate file,c9cdb30f515c
-440,13,merge-chains,merge 1~3 4~6~8~10 11~13,243,1548,865,4271,714,0,28,0,28,5819,5847,accepted,separate file,6117646b6b64
+436,13,merge-chains,merge 1~3~5 6~8~10 11~13,243,735,353,1750,294,0,28,0,28,2485,2513,accepted,separate file,ab7e877eff0b
+437,13,merge-chains,merge 1~3~9 4~6~8 10~12,243,1365,687,3442,549,0,28,0,28,4807,4835,accepted,separate file,54917cdf4a3e
+438,13,merge-chains,merge 1~3~7 4~6 8~10~12,243,848,332,1693,270,0,28,0,28,2541,2569,accepted,separate file,cdfe654df695
+439,13,merge-chains,merge 1~3~10~12 4~6~8,243,1002,453,2213,368,0,21,0,21,3215,3236,accepted,separate file,d9509d4641c0
+440,13,merge-chains,merge 1~3 4~6~8~10 11~13,243,1519,782,3961,643,0,28,0,28,5480,5508,accepted,separate file,806538e0a3c3
 441,13,merge-chains,merge 1~3~10 4~6 7~9 11~13,243,636,286,1446,252,0,36,0,36,2082,2118,accepted,separate file,36464930b26d
 444,13,merge-chains,merge 1~3~9~12 4~7,324,1305,615,2888,496,0,15,0,15,4193,4208,accepted,separate file,385aacd0b2b7
-445,13,merge-chains,contract 18-20,5534,5890,6679,31584,5119,0,1,6280,6281,37474,43755,accepted,separate file,dc82c11bb1c6
-446,13,merge-chains,contract 14-20,5426,5921,7795,36837,5838,0,1,6440,6441,42758,49199,accepted,separate file,49d8ba367a93
+445,13,merge-chains,contract 8-20 10-20 16-17 19-20,1920,3961,2636,12593,2017,0,5,2592,2597,16554,19151,accepted,separate file,3c7916307ecb
+446,13,merge-chains,contract 1-20 12-20 17-18 19-20,1728,4169,3282,15779,2497,0,5,2304,2309,19948,22257,accepted,separate file,d6c78f618792
 447,13,merge-chains,contract 6-17 8-17 14-17 18-19,1920,3066,2331,10982,1812,0,5,2448,2453,14048,16501,accepted,separate file,6429308478fe
-448,13,merge-chains,contract 14-18,5410,5749,5632,27486,4438,0,1,6552,6553,33235,39788,accepted,separate file,9e9b621cb6e5
-449,13,merge-chains,contract 14-18,5056,6035,10124,48585,7438,0,1,5888,5889,54620,60509,accepted,separate file,99680041d72c
+448,13,merge-chains,contract 4-15 6-17 8-17 14-17,1536,2575,1584,7384,1208,0,5,1632,1637,9959,11596,accepted,separate file,013c30bd125b
+449,13,merge-chains,contract 1-19 11-21 12-19 18-19,2436,5173,4251,20641,3230,0,5,2760,2765,25814,28579,accepted,separate file,3deaa28d806e
 450,13,merge-chains,merge 1~10~12 3~7~9 4~6,243,2678,1547,7640,1230,0,28,1,29,10318,10347,accepted,separate file,f8663af545f9
-454,13,merge-chains,contract 8-17 14-17 18-19,3200,5130,5236,25217,4073,0,3,3536,3539,30347,33886,accepted,separate file,368157cf6e52
-455,13,merge-chains,contract 14-17,5370,5769,6942,32938,5331,0,1,6530,6531,38707,45238,accepted,separate file,3180204a3bc6
-456,13,merge-chains,contract 14-18,5456,5667,5278,25101,4022,0,1,8064,8065,30768,38833,accepted,separate file,a33de2f3bfdd
-457,13,merge-chains,contract 14-17,5110,5651,6779,32620,5279,0,1,6248,6249,38271,44520,accepted,separate file,4403e86cf35b
-458,13,merge-chains,contract 14-17,5438,5898,6861,32986,5513,0,1,6316,6317,38884,45201,accepted,separate file,5a6c1820955d
-459,13,merge-chains,contract 14-18,5456,5760,6195,29229,4786,0,1,8064,8065,34989,43054,accepted,separate file,af5a3b17786d
-460,13,merge-chains,contract 7-17 9-17 14-17,2160,3161,1412,6916,1118,0,3,3360,3363,10077,13440,accepted,separate file,572162948712
-461,13,merge-chains,merge 1~3~6~8 9~11~13,243,2818,1654,8124,1292,0,21,0,21,10942,10963,accepted,separate file,c9750e445fdc
-464,13,merge-chains,contract 1-14 3-14 14-18,2304,3701,2899,13628,2274,0,3,5376,5379,17329,22708,accepted,separate file,e9a42b6d92bb
-466,13,merge-chains,contract 17-18,5470,5577,5072,24045,3945,0,1,6156,6157,29622,35779,accepted,separate file,ff5a04d4d0da
+454,13,merge-chains,contract 1-19 8-17 14-17 18-19,2500,4941,4135,20095,3174,0,5,2704,2709,25036,27745,accepted,separate file,21c4a0fa67fc
+455,13,merge-chains,contract 8-18 10-18 12-21 14-18,1500,2726,1889,8963,1427,0,5,3120,3125,11689,14814,accepted,separate file,5eaca58da696
+456,13,merge-chains,contract 8-20 10-20 19-20,1920,3276,1409,6667,1089,0,3,2592,2595,9943,12538,accepted,separate file,23610551e8a9
+457,13,merge-chains,contract 8-18 9-20 14-18 19-20,2000,4187,2450,11960,1889,0,5,2496,2501,16147,18648,accepted,separate file,80eff25004a1
+458,13,merge-chains,contract 3-15 4-16 6-16 14-16,1992,4340,2539,12420,1988,0,5,2184,2189,16760,18949,accepted,separate file,44799a34402c
+459,13,merge-chains,contract 4-16 6-16 14-16,2004,3399,1577,7515,1225,0,3,2520,2523,10914,13437,accepted,separate file,1111157fbbca
+460,13,merge-chains,contract 7-17 9-17 14-17 20-21,1800,2382,1400,6486,1097,0,5,2184,2189,8868,11057,accepted,separate file,adad201e7833
+461,13,merge-chains,merge 1~3~6~8 9~11~13,243,2748,1612,7950,1261,0,21,0,21,10698,10719,accepted,separate file,589141602721
+464,13,merge-chains,contract 1-14 3-14 14-16 14-18,1440,3296,2085,9882,1646,0,5,2016,2021,13178,15199,accepted,separate file,cde793135b0c
+466,13,merge-chains,contract 10-18 11-21 13-21 14-18,1872,4036,3057,14733,2331,0,5,2064,2069,18769,20838,accepted,separate file,d550644f605f
 467,13,merge-chains,merge 1~3~5~10~12 7~9,243,2019,1093,5524,870,0,21,1,22,7543,7565,accepted,separate file,536630f82a20
-468,13,merge-chains,contract 14-17,5450,5538,5561,26584,4402,0,1,6048,6049,32122,38171,accepted,separate file,2a311713d7a6
-469,13,merge-chains,merge 1~3~5~10~12 7~9,243,1513,794,3892,628,0,21,1,22,5405,5427,accepted,separate file,56a0cd53768e
+468,13,merge-chains,contract 9-18 10-21 14-18 19-21,1984,3348,1430,6797,1139,0,5,2624,2629,10145,12774,accepted,separate file,4bbb76d7e95e
+469,13,merge-chains,merge 1~3~5~10~12 7~9,243,1513,776,3844,618,0,21,1,22,5357,5379,accepted,separate file,0d78cfababae
 470,13,merge-chains,contract 7-17 9-17 14-17,2352,4048,2130,10450,1676,0,3,3456,3459,14498,17957,accepted,separate file,09b7ad2b116a
 471,13,merge-chains,contract 8-17 10-17 14-17,2016,4006,2344,11389,1746,0,3,3024,3027,15395,18422,accepted,separate file,b335c5739078
-472,13,merge-chains,merge 1~10~12 3~9 4~6~8,243,774,313,1574,276,0,28,0,28,2348,2376,accepted,separate file,fcb776356dc7
+472,13,merge-chains,merge 1~10~12 3~9 4~6~8,243,769,303,1553,260,0,28,0,28,2322,2350,accepted,separate file,778257b77522
 473,13,merge-chains,merge 1~3~10~12 4~8 5~7,243,997,391,1947,317,0,28,1,29,2944,2973,accepted,separate file,2758139c6b9a
-474,13,merge-chains,contract 17-18,6523,6377,4548,21181,3516,0,1,8200,8201,27558,35759,accepted,separate file,f04bfadfd50b
-475,13,merge-chains,contract 10-18 14-18 16-17,3744,5135,4933,23026,3757,0,3,4816,4819,28161,32980,accepted,separate file,0c7625f6484c
-476,13,merge-chains,merge 1~10~12 2~4~6~8,243,580,288,1345,231,0,21,0,21,1925,1946,accepted,separate file,48421b8dc0c8
+474,13,merge-chains,contract 8-18 9-21 14-18 19-21,2720,3909,1430,6845,1102,0,5,4224,4229,10754,14983,accepted,separate file,d3d042076d49
+475,13,merge-chains,contract 5-20 10-17 14-17 17-20,1680,2787,2031,9372,1587,0,5,4608,4613,12159,16772,accepted,separate file,3450e9961d88
+476,13,merge-chains,merge 1~10~12 2~4~6~8,243,573,287,1340,230,0,21,0,21,1913,1934,accepted,separate file,14967572a727
 477,13,merge-chains,merge 2~4~6~9~11~13,243,1314,672,3261,517,0,15,1,16,4575,4591,accepted,separate file,b8ed5b0c52ca
-478,13,merge-chains,merge 1~3~6~8~10 11~13,243,1857,981,4912,772,0,21,0,21,6769,6790,accepted,separate file,6848addcdbba
-479,13,merge-chains,contract 6-17 8-17 14-17,2100,3385,1249,6105,949,0,3,5760,5763,9490,15253,accepted,separate file,7e59e4ffb032
-480,13,merge-chains,contract 8-18 14-18 18-21,3100,5440,3848,18882,2936,0,3,5824,5827,24322,30149,accepted,separate file,49926e617121
-481,13,merge-chains,merge 3~5~7~9~11~13,243,639,171,841,130,0,15,2,17,1480,1497,accepted,separate file,635b66232a42
-483,13,merge-chains,merge 1~3~5~7~10~12,243,696,323,1643,275,0,15,2,17,2339,2356,accepted,separate file,758ac44b91c2
+478,13,merge-chains,merge 1~3~6~8~10 11~13,243,1788,936,4722,730,0,21,0,21,6510,6531,accepted,separate file,fef5440e8ee0
+479,13,merge-chains,contract 6-17 8-17 14-17,2100,3373,1241,6099,949,0,3,5760,5763,9472,15235,accepted,separate file,a060eb31893c
+480,13,merge-chains,contract 6-17 8-17 14-17,2160,3294,1322,6409,1018,0,3,6000,6003,9703,15706,accepted,separate file,e18bb4a3a988
+481,13,merge-chains,merge 3~5~7~9~11~13,243,567,145,724,109,0,15,2,17,1291,1308,accepted,separate file,2895835ceb3b
+483,13,merge-chains,merge 1~3~5~7~10~12,243,647,313,1598,269,0,15,2,17,2245,2262,accepted,separate file,fa4f9ac932f2
 492,13,merge-chains,merge 1~3~5~7~9 10~13,243,394,123,561,102,0,21,1,22,955,977,accepted,separate file,7e717b61ce7c
 512,13,merge-chains,merge 1~3~5~7~9~12,243,511,211,986,171,0,15,3,18,1497,1515,accepted,separate file,b53b324a5147
 514,13,merge-chains,merge 1~3~5~7~9 11~13,243,382,134,664,118,0,21,0,21,1046,1067,accepted,separate file,34a7d85c345b
 515,13,merge-chains,merge 1~3~5~7 8~10~12,243,390,104,498,79,0,21,0,21,888,909,accepted,separate file,b0602f83b6a1
-518,13,merge-chains,merge 1~10~12 2~4 5~7~9,243,310,52,247,46,0,28,0,28,557,585,accepted,separate file,63e20d31aeb8
-520,13,merge-chains,contract 1-14 3-14 14-18,2352,3983,3510,16525,2583,0,3,3888,3891,20508,24399,accepted,separate file,e1bd81de6bba
-521,13,merge-chains,contract 3-14 14-18,3560,5502,9613,46106,7275,0,2,5856,5858,51608,57466,accepted,separate file,befb1a34b122
-522,13,merge-chains,contract 14-17,5450,5522,6374,30328,4949,0,1,6048,6049,35850,41899,accepted,separate file,5c6835b80f90
-524,13,merge-chains,contract 10-18 17-18,4344,6045,8854,42323,6395,0,2,6384,6386,48368,54754,accepted,separate file,74aafa66e5aa
+518,13,merge-chains,merge 1~10~12 2~4 5~7~9,243,304,51,248,46,0,28,0,28,552,580,accepted,separate file,c118b643c201
+520,13,merge-chains,contract 1-14 3-14 14-18,2352,3980,3467,16357,2554,0,3,3888,3891,20337,24228,accepted,separate file,422400c63b09
+521,13,merge-chains,contract 1-14 3-14 14-16 14-18,1344,5173,5535,27081,4259,0,5,1728,1733,32254,33987,accepted,separate file,1ae106903d3c
+522,13,merge-chains,contract 3-15 5-16 7-16 14-16,1800,4874,4348,21261,3401,0,5,4272,4277,26135,30412,accepted,separate file,e0a0fcbc5195
+524,13,merge-chains,contract 1-20 10-18 12-20 17-18,2232,5170,5189,25218,3797,0,5,4704,4709,30388,35097,accepted,separate file,39b9a6fdd5d3
 525,13,merge-chains,merge 3~5~7~9~11~13,243,1213,437,2161,370,0,15,2,17,3374,3391,accepted,separate file,767d1e905a38
 526,13,merge-chains,merge 3~5~7~13 8~10~12,243,882,353,1765,300,0,21,2,23,2647,2670,accepted,separate file,456287619691
-527,13,merge-chains,merge 1~3~10~12 5~7~9,243,608,215,1015,177,0,21,0,21,1623,1644,accepted,separate file,73a25057a062
+527,13,merge-chains,merge 1~3~10~12 5~7~9,243,601,207,996,166,0,21,0,21,1597,1618,accepted,separate file,d8f10f52816a
 529,13,merge-chains,merge 2~9~11~13 3~5~7,243,911,454,2333,376,0,21,0,21,3244,3265,accepted,separate file,f12e26597738
-530,13,merge-chains,merge 1~3~8~10~12 5~7,243,369,174,760,134,0,21,0,21,1129,1150,accepted,separate file,973f1f67e99c
-537,13,merge-chains,merge 1~3~5~9~12 6~8,243,680,327,1589,258,0,21,3,24,2269,2293,accepted,separate file,410ff7e4cce5
-538,13,merge-chains,merge 1~3~5 6~11~13 8~10,243,1235,528,2626,421,0,28,0,28,3861,3889,accepted,separate file,3fe6c172536b
+530,13,merge-chains,merge 1~3~8~10~12 5~7,243,369,174,759,133,0,21,0,21,1128,1149,accepted,separate file,f82255759dba
+537,13,merge-chains,merge 1~3~5~9~12 6~8,243,684,320,1579,254,0,21,3,24,2263,2287,accepted,separate file,91215fcb8718
+538,13,merge-chains,merge 1~3~5 6~11~13 8~10,243,1147,492,2474,382,0,28,0,28,3621,3649,accepted,separate file,931317ce17e7
 539,13,merge-chains,merge 1~3~5~12 6~11 8~10,243,853,376,1912,321,0,28,1,29,2765,2794,accepted,separate file,ed2463377974
-540,13,merge-chains,merge 2~4~6~8~10~12,243,720,355,1676,272,0,15,0,15,2396,2411,accepted,separate file,a5f1a070a028
-545,13,merge-chains,contract 8-17 10-17 14-17,2352,3240,1572,7698,1297,0,3,7344,7347,10938,18285,accepted,separate file,2739ef81c9db
-551,13,merge-chains,merge 1~3~10~12 4~6 7~9,243,599,206,1006,180,0,28,0,28,1605,1633,accepted,separate file,08f732a77e3d
-558,13,merge-chains,contract 14-19,5463,5983,7338,34628,5499,0,1,6328,6329,40611,46940,accepted,separate file,5a261385c188
-559,13,merge-chains,contract 17-18,5249,5665,5945,28082,4686,0,1,6032,6033,33747,39780,accepted,separate file,ed63f47238c9
+540,13,merge-chains,merge 2~4~6~8~10~12,243,656,329,1561,253,0,15,0,15,2217,2232,accepted,separate file,f1d15e6151f6
+545,13,merge-chains,contract 8-17 10-17 11-22 14-17,1680,2287,814,3866,663,0,5,2160,2165,6153,8318,accepted,separate file,52005ea29d2f
+551,13,merge-chains,merge 1~3~10~12 4~6 7~9,243,581,196,958,172,0,28,0,28,1539,1567,accepted,separate file,e3b55f70664a
+558,13,merge-chains,contract 1-14 3-14 6-17 14-18,1500,3762,2866,13594,2210,0,5,3120,3125,17356,20481,accepted,separate file,c085b95e0fc8
+559,13,merge-chains,contract 6-20 8-20 14-16 18-20,1548,3130,1907,8762,1502,0,5,3792,3797,11892,15689,accepted,separate file,09ac550a971e
 565,13,merge-chains,merge 1~3~5~7~9 10~12,243,379,141,692,118,0,21,0,21,1071,1092,accepted,separate file,6b01ec5813fd
-566,13,merge-chains,merge 1~7~9~11 2~4~6,243,752,366,1805,289,0,21,0,21,2557,2578,accepted,separate file,2f0b288282b9
-584,13,merge-chains,contract 8-18 10-18 14-18,2448,3883,2043,9723,1613,0,3,3696,3699,13606,17305,accepted,separate file,cb440a2007f3
-585,13,merge-chains,contract 14-17,5150,5461,5738,26855,4461,0,1,7884,7885,32316,40201,accepted,separate file,e8a87490edef
-586,13,merge-chains,merge 1~3~12 4~6~8~10,243,1498,686,3360,552,0,21,1,22,4858,4880,accepted,separate file,bb70d6a6caeb
-587,13,merge-chains,contract 14-17,5202,5729,7111,33739,5524,0,1,6098,6099,39468,45567,accepted,separate file,45e78a5a2648
-588,13,merge-chains,contract 18-19,5485,5690,4784,22410,3804,0,1,6228,6229,28100,34329,accepted,separate file,2e36785a04d6
-589,13,merge-chains,contract 7-17 9-17 14-17,2088,3917,2133,10192,1686,0,3,3192,3195,14109,17304,accepted,separate file,d628cbbf7fff
-590,13,merge-chains,merge 1~10~12 2~4 5~7~9,243,436,150,721,125,0,28,0,28,1157,1185,accepted,separate file,505567a8da67
-593,13,merge-chains,contract 16-17,6078,6109,6150,28816,4614,0,1,8704,8705,34925,43630,accepted,separate file,2e38564dd228
-594,13,merge-chains,merge 1~3~5~7 8~10~12,243,651,287,1416,233,0,21,0,21,2067,2088,accepted,separate file,413a3c55d06d
-595,13,merge-chains,merge 1~3 4~11~13 5~7~9,243,377,95,470,75,0,28,0,28,847,875,accepted,separate file,263f0715ee18
-596,13,merge-chains,contract 7-17 9-17 14-17,2088,2621,847,4037,671,0,3,6888,6891,6658,13549,accepted,separate file,3b2ccd599e0a
-601,13,merge-chains,merge 1~12 2~11 3~5~7 8~10,243,2614,1683,8283,1375,0,36,0,36,10897,10933,accepted,separate file,3e817641bbb9
-602,13,merge-chains,merge 1~12 2~10 3~5~7~9,243,3238,2240,11006,1794,0,28,0,28,14244,14272,accepted,separate file,c654a9a73929
-603,13,merge-chains,contract 14-18,5244,5533,7221,34244,5499,0,1,7448,7449,39777,47226,accepted,separate file,39d43e3abeb6
-604,13,merge-chains,contract 14-18,5272,5590,5804,27360,4499,0,1,7336,7337,32950,40287,accepted,separate file,9437566f4523
+566,13,merge-chains,merge 1~7~9~11 2~4~6,243,711,343,1673,268,0,21,0,21,2384,2405,accepted,separate file,b5284d143a20
+584,13,merge-chains,contract 8-18 10-18 14-18,2448,3747,1879,8947,1462,0,3,3696,3699,12694,16393,accepted,separate file,f0a3a6b31884
+585,13,merge-chains,contract 5-16 7-16 14-16,1872,3470,1618,7560,1235,0,3,2736,2739,11030,13769,accepted,separate file,d428b9c9df1d
+586,13,merge-chains,merge 1~3~12 4~6~8~10,243,1377,637,3095,498,0,21,1,22,4472,4494,accepted,separate file,566dfca11c24
+587,13,merge-chains,contract 8-18 10-18 14-18 20-21,1500,3269,1936,9071,1488,0,5,3120,3125,12340,15465,accepted,separate file,48ef54ff04da
+588,13,merge-chains,contract 7-17 10-19 12-19 14-19,1500,3164,1575,7499,1284,0,5,3120,3125,10663,13788,accepted,separate file,07194b555812
+589,13,merge-chains,contract 7-17 9-17 14-17,2088,3872,2052,9831,1609,0,3,3192,3195,13703,16898,accepted,separate file,c612e733b411
+590,13,merge-chains,merge 1~10~12 2~4 5~7~9,243,431,150,722,124,0,28,0,28,1153,1181,accepted,separate file,ca6f077d9833
+593,13,merge-chains,contract 7-17 11-19 14-17 14-19,1800,3203,1827,8748,1472,0,5,5040,5045,11951,16996,accepted,separate file,707e3a9665f7
+594,13,merge-chains,merge 1~3~5~7 8~10~12,243,605,267,1313,216,0,21,0,21,1918,1939,accepted,separate file,9eac80ae5ef9
+595,13,merge-chains,merge 1~3 4~11~13 5~7~9,243,377,92,462,75,0,28,0,28,839,867,accepted,separate file,127ceb9caf49
+596,13,merge-chains,contract 7-17 9-17 14-17,2088,2605,849,4035,676,0,3,6888,6891,6640,13531,accepted,separate file,e75bb66903d1
+601,13,merge-chains,merge 1~12 2~11 3~5~7 8~10,243,2514,1583,7846,1273,0,36,0,36,10360,10396,accepted,separate file,8bc0ada59a8d
+602,13,merge-chains,merge 1~12 2~10 3~5~7~9,243,3188,2147,10603,1726,0,28,0,28,13791,13819,accepted,separate file,bce82321dd33
+603,13,merge-chains,contract 5-15 7-17 14-15 14-17,1800,4167,2655,12835,2042,0,5,5088,5093,17002,22095,accepted,separate file,24e0f4846b1f
+604,13,merge-chains,contract 5-16 7-16 14-16 14-18,1548,3178,1919,8905,1529,0,5,3216,3221,12083,15304,accepted,separate file,a57684de24ac
 605,13,merge-chains,merge 1~10~12 2~4 5~7~9,243,718,277,1331,222,0,28,0,28,2049,2077,accepted,separate file,1b8f065b9f1e
-607,13,merge-chains,merge 1~3~5 6~8~10~12,243,851,311,1503,253,0,21,0,21,2354,2375,accepted,separate file,5fdf5cc4c8d7
-608,13,merge-chains,merge 1~3~5 7~9~11~13,243,776,301,1481,247,0,21,0,21,2257,2278,accepted,separate file,f12d97634c52
-609,13,merge-chains,merge 1~3~5~12 6~8~10,243,964,371,1869,309,0,21,1,22,2833,2855,accepted,separate file,5b3c5c9585b6
-612,13,merge-chains,merge 1~3~10~12 4~6~8,243,624,295,1469,239,0,21,0,21,2093,2114,accepted,separate file,56c1cb66bb5c
-616,13,merge-chains,merge 1~6~8~10~12 3~5,243,551,279,1327,231,0,21,0,21,1878,1899,accepted,separate file,fd603cc3b5ed
-617,13,merge-chains,contract 14-17,5800,6190,7706,36658,5797,0,1,9356,9357,42848,52205,accepted,separate file,8b5b1254c18f
-625,13,merge-chains,contract 8-19 10-19 14-19,2088,4168,2720,13039,2134,0,3,3192,3195,17207,20402,accepted,separate file,8f249dfcffcb
-626,13,merge-chains,contract 14-18,5076,5431,6520,30460,4987,0,1,7224,7225,35891,43116,accepted,separate file,9c5e588b870a
-627,13,merge-chains,contract 14-17,5042,5420,6281,29332,4976,0,1,6456,6457,34752,41209,accepted,separate file,3f5698d55eea
-628,13,merge-chains,merge 1~3~5~8~10~12,243,729,304,1580,251,0,15,1,16,2309,2325,accepted,separate file,b6adea2b7111
-629,13,merge-chains,merge 1~3~5~12 6~8~10,243,840,321,1542,250,0,21,0,21,2382,2403,accepted,separate file,8031006c014c
+607,13,merge-chains,merge 1~3~5 6~8~10~12,243,851,307,1485,248,0,21,0,21,2336,2357,accepted,separate file,6948b93b043f
+608,13,merge-chains,merge 1~3~5 7~9~11~13,243,753,281,1433,240,0,21,0,21,2186,2207,accepted,separate file,a18356b518b5
+609,13,merge-chains,merge 1~3~5~12 6~8~10,243,945,355,1759,292,0,21,1,22,2704,2726,accepted,separate file,ddf64c928353
+612,13,merge-chains,merge 1~3~10~12 4~6~8,243,595,284,1437,231,0,21,0,21,2032,2053,accepted,separate file,f7c02079f1a6
+616,13,merge-chains,merge 1~6~8~10~12 3~5,243,527,271,1285,220,0,21,0,21,1812,1833,accepted,separate file,6b92447f3548
+617,13,merge-chains,contract 8-18 10-18 12-21 14-18,1800,2848,1895,8653,1492,0,5,3744,3749,11501,15250,accepted,separate file,144fc6eb72fc
+625,13,merge-chains,contract 8-19 10-19 14-19,2088,4096,2632,12581,2058,0,3,3192,3195,16677,19872,accepted,separate file,430e60d7e9a0
+626,13,merge-chains,contract 6-17 8-17 14-17 15-16,1860,3254,1456,6895,1125,0,5,2952,2957,10149,13106,accepted,separate file,ebf7e47cf41d
+627,13,merge-chains,contract 5-16 7-16 14-16 18-19,1548,3210,1889,8781,1527,0,5,1608,1613,11991,13604,accepted,separate file,4debb43f492c
+628,13,merge-chains,merge 1~3~5~8~10~12,243,723,299,1556,252,0,15,1,16,2279,2295,accepted,separate file,2595145bef25
+629,13,merge-chains,merge 1~3~5~12 6~8~10,243,852,308,1501,252,0,21,0,21,2353,2374,accepted,separate file,2a4ff24f60f5
 631,13,merge-chains,merge 1~3~5~8~10~12,243,876,341,1696,289,0,15,0,15,2572,2587,accepted,separate file,2a77ec05c4a7
-632,13,merge-chains,merge 1~3~5~12 7~9~11,243,984,370,1893,305,0,21,0,21,2877,2898,accepted,separate file,2ff253ddd8e4
+632,13,merge-chains,merge 1~3~5~12 7~9~11,243,976,366,1866,301,0,21,0,21,2842,2863,accepted,separate file,24dc04c83287
+110,14,merge-chains,merge 1~3 4~6~8 9~11~14,486,1488,540,2882,454,0,28,0,28,4370,4398,accepted,separate file,54d67e655a4e
+203,14,merge-chains,merge 1~3~8~13 4~6 9~11,486,3694,2078,11129,1808,0,28,0,28,14823,14851,accepted,separate file,4738d78501a7
+207,14,merge-chains,merge 1~13 2~7~9~11 4~6,486,4302,2093,11263,1818,0,28,1,29,15565,15594,accepted,separate file,688e04075743
+213,14,merge-chains,merge 1~11~13 2~7~9,1620,2335,1462,7223,1243,0,15,0,15,9558,9573,accepted,separate file,23f90dbb9b7d
+215,14,merge-chains,merge 1~6~8~10 2~4 11~13,486,1701,773,4025,675,0,28,0,28,5726,5754,accepted,separate file,0e8913e60c83
+216,14,merge-chains,merge 1~13 2~4~9~11 6~8,486,2453,1142,5893,980,0,28,0,28,8346,8374,accepted,separate file,4414bb0bf160
+217,14,merge-chains,merge 1~8~13 2~4~6 9~11,486,2084,884,4536,789,0,28,0,28,6620,6648,accepted,separate file,24c3e3ee8638
+219,14,merge-chains,contract 1-21 13-21 20-21,4992,13191,15782,84440,12612,0,3,6168,6171,97631,103802,accepted,separate file,c0551829687c
+221,14,merge-chains,merge 1~3~8~13 4~6 10~12,486,4416,2088,11322,1759,0,28,0,28,15738,15766,accepted,separate file,7541f09d4104
+222,14,merge-chains,merge 1~10 2~4~6~8 11~13,486,2925,1282,6917,1106,0,28,0,28,9842,9870,accepted,separate file,68538a0cd957
+223,14,merge-chains,merge 1~3~5~7~9~11~13,365,1076,432,2362,389,0,21,2,23,3438,3461,accepted,separate file,d96439ff3e62
+224,14,merge-chains,merge 1~9~11~13 2~8 3~5~7,365,2661,1006,5750,867,0,36,0,36,8411,8447,accepted,separate file,87e92075eb9d
+225,14,merge-chains,merge 1~13 2~5~7~9~11,486,1099,564,2725,478,0,21,0,21,3824,3845,accepted,separate file,145730c47812
+226,14,merge-chains,merge 1~3~5~8~10 12~14,486,6549,3434,19072,2936,0,21,0,21,25621,25642,accepted,separate file,9a99134b5a3a
+227,14,merge-chains,merge 1~3~5~13 6~8~12 9~11,365,1931,767,4485,675,0,36,1,37,6416,6453,accepted,separate file,ebd1d1f4958b
+228,14,merge-chains,contract 9-19 12-23 14-23 15-19,5616,11763,9771,51720,8134,0,5,7224,7229,63483,70712,accepted,separate file,96807aeaf517
+229,14,merge-chains,contract 5-23 7-21 9-21 17-21,5928,11238,6589,35527,5600,0,5,9000,9005,46765,55770,accepted,separate file,37eb7f241124
+230,14,merge-chains,merge 1~9~11~13 3~6~8,486,2307,1015,5406,872,0,21,0,21,7713,7734,accepted,separate file,c359a84dfea6
+231,14,merge-chains,contract 3-21 6-18 8-18 15-18,4800,7962,4015,20641,3320,0,5,12960,12965,28603,41568,accepted,separate file,9439bdca703f
+232,14,merge-chains,contract 4-20 9-17 15-17 17-20,4560,10574,8605,44948,7246,0,5,16128,16133,55522,71655,accepted,separate file,57b1116d7748
+233,14,merge-chains,merge 1~13 2~4~7~9 10~12,486,2808,1256,6586,1052,0,28,0,28,9394,9422,accepted,separate file,a1b11a6ca00c
+234,14,merge-chains,merge 1~3~13 4~6~8 9~12,486,2368,1170,6255,996,0,28,0,28,8623,8651,accepted,separate file,7050ae90c99d
+235,14,merge-chains,contract 8-22 9-17 15-17 17-20,5760,11180,5901,31604,4977,0,5,9600,9605,42784,52389,accepted,separate file,285176a4e05e
+237,14,merge-chains,merge 1~6~8 3~5 10~12~14,486,2186,770,4294,684,0,28,0,28,6480,6508,accepted,separate file,d5add4799ee5
+238,14,merge-chains,merge 1~6~8~10~13 2~4,486,599,285,1249,237,0,21,0,21,1848,1869,accepted,separate file,7530431f62a5
+239,14,merge-chains,merge 1~3~5~7 8~12~14 9~11,365,650,175,1048,165,0,36,0,36,1698,1734,accepted,separate file,b4fbf41bce63
+240,14,merge-chains,merge 1~9~11~13 2~8 3~5~7,365,654,150,780,118,0,36,0,36,1434,1470,accepted,separate file,923d3f29b626
+241,14,merge-chains,merge 1~3~5~7~9 10~14 11~13,365,444,59,313,47,0,36,1,37,757,794,accepted,separate file,99613904dc76
+270,14,merge-chains,merge 1~8 2~4 5~7 10~12~14,486,3659,1798,9707,1562,0,36,0,36,13366,13402,accepted,separate file,f8d07765ee77
+277,14,merge-chains,merge 1~3~5 6~8 9~11~14,486,3401,1594,8451,1363,0,28,0,28,11852,11880,accepted,separate file,45373e767b93
+278,14,merge-chains,merge 1~3~10~13 4~6 7~9,486,4501,2123,11385,1779,0,28,0,28,15886,15914,accepted,separate file,04e1b59c4d8f
+279,14,merge-chains,merge 1~6~8~10 2~4 12~14,486,1716,698,3528,602,0,28,0,28,5244,5272,accepted,separate file,de8bdbc7a5d0
+280,14,merge-chains,merge 1~3~5~7 8~12~14 9~11,365,2221,867,5078,748,0,36,0,36,7299,7335,accepted,separate file,2c0ad691d437
+281,14,merge-chains,contract 1-15 15-17 15-19,4800,12669,14228,76269,11904,0,3,5824,5827,88938,94765,accepted,separate file,79cdc33dbc7b
+282,14,merge-chains,merge 1~6~8~13 2~4 10~12,486,6408,3625,19883,3076,0,28,0,28,26291,26319,accepted,separate file,96700250c725
+283,14,merge-chains,contract 1-15 2-16 4-16 15-19,5616,13337,13636,73596,11258,0,5,7224,7229,86933,94162,accepted,separate file,93f985a2f3c4
+284,14,merge-chains,merge 1~5 2~4 6~8~10~13,486,3263,1521,8585,1315,0,28,0,28,11848,11876,accepted,separate file,bc1022db5ea7
+286,14,merge-chains,merge 1~6~8~13 2~4 10~12,486,5461,2864,15921,2455,0,28,1,29,21382,21411,accepted,separate file,0869873fa3b7
+287,14,merge-chains,merge 1~4~6 7~12~14 9~11,486,7862,4779,26212,4139,0,28,0,28,34074,34102,accepted,separate file,60e21ff81abc
+288,14,merge-chains,contract 1-15 6-17 15-17 15-19,4680,12561,11828,63035,10036,0,5,12384,12389,75596,87985,accepted,separate file,523d7e2a3e6a
+289,14,merge-chains,merge 1~3 5~7~9~12~14,486,4342,2026,10926,1731,0,21,0,21,15268,15289,accepted,separate file,54e7b3b56f98
+290,14,merge-chains,contract 1-21 13-21 18-22 20-21,4992,10511,7787,40340,6477,0,5,6168,6173,50851,57024,accepted,separate file,48b4fb84f394
+291,14,merge-chains,contract 9-19 10-22 15-19 20-22,6240,13523,11837,63998,9743,0,5,8256,8261,77521,85782,accepted,separate file,f9cacdbf185e
+292,14,merge-chains,contract 5-17 7-19 9-19 19-20,4464,8947,7130,36399,5889,0,5,11592,11597,45346,56943,accepted,separate file,5ff20a97f1b5
+293,14,merge-chains,merge 1~6~8 2~4 9~11 12~14,486,4900,2531,14002,2194,0,36,0,36,18902,18938,accepted,separate file,f6ee3f19feed
+294,14,merge-chains,merge 2~9~11 4~6~8 12~14,486,3738,1634,8963,1404,0,28,0,28,12701,12729,accepted,separate file,f53c2df0acd2
+295,14,merge-chains,merge 1~10 3~5~7~9 11~13,486,5449,2614,14086,2193,0,28,0,28,19535,19563,accepted,separate file,72db84b6e689
+296,14,merge-chains,contract 1-20 13-20 15-16 19-20,5016,11220,9280,49293,7697,0,5,6192,6197,60513,66710,accepted,separate file,137241f4e519
+297,14,merge-chains,contract 4-16 9-18 11-18 15-18,4704,11190,10702,56475,8827,0,5,6912,6917,67665,74582,accepted,separate file,f7978036b20d
+298,14,merge-chains,contract 2-16 8-18 15-18 16-17,6700,12900,10825,57233,8903,0,5,7696,7701,70133,77834,accepted,separate file,ce9dda56f657
+299,14,merge-chains,merge 1~13 2~4~9~11 6~8,486,4862,2377,12826,2033,0,28,0,28,17688,17716,accepted,separate file,fcfc3fa3b33c
+300,14,merge-chains,merge 1~11~13 3~8~10 5~7,486,5586,2727,14768,2370,0,28,0,28,20354,20382,accepted,separate file,ba602e8acf09
+301,14,merge-chains,contract 9-18 10-21 15-18 19-21,5600,11842,7708,41526,6339,0,5,9216,9221,53368,62589,accepted,separate file,3d7f20ff0308
+302,14,merge-chains,contract 9-18 11-18 13-22 15-18,4320,8797,6369,33177,5258,0,5,12000,12005,41974,53979,accepted,separate file,eb9f6c625d4c
+303,14,merge-chains,contract 9-18 15-18 18-21,7200,13880,11564,61945,9541,0,3,10400,10403,75825,86228,accepted,separate file,f283ddef19db
+304,14,merge-chains,contract 9-21 11-21 15-18 19-21,4776,7963,3196,16530,2707,0,5,7344,7349,24493,31842,accepted,separate file,74d8d08c016c
+305,14,merge-chains,merge 1~10 2~4~6~8 11~13,486,1965,797,4303,718,0,28,0,28,6268,6296,accepted,separate file,73238548d1a4
+306,14,merge-chains,merge 1~9~11~13 2~4~7,486,2459,1192,6521,1012,0,21,0,21,8980,9001,accepted,separate file,7ce6c0b076a8
+307,14,merge-chains,merge 1~10 2~6~8 12~14,1134,3276,1518,7926,1329,0,21,0,21,11202,11223,accepted,separate file,715eeb8b59ae
+308,14,merge-chains,merge 1~9~11~13 2~4~6~8,365,900,381,2162,351,0,28,0,28,3062,3090,accepted,separate file,35192621b917
+309,14,merge-chains,contract 1-15 2-22 15-18 15-20,4800,7335,2341,12386,2041,0,5,6720,6725,19721,26446,accepted,separate file,894fcc43e3fe
+310,14,merge-chains,merge 1~9~11~13 2~4~6~8,365,860,362,2014,331,0,28,0,28,2874,2902,accepted,separate file,cabfce81a663
+311,14,merge-chains,contract 1-21 13-21 20-21,6528,8887,3980,20763,3316,0,3,9912,9915,29650,39565,accepted,separate file,07432e11bfb1
+312,14,merge-chains,contract 8-20 9-18 16-20 18-19,4800,7048,1718,9076,1504,0,5,6720,6725,16124,22849,accepted,separate file,7c9475a67fe7
+313,14,merge-chains,merge 1~7 2~4~6 8~10~12~14,365,681,151,919,126,0,36,0,36,1600,1636,accepted,separate file,d815c0fdc5b0
+314,14,merge-chains,merge 1~11~13 2~5~7~9,486,1020,431,2146,376,0,21,0,21,3166,3187,accepted,separate file,f99beced51e5
+315,14,merge-chains,merge 1~13 2~5~7~9 10~12,486,1011,270,1447,246,0,28,0,28,2458,2486,accepted,separate file,3574ebab6c70
+316,14,merge-chains,merge 1~9~11~13 2~8 3~5~7,365,967,282,1591,249,0,36,0,36,2558,2594,accepted,separate file,f8e15cbeb5b8
+317,14,merge-chains,merge 1~13 2~4~6~12 7~11 8~10,365,513,70,370,63,0,45,1,46,883,929,accepted,separate file,22f4dc2fbe98
+318,14,merge-chains,contract 1-15 5-17 15-18 16-17,6496,12558,14642,77960,12080,0,5,7360,7365,90518,97883,accepted,separate file,03459b2cfe69
+319,14,merge-chains,merge 1~3~5~8~13 9~11,486,6870,3970,21472,3381,0,21,0,21,28342,28363,accepted,separate file,a025fe6571c3
+320,14,merge-chains,merge 1~11~13 3~5~8~10,486,5114,2570,14589,2184,0,21,1,22,19703,19725,accepted,separate file,42adfc954d97
+321,14,merge-chains,contract 1-15 3-15 7-20 15-18,4536,10365,8262,44232,6681,0,5,11664,11669,54597,66266,accepted,separate file,9fc54d85cb82
+322,14,merge-chains,merge 1~3~5~7 9~11~14,486,2124,966,5130,859,0,21,0,21,7254,7275,accepted,separate file,e04475066a62
+323,14,merge-chains,merge 1~13 2~5~7~9 10~12,486,2184,1008,5229,854,0,28,0,28,7413,7441,accepted,separate file,8abf878d195a
+394,14,merge-chains,contract 7-18 9-18 15-18,5328,10515,8645,45936,7208,0,3,9240,9243,56451,65694,accepted,separate file,69a197a17b0e
+398,14,merge-chains,merge 1~3~5 6~8 9~11~14,486,2472,1002,5342,876,0,28,0,28,7814,7842,accepted,separate file,0dc8104feea9
+399,14,merge-chains,contract 7-18 9-18 15-18 16-17,5472,9603,4493,23641,3743,0,5,9408,9413,33244,42657,accepted,separate file,de165e6ca7ab
+401,14,merge-chains,merge 1~3~5~7~9 10~14 11~13,365,632,189,1033,177,0,36,0,36,1665,1701,accepted,separate file,34ce89652fe2
+486,14,merge-chains,contract 7-19 9-23 11-23 21-23,4824,7934,3590,18798,3100,0,5,10224,10229,26732,36961,accepted,separate file,faf09a2887c0
+487,14,merge-chains,merge 1~3~6~8~10 12~14,486,2365,946,4926,850,0,21,2,23,7291,7314,accepted,separate file,41fc9dcdae81
+488,14,merge-chains,contract 5-18 17-18 18-19,8256,14553,11750,62034,9610,0,3,13440,13443,76587,90030,accepted,separate file,504937e713c0
+489,14,merge-chains,merge 1~4~6~8 9~11 12~14,486,4607,2551,13978,2239,0,28,0,28,18585,18613,accepted,separate file,5fe4ca65e2da
+490,14,merge-chains,contract 11-20 12-24 14-24 15-20,5376,10163,6246,32862,5196,0,5,7344,7349,43025,50374,accepted,separate file,f7413e17f8a5
+493,14,merge-chains,contract 1-21 13-21 20-21,5616,8489,3573,19243,3021,0,3,10920,10923,27732,38655,accepted,separate file,9b6bef0b318f
+494,14,merge-chains,merge 1~7~9~11~13 2~6 3~5,365,4378,1847,10416,1593,0,36,2,38,14794,14832,accepted,separate file,4a0de618e236
+495,14,merge-chains,merge 1~3~5~7~9~13 10~12,365,2687,1011,5811,877,0,28,0,28,8498,8526,accepted,separate file,2efdd426c48f
+496,14,merge-chains,merge 1~12 3~5~7~9~11,486,1214,374,1889,319,0,21,0,21,3103,3124,accepted,separate file,cfbaf2c0f0bd
+497,14,merge-chains,merge 1~9~11~13 3~6~8,486,2590,1037,5634,902,0,21,0,21,8224,8245,accepted,separate file,2578168ad2b6
+498,14,merge-chains,contract 1-15 4-18 6-18 15-19,4680,8646,7498,39825,6007,0,5,13680,13685,48471,62156,accepted,separate file,e0112ce7537c
+499,14,merge-chains,merge 2~4~11~13 5~10 7~9,486,10020,6874,37721,5814,0,28,0,28,47741,47769,accepted,separate file,ff602c16fc51
+500,14,merge-chains,merge 2~14 4~9~11~13 6~8,486,5787,2814,15263,2362,0,28,0,28,21050,21078,accepted,separate file,ec109a72ad13
+501,14,merge-chains,merge 1~3~5~8 9~11 12~14,486,3029,1347,7097,1140,0,28,0,28,10126,10154,accepted,separate file,bbdbb8b7b140
+502,14,merge-chains,merge 1~4~6~13 8~12 9~11,486,5498,2954,16279,2448,0,28,1,29,21777,21806,accepted,separate file,fdc35e7d89db
+503,14,merge-chains,merge 1~4~6~8 9~11 12~14,486,6830,3931,21353,3299,0,28,0,28,28183,28211,accepted,separate file,494c249d4502
+504,14,merge-chains,merge 1~11~13 3~6~8~10,486,1475,612,3217,540,0,21,0,21,4692,4713,accepted,separate file,120e03aef54c
+505,14,merge-chains,contract 1-21 4-17 13-21 20-21,4536,10467,8911,46053,7300,0,5,7296,7301,56520,63821,accepted,separate file,9a87d68c832c
+506,14,merge-chains,merge 1~3~5~8~10 12~14,486,5989,3354,18550,2885,0,21,0,21,24539,24560,accepted,separate file,5272407cf20a
+507,14,merge-chains,merge 1~11~13 3~6~8~10,486,1462,627,3253,557,0,21,0,21,4715,4736,accepted,separate file,4dadb561f780
+509,14,merge-chains,merge 1~3~5~10~13 6~8,486,3386,1593,8524,1368,0,21,1,22,11910,11932,accepted,separate file,0a17789252a5
+510,14,merge-chains,contract 4-16 9-18 11-18 15-18,4032,8921,6474,33841,5446,0,5,6048,6053,42762,48815,accepted,separate file,b135a9034e9b
+511,14,merge-chains,contract 7-18 9-18 15-18 16-21,4320,9362,6077,31162,5011,0,5,12000,12005,40524,52529,accepted,separate file,171f6934725e
+513,14,merge-chains,merge 1~13 2~4~6~9~11,486,2638,1284,6704,1067,0,21,0,21,9342,9363,accepted,separate file,b47d5d4e51f8
+516,14,merge-chains,merge 1~7~9~11~13 3~6,486,1050,531,2605,451,0,21,1,22,3655,3677,accepted,separate file,7fa01eb750b0
+517,14,merge-chains,merge 1~3~10~13 4~6 7~9,486,1346,663,3356,588,0,28,0,28,4702,4730,accepted,separate file,3f568d1756d1
+519,14,merge-chains,merge 1~3~5~7~13 9~12,486,1310,531,2686,462,0,21,3,24,3996,4020,accepted,separate file,08e367657cb0
+531,14,merge-chains,contract 4-17 6-17 15-17 17-21,3216,10264,7169,37649,6099,0,5,3552,3557,47913,51470,accepted,separate file,3657cbcecf22
+532,14,merge-chains,merge 1~8~10 3~5~7 12~14,486,6139,3222,17514,2842,0,28,0,28,23653,23681,accepted,separate file,a536e7bd8faf
+533,14,merge-chains,merge 1~13 2~9~11 4~6~8,486,6502,3617,19658,3115,0,28,0,28,26160,26188,accepted,separate file,83975044a67d
+534,14,merge-chains,contract 6-17 15-17 17-21 17-22,4288,14366,17687,93775,14323,0,5,4736,4741,108141,112882,accepted,separate file,029a03ab78b5
+535,14,merge-chains,contract 1-15 6-19 8-19 15-20,4872,11580,11203,60070,9111,0,5,8208,8213,71650,79863,accepted,separate file,bab9d19320e7
+536,14,merge-chains,merge 1~3 4~6 7~9~14 10~12,486,4658,2052,11376,1776,0,36,0,36,16034,16070,accepted,separate file,d4469818ff20
+541,14,merge-chains,merge 1~3~8~10 5~7 11~13,486,7038,4319,23620,3708,0,28,0,28,30658,30686,accepted,separate file,3c21f123ddab
+542,14,merge-chains,contract 1-21 9-19 15-19 20-21,6240,14297,17425,93666,14133,0,5,8256,8261,107963,116224,accepted,separate file,fa06c0453504
+543,14,merge-chains,merge 1~6~8~10 3~5 12~14,486,5520,2920,16146,2495,0,28,0,28,21666,21694,accepted,separate file,19828a5900f0
+544,14,merge-chains,merge 2~9~11 3~5~7 12~14,486,6094,3171,17213,2756,0,28,0,28,23307,23335,accepted,separate file,8277cd1fbf73
+546,14,merge-chains,merge 1~10~13 3~9 4~6~8,486,3106,1473,7868,1237,0,28,0,28,10974,11002,accepted,separate file,2e54b6efb19a
+547,14,merge-chains,merge 1~3~5~7 9~14 11~13,486,1648,575,3091,510,0,28,0,28,4739,4767,accepted,separate file,bdce93e0f938
+548,14,merge-chains,merge 1~11 2~9 3~5~7 12~14,486,2454,1005,5439,878,0,36,0,36,7893,7929,accepted,separate file,674e68ffc75d
+549,14,merge-chains,merge 1~3~5~7~9~11~13,365,1056,443,2577,400,0,21,4,25,3633,3658,accepted,separate file,0b4ec617a650
+550,14,merge-chains,contract 5-17 7-17 8-22 15-17,4032,5143,1572,7973,1380,0,5,4224,4229,13116,17345,accepted,separate file,eeb0bc7f2506
+552,14,merge-chains,contract 1-15 3-15 15-19 17-22,5184,8500,5290,27370,4449,0,5,14784,14789,35870,50659,accepted,separate file,eeadc641ee1a
+553,14,merge-chains,merge 1~11~13 2~6~9 3~5,486,1622,615,3379,560,0,28,2,30,5001,5031,accepted,separate file,158d1fafaa5c
+554,14,merge-chains,merge 3~10~12~14 4~6 7~9,486,1239,480,2390,408,0,28,1,29,3629,3658,accepted,separate file,883c86ea4b67
+555,14,merge-chains,merge 1~6~8~10 3~5 11~13,486,4929,2518,13784,2083,0,28,0,28,18713,18741,accepted,separate file,1b37aeae5b59
+562,14,merge-chains,contract 3-16 5-17 7-17 15-17,3840,11014,9217,48549,7914,0,5,4176,4181,59563,63744,accepted,separate file,f1154e04f0ad
+563,14,merge-chains,contract 4-16 5-21 7-21 18-21,4008,9363,6382,32619,5327,0,5,4272,4277,41982,46259,accepted,separate file,b05315838bed
+564,14,merge-chains,contract 6-18 8-18 15-18,5400,12333,9165,49228,7679,0,3,8904,8907,61561,70468,accepted,separate file,1d4383f49da3
+597,14,merge-chains,contract 9-19 11-19 15-19,5328,11195,7119,37495,5934,0,3,8064,8067,48690,56757,accepted,separate file,90d04248246d
+613,14,merge-chains,contract 7-18 9-18 15-18,4464,10982,11205,59293,9628,0,3,6888,6891,70275,77166,accepted,separate file,a255ff9209ac
+614,14,merge-chains,merge 1~5~7~9~11~13 2~4,365,4618,2090,11581,1812,0,28,0,28,16199,16227,accepted,separate file,aebe66c0dba6
+615,14,merge-chains,contract 6-18 8-18 15-18 19-20,4680,9832,7386,38179,6145,0,5,6192,6197,48011,54208,accepted,separate file,0c2c74a0c750
+618,14,merge-chains,merge 1~6~8 2~4 10~12~14,486,6312,3481,19362,2923,0,28,0,28,25674,25702,accepted,separate file,484adee15e59
+619,14,merge-chains,merge 1~3~6~8 9~14 10~12,486,8944,6830,36867,5713,0,28,0,28,45811,45839,accepted,separate file,c88fd7fbb759
+620,14,merge-chains,contract 9-18 9-23 11-23 15-18,4464,10772,7265,38974,6286,0,5,13776,13781,49746,63527,accepted,separate file,7640317148df
+621,14,merge-chains,contract 9-20 11-20 14-21 15-20,3720,9876,7358,38063,6173,0,5,9840,9845,47939,57784,accepted,separate file,c334ef230031
+630,14,merge-chains,contract 8-19 11-21 13-21 15-21,3720,8928,4919,25533,4260,0,5,7920,7925,34461,42386,accepted,separate file,6b13d9743989
 1,6,L002,none,,16,8,18,,10,0,0,0,44,44,"not run: own checker, see the lemma",,
 2,7,L003,none,,39,28,70,,25,0,0,0,134,134,"not run: own checker, see the lemma",,
 5,8,L005,merge 1~7 2~6 3~5,14,22,0,0,,65,15,2,17,87,104,"not run: own checker, see the lemma",,
