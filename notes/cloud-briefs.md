@@ -38,6 +38,19 @@ The numbers, and what was not searched, are in the draft
 (`notes/draft-L007-merge-then-chains.md`). These are certificates, not coverage: all
 633 configurations are known to be reducible, and coverage is decided in `lemmas/`.
 
+`brief-17` (2026-12-24, no brief was written) adds two drafts with proofs in words
+instead of certificates. `notes/draft-L009-wheels.md` proves a family of wheels, for
+every degree of the hub; 8, 19 and 100 are members (`src/check_wheels.py`).
+`notes/draft-L010-merge-and-walk.md` treats 14 configurations: 21, 82, 92 and 93 in
+words, and 12, 24, 27, 38, 45, 46, 48, 344, 350 and 383 in words plus a list of 9 to
+38 lines (`src/check_merge_walk.py`, `results/merge_walk/`). Two of its theorems hold
+for every even degree of the hub. `results/merge_walk_ranking.csv` ranks merges for
+the 496 configurations of ring size up to 13, as a help for choosing the next ones.
+`notes/families.md` records the search for other families, which found no further
+proof. L010 rests on the draft L007 or, by its section 9, on two facts of L009. Each draft
+was read by at least one second reader; what was changed after that is named in the
+drafts. L009 and L010 are drafts, and nothing in them is counted as coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort
