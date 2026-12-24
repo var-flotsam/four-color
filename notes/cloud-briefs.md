@@ -53,6 +53,17 @@ L010 rests on the draft L007 or, by its section 9, on two facts of L009. Each dr
 was read by at least one second reader; what was changed after that is named in the
 drafts. L009 and L010 are drafts, and nothing in them is counted as coverage.
 
+`brief-18` (2026-12-24, no brief was written) adds the draft `notes/draft-L011-hubs.md`,
+with three more theorems in words and no list, on configurations with a *hub* (a vertex of
+K that sees no ring vertex). They prove 105 (until then a candidate of L010, with a list
+of 55 lines), 107 and 108 together, and 396, the last three of ring size 13. Two of the
+theorems hold for every hub degree that is even and large enough; for long rows that rests
+on the text alone. `src/check_hubs.py` and `src/test_hubs.py` check the steps.
+`results/hubs.csv` lists the 140 configurations with a hub, with the merge that did best
+in a scan. The draft also keeps the candidates and the dead ends. It rests on L007 as L010
+does, two readers have gone through it, and it is not adopted: nothing in it is counted
+as coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort
