@@ -795,12 +795,19 @@ The derivation stored in `results/merge_chains/` may use another family of the s
   in `notes/cloud-hybrid-closure.md` (steps 1 to 6 and section 2). That note left open
   whether RSST's fact may be used when ring positions coincide in H.
 - That the partner of a change edge lies an odd number of steps away, and that a non-crossing
-  pairing joins two neighbours, are elementary facts; Lemmas 10 and 11 are short consequences.
+  pairing joins two neighbours, are elementary facts.
+- That windows suffice (part of Lemma 10) and that k is least (Lemma 11) are known in another language: C. Keller
+  and M. A. Perles, *On the smallest sets blocking simple perfect matchings in a convex geometric
+  graph*, Israel J. Math. 187 (2012), 465–484 (arXiv 0911.3350). For 2k points on a circle they describe all the smallest
+  sets of pairs that meet every non-crossing perfect matching, and call them *blockers*. (Found on
+  2026-12-24 by a web search and seen only in extracts, not read in full. The proofs here do not depend on it.)
 - Configuration 8 already has a proof in L005, by a counting identity.
 
-*New in this repository* (I have not searched the literature for any of it).
+*Written out in this repository, novelty not established.* A web search on 2026-12-24 did not find these
+points elsewhere, but the likely places (Birkhoff 1913, Bernhart 1948, Whitney and Tutte 1972, Stromquist
+1975) have not been read. "Not found" is not "new".
 
-- Steps with a sufficient family in place of a list of all patterns (Lemmas 8 to 11).
+- The use of a blocker as one Kempe step (Rule K with a sufficient family; Lemmas 8 and 9).
 - A complete proof of Theorem 1 in vertex language that allows equal ring positions
   and a ring edge walked twice. This settles the open point just mentioned.
 - The proof of Lemma 2 (the outside is disc-planar) from the projection; the planarity of
@@ -811,7 +818,7 @@ The derivation stored in `results/merge_chains/` may use another family of the s
   larger rings are in `results/merge_chains/`; the others are not in the repository (see the numbers
   below). The shortest are printed in `notes/merge-chains-proofs.md`.
 
-All 633 configurations are known to be reducible (RSST). What is new is the form of the proofs, not the
+All 633 configurations are known to be reducible (RSST). What this draft adds is the form of the proofs, not the
 fact.
 
 **Numbers. (This is the only paragraph of the draft that changes with the certificates.)** Source:
