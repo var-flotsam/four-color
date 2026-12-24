@@ -1,0 +1,13 @@
+# Merge-and-chain certificates, ring size 7. Checked by: python -m src.check_merge_chains
+# "configuration 3 merge 1~5 2~4" or "configuration 4 contract 1-9 3-9" (edges), then one line for each step:
+# colouring, split (ad = the pairs ad | bc), swaps. Swap i-j: exchange the colours of each pair at the ring vertices
+# i+1..j (i and j are change edges; edge i joins ring vertices i, i+1). Swap i-j+k-l: at i+1..j and k+1..l.
+# With 2m change edges: Wi = the m swaps between neighbours among the m+1 change edges from i on; Fi = the m swaps
+# from i to the 1st, 3rd, 5th, ... change edge after i. Each result extends into the configuration or is the
+# colouring of an earlier step.
+ring 7
+
+configuration 2 merge 1~3 4~7
+ababcdb ac W1
+abacabc ad W5
+abacbac ad W1

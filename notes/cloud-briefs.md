@@ -11,7 +11,10 @@ was written. Their notes: `notes/cloud-exact-z-small-rings.md`,
 written brief is open. The ring-13 batch (exact forced-zero sets) is
 complete: 194 of 194 configurations, each file accepted by both checkers (156
 of them on the workers' machines only), see "Ring 13 as a whole" in
-`notes/cloud-witness-ring13.md`. Briefs 1 to 7 are kept below as the record of what was
+`notes/cloud-witness-ring13.md`. `brief-14` (2026-12-24) adds a draft lemma
+(`notes/draft-L007-merge-then-chains.md`), its checker and certificates, and a
+negative result (`notes/cloud-transfer.md`); neither is counted as coverage.
+Briefs 1 to 7 are kept below as the record of what was
 asked; where they differ from the rules here, the rules here are the current
 ones.
 

@@ -1,0 +1,1402 @@
+# Merge-and-chain certificates, ring size 10. Checked by: python -m src.check_merge_chains
+# "configuration 3 merge 1~5 2~4" or "configuration 4 contract 1-9 3-9" (edges), then one line for each step:
+# colouring, split (ad = the pairs ad | bc), swaps. Swap i-j: exchange the colours of each pair at the ring vertices
+# i+1..j (i and j are change edges; edge i joins ring vertices i, i+1). Swap i-j+k-l: at i+1..j and k+1..l.
+# With 2m change edges: Wi = the m swaps between neighbours among the m+1 change edges from i on; Fi = the m swaps
+# from i to the 1st, 3rd, 5th, ... change edge after i. Each result extends into the configuration or is the
+# colouring of an earlier step.
+ring 10
+
+configuration 9 merge 1~3 4~6~8~10
+abacbcacdc ad 6-7 1-2+3-6 3-6 1-2+3-10
+abacbcacac ad 9-10 1-2+3-10 8-9 1-2+9-10
+abacdcacbc ab W10
+ababcbabdb ad 3-6 6-7 1-2+3-6 1-2+3-10
+ababcbabab ad 8-9 9-10 1-2+3-10 1-2+9-10
+abacbcacbc ad W3
+abcbcabcdc ad W10
+ababcabcdc ac 1-2 1-4+6-9 3-4 2-3
+abacbacbdb ad F2
+abcabacbdb ac W10
+abcacabcdc ad 1-3 3-4 3-6 1-10
+abcbcbacdc ab W5
+abcbcbdcdc ad F7
+abcacadcdc ab W6
+abacabadcd ad 5-6 4-5 2-5 1-2+3-4
+abacbabcdc ad 3-5 5-6 1-5 1-2+3-10
+abacabacdc ab W3
+abacdcacdc ab W10
+abacacacdc ad 5-6 6-7+8-9 1-3+4-6 6-7+9-10 1-10 4-5 3-10
+abacacbcdc ab W6
+abacacdcdc ac W1
+abababcbcb ac 2-3+4-5 1-2+9-10 1-2 1-4 2-3+4-7 1-2+3-10 4-5
+abacdcacac ab F10
+abacacacac ad 8-9 4-5 4-5+6-7 6-7+8-9 1-2+3-10 9-10 1-3+4-10
+abacacacbc ab 8-9 9-10 3-10 3-4+5-10
+abababcbdb ad 1-2 1-10 1-8+9-10 1-4
+ababababcb ad 1-2 1-4+7-10 6-7 1-6 2-7
+abababcbab ad 1-2 1-10 1-8+9-10 1-4
+abacacacad ab 6-9 8-9 9-10 3-10
+ababababac ac 1-8 1-4 1-6+7-8 1-2
+ababababab ad 1-10 1-2 9-10 8-9 6-7+8-9
+ababcbabcb ad W3
+
+configuration 10 merge 2~4~7~9
+abacdacbcd ab W3
+abacdacbcb ac 5-9 8-9 9-10 1-10
+ababcabdbd ac W10
+ababcdbdbd ab F8
+abcbdcbcbc ab 7-8 8-9 9-10 2-3+9-10
+abcbdacabd ac W8
+abcbdababd ad W4
+abcbdabadb ac F8
+abcbdabadc ad W9
+abcbdababc ac 7-8 1-9 1-2+3-9 8-9
+abcbdacacb ad W10
+abcbdacbcb ab 8-9 6-7 7-8 2-3+8-9
+abcbdacbcd ac 9-10 1-10 7-10 1-2+3-10
+abcbadcbcd ad W9
+ababacdbdc ad 2-3 3-4 4-5 4-7 3-4+9-10
+ababcadbdc ac F4
+ababcacbcd ab F4
+ababcabcbd ad W5
+ababcabcbc ab W9
+abcbadcdcd ac 8-9 7-8 9-10 2-9 4-6+7-9
+abcbadbdbd ad W9
+abcbadbdad ab 7-8 8-9 9-10 5-8
+ababacbcac ad 4-9 2-3 3-4 4-5
+ababacbcbd ad F3
+ababacbdbc ac F9
+ababacbcbc ab W7
+abcbcacabd ab 4-5 5-6 3-4 2-3+4-10
+abcbcababd ad W5
+abcbcababc ab W4
+abcdbcdcac ac W1
+abcdacdcbc ab F10
+abcbacbcbc ac 2-3 7-8 1-2+3-9 1-7+8-9 1-2+8-9
+abacacdabd ac W6
+abacadcabd ab F5
+ababacbabc ac 2-3 7-8 1-2+3-9 1-7+8-9 1-2+8-9
+ababcababc ac 2-3 1-9 4-6 1-2+6-7 7-8
+ababacbabd ad 2-3 3-4 4-5 1-2+3-9
+ababcababd ab W10
+ababcabdbc ac W9
+ababacdbdb ad 3-4 9-10 2-3+8-9 1-2+3-10 2-3+7-8 4-5
+ababacbdbd ac F10
+abcbcdbdad ac 2-3 4-5 3-4 1-2+5-8
+abcbcdbdbd ab 7-8 9-10 2-3+9-10 8-9
+
+configuration 11 merge 1~4~9 5~7
+abcbadabac ac 7-8 1-8 1-2+3-4 1-2
+abcbdadbac ad W1
+abcbcbcabc ab 9-10 2-5+6-10 7-9 6-7
+abcadadbac ab 2-3 3-4 3-9 2-7+9-10
+abcbadabab ac 1-2+3-4 4-9 4-5 3-4 4-5+6-7
+abcbdadbab ad W1
+abcadadbab ab W7
+abcadadcab ad W1
+abcacacdab ab F3
+abacacadab ac W1
+abacabadac ad 1-2+3-4 1-10 3-10 2-5 4-5
+abcacbcdac ac W7
+abcadadcac ad W1
+abcacacdad ab 2-3 3-4 3-6 2-10
+abcadbdcad ab 2-3 3-4 4-5 4-8
+abcadbdcab ab F2
+abcabdbcab ac W1
+ababacacab ad 2-3 1-2 1-10 1-3+4-6 1-8+9-10
+ababacacad ad 2-3 1-2+7-8 1-2+3-8 3-4
+abacadadac ad W1
+abcacdcdac ac W7
+abcadcdcad ab W2
+abcadcdcab ab W8
+abacadadab ad W1
+abacbdbdab ab W7
+abacbdbadb ad 6-7 7-9 9-10 2-9
+abacbdbcdb ac W4
+abcbdacbad ab 2-3+4-10 2-3+4-5 5-6 4-5
+abcbadbcad ac 1-2+3-4 1-2 1-10 1-7
+abcbdabcad ad W8
+abcbdabdab ac 6-8 8-9 2-6 5-6
+abcbcabcab ad F8
+abcbdabcab ab W4
+abcbdadcad ac 6-7 5-6 1-7+9-10 1-2+3-5
+abcbdadcbd ab 5-9 8-9 9-10 2-10
+abcadcdbab ab W2
+abacbcbdab ab W7
+abacbabdcb ac 9-10 2-9 1-2+4-5 1-2+4-10 4-5
+abcadbdbab ab W7
+abacbdbdcb ac F9
+abcdbabcdb ac 1-2 2-3 1-7+8-10 2-8
+abcdbabdcb ab W9
+abacbabcab ad 9-10 1-2+9-10 1-2+6-10 1-2+3-10 1-5+6-10
+abcabcbcab ac 1-2 2-4 1-2+9-10 1-7+9-10
+abcabcbdab ab W7
+abcadbdcac ab 2-3 2-5 9-10 2-10
+abcabdbcac ac W1
+abcababcad ac 1-2 2-4 1-7 1-10
+abcadcdbac ab W2
+abcacadcad ab 6-8 8-9 3-6 5-6
+abcacadbad ad W5
+abcababcac ac W7
+abcababdac ab W2
+abcacabdac ad 4-5 5-6 1-3+4-5 1-3+4-10
+abcababdad ab W2
+abcacabdad ad W4
+abcadabcad ab 2-3 3-4 2-3+9-10 3-7
+abcadacbad ad W8
+abcacacbac ab 2-10 2-3+4-5 5-6 2-3+6-7
+abcbadabad ac 9-10 1-10 1-2+3-4 7-8+9-10 1-2
+abcbdadbad ad W1
+abcadadbad ab 2-3 3-4 4-5 3-9
+abcadadcad ad W8
+abcababcab ac 1-2 2-4 1-2+9-10 1-7+9-10
+abcbcbcdbc ad W10
+abcadcdbad ad W7
+abcadbdbac ab 2-3 2-7+9-10 2-3+9-10 3-4
+abcabdbdac ac W1
+abcdbcbdac ac W8
+abcabcbdac ad W1
+abcabcbcad ac 1-2 1-7+9-10 1-2+9-10 2-4
+abcacacdac ab 2-3 6-10 9-10 2-10
+abcabdbcad ac W1
+abcadbdbad ad W7
+abcabdbdab ab W7
+abcabdbdad ac F1
+abcadcdcac ab W2
+abcabcbcac ac W7
+abcababdab ab W8
+abcabcbdad ac W9
+
+configuration 13 merge 1~3~7~9 4~6
+ababcbcbad ac 6-7 5-6 1-6 6-7+8-9 3-6
+abacbcbcad ad W1
+abacacacad ab 7-8 6-7 3-4+5-6 3-8+9-10
+abcbabadac ad W10
+abababacad ad 1-2 2-3 1-6+7-8 1-2+7-8
+ababababac ac 1-2 7-8 1-8 1-4+5-8
+ababcbcbac ac 2-3 6-7 1-2+7-8 3-8 1-6+7-8
+abacbcbcac ad W2
+abacacacac ab 7-8 6-7 3-4+5-6 3-8+9-10
+abacacacab ad 1-2 1-10 9-10 7-8+9-10 1-4+5-10
+abacacabab ad 7-8 6-7 7-8+9-10 4-5+6-7 1-8+9-10
+abacbcacad ab 7-8 6-7 3-4+5-6 3-8+9-10
+abacdcacac ab W3
+abacdcacab ad 1-2 1-10 9-10 7-8+9-10 1-4+5-10
+abacdcbcab ab W8
+abacbcacac ab 7-8 6-7 3-4+5-6 3-8+9-10
+ababcbacab ac 1-2 1-10 9-10 1-4+5-10
+abacacadab ad W9
+abacdcacad ab W3
+ababcbdbab ac 1-2 2-3 1-8+9-10 1-2+9-10
+abababacab ac 1-2 1-10 9-10 1-4+5-10
+abababacac ad 2-3+4-5 1-4 1-2 1-10 9-10
+ababcbadab ac 1-2 1-10 9-10 7-10 1-4+5-10
+ababcbabab ad 6-7 7-8 1-2+3-6 3-6
+abacbcacab ad 1-2 7-8 3-8 1-2+3-6 1-8+9-10
+abacacbcab ab W6
+abababcbab ad 1-2 2-3 1-8+9-10 1-2+9-10
+ababababab ac 7-8+9-10 6-7 7-8 2-7 4-7
+
+configuration 14 merge 1~3~5~7~9
+ababacabad ac 1-2 1-10 9-10 1-2+3-4
+ababacadad ac 1-2 1-10 9-10 1-2+3-4
+abacacabad ad 1-2 2-3+4-5 5-6 1-2+3-4 1-2+7-8
+abacadacac ab 5-6 6-7+8-9 9-10 3-4+5-6 3-4+9-10
+abacbdbacb ad 7-8 8-10 1-10 1-2+3-10
+abacdbabad ac 7-8 6-7 4-6 7-8+9-10
+abcabdbcab ad 3-4 1-3 1-10 4-5+9-10
+abacadadac ab 5-6 6-7+8-9 9-10 3-4+5-6 3-4+9-10
+abacacacad ab 3-4 3-10 9-10 3-4+5-6
+abacadabac ac W7
+abacacabac ab W9
+abacababac ac W7
+ababcbadac ac 3-4 4-5 2-3 1-2+5-6
+abcabdbacb ac 1-2+9-10 7-9 2-4
+abcdbdcacb ad 4-5 5-6 3-4+6-7 1-3+4-6+7-10 6-10
+abacbcadab ad W10
+abacacbdab ab 3-4 4-5+6-7 4-5+7-8
+abacbdadab ab 5-6 4-5 3-4+6-7
+ababcdadac ad W10
+ababacacad ad 1-2 3-4 4-5 5-6 1-2+3-4
+ababacacab ac W9
+ababacacac ab 5-6 6-7+8-9 9-10
+abacacbdad ac W8
+abacacadad ab 3-4 5-6 6-7 7-8 3-4+5-6
+abacacabab ac W9
+abababacac ac 1-2 2-3+4-5 5-6
+
+configuration 19 merge 1~3~5~7~9
+
+configuration 28 merge 1~5~9 2~4 6~8
+abcbcdbdbc ac W9
+ababacbdad ab W6
+abcbcdbcac ac W5
+abcbcacacb ab 6-7 7-8 5-6 2-3+6-7
+abcbcacabc ad F8
+abcbcacbac ab 6-7 5-6 2-7+9-10 7-9
+abcbcabcac ad F6
+abacacdcac ad 2-3 3-4 4-5 3-4+9-10 5-6
+abacadcdad ab F4
+abcdacdcac ac F3
+abcdbcdcac ab F4
+abcdbcbcac ac F7
+abcdacbcac ab F4
+abcbacbcac ac F4
+abcbacacac ab 5-6 6-7 2-3+5-6 6-9
+ababababac ac F3
+abababcbac ad F3
+ababacbcac ac F1
+ababacacac ab F6
+abababcbad ad F3
+abababcbab ad 5-8 2-3 2-5 1-2+4-5 1-2+3-4 3-8
+abcbadbdad ac 5-8 2-3 3-4 1-2+4-5 2-9
+abcbcdcbab ad F1
+ababababab ad 2-3+4-7 1-2+3-4 3-6 1-6 3-7+8-10 6-7 1-7+8-10 4-7
+abcbadadad ab 5-6 6-7 2-3+5-6 6-9
+abcbabcbab ac F2
+abcbababab ac 4-7 3-4+5-6 6-9 6-7 7-8+9-10 5-6+7-8
+
+configuration 29 contract 1-11 3-13 5-13 7-11
+abcdcbadbd ab W2
+abacadadad ab W6
+abacadabab ad W7
+abcacdadab ac 1-2 5-6 1-6+7-8 1-6+7-10 1-6+9-10
+abcdcdadcd ac 1-2 2-3+4-5 5-6+7-8 2-7 1-2+3-4 1-2+9-10 2-3+4-7
+abcdcbadcd ac 7-8+9-10 6-7 7-8 5-6 2-4+5-7
+abcbcdabcb ac 9-10 5-6 1-2 2-3+4-5 5-6+7-8 1-4+5-10
+abcbcdabab ac 7-8 8-9 9-10 5-6+7-8 1-2+9-10
+abcbcdadcd ac 1-2 7-8 2-3+6-7 3-4 7-10 2-3+4-7 1-2+9-10
+abcacdbdcd ab W7
+abcacbdbcb ac W10
+abcbcbadcd ac 6-7 7-8 5-6 3-4+5-6 7-8+9-10
+abcdcdabcb ac 1-2 3-4 9-10 5-6 1-4+5-10 1-6 5-6+7-8
+abcdcadbcb ad W4
+abcdcbdbcb ab W2
+abcacbabcb ad W6
+abcacbabab ac 7-8 8-9 9-10 1-5+8-10
+abcacbabac ad 8-9 9-10 1-6+7-10 6-9 1-7+8-10
+abcacbacac ad 7-8 8-9 1-8+9-10 6-7
+abcacbacad ab 5-9 8-9 9-10 2-10
+abcacbacab ad 7-8 8-9 9-10 1-6+7-10
+abcacdacab ac W1
+abcdcbabab ac 7-8 8-9 9-10 5-6+7-8 1-2+9-10
+abcdcbabac ad 8-9 9-10 6-9 1-6+7-10 1-7+8-10
+abcbcbacac ab 7-8 8-9 9-10 2-5+7-10
+abacadacdc ad 9-10 7-10 1-10 1-2
+abcacdacdc ac W1
+abcacbadac ab 7-8 8-9 2-8 5-7
+abcdcbacab ad 7-8 8-9 1-8 1-3+4-8 1-6+7-10
+abcbcdacab ad F8
+abcdcdadad ac 7-8 8-9 9-10 5-6+7-8 1-2+9-10
+abcdcdacad ab F8
+abcdcdacab ac 1-2 5-6 3-4 1-4+5-10 9-10
+abacabcdad ad W4
+abcbcbadbd ab 7-10 2-3+4-10 2-10 9-10
+abcbcbabab ac 7-8 8-9 9-10 1-2+9-10 5-6+7-8
+abcbcbabac ad W7
+abcacdacad ac W1
+abcacbadbd ab 7-10 9-10 2-3+4-10 2-10
+abcacbabdb ad 7-8 8-9 9-10 1-6+7-10
+abcacdabdb ac W1
+abcdcdadac ab F9
+abcbcdabac ad F9
+abcacdacbd ac W1
+abcdcdadbd ab W7
+abcacdabac ac W1
+abcacbcdcd ab W10
+abcacdadcb ac 1-2 2-5 5-6 1-2+9-10
+abcacbadcd ac 1-2+5-6 6-7 1-10 1-2+7-8
+abcbcdacad ac 1-2 5-6 3-4 1-4+5-10 9-10
+abcbcdadac ac 1-2 5-6 1-6+7-8 1-2+3-4 1-2+7-8
+abcacdabdc ac W1
+abcacdadbd ac W1
+abacadacbc ab 7-8 7-10 5-6 6-7
+abcacdacbc ac W1
+abcacdadbc ac W1
+abcbcbacab ad W7
+abcacdadcd ac 1-2 5-6 2-5 1-2+9-10
+abcdcdabac ac 5-6 1-6+7-8 1-2 1-4+5-8
+abcacdabad ac 1-2 5-6 1-6+7-8 1-6+7-10 1-6+9-10
+abcacdacdb ac W1
+abcbcdadbd ab W9
+abcacdabcd ac 1-2 2-5 5-6 2-9
+abcbcdabdb ad W7
+abcacdabcb ac 1-2 1-6+7-10 5-6 2-5
+abcacdadac ac W1
+abcdcdabdb ad 7-8 1-5 4-5 5-7
+
+configuration 30 merge 1~9 2~4 5~8
+ababcadcab ab W4
+abcbcabcad ad W5
+ababcadcac ab 4-5 5-6 5-6+8-9
+ababcadcad ab W6
+abcbcabcab ad W5
+abcbcabcac ad 9-10 1-10 6-8+9-10
+abcbacdbac ad 5-6 4-5 5-6+7-8 5-6+9-10 1-4+8-9
+abcbadbdad ac 1-2 1-10 9-10 1-2+3-4
+abcbacbadb ac 1-10 8-10 1-2+3-10 1-2+3-4+7-8
+abcbadbacb ac 1-10 5-7 4-5+9-10 1-2+3-4+7-9 3-4+9-10 1-2+3-10
+ababcabcac ac 6-7 2-3 1-2+4-6 2-6
+abcbcadcac ac 6-7 2-3 1-2+4-6 2-6
+abcbcadcab ac 6-7 4-6 1-2+3-4 1-3+4-7+9-10
+abcbdabdcb ad F1
+ababcabdac ab 7-8 5-7 4-5+8-9
+abcbcadcad ab W5
+abcbacbdac ac W6
+abcbdcbdac ad W1
+abcbdcbdab ad W9
+ababcabcad ad 5-6 6-8 2-3+5-6
+ababcabcab ad W5
+abcbdcbdad ab 2-3 9-10 8-9 2-3+9-10 6-9
+abcbdabdac ac 5-6 6-8 2-3+5-6
+abcbdabdab ac 8-9 6-8 5-6 1-8+9-10
+abcbdacdab ad 6-7 4-6 6-7+9-10
+abcbdacdac ad 6-7 4-6 6-7+9-10
+abcbdacdad ab 2-3 4-5 5-6 9-10 5-6+8-9 2-3+4-5+8-9
+abcbdabdad ad W4
+
+configuration 31 merge 1~3~5~7 8~10
+ababacadbd ab W5
+abacacadcd ac W10
+abacadacdc ab W7
+abacadadad ab 7-8 8-9 4-7 6-7
+abacadacbc ab F7
+abacabacbc ac W1
+abcacdcbdb ad 1-8+9-10 1-3+4-5 1-10 1-3
+abcacbadbd ab 2-3+4-5 5-7 7-8 2-8+9-10
+abacadcdbd ac 6-7 1-2 1-6 2-7
+abacacdcbc ab W10
+abacacacbc ad 5-6 7-10 1-2+7-10 6-7
+ababababcb ad 1-2 3-4 2-3 1-2+7-10
+abacabacdc ac W1
+ababacabdb ad 1-2 3-4 2-3 3-4+5-6 2-9
+abacacadbd ab 3-4 3-10 3-4+5-6 3-8+9-10
+abacacacac ab 3-4 7-10 9-10 3-10
+abacabadad ab W7
+abacacadad ab 7-8 8-9 3-8+9-10 3-4+9-10
+ababacabcb ad 3-4 2-3 1-2+7-10 1-2
+ababacabab ac 7-8 8-9 9-10 1-2+9-10
+abababacad ad 3-4 1-2+3-8 1-2+7-8 2-3
+abababacac ab W10
+ababacadcd ad 1-2 3-4 2-3 1-2+8-9
+ababacadad ac 7-8 8-9 9-10 1-2+9-10
+abacadabab ad 9-10 7-8 8-9 1-2+9-10
+abacacabab ac W10
+abacababab ac 1-8+9-10 1-10 1-2 1-2+5-6
+abacabacac ab W7
+ababacacac ab W10
+abacacacdc ab W7
+abacadacac ad 7-8 8-9 9-10 1-2+9-10
+ababababab ac 3-4+5-6 1-2+3-4 4-5+6-7 7-8+9-10 1-2+3-10 3-4
+
+configuration 32 merge 1~6~9 3~5
+abcdabdcac ac F7
+abcdabdcdc ad W7
+abcdadbcdc ac 7-8 4-5 1-7+8-9 5-7
+abcadabcac ad W10
+abcadabcad ad W8
+abcacabcac ab 3-4 4-5 5-7 2-3+7-8
+abcdcadcbd ad W5
+abcdcacdbd ad 5-6 1-3+4-5 4-5 1-3+4-9
+abcdcbcbac ac 1-2+7-8 6-7 1-6+7-8 5-6
+abacabacad ac W1
+abcdcbcdac ac 1-2 5-8 7-8 1-8
+abcdcacdbc ab W9
+abcbcacbdc ac W9
+abcbcacbac ad W5
+abcacadcac ac W7
+abcacabcad ab 3-4 4-5 5-7 2-3+7-8
+abcacadcab ac W10
+abcacadbac ad 7-8 5-7 1-3+4-5 1-8+9-10
+abcabacbab ad 1-3 3-4 3-6 1-10
+abcabacbad ad F3
+abcadacdad ac 1-2 7-8 1-8+9-10 1-2+4-5 1-2+9-10
+abcadadcad ab 8-9 2-3+6-8 5-6 6-8
+abcadadbad ad W1
+abcacacbac ab 3-4 3-6 6-7 4-7 2-3
+abcacacbab ad 1-3+4-5 9-10 1-3+4-10 1-10
+abcdcacbab ad 3-4 4-5 5-6 1-3+4-10
+abcacabdac ac W8
+abacacacab ad 6-7 7-8 7-8+9-10 1-8+9-10 4-7
+abacacbcab ab W5
+abcdcacbad ad F5
+abcdbdcacb ac W9
+abcdacdbdb ad 1-3 1-10 3-5 1-3+7-8
+abcdbcdbdb ab F5
+abcbdcdbdb ac W2
+abcbcdcbdb ab W3
+abcbcacbab ad F1
+abcbcacbad ad W8
+abcbcacdad ac 1-2 1-2+3-4 1-8+9-10 7-8 1-2+9-10
+abcacacbad ad W5
+abcbcabcab ad F5
+abcbcabdad ad W1
+abcbdcdbab ad 8-9 7-8 9-10 1-4+9-10
+abacacacac ad 6-7 7-8 7-8+9-10 1-8+9-10 3-5+6-10 3-5+6-8
+abacbdbcac ab F4
+abcdbcbdad ac 1-2 2-3 3-5 2-9
+abcdacbdad ab 2-4 2-4+9-10 5-6 4-5
+abcbcadbad ac F8
+abcdcadcab ac 1-2 1-2+3-4 1-10 1-7
+abcdcadcac ac W6
+abcdcadbab ad 7-8 5-7 1-3+4-5 1-8+9-10
+ababacdbdb ad 8-9 9-10 7-8 1-2+3-10 1-2+9-10
+ababacdbcb ab W8
+abcdcabdab ac 1-2 1-8+9-10 6-8 6-10 2-9
+abcdcbacab ac 1-2 1-4 9-10 1-10
+abcdcabcab ab W2
+abcdcadcad ac 1-2 1-7+9-10 6-7 1-2+3-4 1-2+9-10
+abcdcadbad ad F8
+abcdcadbac ad 7-8 5-7 1-3+4-5 1-8+9-10
+abcdcacbac ab W2
+abcbcacdac ac W7
+abcbcadcac ac W6
+abcacadbad ab 6-7 3-4 4-5 2-3+9-10 2-3+5-6
+abcacadcad ad F7
+abcacadbab ad 7-8 5-7 1-3+4-5 1-8+9-10
+abcacabdab ac W1
+abcbcabdac ac F2
+abcbcacdab ad W9
+abcdcabdad ac 6-8 8-9 1-8 4-6
+abcbcadcad ad W8
+abcbcadcab ac 1-2 1-10 9-10 1-2+3-4
+abcacabdad ac F1
+abcbcadbab ac 1-2 1-10 9-10 1-2+3-4
+abcbcadbac ad W7
+abcdcabdac ac W6
+abcacabcab ac F2
+abcdcacdad ab F8
+abcacacdad ac W1
+abcacacdab ac W1
+abcacacdac ac W8
+abcbcabdab ac 1-8+9-10 1-6+8-10 1-2 1-2+3-4 1-2+9-10
+abcdcacdab ac 1-2 1-8+9-10 7-8 1-4+7-10
+abcdcacdac ab W2
+
+configuration 33 merge 2~10 3~5~7~9
+ababcdacab ad 1-10 9-10 1-2+3-10 7-10
+abcbadacab ad W9
+ababacadab ad 3-4 4-5 4-9 2-3
+abababacab ac 5-6 3-4 4-5 1-4+6-9
+ababacacab ad 3-4 5-6 4-5+9-10 1-2+3-6 1-2+3-10 2-3+9-10 1-4+5-10
+abcbcdcdad ac 7-8 4-5+6-7 8-9 5-6+7-8 1-8
+abcacdcdad ab F3
+abacababab ad 7-8+9-10 1-8 1-2+3-4 1-2+9-10 3-10 1-10
+abacabadad ac 9-10 1-10 1-2+5-6 1-2+5-10
+abababacac ac F4
+abacdcdadb ad 2-3 1-2+9-10 1-2+3-10 1-2+5-10 1-3+4-6
+abacdcdbdb ab W9
+abcdcdcbcb ac 3-4 3-4+5-6 1-2+9-10 1-2 2-3
+abacacabab ad 1-2 1-10 7-8+9-10 1-2+3-4 1-8
+ababacabab ad 1-2 1-10 1-8 1-2+3-4 3-4 1-2+3-6
+abacadabab ad 3-4 1-10 1-2+9-10 3-10 1-4+7-8 1-4
+abcacdcbcb ac 1-2 7-10 9-10 1-10
+abacadadab ad F3
+ababababab ac 1-2 1-10 7-8+9-10 1-8 1-4
+abacadacab ad 3-4 1-2+9-10 3-10 2-3
+
+configuration 34 contract 5-13 7-13 10-16 11-13
+abcadbdcdc ad 7-8 9-10 8-9 1-3+9-10
+abacdcdcac ad 7-8 9-10 2-3+8-9 8-9 5-6+7-8
+abacdcdcad ab W10
+abcbcacdab ac 2-3 1-2+9-10 1-2 2-7
+abcacbcdab ab W6
+ababcadbdc ad W5
+abacdacbcd ad W2
+abacdbdadc ac W7
+abacdadbdc ab F3
+ababcacdcd ac 2-3 1-2+9-10 8-9 1-2+7-8
+abacdbdabd ab W7
+abcdcacbcd ac 2-3 1-2+9-10 8-9 1-2+7-8
+abcdcbcbcd ab W2
+abcbcdcdcb ac 1-2 2-3 3-4 2-3+8-9 3-4+5-6
+abcbdcdcdb ab W9
+abababcbad ac 4-5 3-4 5-6 4-5+8-9 1-2+3-4
+abcbcdcdab ac 2-3 8-9 7-8 9-10 2-3+8-9 1-3+4-10 3-4+9-10
+abcacdcdab ab W8
+abcacdcdad ac 1-2+7-8 1-10 8-9 9-10
+abcadcdcad ab W3
+abcadadacd ac 7-9 1-10 9-10 1-2+4-10
+abcadabcbd ab W5
+abcbdcdbdb ad 9-10 8-9 7-8 1-4+9-10
+abcadcdadb ab W8
+abcadcdabd ac 5-8 7-8 8-10 1-10
+abcacdcbad ac 1-2 7-8 1-6+7-10 1-8+9-10
+abcadcdbad ab F7
+abacdbdacd ab F8
+abcadbdadc ac W7
+ababcacbcb ac 2-3 1-2+9-10 1-2+7-8 8-9
+ababcacdcb ac 7-8 8-9 9-10 1-4+7-10
+ababcacdbc ab W5
+abacbacdcb ad 3-5 5-6 2-3 1-2+6-7
+abacbadcdb ab W9
+abcabadcdb ac 1-2 2-4 2-6 1-10
+abcacadbdc ad 3-4 1-10 1-3 1-8+9-10
+abcadbdacd ab 7-8 8-10 2-10 2-3+5-8
+abcadbdabd ad W5
+abcbdcdcbd ab W3
+abcbdcdabd ab F9
+abcadadbdc ab 3-4 4-5 5-6 2-3+4-10
+ababcbcdcd ab W10
+ababcbcdad ac 7-8 9-10 5-6+7-8 8-9 1-2+9-10
+ababcbcdac ab W8
+abcbdbdacd ac W7
+abcadadbcd ab 7-8 8-10 2-10 2-3+6-7
+ababcbdbdc ab W4
+abcbcbcbcd ac 1-2 2-3 3-4 2-7 1-2+9-10
+abcbcbdbdc ac W1
+abcbdbdbdc ab W2
+abacdadacd ac 7-9 1-10 9-10 1-2+4-10
+abcbcbdbac ab 4-5 3-4 5-6 2-3+6-7
+ababcbdbac ac W2
+ababcacabc ab F9
+abacdadabd ad W3
+abacdcdabd ac 7-8 5-6 1-2+6-7 6-7
+abacdcdbad ab W10
+ababcacadc ac W3
+ababcbcadc ad W7
+abcbdcdacd ad W5
+abcbdbdbcd ac W2
+abcadadabd ad W1
+ababcdcabc ab W9
+abacdadbcd ab F7
+ababcdcadc ad 7-9 1-10 9-10 1-2+3-10
+abcbdadacd ac 7-9 1-10 9-10 1-2+3-10
+abacdcdacd ac 7-9 1-10 9-10 1-2+4-10
+abcadcdacd ac 5-9 7-9 9-10 1-10
+abcbdbdabd ad W5
+ababcbcacb ab W8
+ababcbcabc ad W7
+ababcbcbac ab W7
+abcbdadabd ab 7-9 2-10 9-10 2-3+4-10
+
+configuration 35 merge 2~5~7~9
+abcbdadcac ad W7
+abcadbdcbc ab 9-10 2-3 2-3+4-5 2-10
+ababacabab ad 1-8+9-10 6-7 7-8+9-10 4-7+8-9 6-9 1-2+9-10
+ababcacbcb ac 1-2+3-10 3-4 9-10 1-4+7-10
+abacbcbdbc ad W10
+abacbdbcbd ab 3-4 3-8+9-10 4-9 4-5
+abcdbabdbc ac F9
+abcdbabdbd ab W7
+abacbdbcbc ad F10
+abcabdbcbc ac F4
+abacbdbabc ac W7
+abcabdbadc ac F4
+abcacdcadb ad 1-10 3-4 1-3 1-7+9-10
+abacadacdb ac W8
+abcdcacdcd ac 7-8 8-9 1-8 1-2+9-10
+abcdcbcdcd ab W10
+abacbcbabd ab F3
+abcadcdadb ab W3
+abcadcbabd ac 1-10 1-2+4-5 5-6 1-2+4-10 1-7+8-10
+abacbdbdbc ad 1-7+8-10 6-7 7-8 1-2+8-10
+abacbdbdbd ab 7-8 9-10 8-9 3-5+8-10
+abcabdbdbd ac W10
+abcdbdbdbd ad 3-4 7-8 1-3+8-9 1-3+6-7
+abacbcbcbc ad W10
+abacbcbcbd ab 3-4 5-6 3-6+7-10 9-10 3-7+8-10
+abcabcbabd ac 2-4 4-5 1-2 1-5+6-10
+abcdbcbabd ad F4
+abcdcbcbcd ab W10
+abcabcbcbd ac 1-2 2-4 2-6 1-4+5-10 1-5+6-10
+abcdbcbcbd ad W9
+abacbabdbc ad 2-3 1-10 1-2 1-7+8-10
+abcbadabab ac 2-3 4-5+6-7 3-4 3-10 3-4+5-6
+abcbadacac ad F1
+abcabdbabd ad 3-4 1-3+8-9 7-8 1-3+6-7
+abcabdbcbd ac W2
+abacbdbabd ac W10
+abacbacbcb ad F5
+abacbadbdb ab W9
+abacbcbdbd ab 3-4 3-10 9-10 3-4+5-6
+abcababdbd ac F1
+abcadcbdbd ad W5
+abcabcbdbd ac W1
+abacbabdbd ac W10
+abacbabcbd ab W3
+abcacdcacd ad W8
+abacbcbabc ab W3
+abcdbcbdbd ad W9
+abacbabcbc ad W10
+abacbababc ad 2-3 1-10 1-2 1-7+8-10
+abcadcdadc ab W10
+abcabcbabc ac 2-4 1-9 1-7+8-9 1-2
+abcababdbc ac W9
+abcabcbcbc ac 1-9 1-2 1-7+8-9 2-4
+abcabababc ac 2-4 1-9 1-2 1-7+8-9
+abacbababd ab W10
+abcdbcbcbc ac 2-3 1-9 1-2 1-7+8-9
+abcdbdbabc ac W9
+abcdadacac ac W2
+abcdbabcbc ac 1-2 2-3 1-9 1-7+8-9
+abcdbdbdbc ac W9
+abcdbdbcbc ab 2-4 2-10 9-10 2-4+5-6
+abcabdbabc ac F1
+abcadadcdc ad W9
+abcababcbc ac 1-2 2-4 1-7+8-9 1-9
+abcdbababc ac 3-9 7-8 8-9 1-9
+abcabababd ac 4-10 2-4 4-5 5-6
+abcdbcbabc ac 1-2 2-3 1-9 1-7+8-9
+abcababcbd ac W10
+abcdbcbdbc ac W9
+abcabcbdbc ac W9
+abcabdbdbc ac W9
+
+configuration 36 contract 4-13 6-13 11-13
+abcadabcbd ad W9
+ababcdbcbc ab 9-10 6-7+8-9 4-6
+ababcdbdbc ab 7-8 9-10 4-6 6-7+8-9
+abcacadcab ab 2-3 3-4+5-6 6-8
+abcacabcad ac 1-2 1-10 1-7+9-10
+ababcbcacd ac 9-10 2-3 3-10 2-9 2-3+4-5 3-4+5-10
+abacdcdcad ad 6-7 1-2+7-8 1-2+5-6 2-3+7-8 1-8
+abcacadbdc ab 2-3 3-4 4-5+6-7 3-6
+abcbabdcdc ad W7
+abcbdbdcdc ad 5-6 4-5 5-6+7-8 1-4+5-10
+abcdbdadab ac 9-10 6-7 2-3 3-6+8-9 3-10 2-7+8-9
+abcdcdabac ac W1
+abcbcbabac ac 5-6 6-7 7-8 1-2+7-8
+abcdcdcdcd ad 4-5 5-6 6-7 6-7+8-9
+abacacdbdc ac W9
+abacdcdcbd ab W8
+abcbdbacad ab 2-3 2-10 9-10 2-3+4-5
+abcacacbad ad 5-6 6-8 3-4+5-6
+abacbcbacd ad 7-8 1-2+8-9 2-3
+abcbcbdbac ad 7-8 6-7 7-8+9-10
+abcbcbdcdc ab 4-5 5-6 2-3+4-5
+abcacadcdc ab W10
+abcdbdbcdc ac 7-8 1-2+8-9 2-3
+abcbdabcbd ac 1-2 1-7+8-10 6-7 1-2+3-5 1-2+8-10
+ababcbdadc ad F10
+abcdbdacad ac 1-2 2-3 1-2+9-10
+abcdbdacab ac 1-2 2-3 1-2+9-10
+abacacabad ac 1-2 1-8+9-10 1-7+8-10
+abacacabcd ac F1
+abcdcdcbdc ac 1-2 2-3 1-9 1-2+5-6
+abcbadbcbd ad W9
+ababcbdbac ac F2
+abacacdcdc ac 1-2 1-7+8-9 6-7
+abcbcbdcdb ad W8
+abcdcdcdbc ac 1-2 2-3 3-4 3-4+5-6
+abcacadcdb ab 2-3 3-4+5-6 2-5
+abcdcdcdbd ab W8
+ababcbdcac ad 7-8 8-9 9-10 1-2+6-7+9-10
+ababcbcbad ac 1-2 2-3 1-2+9-10 2-3+4-5 1-3+4-5+6-8+9-10
+ababcbdabd ac 7-8 8-10 1-5+7-10 3-10 2-8
+abacbcdcab ad W1
+abacbcdcac ad 9-10 8-9 1-2+9-10 2-3 1-2+7-8
+abacbcbcad ad W1
+abcabadbdc ad 4-5 1-10 1-3 3-4+7-8+9-10 1-8+9-10
+abcbdbabcd ac 6-7 7-8+9-10 1-10 3-10 1-3+6-8+9-10
+abcdbcacab ab W2
+ababcbdcbc ab W6
+abacbabdbc ac F5
+abacbdadab ad W1
+abcbdbcdbd ac W1
+ababacbdcd ad 3-4 4-5 2-3+5-7 2-3+7-8 4-8
+abcdcadbab ad 7-8 8-9 5-7+9-10 4-5+9-10 4-8
+abcdcadbad ac 9-10 8-9 2-9 1-2+3-6+8-10
+abcdcdabad ad W4
+abacadadab ab W3
+ababacacad ac W10
+abacacacad ad 3-4 4-5 2-3 4-5+6-7
+abcdcdadac ac 1-2 2-3 1-2+7-8 2-3+4-5
+abcdcdbcbc ab 9-10 8-9 2-7+8-10
+abcdcdcbcb ad 5-6 1-3+4-5 1-10
+abcdcdcbdb ab W7
+abcdadbabc ac 8-9 4-5+7-8 1-2+3-4 1-3+4-9 2-8
+abcdadbabd ab 9-10 2-10 2-4+5-10
+abcadacdbd ad 8-9 1-3 1-7+8-9 1-6+7-9
+abcdadbadb ac 7-8 8-10 1-10 1-2+3-10
+abcacadcac ab 6-8 3-4+5-6 2-3+9-10 2-3+8-9 3-4+8-9
+abcacabcac ac W7
+abcdadbdab ad W6
+abcdadbcab ab 7-8 6-7 4-5+6-7
+abcadabcdb ad 1-10 1-3 1-8+9-10
+abcbdbacdb ab W7
+abcacacbac ad 8-9 6-8 5-6 1-8+9-10
+abacacabac ac W8
+abcdbabcbd ac 1-2 2-3 3-5 1-2+8-10
+abcdbdacdb ac 2-3 3-6 1-2+3-10
+abcdcdabdc ad 4-5 8-9 1-3 7-8+9-10 1-8+9-10 1-7+8-10 4-8
+abacbcbcbd ab 9-10 8-9 3-10 6-7+8-9
+abcdbdbdbc ac W1
+abcdbdbcbd ad W4
+abcdbdbdbd ab 7-8 8-9 9-10 4-5+8-9
+ababcbcabc ad F8
+ababcbcbac ab W6
+abacbcbcac ad 8-9 1-2+9-10 2-3
+abacadcbdb ad F1
+ababcbdabc ab W6
+abacbcdacb ad W10
+abacacdbcb ab 3-4 4-5 4-5+7-8
+ababcbcabd ab 4-5 6-7 9-10 7-9
+abcbdbdcbc ac W8
+abcbdbdcbd ab 2-3 9-10 8-9 6-8 5-6
+abcbdbdbcd ad W5
+abcacadbcd ab 2-3 3-4 4-5+6-7 3-6
+abcdbdbdcd ac 8-9 1-2+9-10 2-3
+abacacdbcd ac 1-2 1-8+9-10 6-8
+abcdbdbcdb ac F2
+abcacadcbc ab 2-3 3-4 2-10 3-6
+abacacdcbc ac 1-2 1-7+8-9 6-7
+
+configuration 37 merge 1~3~5~7~9
+abacababad ac 5-6 2-5 5-8 1-2+5-10
+abacadadab ac W1
+abacacadab ab F6
+abcbcdcdab ac 9-10 1-10 1-2 1-4+5-10 7-8+9-10
+abacacabad ad 5-6 4-5 1-2+3-4 3-4
+abacadabab ac 7-8 8-9 9-10 5-8
+abacadacab ab F7
+abacadacac ad 7-8 9-10 8-9 1-2+9-10
+abacabadad ac F7
+abacadadad ac 7-8 7-10 5-6 6-7
+abacadadac ab 7-8 8-9 9-10 5-8
+abacabcbac ac F5
+abababcbac ad 5-8 5-10 3-4 4-5
+ababacacad ad 1-2 5-8 7-8 1-8
+ababacacac ab W8
+ababacadad ab W5
+ababacabab ac 3-4 9-10 1-2+3-4 1-2+9-10 1-2+3-10
+abacababab ac 7-8 8-9 9-10 5-8
+ababacacab ad 7-8 8-9 1-2+9-10 9-10 4-5+8-9
+abababacad ad 5-6 4-5 3-4 1-2+3-4
+abababcdac ac 6-7 7-8 2-7 1-2+3-8
+ababacbdab ad 3-4 9-10 1-2+3-10 1-2+3-4 1-2+9-10
+ababacadab ab W5
+ababacadac ab W5
+abababacab ac 5-6 3-4 4-5 1-2+3-4
+abcbcacadb ad W9
+abacacabab ac W7
+abcacbcbab ac 1-2 1-10 1-6 1-8+9-10
+ababababac ac 5-6 6-7 7-8 3-6
+abacacadad ac W7
+abacacadac ad 5-6 3-4 4-5 1-2+3-4
+abacababac ac W7
+abcdcbcbab ac F1
+abacacacac ab 7-8 6-7 5-6 3-4+5-6
+abacabacac ad 6-7 7-8 7-10 2-7 5-6
+abacacacab ab W8
+abababacac ac W3
+abcbcbcbac ac 1-8 1-2 1-2+3-4 1-6
+abcacbcbdb ad W8
+abcbcbcbdb ab 5-6 4-5 3-4 2-3+4-9
+abcbcbcbab ad W8
+ababababab ad 1-2 7-8 1-2+3-4 5-6+7-8 1-2+9-10 7-8+9-10 1-8+9-10
+abacacabac ad 7-8 6-7 5-6 3-4+5-6 7-8+9-10
+abacadacad ab 7-8 9-10 8-9 3-4+9-10
+abacacacad ad 1-2 1-8 7-8 1-2+3-4
+
+configuration 45 merge 1~5~7~9 2~4
+ababacadab ac 1-2 2-3 3-4 1-2+9-10
+abcbadadad ab 7-8 5-6 6-7 2-3+5-6
+ababacadac ac W1
+abababacab ac 5-6 4-5 1-2+3-4 1-6+9-10
+abcbacacac ab 7-8 5-6 6-7 2-3+5-6
+ababacacac ac W4
+ababacabab ac 1-2 2-3 3-4 1-2+9-10
+ababacacad ac W1
+ababacadad ad W1
+ababacabad ac 1-2 2-3 3-4 1-2+9-10
+abababacac ac W1
+ababababac ac 2-3 1-2 3-4 1-2+7-8
+ababacacab ac W1
+ababababab ad 5-6 4-5 1-2+3-4 2-3+4-5 5-6+7-8
+abababacad ad 1-2 2-3 1-2+7-8 1-6+7-8
+abcbacabac ac W4
+ababacabac ac F1
+abcbadabad ac 4-5 1-4 5-6 5-6+7-8 3-4
+
+configuration 46 merge 1~9 2~4 5~8
+abcbacadad ac 1-2+3-4 4-7 3-4 4-9
+abcbdcadad ad W1
+abcbacbdac ac W6
+abcbdcbdac ad W1
+abcbacbdad ac 1-2 1-10 1-8+9-10 1-2+3-4
+abcbdcbdad ad W7
+abcbdadcad ab 5-6 6-8 2-3+4-5 4-5
+abcbdadbad ad W7
+abcbdabdad ac 1-2+3-5 5-6 6-8 1-8+9-10
+abcbadacac ac W4
+abcbdadcac ad W1
+abcbdbdcac ab 6-8 4-5 2-3+4-5 5-6
+abcbdcdbab ad 4-5 1-4+9-10 1-8+9-10 1-4
+abcbdcbdab ac 6-8 8-9 1-8 5-6
+
+configuration 48 merge 2~4~6~8~10
+ababababcb ad 2-3 1-10 1-2 1-6+7-10
+ababcbabab ad 8-9 1-10 9-10 1-2+3-10
+abcbdbabab ac 8-9 1-10 9-10 1-2+3-10
+ababababab ac 8-9 1-10 9-10 6-7+8-9 1-2+3-10
+abcbababab ac 8-9 1-10 9-10 6-7+8-9 1-2+3-10
+abcbcbabac ac 1-2+7-8 1-2+3-4 1-6+7-8 1-2+3-8
+abcbcbabab ad W8
+
+configuration 77 merge 1~3~5~7~9
+
+configuration 111 merge 1~3~5 6~8~10
+abcacdbdac ac W8
+abcacdbdad ab 6-9 8-9 9-10 2-10
+abcacbdbab ac F1
+abcbcbdbab ab W2
+abcacbdbcb ac W10
+abcbcdadcb ac 1-2 2-3 2-5 1-8 1-10
+abcbcadacb ad W8
+abcbcbdbcb ab 2-3+8-9 4-5 3-4 2-3+4-9
+abababcbab ad 1-2 1-8+9-10 1-2+3-4 1-10
+ababcbdbab ac 3-10 2-3 3-4 4-5
+abacdbabcb ac 1-2+4-6 1-2+4-10 1-8+9-10 1-2+9-10
+abababcbcd ac 5-6+7-8 4-5 3-4+7-8 2-5+6-7 5-6+7-10 1-2+3-10 3-4+7-10 5-6+9-10
+ababcbdbdc ac F4
+ababcbdbdb ad 2-3 1-2 1-2+9-10 8-9 9-10
+abababcbcb ad W3
+abcbdbadcd ac 3-10 2-3 3-6 6-7
+abcbcbadcd ab W3
+ababababcb ac 1-2 6-7 2-7 1-6 1-2+3-4 1-2+9-10 2-3+4-7 6-7+8-9 4-7+8-9
+abacababcb ad 1-2+3-10 4-5 3-4 1-2+3-4
+abacababad ad 1-2+7-8 6-7 5-6 1-6+7-8
+abacadadab ab W4
+abacababab ac 8-9 9-10 1-2+9-10 1-2+5-10
+abacabacac ad 6-7+8-9 7-8+9-10 4-5+6-7 2-7+8-9 6-7 4-7+8-9 2-7
+abacabacbd ad 5-6 4-5 1-6+7-9 1-2+3-4
+abacadadad ac 9-10 8-9 1-2+5-10 1-2+9-10
+abacabadad ac 7-8 7-10 5-6 6-7
+abacabacad ab W7
+ababacacad ad 7-8 6-7 1-2+3-8 1-2+7-8
+ababacacac ab W8
+abacacacac ad 6-7 5-6 6-7+8-9 8-9 3-6+7-8 3-4 4-5+9-10
+abababcbdb ad 1-2 1-10 1-2+3-4 1-8+9-10
+abacababdb ad 8-9 6-9 5-6+7-8 2-7 3-8 2-3+4-7 1-6+7-8 3-6+7-8
+ababababab ac 3-4 8-9 4-7 1-2+3-4 4-5+9-10 4-9 3-6+7-8 6-7+8-9
+
+configuration 112 merge 1~9 2~5~7
+abacbabdac ab W3
+abcbdcdcac ad 7-8 9-10 1-4+9-10 8-9
+abacadcbad ad W4
+abcacdcdad ac 5-6 6-7 1-6+7-10 1-2+7-8 1-6+9-10
+abcbcdcdad ab W2
+ababcabdad ac 3-10 2-3 3-4 4-6
+abacadadad ac 2-5 5-6 1-2+5-10 1-2+9-10
+abacbdbdad ab 7-8 3-4+5-6 3-4+6-7 3-5+8-10 3-8+9-10
+ababcdbdad ad F5
+ababcdadad ab W4
+abacacdbac ad 5-6+7-8 2-5+7-8 8-9 5-10 1-8+9-10 4-5 3-5+6-8
+abacacbdac ac W8
+abacbcbdac ab 3-4 3-4+9-10 4-5 4-7
+abcababdac ac W8
+abcdbdbcad ac W1
+abacbdbdac ab 7-8 3-6 5-6 6-7
+abacdcdbab ad 7-8 8-9 9-10 5-6+7-8 1-2+9-10
+abcdbcbcad ac 1-2 2-3 1-2+9-10 1-7+9-10
+abcbdbdbab ad 7-8 9-10 8-9 1-4+9-10
+abacbcbcac ab 7-8 6-7 5-6 3-6+7-10
+abcdbdbdad ac W1
+abacbabdad ab W3
+abcdbcbcac ac W7
+abcdbcbdad ab 7-8 5-6 6-7 2-4+5-6
+abcabcbdad ad W7
+abcdbabdad ad W4
+abcababdad ad F4
+abacbcbdad ac 1-2 2-4 1-8+9-10 2-9
+abacbcbcad ab 3-4 7-8 3-6+7-10 5-6 9-10
+abcdbdbdac ac W1
+abacacabad ad 1-2+3-4 5-6 1-6+7-8 4-5
+abacbcabad ab W3
+abcadcadab ad W5
+abcabcabad ac 2-4 1-2 2-7 1-2+9-10
+abcdbcdbad ad F8
+abcacabdbc ac W9
+abcacabdbd ab 5-9 8-9 9-10 2-10
+abcacadbdb ac W6
+abcbcbadab ac 1-2 2-3 2-9 2-4+5-7 2-5 2-5+6-7
+abcbcbdadb ad W9
+abcbcadbdb ab 4-5 2-3+8-9 3-4 2-3+4-9
+ababacdbdb ac W6
+abcbadabab ac 1-2 1-6 1-4 1-8 1-5+6-10 1-3+4-10 2-3+4-9 1-4+5-10
+abcdacabad ad W7
+abcbcacdab ac 3-4 1-4+7-10 2-3 1-2+7-8 1-2+4-7
+abcbdadcab ab W8
+abcbadacac ad F1
+abcdabacac ac F2
+abcacdcdab ac 1-2+7-8 1-10 5-6 1-2+6-7 1-6 1-8
+abcabdbdac ad 1-3 3-4 3-6 5-6 1-4+5-10
+abcabdbdad ad W7
+abcabcbdac ac W8
+abcabdbcac ab 2-3 2-8+9-10 7-8 2-3+5-6 2-3+9-10
+abcadbdcac ac W7
+abcdabacdc ad 8-9 9-10 1-3+7-8 1-10
+abcdabadcd ab W7
+abcdabadcb ac 1-10 8-9 3-7+8-10 3-5+8-10 6-7+8-9 9-10
+abcdbabdcb ab W2
+abacbdbcab ad F1
+abcadadcac ad W7
+abcbdbdcac ad 7-8 9-10 8-9 1-4+9-10
+abcdbcbdac ac W8
+abcdbabdac ad W1
+abcdbabcad ab W2
+abacacdbab ad 8-9 9-10 5-6+7-8 4-5 3-8 6-9
+abacacbdab ac F8
+abcacabdab ac W10
+abcabdcdab ad F4
+abcadcdcac ad 7-8 8-9 9-10 1-6+7-10
+abcabcbcac ac W7
+abcabdadab ac 2-4 4-6 1-2+7-8 6-7
+abacbabdcb ad 2-3 1-2+8-10 1-2 3-5
+abacbabcdb ab W9
+abacbdbdab ab F7
+abacbcbcab ab F3
+abcdbdbdab ac W1
+abcdbcbdab ac 1-2+3-5 1-10 9-10 1-2+3-10
+abcdbcbcab ab W7
+abcabcbcad ac 1-2 2-4 1-2+9-10 1-7+9-10
+abacbabdab ad 5-6 6-7 1-7+9-10 1-2+3-5
+abacbabcab ab W8
+abcabcbcab ac 1-2 2-4 1-2+9-10 1-7+9-10
+abcababcac ac W7
+abcbdadbab ad F7
+abcdbabdab ac 2-3 3-10 1-2+9-10 8-9 1-8
+abcabdbcab ac W1
+abacbcbdab ab W8
+abcabcbdab ac 1-2 2-4 1-8 1-10
+abcabdbdab ab W5
+abcababdab ad 3-4 4-5 5-6 1-3+6-7
+abcdbabcac ab W2
+abcababcad ac 1-2 2-4 1-2+9-10 1-7+9-10
+abcdbdbcab ac W1
+abcabdbcad ac W1
+abcababcab ac 1-2 2-4 1-2+9-10 1-7+9-10
+abcdbabcab ab W8
+abcdbdbcac ac W7
+
+configuration 113 merge 1~3~5~9 6~8
+abacadadad ac 5-6 6-7 7-8 1-2+5-6
+abacacacab ad W3
+abacacbcab ab F6
+abacadcdac ab W5
+abacabcbac ac W8
+abacabcbab ad 5-8 8-9 9-10 3-8
+abababcbac ac F5
+abacadcbac ac F7
+abacbdcabc ab 5-7 3-7 5-10 3-10
+abacbdcdbc ad 8-10 6-7 1-2+8-10 7-8
+abacbcdcbc ab W4
+abacbcdbdb ad F10
+abacbcdbcb ab W7
+ababcbdbcb ad W1
+abababcbab ad 3-4 9-10 1-2+3-4 1-2+9-10 1-2+3-10
+ababacbcab ad 5-8 4-5 3-4 1-2+3-4
+abacbcadab ab F6
+ababcbadab ad F3
+abacabdbad ad 5-6 1-6+7-8 6-7 1-2+7-8
+abacadbdab ab F8
+abacabdbab ac W5
+abacadbdad ac W1
+abacababab ad 6-7 7-8 5-6 3-4+5-6 7-8+9-10
+abababcbad ad F5
+ababacdcab ad 3-4 4-5 4-7 1-2+3-4 5-6+7-8
+abacabcbad ad W5
+abababacac ac W3
+abacacacac ad 6-7 5-6 7-8+9-10 3-4+5-6 7-8
+abacadbdac ab 3-4 4-5 5-6 5-8
+ababababac ac 4-5 1-2+3-4 1-2+3-8 3-4
+ababacdcad ad 6-7 7-8 2-7 1-2+3-8
+ababacdcac ab W10
+abacabdbac ac W8
+ababacacac ab W5
+ababababab ac 6-7 3-4 5-6 3-4+5-6 4-5+7-8 7-8+9-10 1-2+3-4
+abacacdcad ad 4-5 1-2+3-4 3-4 1-2+3-8
+abacacacad ad 4-5 3-4 1-2+3-8 1-2+3-4
+
+configuration 117 merge 1~4~9 5~7
+abcdbcbcad ad W1
+abcdbcbcbd ad W1
+abacbabdac ab W3
+abcababcac ac W1
+abcadadbac ad 7-8 1-8+9-10 1-3
+abcadbdbab ac W9
+abcadcdcac ac 1-2 2-4+5-6 6-7
+abcbcdcadc ad 6-7 1-5+6-10 9-10
+abcbdcbacd ab W2
+abcababcad ac W1
+abcababdac ab 2-3 2-8+9-10 7-8
+abcabcbacb ac 6-7 7-9 9-10 4-7
+abcadcdbab ac 1-2 1-10 9-10 1-2+4-5
+abcbdcbcad ab 2-3 3-4 4-6 2-3+9-10
+abcdacdbac ad 1-3 3-5 5-6+7-8 1-5+6-8+9-10
+abcdacacad ab 5-6 2-4 2-10 7-8+9-10 4-5+6-7
+abcabcbdcb ad W4
+abcadcdcad ad W7
+abcadbdcad ad W5
+abcadcdcab ac 1-2 9-10 5-6 1-2+4-5 1-2+9-10 4-5+7-9 1-2+4-10
+abcbadabab ac 1-2 2-3 1-8+9-10 1-2+9-10 2-3+4-5
+abcadcdacd ac 1-2 6-7 7-9 1-2+6-7 1-2+9-10 5-6+9-10
+ababcabdac ad 1-10 3-5 1-2+5-6 2-3+6-7+9-10 2-3+5-6 3-10
+abcbdadbab ad 7-8 1-8+9-10 7-8+9-10
+abcdbabdad ac 1-2 2-3 1-10 2-6+9-10
+abcababdad ad W3
+abcadcdbcd ab W4
+abcacdcbdc ab W8
+abcbcabdac ac 3-4 2-3 1-2+4-6
+abcbcadbac ac W6
+abcacacbad ab 2-3 2-10 2-5 3-4+5-6+9-10
+abcbcacdab ad 1-10 6-7+9-10 5-6+9-10
+abcacacdab ab 2-3 3-4 3-4+5-6
+abcacacdad ac W7
+abcacacbab ac 1-2 1-8+9-10 7-8
+abcacacbac ad 9-10 8-9 1-3+4-10 1-3+9-10
+abcacacdac ac W8
+abcadadbab ab F3
+abcababdab ac 9-10 8-9 1-2+9-10 5-6+8-9
+abcababcab ab W8
+abcadadbad ac 1-2 9-10 8-9 1-2+9-10 5-6+8-9
+abcadadcad ad W7
+
+configuration 325 merge 1~3~7~9 4~6
+ababcbacac ac W6
+abacacbdab ad 4-5 3-4 2-3 1-2+5-7
+abacacabab ad 3-4 4-5 5-6+7-8 4-5+6-7 1-2+3-4
+abacacacab ad 7-8 4-5+6-7 3-4+6-7 4-5+8-9 5-6 2-3+6-7 1-2+5-6
+abacacadab ab W6
+ababcbacab ac 1-2 2-3 3-4 3-6
+ababcbdbac ac W1
+ababcbabac ad 7-8 3-6 1-2+3-6 6-7
+abacbcacab ad 6-7 3-6 7-8 1-2+3-6
+abacdcacad ab W3
+abacbcacad ac W4
+abacbcadab ab W6
+abacdcacac ab F3
+ababcbabad ab W10
+abacdcabad ad 7-8 6-7 1-2+7-8 4-7
+ababcbadac ac 1-2 1-8 7-8 1-4+5-8
+ababcbadad ab W9
+ababcbabab ac 1-2 1-10 9-10 7-8+9-10 1-4+5-10
+abacacadad ac W9
+abababacac ac W6
+ababababac ad 7-8 1-6+7-10 5-8+9-10 1-8+9-10 1-2 5-6
+abacacbcbc ad W2
+abacbcacac ab 3-10 9-10 3-4+5-10 3-4+5-6
+ababcbacad ab W9
+abacacabad ac W9
+abababacad ad 1-2 1-8 7-8 1-4+5-8
+abacdcacab ad 6-7 7-8 8-9 9-10 2-9
+abacdcadab ab W8
+abacacabac ad 3-4 4-5 4-7 1-2+3-4 5-6+7-8
+abababacab ad 1-2 1-10 9-10 1-2+3-4 1-6+8-9
+abacacadac ad 1-2 9-10 1-10 1-4+5-10
+ababcbadab ac 1-2 9-10 1-10 7-8+9-10 1-4+5-10
+abacbcabad ad W7
+abacacacad ac W10
+abacacacac ab 9-10 3-10 3-4+5-6 3-4+5-10
+ababababab ac 1-2 1-10 9-10 7-8+9-10 1-4+5-10
+
+configuration 326 merge 1~3 4~8~10 5~7
+abacadacad ad W2
+abacadadac ad W3
+abcdcbadbd ab W10
+abacdbacbc ab W9
+abacadacac ab W7
+abcdabadbd ab W10
+abacabacbc ad 1-2 2-3 5-6 4-5 1-6+7-10
+abacabacad ad 1-2+7-8 2-3 3-4 1-2+3-8
+abacabacac ab W8
+abacacacac ab 8-9 3-4+9-10 3-4+7-8 3-10 3-6+7-8
+ababacabab ad 1-2 8-9 1-10 2-3+9-10 1-8+9-10 5-10 1-2+5-6
+abacabacdc ad 1-2 8-9 5-6 2-3+6-7 3-4+6-7 1-4+5-10 1-6+9-10
+abacdbacdc ad 6-7 4-5 5-6 6-7+8-9 1-2+5-6
+abacdbdcbc ad W6
+abacdbcdbd ab F5
+abacdcbdbd ac W4
+abacdabcdc ab W10
+abacdcbcdc ac 5-6 1-2+4-5 4-5 5-8
+abacdcbdcd ab W10
+ababcbdcbc ac 2-3 3-4 1-2+8-9 1-2
+ababcbacbc ad W3
+ababcbacac ab W7
+ababcbabab ad 1-2+3-6 1-8+9-10 1-2+6-7 1-2+3-10 1-10
+ababababab ad 5-6 6-7 6-7+8-9 4-5 1-2+5-6
+
+configuration 327 merge 1~4~7~9
+abacabcbcb ad W4
+abcacbabab ac 1-2 1-8 1-2+5-6 1-10
+abacadcbcb ab W4
+abcacdabab ac 1-2 1-6 9-10 1-10
+abacabacab ad 1-2+3-4 2-3+4-5 5-6 6-7 4-5
+abacadacab ac F6
+abacbdacab ab W3
+abcabdacab ac W1
+abcabdacad ac W9
+abcabdabad ad W7
+abcabdadad ad W5
+abcabdabab ac 1-2 1-10 9-10 1-2+4-6
+abcabdacac ad 1-3 1-10 9-10 1-3+4-5
+abcadbacac ac W6
+abcdbadcad ad F8
+abcdbacdad ab W4
+abcadbabad ad W5
+abcadbabab ac 1-2 1-10 9-10 1-2+4-6
+abcbcdcbad ac 1-2+5-6 1-2+6-7 2-3 3-4+7-8 1-2+4-5 2-5+6-7 2-3+6-7 3-6+7-8 3-4+6-7
+abcacdcbad ab W2
+abcacdcdad ac 7-8 8-9 1-8+9-10 6-7
+abcadcdcad ab W3
+abcadcacad ad W5
+ababcdbdbc ad 6-7 1-7+8-10 5-6 6-10
+abcabdadab ac 1-2 9-10 1-10 1-2+4-6
+abcdbadadb ad F10
+abacbdcacb ac W6
+abacbacacb ad 3-10 2-3 3-5 5-6
+abcabcacab ac W10
+abcdcdbdbc ab W9
+abcbcdbdbc ac W1
+abcbdcadad ab 3-4 4-6 6-7 2-3+6-9
+abcdbcadad ac 5-9 2-3 3-5 5-7
+abcabcadad ad W6
+abacbacbcb ad W2
+abcabcabab ac 1-2 1-2+4-5 1-2+7-8 1-5+7-8 1-10
+abcacbcdcd ac 5-6 1-2+5-10 1-6 1-2+9-10 1-6+7-8
+abcbcacdcd ab W6
+abcbcdcdcd ad W1
+abcbdcdcdc ab W10
+abcdbcdcdc ac 3-5 1-2+3-9 2-3 5-6
+abcabcacac ad 9-10 1-3+4-6 1-3 1-10
+abcadcacac ac W5
+abcadcabab ad 5-6 9-10 1-3+5-6 1-3+9-10 1-3+5-10
+abcacbacac ad 1-3 1-10 9-10 1-3+4-6
+abacdacdcb ab W6
+abcacbabac ad 1-3 1-10 9-10 1-3+4-6
+abcadcacab ad 5-6 9-10 1-3+5-6 1-3+9-10 1-3+5-10
+abcabcacad ac W1
+abcdbcdbad ac 2-3 3-5 5-6 1-2+3-10
+abcabcabad ad W7
+abcacbabad ac 1-2 1-2+5-6 9-10 1-10
+abcadcadab ac 1-2 1-10 9-10 1-2+4-5
+abcadbadac ad W9
+abcabcadab ac 1-2 2-4 4-5 1-2+9-10
+abcabcadac ac W1
+abcabdadac ad W9
+abcabdabac ac W7
+abcacdacac ad 1-3 1-10 9-10 1-3+4-5
+abcadbabac ad 1-3 9-10 1-10 1-3+5-6
+abcabcabac ac W1
+abcacbadac ac W7
+
+configuration 328 contract 2-11 11-12 11-14 11-16
+abcadabdad ad W3
+abcdcdbcdc ab W6
+ababcadcac ac W3
+abacacbacd ac W6
+abacadbdcd ac 8-9 1-2+9-10 1-8+9-10
+abacadcacd ab W5
+abacdabdad ad 1-2 3-4 6-7 4-6
+abacdacacd ab 3-5 5-6+7-8 8-10
+abacdadacd ab 6-7 3-5 8-10 5-6+7-8
+abacdadcad ab W3
+abacdcbcad ad W2
+abcabdbdad ad F3
+abcadcdcad ab 2-3 3-4 2-3+9-10
+abcdcacdad ad W4
+abcdcadadc ad 9-10 1-10 1-3+4-10
+abcdcdbdbc ab W8
+abacacbadc ab W6
+abacbdbdcd ab 3-4 4-5 4-5+6-7
+abacdabcac ab W10
+abacdcbcbd ab 9-10 8-9 6-7+8-9
+abacabadad ac 5-6 6-7 1-6+7-8+9-10 6-9
+abacabcdcd ac 5-6 6-7+8-9 1-2+9-10 7-8 8-9 1-8+9-10
+abacacadac ab 5-6 6-7 7-8 3-4+5-6
+abacacbcbd ad 4-5 1-2+3-4 1-9
+abacacdbcb ad 6-7 7-10 1-10 1-2+3-10
+abacadacad ab 3-4 5-6 6-7 7-8 3-4+5-6
+abacbdbdad ac 8-9 1-2+9-10 1-8+9-10
+abacdcabad ad 7-8 1-8 4-5+6-7 5-8
+abcadadcad ab 5-6 6-8 2-3+4-5 3-4+5-6
+abcdadacad ab 7-8 8-9 6-7 4-5+6-7
+abcdcacadc ad 4-5 5-6 6-7+9-10 1-3+4-10
+abcdcadacd ab W8
+abcdcacdac ad 5-6 6-7+9-10 1-10 1-3+4-10 3-4+5-6
+abcdcadcdc ad 7-8 5-7 7-8+9-10 1-8+9-10
+abcdcbdcad ac 1-2 2-3+4-5 1-2+3-4 1-2+9-10 1-5+7-10
+abcacdacad ab 2-3 3-4+6-7 7-8 2-3+9-10 7-8+9-10
+abcadcacad ab 2-3 3-4+6-7 7-8 8-9 2-3+9-10
+abcdacdcad ad W8
+abcacabdad ab 4-5 3-4 5-7 2-3+4-10
+abcdcdbcac ad 9-10 8-9 6-8 1-3+9-10
+abacbadcac ad 2-3 3-5 5-7 1-2+3-10
+abcabacdad ad F3
+abcacacdad ad W4
+abcdcdacac ab 7-8 6-7 7-8+9-10
+abcdcdacad ab W7
+abcabdbdcd ac 8-9 1-2+9-10 1-8+9-10
+abcdadbdbc ac 4-5 1-2+3-4 1-9
+abcdcdbcbc ab 7-8 8-9 6-7+9-10
+ababcabdad ac 3-4 2-3 4-6 1-2+4-9
+abacacadad ad 5-6 4-5 2-3+4-5
+abacadacac ab 3-4 4-5 5-6 3-4+9-10
+abacacbadb ad 9-10 1-10 7-9 1-2+3-5+7-10
+abcdcadcad ab W2
+abcacadbab ac F1
+abacdadcac ac W4
+abcdadbdbd ab 9-10 8-9 2-10 6-7+8-9
+abcdbdbdcd ad 4-5 3-4 1-3 4-5+6-7
+abcbdbdbcd ac 8-9 1-2+9-10 2-3
+abcbcbdbdc ab 4-5 5-6 3-4 2-3+6-7
+abcdabdbdb ac 1-10 1-2+3-4 1-2+4-5
+abcadbdbab ad 7-8 8-9 9-10 1-6+7-10
+ababcbdbdc ac W1
+abcadacbab ac 1-2 1-10 1-2+4-5 1-8
+abcadadacd ab 8-10 2-10 2-3+4-5 5-6+7-8
+abcdacdcdc ad 1-3 3-5 5-6+7-8 1-8+9-10
+abcadadabd ad W8
+abcdbcdcdc ab W2
+ababcbdcdc ad 7-8 6-7 3-6 1-6+7-10
+abacbcdbdc ad 7-8 6-7 3-6 1-6+8-9
+abacacdadc ab 3-4 4-5+7-8 8-10
+abacbdcbdc ab 5-7 3-4+7-8 4-5+7-8 4-5+8-10
+abcadadadb ac 7-8 8-10 1-10 5-6+7-8
+abcbdcdcdc ac 5-6 3-5 2-3 5-6+7-8
+abcbcdcdcd ab W2
+abcdadadab ad W9
+abcbcacdcd ad 6-7 5-6 6-7+8-9
+abcdadacab ab 7-8 6-7 4-5+6-7
+abcdcdcbcd ac 7-8 6-7 1-8+9-10 1-2+5-6+8-9 3-4+7-8 2-3+7-8+9-10 4-5+7-10
+abcdcdcacd ab W7
+abcacacdcd ab W2
+abcdcacdcd ad 4-5 5-6 3-4 5-6+7-8
+abcdadacac ad W8
+abcdabadab ac 5-6 6-7 2-3+4-5 3-6 5-6+9-10 3-7+8-10
+abcadadbab ab W4
+abcbcbdcdc ac 1-2 2-3 1-2+8-9 2-5
+abcdababad ac 1-2+3-4 1-8+9-10 5-6+7-8 7-8+9-10 1-2+4-5+6-7 1-4+5-10 1-2+4-5 2-3+5-6+8-9 2-3+4-5+7-8
+abcdabadad ac 5-6 6-7 7-8 2-3+4-5 3-6+8-9 9-10
+abcdacadad ad W3
+abcdcbcbcd ac 5-6 2-3+4-5 1-2+9-10 1-2+3-10 1-4 1-2+8-9 1-3+4-5+6-8+9-10 1-2+6-7+8-9
+abcbcdcbcd ac 3-4 7-8 6-7 1-8+9-10 7-10 3-4+7-8 3-10
+abcacdcacd ab W8
+abcdacadac ad W10
+abcdcacacd ab 6-7 8-10 2-10 2-5
+abcdacacad ad 6-7 1-3 3-5 1-8
+abcbcadcdc ab 4-5 5-6 2-3+4-5
+abcbcdacdc ad 7-8 1-8+9-10 7-8+9-10
+abcbdcacdc ab W2
+abcbdcdcac ad 9-10 8-9 5-6+7-8 1-4+5-10
+abcadcdcac ab 2-3 3-4 2-3+9-10
+abcdbcacdc ac 2-3 3-5 1-2+3-9
+abcdacacdc ab W2
+abcdbcbcac ac 1-2 2-3 1-3+5-7
+abcbdcadcd ab W2
+abcdbcadcd ac 2-3 3-5 5-7 1-2+3-10
+abcdacadcd ab W2
+abcacadcdc ab W2
+abcadadcac ad 8-9 1-10 1-3 1-8+9-10
+abcadadcab ad W7
+abcadacdab ab 5-6 6-8 3-4+5-6
+abcadacadb ad W7
+abcacadadb ab 4-5 3-4 2-3+8-9 5-6+7-8
+abcacadadc ad 9-10 1-10 1-3+4-10
+abcadacabd ac 1-10 8-10 1-2+4-10
+abcadacacd ad W7
+abcacababd ac 1-2 1-10 2-6+8-10
+abcdadcadb ad W7
+abcdadcabd ac 1-10 8-10 6-8 1-2+3-10
+abcdadcacd ad W7
+abcacacacd ad 7-8 5-6 3-4 6-7+8-9 5-6+7-8 3-4+5-6 1-9
+abcacadacd ab 2-3 4-5 3-4+7-8 6-7 8-10
+abcacadabd ad 8-9 1-3+4-9 1-4+5-9
+abcacabadb ac 1-2 1-7+8-10 6-7
+abcadabadb ab W3
+abcacacadc ad 5-6 6-7+9-10 1-10 1-3+4-10 3-4+5-6
+abcdacacac ab 5-6 7-8 9-10 2-4 5-6+7-8 7-8+9-10 4-5+6-7
+abcdacdcac ad 8-9 6-7 5-6+9-10 1-10 3-5
+abcdbcdcac ab 4-5 5-8 2-4+8-9
+abcbdcbcac ac 1-2 2-3+5-6 6-7
+abcbdcbcdc ad W5
+abcbcdbcdc ab F6
+abcbcdbcac ad W6
+abcacdacac ab 2-3 3-4+6-7 7-8 2-3+9-10 7-8+9-10
+abcdcbdcac ac 1-2 2-3+4-5 5-7
+abcdcadcac ab 9-10 5-6 6-8 2-5
+abcadcacac ab 2-3 3-4+6-7 7-8 2-3+9-10 7-8+9-10
+abcacadcac ad 8-9 3-4 1-10 7-8+9-10 5-7 1-3+4-10 1-8+9-10
+abcbdcbdcd ab W7
+abcdadbadb ad 6-7 7-9 1-7+9-10
+abcadabdab ad 6-7 7-9 1-7+9-10
+abcacabdab ab W3
+abcacacdac ad 5-6 6-7+9-10 1-10 1-3+4-10 3-4+5-6
+abcacadbad ac 1-2 1-8+9-10 6-8
+abcacadcad ad W5
+abcdabdadb ac 7-8 5-7 4-5 1-7+8-10
+abcdacdadc ad W10
+abcdbcdbcd ac 2-3 1-2+9-10 1-2+8-9 1-3+5-8+9-10 3-10
+abcbdcdbcd ac 5-6 3-5 6-8 6-10
+abcadcdacd ab W8
+abcdacdacd ab W8
+
+configuration 329 merge 1~3~5 6~10 7~9
+ababacdadc ac 7-8 6-7 1-2+8-9 8-9
+ababacdacd ab W5
+abacadacab ad 9-10 1-2+3-10 1-2+9-10 1-2+3-4 3-4
+abacabacab ac W1
+abababacab ad 3-4 4-5 1-2+3-4 1-2+3-10 4-7
+abacabadab ad 3-4 1-2+3-4 4-5 4-9
+abacabdadc ac W5
+abacabdadb ad 6-9 2-9 1-2+3-10 9-10
+abababcacb ac 1-2+3-4 1-5+6-10 4-5 3-4 1-2
+abacacbcbc ac W6
+abacababab ad 6-7 3-4+5-6 6-9 5-6 2-3+4-5
+ababacdcad ac 6-7 7-9 1-7 1-2+9-10
+ababacdcac ab W10
+ababababab ac 3-4 4-5 5-6 5-10 1-2+3-10 5-8+9-10
+ababacbcbc ac 6-7 7-8 1-2+8-9 8-9
+abababcbcb ac 3-4 4-5 1-2+3-4 1-2+3-10 5-6
+abacadbabd ac W10
+abacacacac ab 3-4+5-6 5-6 6-7 6-9
+ababacacac ad 3-4 4-5 1-2+3-4 1-2+3-10 3-4+7-8 5-6+9-10
+abacadbcbd ac W10
+abacadadad ab 3-4+5-6 5-6 6-7 6-9
+abacabcacb ad 1-2 1-10 1-2+3-4 1-7+8-10
+abacacdcdc ac W6
+abababcdcb ac 3-4 4-5 1-2+3-4 5-6 5-6+7-8
+abacadbdbd ad 6-7 7-8 8-9 1-2+8-9
+
+configuration 344 merge 1~3~7~9 4~6
+ababababac ac 4-5 5-6 2-5 1-2+3-4
+ababcbabab ad 7-8 3-6 6-7 1-2+3-6
+abababacab ac 4-5 3-4 1-2+3-4 5-6
+abababacad ad 5-6 4-5 3-4 1-2+3-4
+ababababab ac 4-5 5-6 3-4 1-2+3-4 4-6+7-9
+ababcabdad ac 2-3 3-4 3-8 1-2+3-10
+ababcbadad ab W4
+abababacac ad 4-5 1-2+3-4 2-5 5-6 5-6+7-8
+
+configuration 567 merge 1~3~5 7~10
+abacadbdcb ac W9
+abacadcabc ad 1-2 6-10 8-10 1-10
+abacbcacdb ad 1-2+3-6 1-10 9-10 1-2+3-10
+abacacdacb ac W6
+abacacdabc ad 4-8 6-8 8-10 1-10
+abacacdabd ab W9
+ababacdbad ac 8-9 6-8 1-2+9-10 1-8+9-10
+abababcdac ac 5-6 3-4 4-5 1-2+3-4
+abacadacdb ad 7-8 4-7 3-4 1-2+3-4
+abacbcbcdb ab F7
+ababcbcbdc ad F2
+abababcbdc ac 5-6 3-4 1-2+3-4 4-5
+abacabdbad ac W1
+abababcbac ac 5-6 4-5 1-2+3-4 3-4
+ababacbcdb ad 1-2 5-10 9-10 1-10
+ababacdabd ac 1-2 6-10 8-10 1-10
+abababcdbc ac 5-6 3-4 4-5 1-2+3-4
+abacadbcdb ab F7
+abacabdabd ac W8
+abababcacd ac 1-2+3-4 4-5 5-6 3-4
+abababcadc ab W10
+abababcabc ac 3-4 8-9 1-2+3-4 1-2+8-9 1-2+3-9
+abacabcabc ad 1-2 5-10 8-10 1-10
+abacacbcdb ab W3
+abacabcbac ad 5-8 5-10 3-4 4-5
+abacacdcbd ab W9
+abacacbacd ac W6
+abacacbadc ab W6
+abacacbadb ad 1-2 1-10 1-2+3-4 9-10

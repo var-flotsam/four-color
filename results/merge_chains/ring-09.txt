@@ -1,0 +1,137 @@
+# Merge-and-chain certificates, ring size 9. Checked by: python -m src.check_merge_chains
+# "configuration 3 merge 1~5 2~4" or "configuration 4 contract 1-9 3-9" (edges), then one line for each step:
+# colouring, split (ad = the pairs ad | bc), swaps. Swap i-j: exchange the colours of each pair at the ring vertices
+# i+1..j (i and j are change edges; edge i joins ring vertices i, i+1). Swap i-j+k-l: at i+1..j and k+1..l.
+# With 2m change edges: Wi = the m swaps between neighbours among the m+1 change edges from i on; Fi = the m swaps
+# from i to the 1st, 3rd, 5th, ... change edge after i. Each result extends into the configuration or is the
+# colouring of an earlier step.
+ring 9
+
+configuration 6 merge 1~8 2~4 5~7
+ababcacac ab F5
+abcbcacac ad F5
+abcbcbdcd ad W8
+abcbacabd ac W7
+abcbababd ad W4
+abcbabadb ac 6-7 7-9 2-7 1-2+3-9
+abcbabdab ad F6
+abcbabdad ac 3-7 5-9 3-4 1-2+3-9 8-9
+abcbdbdad ad W6
+abcbdadad ab 2-3+4-5 5-6 5-8 4-5
+
+configuration 7 merge 2~4~6~8
+abcdbcdcd ab W9
+abacbdcdc ad 1-2+8-9 7-8 1-2+6-7 2-3
+abacbcdcd ab W5
+abcbdbcab ad W7
+abcbdbacb ac F8
+abcbdbabc ad W7
+ababcbdbd ad F1
+abacbcdad ac 6-7 7-8 8-9 4-7
+abacacdbd ab W8
+abababcbc ac 1-6+7-8 2-3 1-2 1-2+7-8
+abcbcbdbd ac W9
+abcbcbcbd ab 6-7 8-9 7-8 2-3+8-9
+ababcbcbd ac 2-3 1-2 1-6+7-9 1-2+7-9
+abcbdbdbc ac W8
+abcbababc ad F1
+abcbdbabd ad W6
+abcbcbabd ad W8
+abcbcbabc ab W8
+ababababc ac 2-3 1-8 1-2 1-6+7-8
+ababcbdbc ac F8
+ababcbcbc ab W6
+abcbdbcbc ab 6-7 7-8 8-9 2-3+8-9
+ababcbabc ad W9
+ababcbabd ad W8
+abababcbd ad W8
+abcbababd ac 2-3 1-9 1-2 1-6+7-9
+
+configuration 12 merge 2~4~6~8
+abcbcbabd ab W8
+ababababc ac 1-2 2-3 1-8 2-3+4-5
+abcbcacac ab 4-5 3-4 2-3+8-9 5-6+7-8
+ababcacac ac W1
+ababcbcbc ab 4-5 5-6+7-8 8-9
+
+configuration 25 merge 1~3 4~6 7~9
+abacacbdb ad 4-5 1-2+3-9 3-4 1-2+3-4
+abcacadbd ab 2-7+8-9 6-7 5-6 2-3+4-5
+abacacdbd ac W9
+abababcbc ad F9
+abacacbcb ad W1
+abababcac ac F3
+abacacdad ad W5
+abacacdcd ac 1-2 7-8 1-7 2-8
+abababcdc ac 1-2 2-3 1-2+7-8 1-6+7-8
+ababcbdcd ac 4-5 1-2+3-9 3-4 1-2+3-4
+ababcbcdc ac 1-2 2-3 1-2+7-8 1-6+7-8
+ababcbcac ac W6
+ababcbdbd ac W9
+ababcbdad ab 4-5 7-8 4-7 5-8
+abacacbab ac 1-2 7-8 1-7 2-8
+ababcbcbc ab 4-5 7-8 4-7 5-8
+
+configuration 26 merge 1~6~8 3~5
+abacadcac ab W5
+abcdcacad ad 6-7 5-6 3-4+5-6
+abcdcadab ad 4-5 1-3+4-9 8-9
+abcbcabab ac 1-2 1-9 8-9 1-2+3-4
+abcbcadab ac 1-2 1-9 8-9 1-2+3-4
+abcdcabab ac 1-2 1-9 8-9 1-2+3-4
+abcdcacab ad 4-5 5-6 6-7 6-7+8-9
+abcacadab ab W2
+abcbcacad ac W1
+abcacabad ac 1-2 1-9 1-7+8-9
+abcacacad ad 6-7 5-6 3-4+5-6
+abcacacab ac W9
+abcacadac ad 8-9 1-9 1-3+4-9
+abcbcacab ab W2
+abcacabac ac W7
+abcacadad ab W3
+abcacabab ac W8
+abcbcacac ad 6-7 8-9 1-9 6-7+8-9
+abcdcacac ac W1
+abcacbcac ab 6-7 3-4+5-6 2-3+4-5 2-3+8-9 2-3+5-6
+abcacdcac ac W1
+abcacacac ad 6-7 5-6 6-7+8-9 8-9 1-9
+
+configuration 27 merge 1~3~5 6~8
+abacabcbc ab W6
+abacabdbd ab W6
+ababacbcb ac 6-7 8-9 7-8 1-2+8-9
+abacadcdc ad 6-7 8-9 7-8 1-2+8-9
+ababcbdbc ad W9
+abababcbd ad W3
+ababcbdbd ab W7
+abababcbc ad W3
+ababababc ac 6-7 3-4 5-6 3-6 1-2+3-6
+
+configuration 38 merge 1~4~6~8
+abcabacac ab W8
+abcabadac ab F3
+abcadacac ad W8
+abcababac ad 1-9 1-3 8-9 1-3+4-5
+abcacacac ab 8-9 2-9 2-3 2-3+4-5
+
+configuration 324 merge 1~3~5~8
+abcdcbcab ac 1-6+8-9 5-6 1-2 1-4+5-9
+abababcab ac 1-2+3-4 4-5 5-6 2-5
+abacacdad ac W6
+ababacbab ac 6-7 7-8 8-9 1-2+8-9
+abacacbab ac W6
+abababcac ac W3
+abacacdbd ab W5
+abcdcacbd ad W5
+abcdcacab ab W7
+abcdcacac ad 1-9 8-9 6-9 1-3+4-9
+abcdcbcbc ab F2
+abacabdbd ad 1-2+3-4 4-5 5-6 1-6+7-8
+abacadbdb ac W1
+abacadbab ad 6-7 8-9 1-2+8-9 7-8
+abacabcbc ad W5
+abacabcbd ab W6
+abcacbcbd ac F5
+abcbcacac ac W4
+abcbcbcad ab 4-5 2-5+6-9 2-3 2-5+8-9 2-3+4-7
+abababcad ac 1-2 5-6 1-2+3-4 1-2+8-9 1-6+8-9

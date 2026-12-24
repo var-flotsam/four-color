@@ -1,0 +1,59 @@
+# Merge-and-chain certificates, ring size 8. Checked by: python -m src.check_merge_chains
+# "configuration 3 merge 1~5 2~4" or "configuration 4 contract 1-9 3-9" (edges), then one line for each step:
+# colouring, split (ad = the pairs ad | bc), swaps. Swap i-j: exchange the colours of each pair at the ring vertices
+# i+1..j (i and j are change edges; edge i joins ring vertices i, i+1). Swap i-j+k-l: at i+1..j and k+1..l.
+# With 2m change edges: Wi = the m swaps between neighbours among the m+1 change edges from i on; Fi = the m swaps
+# from i to the 1st, 3rd, 5th, ... change edge after i. Each result extends into the configuration or is the
+# colouring of an earlier step.
+ring 8
+
+configuration 3 merge 1~6 2~4
+abcbcabd ad W7
+abcbcabc ab W5
+abcbacdc ad W7
+abcbacbc ac W3
+abcbdcbc ad W1
+abcbdabc ac W5
+abcbdacb ad W8
+ababcadb ab W7
+abcbdacd ac W5
+abcbadbd ac W4
+abcbdabd ad W1
+ababcabd ad W5
+ababcabc ab W8
+ababcadc ad W5
+abcbcadb ac F6
+abcbcadc ad W8
+abcbdadb ab W4
+
+configuration 4 contract 1-9 3-9 5-11 7-11
+ababcacd ac W3
+abacbcbd ab W7
+abacbdbd ab W7
+abacdadb ad W3
+abacbacd ad W2
+abacbadc ab W8
+abacdabd ac W5
+abacdabc ab W8
+abacbabc ac W4
+abacbabd ab W8
+
+configuration 5 merge 1~3 4~8 5~7
+ababcdab ad W1
+abcdadab ac 4-5 1-2+3-4 1-2+3-8 1-3+4-8 1-3+4-6+7-8
+abcdacab ab W4
+ababcacb ac 1-2 2-3 1-3+4-8
+
+configuration 8 merge 1~3~5~7
+abababab ac 1-2 1-8 7-8 1-2+3-4
+
+configuration 24 merge 1~3~5 6~8
+abcbcdab ac F2
+abcacdbc ac W1
+abcacdbd ab W6
+abcbcadb ad W5
+abcacbdb ac W8
+abcbcbdb ab W3
+abababcb ad W5
+abacabab ad F6
+abababab ad 6-7 3-4 1-2+3-4 1-2+7-8 1-2+3-6 4-7
