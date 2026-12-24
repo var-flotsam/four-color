@@ -150,7 +150,7 @@ def damage_list(c, p, rng) -> None:
     bad(p.text + ["      1  abc"], "format", "a line that is no line")
 
 
-def damage_proof(cfgs, p) -> None:
+def damage_proof(cfgs, p, check_proof=check_proof) -> None:
     c = cfgs[p.index - 1]
     check = lambda **new: check_proof(c, read_proof(file_text(p, **new)))
     # an entry that nothing refers to is deleted: the list alone is still right, but a word is left over

@@ -27,6 +27,9 @@ proof. Everything else that is used is proved here. The words used in the table 
 | 6 | 24, 27, 48 | colouring rule in words, then a list of 36, 38, 33 lines | 50, 52, 49 |
 | 7 | 350 | colouring rule and two common swaps in words, then 32 lines | 58 |
 
+The draft [L011](draft-L011-hubs.md) goes on from here: with the tools of section 1 it proves 105, 107, 108 and
+396 in words.
+
 These are 14 configurations. Only 21, 82, 92 and 93 are free of lists. **The lists of the other ten are tables,
 not arguments in words**; they are short because of three families of swaps that need no look at patterns. In
 most results only a few constant colourings do not extend. In Theorem C it is 45 of 122 for 92 and 93, and 18 of
@@ -41,7 +44,8 @@ swap", but they are only 6 things, two swaps for each of three kinds of words. T
 result. The tools of section 1 are read once and not counted (about eight more things). The number of lines and
 of safety pairs is computed, the rest is counted by hand.
 
-The numbers that are computed, for the 14 configurations and the three candidates of section 8 (colourings up to
+The numbers that are computed, for the 14 configurations and three more files (the candidates 349 and 3, and the
+earlier list for 105, which has a proof in words by now, section 8) (colourings up to
 renaming the colours; "left over by the words": the constant colourings that the argument in words does not
 settle, which are the entries of the list without the mark "helper"):
 
@@ -63,7 +67,7 @@ settle, which are the entries of the list without the mark "helper"):
 | 48 | 10 | 10 | 41 | 6 | 6 | 8 | 33 | 0 |
 | 350 | 11 | 15 | 81 | 12 | 12 | 12 | 32 | 17 |
 | 349 (candidate) | 11 | 15 | 81 | 12 | 12 | 12 | 38 | 12 |
-| 105 (candidate) | 11 | 15 | 81 | 15 | no rule written | 15 | 55 | 0 |
+| 105 (earlier list) | 11 | 15 | 81 | 15 | no rule written | 15 | 55 | 0 |
 | 3 (candidate) | 8 | 6 | 18 | 13 | no rule written | 16 | 42 | 0 |
 <!-- END TABLE -->
 
@@ -1108,21 +1112,24 @@ Reader: 16 pairs and paths, 3 for the rule, 1 for the 12 words, 6 for the common
   12). The other rows hold as they stand. The list has 12 entries and 38 lines besides the common swaps
   (`results/merge_walk/configuration-349.txt`); two of its entries use no common swap although their labels are
   not all d.
-- **105** (ring 11), merge {1, 3, 5, 7}, {8, 10}: 15 constant colourings do not extend; the list has 15 entries
-  and 55 lines and is checked (`results/merge_walk/configuration-105.txt`). With 15 pairs for safety and a rule
-  for the extensions it is above 70. The rule is not written.
+- **105** (ring 11) *was* a candidate here and is a result now: Theorem E of the draft L011 proves it in words,
+  with another merge, {1, 3, 5, 7, 9}, and 22 things to check. The earlier record: with the merge {1, 3, 5, 7},
+  {8, 10} 15 constant colourings do not extend; the list has 15 entries and 55 lines and is checked
+  (`results/merge_walk/configuration-105-earlier-list.txt`). With 15 pairs for safety and a rule for the
+  extensions it is above 70. The rule was never written.
 - **3** (ring 8), merge {1, 4}, {6, 8}: a list of 16 entries and 42 lines is checked
   (`results/merge_walk/configuration-003.txt`). With the pairs and the five colourings that extend it may stay
   below 60. But 13 of the 18 constant colourings do not extend, so this is a table with no idea behind it, and
   it was not written up.
 - Shortest lists found (made only of windows, fans and tail families), each too long: 396: 63 lines; 25: 77; 6:
   81; 324: 82; 202: 85; 236: 88; 134: 89; 71: 136; 70: 137; 109: 140; 72: 153. These numbers come from a search
-  program that is not in the repository; the lists are not kept and no checker has read them.
+  program that is not in the repository; the lists are not kept and no checker has read them. (396 has a proof in
+  words by now, Theorem G of L011.)
 - **236** (ring 12), merge {1, 7, 9, 11}, {2, 4, 6}, and **390** (ring 12), merge {1, 5, 7, 9, 11}, {2, 4}: 58
   constant colourings do not extend, but each of them falls to a single Kempe step (`src/check_merge_walk.py`).
   This is the pattern of Theorem C, so an argument in words may exist. For 236 one was sketched, not finished.
 - By the ranking also interesting (few steps deep, or few exceptions), with no short list found: 355, 97, 98,
-  107, 108, 326, 121, 7, 111, 51.
+  107, 108, 326, 121, 7, 111, 51. (107 and 108 have a proof in words by now, Theorem F of L011.)
 
 ## 9. The same proofs without patterns
 
@@ -1268,7 +1275,8 @@ Lemma C; other merges may be safe too. For lists it means very little.
 `python -m src.check_merge_walk` (about a minute) and `python -m src.test_merge_walk` (about half a minute). The
 programs are pure Python; `numpy` is used only for the largest consistent set (through `src/reducibility.py`)
 and in the mode `ranking`. The files read are those of `results/merge_walk/`, one for each of the 14
-configurations and for the candidates 349, 105 and 3: the merge, the path for each pair, and the list. Results
+configurations, for the candidates 349 and 3 and for the earlier list of 105: the merge, the path for each pair,
+and the list. The files of 105, 107, 108 and 396 there belong to L011 (`src/check_hubs.py`). Results
 of 2026-12-24:
 
 - **Theorems A to D**, for every member with ring size at most 15 for A (123 with d even, 124 with d odd) and B

@@ -34,6 +34,7 @@ class Member:
     counts: dict = field(default_factory=dict)
     failed: list = field(default_factory=list)      # labels of the words left over, in the form each theorem states
     left: set = field(default_factory=set)          # these words
+    paths: list = field(default_factory=list)       # (C1, C3 or C4; path; the vertices counted on its sides), for L011
 
     @property
     def r(self) -> int:

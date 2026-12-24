@@ -57,6 +57,10 @@ DRAFTS = (ROOT / "lemmas" / "L010-merge-and-walk.md", ROOT / "notes" / "draft-L0
 # The 14 results in the order of the draft, then the candidates of section 8 that have a list
 RESULTS = (21, 12, 82, 38, 92, 93, 45, 46, 383, 344, 24, 27, 48, 350)
 CANDIDATES = (349, 105, 3)
+# 105 has a proof in words by now (draft L011, src/check_hubs.py). The list here is an earlier one, with another merge.
+# The files of L011 stand in the same folder.
+EARLIER = {105: "configuration-105-earlier-list.txt"}
+OF_L011 = tuple(f"configuration-{i}.txt" for i in (105, 107, 108, 396))
 # The merges of section 8 of which only the number of words and the depth are said
 ONE_STEP = {236: ((1, 7, 9, 11), (2, 4, 6)), 390: ((1, 5, 7, 9, 11), (2, 4))}
 
@@ -145,8 +149,10 @@ def read_proof(text: str) -> Proof:
 def read_folder(folder: Path = FOLDER) -> dict[int, Proof]:
     out = {}
     for f in sorted(folder.glob("*.txt")):
+        if f.name in OF_L011:
+            continue
         p = read_proof(f.read_text(encoding="utf-8"))
-        need(f.name == f"configuration-{p.index:03}.txt", "format", f"file name {f.name}")
+        need(f.name == EARLIER.get(p.index, f"configuration-{p.index:03}.txt"), "format", f"file name {f.name}")
         out[p.index] = p
     need(sorted(out) == sorted(RESULTS + CANDIDATES), "format", f"the files are for {sorted(out)}")
     return out
@@ -454,11 +460,19 @@ def check_families(ring: int = 15, small: int = 11) -> None:
     )
 
 
-def member_words(c: Config, index: int) -> tuple[set[str], tuple]:
+def member_words(c: Config, index: int, members=MEMBERS) -> tuple[set[str], tuple]:
     """The configuration is the member of the family, with the names of the text; the words left over, in its
     numbering."""
-    theorem, units, start, names = MEMBERS[index]
-    m = theorem(units)
+    m = members[index][0](members[index][1])
+    to = member_numbers(c, index, m, members)
+    back = {v: x for x, v in to.items()}
+    left = {standard("".join(w[back[i] - 1] for i in range(1, c.r + 1))) for w in m.left}
+    return left, tuple(m.counts.items())
+
+
+def member_numbers(c: Config, index: int, m, members=MEMBERS) -> dict[int, int]:
+    """The numbers in the configuration of the vertices of the member m; refused if the names do not fit."""
+    _, _, start, names = members[index]
     at, it = {}, iter(names.split())
     for x in it:
         if x == "x":
@@ -468,9 +482,7 @@ def member_words(c: Config, index: int) -> tuple[set[str], tuple]:
     to = {m.at[x]: v for x, v in at.items()} | {i: (i + start - 2) % c.r + 1 for i in range(1, c.r + 1)}
     need(m.c.n == c.n and m.r == c.r and set(to) == set(to.values()) == set(range(1, c.n + 1)), "member", index)
     need(all({to[y] for y in m.c.adj[x]} == set(c.adj[to[x]]) for x in to), "member", f"{index} is not this member")
-    back = {v: x for x, v in to.items()}
-    left = {standard("".join(w[back[i] - 1] for i in range(1, c.r + 1))) for w in m.left}
-    return left, tuple(m.counts.items())
+    return to
 
 
 def one_kempe_step(word: str, good) -> bool:
@@ -560,7 +572,7 @@ def check_configurations(proofs=None) -> dict[int, dict]:
     for i in RESULTS + CANDIDATES:
         f = out[i] = check_proof(cfgs[i - 1], proofs[i])
         print(
-            f"configuration {i}{' (candidate)' * (i in CANDIDATES)}: " + ", ".join(f"{k} {v}" for k, v in f.items()),
+            f"configuration {name_of(i)}: " + ", ".join(f"{k} {v}" for k, v in f.items()),
             flush=True,
         )
     for i, merge in ONE_STEP.items():
@@ -577,12 +589,15 @@ def check_configurations(proofs=None) -> dict[int, dict]:
 # the draft
 # --------------------------------------------------------------------------
 
+def name_of(i: int) -> str:
+    return f"{i} (earlier list)" if i in EARLIER else f"{i} (candidate)" if i in CANDIDATES else str(i)
+
+
 def results_table(found: dict[int, dict]) -> list[str]:
     out = ["| Configuration | Ring | Pairs for safety | Constant colourings | Not extending | Left over by the words "
            "| Entries of the list | Lines | Common swaps |", "|---|---|---|---|---|---|---|---|---|"]
     for i in RESULTS + CANDIDATES:
         f = found[i]
-        name = f"{i} (candidate)" if i in CANDIDATES else str(i)
         left = "no rule written" if i in (105, 3) else f["left"]
         out.append(
             "| "
@@ -590,7 +605,7 @@ def results_table(found: dict[int, dict]) -> list[str]:
                 map(
                     str,
                     (
-                        name,
+                        name_of(i),
                         f["ring"],
                         f["pairs"],
                         f["constant"],
