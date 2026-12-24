@@ -1,6 +1,9 @@
 """Computer tests of the statements in notes/draft-L007-merge-then-chains.md.
 
 Usage:  python -m src.test_merge_chain_lemmas        prints what was tested; the last line is "ok"
+        python -m src.test_merge_chain_lemmas before PATH ...    checks the certificates in these files, or in the
+            files ring-*.txt of these folders, and compares them with the columns "_before" of
+            results/merge_chains_contract_search.csv; nothing else is tested
 
 The stored output is results/merge_chain_lemma_tests.txt. The run needs no cache files and
 uses fixed random seeds. The tests on random graphs are evidence, not proof; the tests of
@@ -17,7 +20,7 @@ Lemmas 4, 8, 10 and 11 list all cases for the numbers of change edges they name.
   5. The tables of the worked example (configuration 8), read from the draft.
   6. What the draft says about the largest consistent set C' of configurations 3, 4 and 8.
   7. Short steps: end edges and Lemmas 8, 10 and 11 with all patterns, k = 1, ..., 7; the least size of a
-     sufficient family; the number of least families of pairs, k = 2, ..., 8.
+     sufficient family; the number of least families of pairs, k = 2, ..., 8, and of all least families, k = 2, ..., 5.
   8. The paragraph of numbers in the draft against results/merge_chains.csv.
   9. The passage on the contract search against results/merge_chains_contract_search.csv.
 """
@@ -26,6 +29,7 @@ from __future__ import annotations
 import csv
 import random
 import re
+import sys
 from collections import Counter
 from functools import cache
 from itertools import combinations, product
@@ -484,6 +488,42 @@ def count_least_families() -> None:
     print("   sufficient families of k pairs, k = 2, ..., 8:", counts, "= k * 2^(k-1) each time")
 
 
+def all_least_families(k: int) -> set[frozenset]:
+    """All sufficient families of k admissible sets, of any even size. Complete: some member fits the pattern chosen in each step."""
+    n = 2 * k
+    patterns = pairings(n)
+    mask = {D: sum(fits(D, m) << t for t, m in enumerate(patterns)) for size in range(2, n, 2) for D in combinations(range(n), size)}
+    mask = {D: w for D, w in mask.items() if w}
+    fitting = [[D for D in mask if mask[D] >> t & 1] for t in range(len(patterns))]
+    largest = max(w.bit_count() for w in mask.values())
+    out = set()
+
+    def grow(chosen, left):
+        if not left:
+            assert len(chosen) == k                            # no family has fewer members
+            out.add(frozenset(chosen))
+        elif left.bit_count() <= (k - len(chosen)) * largest:
+            t = min((t for t in range(len(patterns)) if left >> t & 1), key=lambda t: len(fitting[t]))
+            for D in fitting[t]:
+                grow(chosen + [D], left & ~mask[D])
+    grow([], (1 << len(patterns)) - 1)
+    return out
+
+
+def count_all_least_families() -> None:
+    """The sentence of the draft on the least families that contain a larger set."""
+    larger = []
+    for k in range(2, 6):
+        found = all_least_families(k)
+        assert {F for F in found if all(len(D) == 2 for D in F)} == least_families(k)
+        larger.append(sum(any(len(D) > 2 for D in F) for F in found))
+    assert larger[0] == 0
+    right = ("With larger sets D there are further families of k members for k = 3, 4 and 5, namely "
+             f"{larger[1]}, {larger[2]} and {larger[3]}, and none for k = 2")
+    assert right in " ".join(DRAFT.read_text(encoding="utf-8").split()), "the draft should say: " + right
+    print("   sufficient families of k members with at least one larger set, k = 2, ..., 5:", larger)
+
+
 def short_steps() -> None:
     lines = []
     for k in range(1, 8):
@@ -541,12 +581,13 @@ def short_steps() -> None:
           "no family of pairs has fewer than k members, and none with larger admissible sets either: " + "; ".join(lines)
           + ". For ring sizes 3 to 8 a swap only renames the colours exactly if it has no end edge or all change edges")
     count_least_families()
+    count_all_least_families()
 
 
 # 8 ------------------------------------------------------------------------
 
 def numbers() -> None:
-    """The one paragraph of the draft whose numbers change with the certificates."""
+    """The paragraph of numbers in the draft; contract_search tests the passage after it."""
     with TABLE.open(encoding="utf-8", newline="") as file:
         table = [q for q in csv.DictReader(file) if q["checker"] == "accepted"]
     assert len({q["index"] for q in table}) == len(table)
@@ -589,7 +630,7 @@ def contract_search(cfgs) -> None:
     old = [q for q in rows if q["reducer_before"]]
     small, large = ([q for q in old if (int(q["ring"]) < 14) == side] for side in (True, False))
     said = []
-    number = lambda x: f"{x:g}" if x < 10 ** 5 else str(int(x))
+    number = lambda x: str(int(x)) if x == int(x) else f"{x:.1f}"      # a median can end in .5
     for group in (small, large):
         for one in ("merge", "contract"):
             part = [q for q in group if kind(q, "before") == one]
@@ -604,8 +645,8 @@ def contract_search(cfgs) -> None:
             before, after = ({q["index"] for q in small if int(q[column + when]) <= limit} for when in ("before", "after"))
             assert before == after, (limit, column)
             counts.append(len(after))
-    said.append("At ring sizes 6 to 13 no configuration passed one of the limits 128, 200, 300 and 500 lines because of this search: "
-                f"{counts[1]}, {counts[3]}, {counts[5]} and {counts[7]} configurations are within them before and after, and without the lines "
+    said.append("At ring sizes 6 to 13 this search brought no further configuration down to 128, 200, 300 or 500 lines or fewer: "
+                f"{counts[1]}, {counts[3]}, {counts[5]} and {counts[7]} configurations have at most so many lines before and after, and without the lines "
                 f"that justify the reducer {counts[0]}, {counts[2]}, {counts[4]} and {counts[6]}.")
     contracts = [q for q in old if kind(q, "before") == "contract"]
     own = lambda q: "contract " + " ".join("-".join(map(str, e)) for e in sorted(sorted(e) for e in cfgs[int(q["index"]) - 1].contract or ()))
@@ -622,6 +663,27 @@ def contract_search(cfgs) -> None:
     missing = [x for x in said if x not in text]
     assert not missing, "the passage on the contract search differs from its table, which gives:\n" + "\n".join(missing)
     print(f"9. the passage on the contract search agrees with {SEARCH.name} ({len(rows)} configurations): " + " ".join(said[4:]))
+
+
+def before(paths) -> None:
+    """Certificates from before the search with more contracts against the columns "_before"."""
+    from .check_merge_chains import check_files
+    files = []
+    for path in map(Path, paths):
+        files += sorted(path.glob("ring-*.txt")) if path.is_dir() else [path]
+    with SEARCH.open(encoding="utf-8", newline="") as file:
+        said = {int(q["index"]): q for q in csv.DictReader(file)}
+    found, bad = check_files(files, parse(), quiet=True)
+    wrong = [q["index"] for q in found if str(q["ring"]) != said[q["index"]]["ring"]
+             or any(str(q[x]) != said[q["index"]][x + "_before"] for x in ("reducer", "total", "total_with_justification", "fingerprint"))]
+    here = {q["index"] for q in found}
+    print(f"{len(found)} certificates accepted, {bad} rejected; {len(found) - len(wrong)} agree with the columns _before of {SEARCH.name}"
+          + (f"; WRONG {wrong}" if wrong else ""))
+    for ring in sorted({q["ring"] for q in found}):
+        rows = [q for q in said.values() if int(q["ring"]) == ring and q["reducer_before"]]
+        print(f"ring size {ring}: {sum(int(q['index']) in here for q in rows)} of {len(rows)} rows with a certificate before the search were compared")
+    if bad or wrong or not found:
+        raise SystemExit(1)
 
 
 def main() -> None:
@@ -641,4 +703,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["before"]:
+        before(sys.argv[2:])
+    else:
+        main()

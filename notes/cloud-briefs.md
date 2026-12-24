@@ -21,10 +21,12 @@ ones.
 `brief-15` (2026-12-24) continues `brief-14`. The merge-and-chain certificates now
 reach all ring sizes, 6 to 14: each of the 633 configurations has one that
 `src/check_merge_chains.py` accepts. 149 are in `results/merge_chains/`, the other
-484 (rings 12 to 14) in separate zip files that came with the patch. A search that also
-tries contracts other than RSST's made many long proofs shorter, but no
-configuration of ring size 6 to 13 passed 128, 200, 300 or 500 lines because of it; the
-numbers, and what was not searched, are in the draft
+484 (rings 12 to 14) in `merge-chains-rings-12-14.zip`, which came with the patch. A
+search that also tries contracts other than RSST's made many long proofs shorter, but
+it brought no further configuration of ring size 6 to 13 down to 128, 200, 300 or
+500 lines or fewer. The certificates of ring size 14 from before that search are in
+`merge-chains-ring-14-before.zip`, only so that the comparison can be counted again.
+The numbers, and what was not searched, are in the draft
 (`notes/draft-L007-merge-then-chains.md`). These are certificates, not coverage: all
 633 configurations are known to be reducible, and coverage is decided in `lemmas/`.
 

@@ -436,7 +436,8 @@ Nothing is said here about k ≥ 8 that is not a prime; such k need a ring size 
 *How many least families there are.* For k = 2, …, 8 the computer finds 4, 12, 32, 80, 192, 448, 1024 sufficient
 families that consist of k pairs, that is k·2^(k−1) each time. According to the extracts seen, Keller and Perles
 prove this number for every k (see the end of this draft). With larger sets D there are further families of k
-members, for instance the one in the worked example.
+members for k = 3, 4 and 5, namely 84, 1328 and 14640, and none for k = 2 (all listed by computer; larger k were not
+counted). The family in the worked example is one of the 1328.
 
 ## Derivations
 
@@ -841,7 +842,8 @@ All 633 configurations are known to be reducible (RSST). What this draft adds is
 fact. The certificates are certificates and not coverage: that each of the 633 configurations has one does not add a
 single configuration to what this project counts as covered. That is decided in `lemmas/` alone.
 
-**Numbers. (This is the only paragraph of the draft that changes with the certificates.)** Source:
+**Numbers.** (This paragraph and the passage after it, on the search with more contracts, have to be brought up to
+date when the certificates change.) Source:
 `results/merge_chains.csv`; `src/test_merge_chain_lemmas.py` compares the paragraph with that table and
 fails if they differ. 633 configurations of ring sizes 6 to 14 have a derivation that the checker accepts;
 149 of these derivations are stored in the repository. The other 484 are in separate files outside it, and
@@ -865,14 +867,23 @@ collapsed). Before and after, for each configuration: `results/merge_chains_cont
 | 6 to 13 | merge | 373 | 189 | 15 | 1 | 629338 | 610332 | 909 | 909 |
 | 6 to 13 | contract | 123 | 103 | 84 | 0 | 2943002 | 1544693 | 17375 | 13437 |
 | 14 | merge | 89 | 89 | 15 | 1 | 1511942 | 1127856 | 10781 | 9363 |
-| 14 | contract | 46 | 46 | 37 | 0 | 5776090 | 2875147 | 126920 | 59970 |
+| 14 | contract | 46 | 46 | 37 | 0 | 5776090 | 2875147 | 126920.5 | 59970 |
+
+*What the columns "before" rest on.* Where this search found a shorter certificate, the earlier one is no longer in
+the present files. The 135 earlier ones of ring size 14 are kept in `merge-chains-ring-14-before.zip`, and those of
+ring sizes 12 and 13 with more than 500 lines (without those that justify the reducer) in
+`merge-chains-rings-12-13.zip`. Both files are outside the repository; the second is packed with LZMA, which some
+programs cannot open, but `python -m zipfile -e FILE FOLDER` can. The others are in `results/merge_chains/` as it was
+before `brief-15` (history of the repository). `python -m src.test_merge_chain_lemmas before PATH` checks such files
+and compares them with the table of results just named. Without them the columns "before" and the number of RSST's
+contracts given above can only be compared with that table, not counted again from certificates.
 
 - *What it gained.* Many proofs became shorter; most of the lines saved are in proofs that had a contract. From
   ring size 8 on every configuration also had more search time than before, so the table does not show how much
   is due to the new contracts alone. (Ring sizes 6 and 7 were not searched again.)
-- *What it did not gain.* At ring sizes 6 to 13 no configuration passed one of the limits 128, 200, 300 and 500
-  lines because of this search: 23, 41, 64 and 118 configurations are within them before and after, and without
-  the lines that justify the reducer 25, 44, 66 and 126. The proofs short enough to be read are the same
+- *What it did not gain.* At ring sizes 6 to 13 this search brought no further configuration down to 128, 200, 300
+  or 500 lines or fewer: 23, 41, 64 and 118 configurations have at most so many lines before and after, and
+  without the lines that justify the reducer 25, 44, 66 and 126. The proofs short enough to be read are the same
   configurations as before.
 - *Ring size 14.* All 137 configurations of ring size 14 have a certificate now; configurations 318 and 613 had
   none before. The shortest has 794 lines, the median is 18938 and the longest has 116224. By the report of the
@@ -913,7 +924,8 @@ None. Whether a configuration counts is decided in `lemmas/`, not here.
     that for k = 2, …, 6 larger sets D give no sufficient family with fewer than k members; for k = 2, 3, 5, 7 that no
     admissible D fits two of the patterns m_c;
   - the number k·2^(k−1) of sufficient families of k pairs, k = 2, …, 8; for k ≤ 5 every set of k pairs was tried, for
-    larger k every choice of one pair from each m_c, which is enough by the proof of Lemma 11;
+    larger k every choice of one pair from each m_c, which is enough by the proof of Lemma 11; the number of sufficient
+    families of k members with at least one larger set, k = 2, …, 5 (complete for these k);
   - Lemma 6 on 85 internally 6-connected triangulations with 12 to 27 vertices, for every circuit of
     length 3 to 5. No exception. If the clause about facing in (X3) is left out, there are 5,850;
   - the tables of the worked example, read from this file: the neighbours against
