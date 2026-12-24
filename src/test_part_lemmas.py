@@ -8,7 +8,8 @@ Usage:  python -m src.test_part_lemmas        prints what was tested, and "ok" a
   3. the general statements (Theorems 4 to 7) for degrees 5 to 11, with every pattern; for small rings also that nothing else can be shown
   4. the library: every lemma compared with the largest consistent set, and which lemmas follow from a general statement
   5. traps: the shapes that differ only in the direction of single lists, and the class that a weaker rule would accept
-  6. damaged proofs of every kind, each refused for the right reason, and random damage
+  6. damaged proofs, libraries and folders of every kind, each refused for the right reason, and random damage, which must never
+     end in another error than a refusal
   7. the tables, the worked example and the numbers in the draft
 
 The largest consistent set of a piece ("closure") is computed here from the definition, without classes, lemmas and lists of swaps. What a
@@ -16,13 +17,17 @@ correct derivation settles lies outside this set. A random test is evidence, not
 """
 from __future__ import annotations
 
+import contextlib
 import copy
 import csv
+import io
 import random
 import re
 import statistics
+import tempfile
 from functools import lru_cache
 from itertools import combinations, permutations, product
+from pathlib import Path
 
 from . import check_part_lemmas as checker
 from .check_merge_chains import Rejected
@@ -173,9 +178,16 @@ def test_parts(configs) -> None:
     print(f"parts: {sets} connected sets, {one} of them parts, {twice} with a vertex at two positions; {sets - one} sets with several "
           f"walks in {len(several)} configurations; the walks always correspond to the components of the rest")
     # the example with two walks
-    near = {0: (1, 2, 3, 5), 1: (0, 2, 4, 5), 2: (0, 1, 3, 4, 6, 8), 3: (0, 2, 5, 6), 4: (1, 2, 5, 7, 8), 5: (0, 1, 3, 4, 6, 7),
-            6: (2, 3, 5, 7, 8), 7: (4, 5, 6, 8), 8: (2, 4, 6, 7)}
+    near = {0: (1, 2, 3, 5), 1: (0, 5, 4, 2), 2: (0, 1, 4, 8, 6, 3), 3: (0, 2, 6, 5), 4: (1, 5, 7, 8, 2), 5: (0, 3, 6, 7, 4, 1),
+            6: (2, 8, 7, 5, 3), 7: (4, 5, 6, 8), 8: (2, 4, 7, 6)}
+    assert all(after(near[z], x) == y and after(near[y], z) == x for x in near for y in near[x] for z in [after(near[x], y)])
+    text = DRAFT.read_text(encoding="utf-8")
+    assert all(f"| {x} | {', '.join(map(str, near[x]))} |" in text for x in near)
     assert all(x in near[y] for x in near for y in near[x]) and sum(map(len, near.values())) == 2 * (3 * 9 - 6)
+    rings = sorted(map(positions, walks(near, {1, 2, 3, 5})), key=len)
+    assert rings[0] == [] and rings[1] in [[4, 8, 6, 7][i:] + [4, 8, 6, 7][:i] for i in range(4)], rings
+    # a ring with two positions
+    assert len(positions(*walks({0: (1, 2, 3), 1: (0, 3, 2), 2: (0, 1, 3), 3: (0, 2, 1)}, {0, 1}))) == 2
     outside = {4: "a", 8: "b", 6: "c", 7: "d"}
     assert all(outside.get(y) != x for v, x in outside.items() for y in near[v])
     ways = [g for g in colourings({v: [y for y in near[v] if y != 0] for v in near}, outside, (1, 2, 3, 5))]
@@ -376,6 +388,9 @@ def test_general(library: Library) -> None:
             piece, words = theorem_4(d, e)
             expected[d, e] = {standard(w) for w in words}
             assert len(expected[d, e]) == ((1 if d % 2 else 0) if e == 5 else (0 if d % 2 else 3)), (d, e, words)
+            both = {frozenset(standard(w[i - 1] for i in t) for t in piece.symmetries[:2]) for w in expected[d, e]}
+            assert d == e or len(piece.symmetries) == 2 and len(both) == (len(expected[d, e]) + 1) // 2, (d, e, both)     # 1 of 1, and 2 of 3 if
+            # the direction is ignored (for d = e there are more symmetries)
             for w, split in words.items():
                 assert not extends(piece, w) and excluded(piece, w, split, lambda _: False), (d, e, w)
                 count += 1
@@ -412,6 +427,8 @@ def test_general(library: Library) -> None:
         can = {w for w in closure(piece) if not extends(piece, w)}
         mine = {w for w in can if by_theorem_4(piece, w)}
         assert can == mine, (d, e, can - mine)
+        if (d, e) == (5, 5):
+            assert len([w for w in ring_words(6) if not extends(piece, w)]) == 18 and len(can) == 2
         said = expected.get((d, e), set())
         assert said <= can
     print(f"for adjacent vertices of degrees {small} Kempe steps on this ring exclude nothing but the words of Theorem 4")
@@ -569,6 +586,9 @@ def test_damage(library: Library, library_lines, blocks, configs) -> None:
     in_library("A 1 2 3 B 6\nB A 3 4 5 6", "A 1 3 2 B 6\nB A 3 4 5 6", "bad-shape", "two neighbours exchanged")
     in_library("A 1 2 3 B 6\nB A 3 4 5 6", "A 1 2 3 B 6\nB A 6 5 4 3", "bad-shape", "one list in the other direction")
     in_library("A 1 2 3 B 6\nB A 3 4 5 6", "A 1 2 3 B 6\nB A 3 4 6", "bad-shape", "a position left out")
+    in_library("A 1 2 3 B 6\nB A 3 4 5 6", "A 1 2 3 B 17\nB A 3 4 5 6", "bad-shape", "an entry that the next list does not have")
+    in_library("A 1 2 3 B 6\nB A 3 4 5 6", f"A 1 2 3 B {'6' * 5000}\nB A 3 4 5 6", "bad-format", "a very long number")
+    in_library("E ab\nstep abacdb", "E ab\nE ab\nstep abacdb", "repeated-class", "a class twice")
     in_library("E ab\nstep abacdb", "E aa\nstep abacdb", "same-colour", "neighbours with one colour")
     in_library("E ab\nstep abacdb", "E a\nstep abacdb", "bad-format", "class E with a vertex left out")
     in_library("E ab\nstep abacdb", "E a.\nstep abacdb", "bad-format", "class E with a dot")
@@ -603,6 +623,8 @@ def test_damage(library: Library, library_lines, blocks, configs) -> None:
     in_proof(2, x2, f"X {'.' * len(colours)} {name} {ring} {word}", "bad-part", "class X without colours outside the part")
     in_proof(2, x2, f"E {colours} {name} {ring} {word}", "bad-format", "class X called E")
     in_proof(2, x2 + "\n", "", "missing-target", "a class left out")
+    in_proof(2, x2, x2 + "\n" + x2, "repeated-class", "a class twice")
+    in_proof(2, "configuration 2 ", f"configuration {'2' * 5000} ", "bad-format", "a very long number")
     in_proof(2, "merge 1~3 4~7", "merge 1~3 5~7", "missing-target", "another merge")
     in_proof(2, "merge 1~3 4~7", "merge 1~4 3~7", "crossing-merge", "a merge that crosses")
     in_proof(4, "contract 1-9 3-9", "contract 1-9 2-9", "bad-contract", "a contract that is not sparse")
@@ -686,6 +708,66 @@ def numbers_text(library: Library) -> str:
     return "\n".join(out)
 
 
+def test_folders(library: Library, library_lines, blocks, configs) -> None:
+    """Whole folders: what a file may be called, what may stand in it, and that no configuration is counted twice."""
+    seven, eight = "\n".join(["ring 7"] + blocks[2]) + "\n", "\n".join(["ring 8"] + blocks[3] + blocks[4]) + "\n"
+    good = {"library.txt": "\n".join(library_lines) + "\n", "ring-07.txt": seven, "ring-08.txt": eight}
+
+    def look(changes: dict) -> tuple[int, int, str]:
+        with tempfile.TemporaryDirectory() as name:
+            for file, text in (good | changes).items():
+                if text is not None:
+                    (Path(name) / file).write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                _, proofs, bad = checker.check_folder(Path(name), configs)
+            return len(proofs), bad, said.getvalue()
+
+    assert look({})[:2] == (3, 0)
+    for changes, proofs, bad, reason in (
+            ({"ring-07b.txt": seven}, 3, 1, "belong in ring-07.txt"),
+            ({"ring-7.txt": seven}, 3, 1, "belong in ring-07.txt"),
+            ({"ring-07.txt": None, "ring-99.txt": seven}, 2, 1, "belong in ring-07.txt"),
+            ({"ring-07.txt": seven + "\n".join(blocks[2])}, 3, 1, "not in increasing order"),
+            ({"ring-07.txt": seven + "\n".join(blocks[3])}, 3, 1, "wrong file"),
+            ({"ring-07.txt": seven.encode() + b"\xff"}, 2, 1, "not UTF-8"),
+            ({"ring-07.txt": seven.replace("ring 7", "ring " + "7" * 5000)}, 2, 1, "bad-format"),
+            ({"ring-07.txt": seven.replace("\n", "\r")}, 2, 1, "carriage return"),
+            ({"ring-07.txt": seven.replace("\n", "\r\n")}, 3, 0, ""),           # a Windows checkout
+            ({"ring_09.txt": seven}, 3, 0, "NOT READ, since the names are not of the form ring-NN.txt: ring_09.txt"),
+            ({"library.txt": None}, 0, 1, "there is no file library.txt"),
+            ({"library.txt": b"\xff"}, 0, 1, "not UTF-8")):
+        found = look(changes)
+        assert found[:2] == (proofs, bad) and reason in found[2], (list(changes), found)
+    # random damage to the library and to first lines: a refusal or an accepted text, never another error
+    rng, refusals, accepted = random.Random(17), {}, 0
+    can: dict = {}                                          # lists of a shape -> its impossible words
+    text, heads = "\n".join(library_lines), [blocks[i] for i in (2, 3, 4, 5)]
+    for number in range(4000):
+        if number % 4:
+            old = text
+            check = Library
+        else:
+            lines = rng.choice(heads)
+            old = lines[0]
+            check = lambda new, lines=lines: Proof(new + lines[1:], library, configs)
+        at, kind = rng.randrange(len(old)), rng.randrange(3)
+        letters = rng.choice(["0123456789", "ABCDabcd", " ~-+,.WFESX\n"])
+        new = old[:at] + (rng.choice(letters) if kind else "") + old[at + (kind != 1):]
+        try:
+            result = check(new.split("\n"))
+            accepted += 1
+            if check is Library:                            # what an accepted library says is still right
+                for piece, word in result.lemmas.values():
+                    lists = tuple(piece.near.items())
+                    can[lists] = can.get(lists) or closure(piece)
+                    assert word in can[lists] and not extends(piece, word), (new, word)
+        except Rejected as e:
+            refusals[e.reason] = refusals.get(e.reason, 0) + 1
+    print(f"folders: files with a wrong name, in another code, with a proof twice are refused; {sum(refusals.values())} random changes of the library "
+          f"and of first lines refused ({len(refusals)} different reasons), {accepted} accepted, with true lemmas only, none ended in another error")
+
+
 def test_draft(library: Library, blocks, configs) -> None:
     text = DRAFT.read_text(encoding="utf-8")
     assert "\n".join(library_text(library)).strip() in text, "the library in the draft is not that of results/part_lemmas/"
@@ -694,6 +776,13 @@ def test_draft(library: Library, blocks, configs) -> None:
         if piece.startswith("|") or piece.startswith("- "):
             assert piece in text, piece
     assert numbers_text(library) in text, "the numbers are not those of results/part_lemmas.csv:\n" + numbers_text(library)
+    rows = list(csv.DictReader(TABLE.read_text(encoding="utf-8").splitlines()))
+    fall = lambda new, old: round(100 - 100 * sum(int(q[new]) for q in rows) / sum(int(q[old]) for q in rows))
+    said = (f"become {fall('lines', 'older_lines')} % shorter in lines and {fall('comparisons', 'older_comparisons')} % in comparisons; against a control "
+            f"without lemmas, made with the same search and the same time, {fall('lines', 'lines_0')} % and {fall('comparisons', 'comparisons_0')} %.")
+    assert said in " ".join(text.split()), said
+    row = next(q for q in rows if q["index"] == "2")
+    assert (row["own_comparisons"], row["comparisons"]) == ("103", "136") and "Together 16 + 32 + 20 + 35 = 103." in " ".join(text.split())
     print("draft: the library, the worked example and the tables of numbers agree with the files")
 
 
@@ -707,6 +796,7 @@ def main() -> None:
     for path in sorted(FOLDER.glob("ring-*.txt")):
         blocks |= {int(lines[0].split()[1]): lines for lines in split_blocks(path)[1]}
     test_damage(library, library_lines, blocks, configs)
+    test_folders(library, library_lines, blocks, configs)
     test_traps(library)
     test_library(library)
     test_consistency()

@@ -5,7 +5,7 @@ Usage:  python -m src.import_part_lemmas REST OLDER FILE_0 FILE_10 FILE_20 FILE_
 FILE_0 is a json file with proofs that use no lemma, FILE_10, FILE_20 and FILE_40 have proofs that use libraries of 10, 20 and
 40 lemmas (entries "library" and "configurations", as the search wrote them). OLDER is a text file with one line
 "certificates groups" for each pair of files of older proofs: merge-and-chain certificates, and for each the
-colourings of K into which its extensions are grouped (both .jsonl).
+colourings of K into which its extensions are grouped (both .jsonl). A line with one path names a file in the form of results/merge_chains/.
 
 Everything is written in the format of src/check_part_lemmas.py into REST/0, REST/10, REST/20 and REST/40 and accepted there
 before anything else happens. Then the files in results/part_lemmas/ (the library of 20 lemmas and the proofs with
@@ -13,7 +13,8 @@ at most 300 lines that use it) and results/part_lemmas.csv (one row for each con
 
 The older proofs are checked with src/check_merge_chains.py, and here it is checked that every extension belongs to a
 colouring of K that is listed. They are counted by the same rules as the new ones: one line for each colouring of K, each
-allowed colouring and each swap. Of several older proofs of one configuration the shortest is taken.
+allowed colouring and each swap. The colourings of K are those listed or, if these are fewer or none are listed, those that a greedy choice finds (`fewer_colourings`);
+that there is no smaller choice is not claimed. Of several older proofs of one configuration the shortest is taken.
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ import sys
 from pathlib import Path
 
 from . import check_part_lemmas as checker
-from .check_merge_chains import check, justification, reducer_text
+from .check_merge_chains import certificate_of_lines, check, justification, read, reducer_text
 from .check_part_lemmas import FOLDER, MAX_LINES, SPLITS, TABLE, change_edges, standard, written_out
 from .rsst_format import parse
 
@@ -135,25 +136,62 @@ def bring_in(source: Path, folder: Path, configs) -> list[checker.Proof]:
     return found
 
 
+def fewer_colourings(piece: checker.Piece, words) -> list[str]:
+    """Colourings of the piece, in standard form, such that each of these ring colourings extends to one of them: always the one that
+    serves most of the words still open, in the end without those that turn out not to be needed."""
+    serves: dict[str, set[str]] = {}
+
+    def go(word: str, colour: dict, left: list[int]) -> None:
+        if not left:
+            serves.setdefault(standard(colour[v] for v in piece.vertices), set()).add(word)
+            return
+        for x in checker.COLOURS:
+            if all(colour.get(y) != x for y in piece.near[left[0]]):
+                go(word, colour | {left[0]: x}, left[1:])
+
+    for word in words:
+        go(word, dict(enumerate(word, 1)), piece.vertices)
+    chosen, left = [], set(words)
+    while left:
+        best = min(serves, key=lambda g: (-len(serves[g] & left), g))
+        chosen.append(best)
+        left -= serves[best]
+    for g in list(chosen):
+        if set(words) <= set().union(*(serves[o] for o in chosen if o != g)):
+            chosen.remove(g)
+    return chosen
+
+
+def certificate_of_json(q: dict) -> dict:
+    kind = "merge" if "merge" in q else "contract"
+    return {"configuration": q["config"], "steps": [(s["k"], s["split"], [tuple(x[:-1]) for x in s["chords"]]) for s in q["steps"]],
+            kind: sorted(sorted(b) for b in q[kind])}
+
+
 def older_rows(path: Path, configs) -> dict[int, tuple[int, int, int]]:
     """configuration -> (lines, comparisons, lines of the justification) of its shortest older proof."""
     best: dict[int, tuple[int, int, int]] = {}
     for line in path.read_text(encoding="utf-8").split("\n"):
         if not line.strip():
             continue
-        certificates, groups = (Path(x) for x in line.split())
-        colourings = {q["config"]: [g["K"] for g in q["groups"]] for q in map(json.loads, groups.read_text().splitlines())}
-        n = 0
-        for q in map(json.loads, certificates.read_text().splitlines()):
-            if q.get("none"):
-                continue
-            c = configs[q["config"] - 1]
-            cert = {"configuration": c.index, "steps": [(s["k"], s["split"], [tuple(x[:-1]) for x in s["chords"]]) for s in q["steps"]]}
-            kind = "merge" if "merge" in q else "contract"
-            cert[kind] = sorted(sorted(b) for b in q[kind])
+        source, *groups = (Path(x) for x in line.split())
+        colourings: dict[int, list] = {}
+        if groups:
+            colourings = {q["config"]: [g["K"] for g in q["groups"]] for q in map(json.loads, groups[0].read_text().splitlines())}
+            certificates = [certificate_of_json(q) for q in map(json.loads, source.read_text().splitlines()) if not q.get("none")]
+        else:
+            certificates = [certificate_of_lines(lines) for lines in read(source)[1]]
+        shorter = 0
+        for cert in certificates:
+            c = configs[cert["configuration"] - 1]
             found = check(cert, configs)
             piece, sets = checker.piece_of(c), []
-            for g in colourings[c.index]:
+            listed = colourings.get(c.index)
+            greedy = fewer_colourings(piece, found["extensions"])
+            if listed is None or len(greedy) < len(listed):
+                shorter += listed is not None
+                listed = greedy
+            for g in listed:
                 sets.append(checker.check_class(piece, dict(kind="E", colours=dict(zip(piece.vertices, g, strict=True))), {}))
             for w in found["extensions"]:
                 assert any(all(names[x] in z for x, z in zip(w, s)) for s in sets for names in checker.RENAMINGS), (c.index, w)
@@ -162,8 +200,8 @@ def older_rows(path: Path, configs) -> dict[int, tuple[int, int, int]]:
             row = (lines, len(sets) * inner + c.r * (len(found["allowed"]) + found["swap_lines"] + found["steps"]),
                    sum(justification(c, cert, found["contracted_colourings"])))
             best[c.index] = min(best.get(c.index, row), row)
-            n += 1
-        print(f"{certificates.name}: {n} older proofs accepted", flush=True)
+        print(f"{source.parent.name}/{source.name}: {len(certificates)} older proofs accepted"
+              + (f"; in {shorter} a greedy choice needs fewer colourings of K than listed" if groups else ""), flush=True)
     return best
 
 

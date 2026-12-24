@@ -5,6 +5,8 @@ Usage:
                                                   results/part_lemmas.csv about them
   python -m src.check_part_lemmas FOLDER ...      other folders of the same form (library.txt and ring-*.txt)
 
+In one folder a configuration may have one proof only, and the proofs for ring size 7 stand in ring-07.txt and nowhere else.
+
 The last line says how many proofs were accepted and how many rejected; the exit code is 0 only if all is right.
 Run without python -O (the evidence for a merge is tested in another module by assert statements).
 
@@ -38,6 +40,8 @@ ring-NN.txt. "ring 9", then the proofs, in the order of the configuration number
                                                     the part in the order of the lemma, and the colours there
     step ababcbdcd ab 4-5 4-9                       colouring, split (ab stands for ab | cd), swaps
 
+Files are UTF-8 text, with line ends as Unix or Windows writes them (a checkout may change them); a carriage return anywhere else, a
+number of more than four digits, a class that stands twice in one list, or a file name that does not fit the ring size is refused.
 Classes come before steps. Edge i joins positions i and i+1 (the last one joins the last and the first). The swap i-j
 exchanges the colours of each pair at the positions i+1, ..., j; i-j+k-l does so at i+1, ..., j and k+1, ..., l. With 2m
 change edges W4 is a window, the m swaps between neighbours among the m+1 change edges from 4 on, and F4 a fan, the m swaps from
@@ -107,7 +111,7 @@ class Piece:
                 if z > r:
                     need(x in near[z] and after(near[z], x) == y, "bad-shape", f"the lists of {x} and {z} do not fit")
                 if y > r:
-                    need(x in near[y] and after(near[y], z) == x, "bad-shape", f"the lists of {x} and {y} do not fit")
+                    need(x in near[y] and z in near[y] and after(near[y], z) == x, "bad-shape", f"the lists of {x} and {y} do not fit")
         leaving = {(x, y) for x in near for y in near[x] if y <= r}
         need(leaving, "bad-shape", "no edge leaves the piece")
         start = edge = min(leaving, key=lambda e: (e[1], e[0]))
@@ -355,14 +359,22 @@ class Derivation:
 # files
 # --------------------------------------------------------------------------
 
-STEP = re.compile(r"step ([abcd]+) (ab|ac|ad)((?: [WF][1-9][0-9]*| [1-9][0-9]*-[1-9][0-9]*(?:\+[1-9][0-9]*-[1-9][0-9]*)*)+)")
+NUMBER = "[1-9][0-9]{0,3}"             # far more than is ever needed; longer numbers are refused as bad format
+STEP = re.compile(rf"step ([abcd]+) (ab|ac|ad)((?: [WF]{NUMBER}| {NUMBER}-{NUMBER}(?:\+{NUMBER}-{NUMBER})*)+)")
 CLASS_E = re.compile(r"E ([abcd]+)")
-CLASS_X = re.compile(r"X ([abcd.]+) (S[1-9][0-9]*\.[1-9][0-9]*) ([1-9][0-9]*(?:,[1-9][0-9]*)*) ([abcd]+)")
-HEAD = re.compile(r"configuration ([1-9][0-9]*) (merge|contract)((?: [0-9~-]+)+)")
+CLASS_X = re.compile(rf"X ([abcd.]+) (S{NUMBER}\.{NUMBER}) ({NUMBER}(?:,{NUMBER})*) ([abcd]+)")
+ROW = re.compile(rf"[A-Z](?: (?:[A-Z]|{NUMBER}))+")
+HEAD = re.compile(rf"configuration ({NUMBER}) (merge|contract)((?: [0-9~-]+)+)")
 
 
 def read_lines(path: Path) -> list[str]:
-    return [line for line in path.read_text(encoding="utf-8").split("\n") if line and line[0] != "#"]
+    need(path.is_file(), "bad-format", f"there is no file {path.name}")
+    try:
+        text = path.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    except UnicodeDecodeError as e:
+        raise Rejected("bad-format", f"{path.name} is not UTF-8 text: {e}") from None
+    need("\r" not in text, "bad-format", f"{path.name}: a carriage return that is not part of a line end")
+    return [line for line in text.split("\n") if line and line[0] != "#"]
 
 
 def class_of_line(line: str, vertices) -> dict:
@@ -377,13 +389,15 @@ def class_of_line(line: str, vertices) -> dict:
 
 
 def derive(piece: Piece, lines, lemmas) -> Derivation:
-    d = Derivation(piece, lemmas)
+    d, classes = Derivation(piece, lemmas), set()
     for line in lines:
         found = STEP.fullmatch(line)
         if found:
             d.add_step(*found.groups())
         else:
             need(not d.steps, "bad-format", "classes stand before steps")
+            need(line not in classes, "repeated-class", line[:200])
+            classes.add(line)
             d.add_class(class_of_line(line, piece.vertices))
     return d
 
@@ -401,7 +415,7 @@ class Library:
         for number, (head, *rest) in enumerate(blocks, 1):
             name = f"S{number}"
             need(head == f"shape {name}", "bad-format", f"{head!r}: shape {name} expected")
-            rows = [line for line in rest if re.fullmatch(r"([A-Z])( ([A-Z]|[1-9][0-9]*))+", line) and not CLASS_E.fullmatch(line)]
+            rows = [line for line in rest if ROW.fullmatch(line) and not CLASS_E.fullmatch(line)]
             need(rest[:len(rows)] == rows and rows, "bad-format", f"{name}: the lists of neighbours come first")
             need([row[0] for row in rows] == [chr(65 + i) for i in range(len(rows))], "bad-format", f"{name}: vertices A, B, ...")
             r = max((int(y) for row in rows for y in row.split()[1:] if y.isdigit()), default=0)
@@ -433,21 +447,23 @@ class Library:
 
 def split_blocks(path: Path) -> tuple[int, list[list[str]]]:
     lines = read_lines(path)
-    need(lines and re.fullmatch("ring [1-9][0-9]*", lines[0]), "bad-format", f"{path.name}: the first line gives the ring size")
+    need(lines and re.fullmatch(f"ring {NUMBER}", lines[0]), "bad-format", f"{path.name}: the first line gives the ring size")
+    ring = int(lines[0].split()[1])
+    need(path.name == f"ring-{ring:02d}.txt", "bad-format", f"{path.name}: the proofs for ring size {ring} belong in ring-{ring:02d}.txt")
     blocks: list[list[str]] = []
     for line in lines[1:]:
         if line.startswith("configuration"):
             blocks.append([])
         need(blocks, "bad-format", f"{path.name}: {line!r} stands before the first proof"[:200])
         blocks[-1].append(line)
-    return int(lines[0].split()[1]), blocks
+    return ring, blocks
 
 
 def reducer_of_line(line: str) -> tuple[int, dict]:
     head = HEAD.fullmatch(line)
     need(head, "bad-format", line[:200])
     sign = "~" if head[2] == "merge" else "-"
-    need(all(re.fullmatch(f"[1-9][0-9]*(?:{sign}[1-9][0-9]*)+", x) for x in head[3].split()), "bad-format", line[:200])
+    need(all(re.fullmatch(f"{NUMBER}(?:{sign}{NUMBER})+", x) for x in head[3].split()), "bad-format", line[:200])
     return int(head[1]), {"configuration": int(head[1]), head[2]: [[int(v) for v in x.split(sign)] for x in head[3].split()]}
 
 
@@ -561,7 +577,10 @@ def check_folder(folder: Path, configs, quiet: bool = False) -> tuple[Library | 
     except Rejected as e:
         print(f"{folder.name}/library.txt: REJECTED, {e}")
         return None, [], 1
-    proofs, bad = [], 0
+    proofs, bad, seen = [], 0, set()
+    unread = sorted(path.name for path in folder.iterdir() if path.name != "library.txt" and not path.match("ring-*.txt"))
+    if unread:
+        print(f"{folder.name}: NOT READ, since the names are not of the form ring-NN.txt: {', '.join(unread)}")
     for path in sorted(folder.glob("ring-*.txt")):
         try:
             ring, blocks = split_blocks(path)
@@ -574,7 +593,9 @@ def check_folder(folder: Path, configs, quiet: bool = False) -> tuple[Library | 
             try:
                 p = Proof(lines, library, configs)
                 need(p.config.r == ring and p.config.index > last, "bad-format", "wrong file, or not in increasing order")
+                need(p.config.index not in seen, "repeated-proof", f"configuration {p.config.index} has a proof already")
                 last = p.config.index
+                seen.add(last)
                 proofs.append(p)
             except Rejected as e:
                 bad += 1
@@ -609,13 +630,15 @@ def main(args) -> int:
         rows = [row_of(p) for p in proofs]
         print(f"{folder.name}: {len(rows)} proofs, {sum(q['lines'] for q in rows)} lines, {sum(q['comparisons'] for q in rows)} comparisons")
         if not args:
-            said = {q["index"]: q for q in csv.DictReader(TABLE.read_text(encoding="utf-8").splitlines())}
+            table = list(csv.DictReader(TABLE.read_text(encoding="utf-8").splitlines()))
+            said = {q["index"]: q for q in table}
+            twice = sorted({q["index"] for q in table if sum(q["index"] == o["index"] for o in table) > 1})
             differ = [q["index"] for q in rows if {k: said.get(str(q["index"]), {}).get(k) for k in COLUMNS} != {k: str(q[k]) for k in COLUMNS}]
             here = {str(q["index"]) for q in rows}
             gone = [i for i, q in said.items() if (q["stored"] == "repository") != (i in here)]
-            print(f"{TABLE.name}: {len(rows) - len(differ)} of {len(rows)} rows agree with what was found now; WRONG {differ}, MISSING {gone}; "
+            print(f"{TABLE.name}: {len(rows) - len(differ)} of {len(rows)} rows agree with what was found now; WRONG {differ}, MISSING {gone}, TWICE {twice}; "
                   f"{len(said) - len(here)} further rows, and the columns {OTHER[0]} to {OTHER[-1]}, rest on files kept elsewhere and were not checked now")
-            wrong += len(differ) + len(gone)
+            wrong += len(differ) + len(gone) + len(twice)
     print(f"{total} proofs accepted, {wrong} rejected or wrong, {time.time() - t0:.0f} s")
     return 0 if total and not wrong else 1
 

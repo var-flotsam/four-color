@@ -6,8 +6,14 @@
 separately, looked for gaps. They found no false statement, but places where a proof was too short, and **one
 rule that was wrong as it was written**: the list of checks for a class with a lemma left out two comparisons
 (section 5; the programs had made them, so no stored proof was affected). All gaps they named are repaired
-below. But the repaired text, that is, the proofs of Lemmas 1 to 6 and Theorems 1 to 7 in their present form,
-**has not been read by anyone but its writers**. No gap is known that is left open.
+below. The text repaired in this way was then read once more, and the programs too. It showed a gap in Lemma 5
+(that φ keeps all cyclic lists in one direction was used and not said), two false side remarks (on the least
+number of positions of a shape, and on the number of words of Theorem 4), an example without its assumptions
+in the introduction, and several missing steps; no lemma or theorem was false. All this is repaired below, but
+**these last repairs have not been read by anyone but their writer**. No gap is known that is left open.
+
+*Not reproducible from the repository.* A few statements marked † were found by programs or with files that
+are not in the repository. No proof here rests on them.
 
 *What it rests on.* `notes/draft-L007-merge-then-chains.md`, itself a draft, is used for: Fact F (the
 projection), its combinatorial Lemmas 4, 8, 9 and 10, and the fact that a merge or a contract makes S contain
@@ -18,12 +24,16 @@ that appears has a projection (3.3). Lemmas and theorems of L007 are always cite
 **What this is.** L007 shows that a configuration K is reducible by a finite list of Kempe steps on the ring
 of K. Here the steps may also be made on the ring of a connected *part* of K. The ring of a part is shorter,
 and what is found there depends only on the shape of the part. So it is a small lemma that holds in every
-configuration that contains the shape. Example: *if two adjacent vertices of degree 5 are taken out, the six
-vertices around them cannot be coloured a, b, a, c, d, b.*
+configuration that contains the shape. Example: *in a minimal counterexample let A and B be adjacent vertices
+of degree 5. Number the six positions around them so that A sees 1, 2, 3, 6 and B sees 3, 4, 5, 6. If A and B
+are taken out, no 4-colouring of the rest gives the positions 1, …, 6 the colours a, b, a, c, d, b.* (The
+place where the word starts matters.)
 
 **What it gives.** A gain, but a moderate one. With 20 lemmas, 74 lines in all, the proofs of 264
 configurations become 23 % shorter in lines and 17 % in comparisons; against a control without lemmas, made
-with the same search and the same time, 19 % and 15 %. The large proofs stay large.
+with the same search and the same time, 19 % and 15 %. The large proofs stay large. These numbers are computed
+from `results/part_lemmas.csv`; of the 264 proofs with lemmas only 106 are in the repository, and the control
+is not, so the other rows cannot be checked again from it†.
 
 ## 1. Parts and their rings
 
@@ -179,8 +189,8 @@ Exchange the colours within each pair at all vertices of W, and call the result 
 it shows an element of S(L). The rest is (1). ∎
 
 A list F as in (3) is found with L007, Lemmas 8 to 10 (a pattern allows a swap exactly if it pairs the end
-edges of the swap among themselves; windows; fans), or by comparing it with all patterns. For L = K the
-theorem contains L007, Lemma 1, Theorem 1 and Lemma 9.
+edges of the swap among themselves; windows; fans), or by comparing it with all patterns. For L = K, which is
+a part (see after Lemma 5), the theorem contains L007, Lemma 1, Theorem 1 and Lemma 9.
 
 **From the free completion to T.** Let K be a configuration that appears in the minimal counterexample T, S₀
 its free completion (the drawing in the data file: the ring 1, …, r, and K inside), and φ the projection from
@@ -189,7 +199,8 @@ S₀ to T. We read parts and rings from S₀.
 **Lemma 5.** Let L be a non-empty connected subset of K. The walks around L in S₀ correspond under φ to those
 in T. So L is a part in S₀ exactly if it is one in T. If y₁, …, y_q is then the ring in S₀, the ring in T is
 φ(y₁), …, φ(y_q), with the same inner ends at each position (up to the direction in which one goes around).
-H_L has at least two vertices.
+H_L has at least two vertices. Moreover φ carries the cyclic lists of the edges at the vertices of L in S₀ to
+those in T, **either all in the same direction or all reversed**.
 
 *Proof.* In S₀ every region at a vertex of K is a triangle with three different vertices, so Lemma 1 and the
 definition of the walks make sense there. By L007, Fact F, φ maps the edges and the regions at a vertex x of K
@@ -199,23 +210,38 @@ All leaving edges and mixed regions of T are images, because they have a vertex 
 different images, since φ identifies two edges only if both are ring edges, and never two regions. A step is a
 *stay* in S₀ exactly if the third side of the region has both ends in L, and the same holds for the image. So
 the walks correspond, with their changes. H_L contains the images of two neighbouring ring vertices, and these
-are different (Fact F(3)). ∎
+are different (Fact F(3)).
+
+*The direction.* Let x be in L. Two edges at x are next to each other exactly if they are on a common region
+at x, and φ keeps this. A one-to-one map between two cyclic lists of the same length (at least 3) that keeps
+neighbours keeps the cyclic order or reverses it. Now let xx′ be an edge with both ends in L, and R, R′ its
+two regions, such that R lies between xx′ and the next edge at x, clockwise. Then R′ lies between x′x and the
+next edge at x′. The same holds in T for the edge φ(xx′) and its two regions, which are φ(R) and φ(R′): the
+region that comes next at x is not the one that comes next at x′. So if φ(R) comes next at x, then φ(R′) comes
+next at x′, and if not, then not. That is, φ keeps the order at x exactly if it does so at x′. L is connected,
+so it is the same choice for all vertices of L. ∎
+
+*K itself is a part.* In S₀ the edges from K to the ring vertex i lie between the ring edges i−1 and i, and
+each ring edge is on one triangle whose third vertex is in K (proof of Fact F(3)). So the walk around K passes
+all edges at 1, then all at 2, and so on: there is one walk, and its positions are 1, …, r. In T the ring of K
+is φ(1), …, φ(r), and S(K) is the set S of L007.
 
 φ may identify ring vertices of K, so φ(y) may stand at more positions than y. Theorem 1 allows this. Internal
 6-connectivity and the absence of parallel edges are used only inside L007.
 
-**The condition cannot be left out.** Let T have the vertices 0, …, 8 and these neighbours:
+**The condition cannot be left out.** Let T have the vertices 0, …, 8 and these neighbours, in cyclic order,
+all in one direction:
 
 | Vertex | Neighbours | Vertex | Neighbours | Vertex | Neighbours |
 |---|---|---|---|---|---|
-| 0 | 1, 2, 3, 5 | 3 | 0, 2, 5, 6 | 6 | 2, 3, 5, 7, 8 |
-| 1 | 0, 2, 4, 5 | 4 | 1, 2, 5, 7, 8 | 7 | 4, 5, 6, 8 |
-| 2 | 0, 1, 3, 4, 6, 8 | 5 | 0, 1, 3, 4, 6, 7 | 8 | 2, 4, 6, 7 |
+| 0 | 1, 2, 3, 5 | 3 | 0, 2, 6, 5 | 6 | 2, 8, 7, 5, 3 |
+| 1 | 0, 5, 4, 2 | 4 | 1, 5, 7, 8, 2 | 7 | 4, 5, 6, 8 |
+| 2 | 0, 1, 4, 8, 6, 3 | 5 | 0, 3, 6, 7, 4, 1 | 8 | 2, 4, 7, 6 |
 
 The set L = {1, 2, 3, 5} goes around the vertex 0, and there are two walks: one meets only 0, the other gives
 the ring 4, 8, 6, 7. Colour these a, b, c, d. This extends to L in one way only (2 = d, 5 = b, 1 = c, 3 = a),
 and then 0 has neighbours of all four colours. So a word can be shown by H_L and extend, and yet the colours
-do not fit together to a 4-colouring of T. (A random search met no smaller example; smaller ones are not
+do not fit together to a 4-colouring of T. (A random search met no smaller example†; smaller ones are not
 excluded.) In the list of 633 configurations 1,785 of the 136,448 connected sets are not parts; they occur in
 140 configurations.
 
@@ -247,16 +273,30 @@ Theorem 1(4).
 
 ## 4. Shapes: why this gives lemmas
 
-**Shapes.** Write down, for every vertex x of a part L, its neighbours in cyclic order, all in one direction
-around: a neighbour in L by its name, a leaving edge by the number of its position. Such a list of lists is a
-*shape* Σ; its vertices are called A, B, …, its positions 1, …, q. A *reading* of Σ onto a part L of T is a
-one-to-one map of the vertices of Σ onto those of L and of the positions of Σ onto those of the ring of L that
-carries every cyclic list of Σ to the list in T, **either all in the same direction or all reversed**. A
-*symmetry* of Σ is a reading of Σ onto itself.
+In this section T is a minimal counterexample. So it has no parallel edges, nor has a free completion, and a
+neighbour can be given by its name.
+
+**Shapes.** Let L be a part, of T or of a free completion S₀, such that H_L has at least two vertices. Write
+down, for every vertex x of L, its neighbours in cyclic order, all in one direction around: a neighbour in L
+by its name, a leaving edge by the number of its position. Such a list of lists is a *shape* Σ; its vertices
+are called A, B, …, its positions 1, …, q. A *reading* of Σ onto a part L (of T, or of S₀) is a one-to-one map
+of the vertices of Σ onto those of L and of the positions of Σ onto those of the ring of L that carries every
+cyclic list of Σ to the list at the image, **either all in the same direction or all reversed**. A *symmetry*
+of Σ is a reading of Σ onto itself.
 
 The numbers of the positions need not be compared separately. By Lemma 1 the walk can be followed in the lists
 alone: after the leaving edge xy comes the next entry at x, or, if this is a vertex z, the entry after x in
 the list of z.
+
+*Parts inside a shape.* The same rule can be used for a set N of vertices of Σ in the place of L: its leaving
+edges are the entries, in the lists of the vertices in N, that are not in N, that is, positions of Σ and
+vertices of Σ outside N. So the lists of Σ determine whether there is one walk around N, the positions of its
+ring (a step is a *stay* if the entry stays the same), and the word that a word λ on the ring of Σ and colours
+g of the vertices outside N give on the ring of N. A reading ρ of Σ onto L carries lists to lists in one
+direction, so it carries the walks around N to those around ρ(N). If N is connected and has one walk, ρ(N) is
+therefore a part of T, its ring is the image of that of N, and the word on it is the same. This is meant by
+"inside Σ" below. A set onto which a shape Σ′ is read is connected and has one walk, since this holds for a
+part with the shape Σ′.
 
 **Derivations.** A *library* is a finite list of entries (Σ, λ), a shape and a word on its ring. The entry is
 *justified* if one of these holds.
@@ -269,19 +309,28 @@ the list of z.
 
 **Theorem 3.** Let T be a minimal counterexample, and let all entries of the library be justified. Then for
 every entry (Σ, λ), every part L of T and every reading ρ of Σ onto L, the word that ρ makes of λ is not in
-S(L). (A shape has at least three positions, so H_L has at least two vertices, as Theorem 1 asks.)
+S(L). (H_L has at least two vertices, as Theorem 1 asks: this is part of the definition of a shape. It also
+follows from the reading, since a ring has at least two positions, and successive positions have different
+outer ends. For a general triangulation as in section 1 exactly two positions are possible, for instance
+around two vertices of K₄; `src/check_part_lemmas.py` accepts only shapes with three or more.)
 
 *Proof.* By induction on the place in the list, *for all L and ρ at once*. E: ρ carries the colours over, and
-Theorem 1(4) applies. X: the reading of Σ′ onto the smaller part of Σ, followed by ρ, is a reading of Σ′ onto
-a part of L. By induction κ′ is not in the S of this part; now use Theorem 2. K: suppose the word λ, read by
-ρ, is in S(L). Nothing in Theorem 1 depends on the direction in which the ring is numbered. So by Theorem 1(3)
-one of the swaps leads to an element of S(L). This element is an earlier word λ₁ read by ρ, or it is λ₁ read
-by ρ after a symmetry σ. But ρ after σ is a reading as well, so this is excluded by induction. ∎
+Theorem 1(4) applies. X: let N be the smaller part of Σ. By "Parts inside a shape" ρ(N) is a part of T,
+contained in L and not equal to it, the colours g carried over by ρ satisfy the first condition of Theorem 2
+because they do so in Σ, and the word on the ring of ρ(N) is κ′ read by ρ. The reading of Σ′ onto N, followed
+by ρ, is a reading of Σ′ onto ρ(N). By induction κ′ is not in the S of this part; now use Theorem 2. K:
+suppose the word λ, read by ρ, is in S(L). Nothing in Theorem 1 depends on the direction in which the ring is
+numbered. So by Theorem 1(3) one of the swaps leads to an element of S(L). This element is an earlier word λ₁
+read by ρ, or it is λ₁ read by ρ after a symmetry σ. But ρ after σ is a reading as well, so this is excluded
+by induction. ∎
 
 *No circles.* X goes to a shape with fewer vertices, and otherwise only earlier entries are used. A proof of a
-configuration K is the same with the list of K itself in the place of Σ. There the words to be settled are
-those that the merge or the contract allows. **The merge need not have the symmetries of K**: the derivation
-speaks about S(K) only. Of allowed words that a symmetry carries into each other it is enough to settle one.
+configuration K is the same with the list of K itself, read from S₀, in the place of Σ: K is a part of S₀, and
+by Lemma 5 φ is a reading of this list onto K in T (φ fixes K and carries position i to position i). In the
+same way a reading of a library shape onto a part L in S₀, followed by φ, is a reading onto L in T. For the
+list of K the words to be settled are those that the merge or the contract allows. **The merge need not have
+the symmetries of K**: the derivation speaks about S(K) only. Of allowed words that a symmetry carries into
+each other it is enough to settle one.
 
 **A trap.** That each list of one shape is a list of the other up to reversal is not enough. Take the paths
 A–M–N–B with
@@ -322,6 +371,14 @@ A *class* on the ring of L gives to each position i a set Tᵢ of letters. Its *
 first condition of Theorem 2; by 1 to 3 and because fixed letters are in their sets, the word κ′ is the word
 of the lemma, read onto L′. By Theorem 3 it is not in S(L′). ∎
 
+*Classes and the library.* A class of a shape Σ is a short way to write many entries (Σ, κ), one for each
+member κ: of kind E for a class E, and of kind X, with the lemma named, for a class X. This is what the proof
+just given shows. In the list of all entries they stand after the lemma that the class names and before the
+steps for Σ. So there is no circle: Theorem 3 is applied to the lemma, which is earlier, and a swap that ends
+in a member of a class ends, up to a renaming, in the word of an earlier entry, as rule K asks. The twenty
+words of section 7 are the entries that are reached by steps; the members of the classes there are further
+entries. For a configuration the list of K takes the place of Σ.
+
 **The two comparisons that were missing.** The first version of this rule did not ask for the first half of 3
 and for the second half of 4. Then it accepts false classes. Example: the path A–B–C–D with
 
@@ -352,7 +409,11 @@ colours a, b at the positions seen by A. Let v₁, v₂, … be the positions se
 2. If B has degree 6, v₁ and v₅ have the same colour, and v₁, …, v₅ have all four colours, κ is not in S(L).
 
 *Proof.* The first and the last vᵢ are also seen by A (the triangles at the edge AB), so they have colours a,
-b. The other vᵢ are not seen by A.
+b. Successive leaving edges at B have the same inner end, so the step from one to the next is a change (Lemma
+1), and the edges at B lead to successive positions. For 1 < i < last the edge from B to vᵢ has a change on
+both sides, so the position vᵢ consists of this one edge, and it is not seen by A. The same holds for the
+edges at A, which has at least four leaving edges, since all degrees in T are at least 5. So the first and the
+last vᵢ are different positions, and v₁, v₂, … are all different.
 
 (1) Rename so that v₁, v₂, v₃, v₄ = a, c, d, b. Split ad | bc.
 
@@ -382,7 +443,10 @@ In every case the new word extends, so it is not in S(L). ∎
 *The words.* The positions seen by A follow one another, so their colours alternate. For B of degree 5 such
 words exist exactly if the degree d of A is odd, and up to direction and renaming there is one for each d:
 (ab)…(ab) a c d b with (d−3)/2 pairs ab, that is abacdb, ababacdb, abababacdb for d = 5, 7, 9. For B of degree
-6 they exist exactly if d is even, three for each d; for d = 6 two of them are ababcadb and ababacdb.
+6 they exist exactly if d is even. For each d there are then three up to renaming (the other colour of A
+stands in the middle of v₂, v₃, v₄ or at one of the two ends), and two if the direction is ignored as well,
+since the two ends are mirror images. For d = 6 these two are ababcadb and ababacdb; the third word is
+ababcdab.
 
 **Theorem 5 (a triangle).** Let L = {A, B, C} with A, B, C joined to each other, A of degree 6, C of degree 5
 and B of any degree, with the neighbours in order
@@ -392,8 +456,13 @@ and B of any degree, with the neighbours in order
 Let κ have only the colours a, c at the positions seen by B, and t = p = c, s = d, q = b. If (r, r′) = (b, a)
 or (r, r′) = (a, b), then κ is not in S(L).
 
-*Proof.* *First* (r, r′) = (b, a). Split ac | bd. The positions with colours b, d are r, s, q, and s, q are
-successive, so they are in one block.
+*Proof.* Below, Theorem 2 is used with the part {B, C}. *It is a part:* it is connected, and A, the vertex
+left out, has a neighbour in the connected graph H_L. So H_L together with A is connected, and Lemma 2
+applies. The same reason serves for {P, M} in Theorem 6 and for the table in section 7, since every vertex
+left out there has a leaving edge.
+
+*First* (r, r′) = (b, a). Split ac | bd. The positions with colours b, d are r, s, q, and s, q are successive,
+so they are in one block.
 
 - *r is not in the block of s.* Then {r} is a block. Swap it: r = d. Put A = b, B = d, C = a. A sees d, c, d,
   a, d, a; C sees b, d, b, c, d; B sees b, a and positions with a, c. The word extends.
@@ -422,9 +491,9 @@ Let κ have only the colours a, b at the positions seen by P, and (s₁, s₂, q
 
 *Proof.* Split ab | cd. The only positions with colours c, d are s₂ and q₂.
 
-- *They are in different blocks.* Then {s₂} is a block. Swap it: s₂ = d. Use Theorem 2 with the part {P, M}
-  and Q = c, which is allowed, since Q sees d, a, d, b. P sees a, b; M sees, in order from P, a, d, c, b, four
-  different colours. By Theorem 4(1) the new word is not in S(L).
+- *They are in different blocks.* Then {s₂} is a block. Swap it: s₂ = d. Use Theorem 2 with {P, M}, which is a
+  part for the reason given in Theorem 5, and Q = c, which is allowed, since Q sees d, a, d, b. P sees a, b; M
+  sees, in order from P, a, d, c, b, four different colours. By Theorem 4(1) the new word is not in S(L).
 - *They are in one block.* By (N) {q₁} is a block. Swap it: q₁ = b. Put Q = a, M = d, P = c. Q sees d, c, b,
   d, b; M sees c, a, c, a, b; P sees d and positions with a, b. The word extends. ∎
 
@@ -436,8 +505,10 @@ colours so that neighbours differ. Let κ have only the colours b, d at the posi
 and at the five positions x₀, …, x₄ seen by P, in order from M, the colours d, a, b, c, d or d, c, b, a, d.
 Then κ is not in S(L).
 
-*Proof.* Exchanging the names a and c we may assume d, a, b, c, d. Split ac | bd. The only positions with
-colours a, c are x₁ and x₃.
+*Proof.* Exchanging the names a and c we may assume d, a, b, c, d. Split ac | bd. M is the only neighbour of P
+in L, so P has five successive leaving edges, and as in Theorem 4 each of the positions x₁, x₂, x₃ consists of
+one edge at P and is not seen by W; for this split each of them is an arc. The only positions with colours a,
+c are x₁ and x₃.
 
 - *They are in different blocks.* Then {x₁} is a block. Swap it: x₁ = c. Put P = a and colour W with a, c such
   that M = c. P sees c, d, c, b, c, d. The positions seen by W still have b, d.
@@ -454,14 +525,15 @@ joined vertices, each degree 5, …, 11, ring at most 14, in all positions: no e
 
 **What is not true or not known.** For two adjacent vertices of degrees (5, 5), (5, 6), (5, 7), (5, 8), (6,
 6), (6, 7) and (7, 7) the test also shows that Kempe steps *on this ring* exclude nothing but the words of
-Theorem 4; a separate program, not in the repository, found the same for all 21 pairs with one degree at most
+Theorem 4; a separate program, not in the repository†, found the same for all 21 pairs with one degree at most
 8, the other at most 11 and ring at most 14. The statement of Theorem 5 does not go over to a free degree of
-A: for degrees d, 5, 5 with d = 8, …, 11 the same program found no word beyond Theorem 4. A larger ring around
-the part may exclude more words. A common generalization of Theorems 4 and 7 was tried on paper and not found.
+A: for degrees d, 5, 5 with d = 8, …, 11 the same program† found no word beyond Theorem 4. A larger ring
+around the part may exclude more words. A common generalization of Theorems 4 and 7 was tried on paper and not
+found.
 
 ## 7. The library
 
-Twenty lemmas about nine shapes. They were chosen by a greedy search from 1,936 words for which short proofs
+Twenty lemmas about nine shapes. They were chosen by a greedy search from 1,936 words† for which short proofs
 had been found, so that together they save much work, and so that every lemma that a proof needs is in the
 library. Twelve of the twenty follow at once from a general statement of section 6, after the other vertices
 of the part have been coloured (Theorem 2). The program finds this table:
@@ -491,10 +563,16 @@ of the part have been coloured (Theorem 2). The program finds this table:
 
 All twenty are also proved one by one, by classes and swaps. These are the proofs that are counted and that
 the checker reads (`results/part_lemmas/library.txt`). *Notation.* (1), (2), … are the positions of the ring.
-"4–5 (at 5): abacab = cdcacd in C1" means: the swap with the end edges 4 and 5 is made at position 5 and gives
-abacab; renamed this is cdcacd, and each letter is in its set of class C1. "Read by σ2": the word is read in
-the order given for the symmetry σ2. "Window", "Fan" and "Cases" say why every pattern allows one of the swaps
-(`notes/merge-chains-proofs.md`, "When the swaps listed are enough").
+*Edge i* is the pair of positions (i, i+1), and the last edge joins the last position and the first; "change
+edges 1, 2, 5" are the pairs (1, 2), (2, 3), (5, 6). "4–5 (at 5): abacab = cdcacd in C1" means: the swap with
+the end edges 4 and 5 is made at position 5 and gives abacab; renamed this is cdcacd, and each letter is in
+its set of class C1. "Read by σ2": the word is read in the order given for the symmetry σ2. *Check σ2 itself:*
+put the images of the vertices and of the positions into every list of neighbours; it must become the list of
+the image, begun at another place, all in the same direction or all reversed. "Window", "Fan" and "Cases" say
+why every pattern allows one of the swaps (`notes/merge-chains-proofs.md`, "When the swaps listed are
+enough"). In "Cases: 5–2, 1–6 → 1–2 + 5–6; …" the pairs before an arrow are change edges that the pattern
+joins, and after it stands a listed swap that every pattern with these pairs allows; the first pairs of all
+cases start from the same change edge, here 5, and all its possible partners occur.
 
 #### Shape S1, degrees 7, 5
 
@@ -627,7 +705,7 @@ Neighbours: A: (1), (2), (3), B, (7); B: A, (3), (4), C, (7); C: B, (4), (5), (6
 
 Impossible on the ring: **S7.1** ababcbc; **S7.2** abacadb. (Lemma S7.n is step Kn.)
 
-- σ2: read the ring as 6, 5, 4, 3, 2, 1, 7
+- σ2: read the ring as 6, 5, 4, 3, 2, 1, 7; the vertices A, B, C go to C, B, A
 
 | Class | Colours | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
@@ -651,7 +729,7 @@ Neighbours: A: (1), (2), (3), B, C, (7); B: A, (3), (4), (5), C; C: A, B, (5), (
 
 Impossible on the ring: **S8.1** ababcdc; **S8.2** abacabd; **S8.3** abcacbd; **S8.4** abcbcad. (Lemma S8.n is step Kn.)
 
-- σ2: read the ring as 2, 1, 7, 6, 5, 4, 3
+- σ2: read the ring as 2, 1, 7, 6, 5, 4, 3; the vertices A, B, C go to A, C, B
 
 | Class | Colours | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
@@ -686,7 +764,7 @@ Neighbours: A: (1), (2), (3), B, C, (7); B: A, (3), (4), D, C; C: A, B, D, (6), 
 
 Impossible on the ring: **S9.1** abcacad; **S9.2** abcadad; **S9.3** ababcdb; **S9.4** ababcab. (Lemma S9.n is step Kn.)
 
-- σ2: read the ring as 2, 1, 7, 6, 5, 4, 3
+- σ2: read the ring as 2, 1, 7, 6, 5, 4, 3; the vertices A, B, C, D go to A, C, B, D
 
 | Class | Colours | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
@@ -719,9 +797,11 @@ Impossible on the ring: **S9.1** abcacad; **S9.2** abcadad; **S9.3** ababcdb; **
 
 ## 8. One configuration worked in full: configuration 2
 
-This proof is short because the lemma does all the Kempe steps. It shows every kind of check, not how much is
-saved: without lemmas the same search found a proof with 13 lines and 123 comparisons (here 12 and 136, the
-reducer not counted).
+This proof is short because the lemma does all the Kempe steps. It shows the checks of classes, of a lemma and
+of a merge. It has no Kempe step on the ring of K itself: such steps, a fan, a list of cases and words read by
+a symmetry are in the short proof of configuration 5 in `notes/part-lemmas-proofs.md`, and a contract is in
+that of configuration 4. Nor does it show how much is saved: without lemmas the same search found a proof with
+13 lines and 123 comparisons (here 12 and 136, the reducer not counted).
 
 Ring 1, …, 7; K = {8, …, 11}, numbered as in `data/rsst/unavoidable.conf`.
 
@@ -734,8 +814,12 @@ Ring 1, …, 7; K = {8, …, 11}, numbered as in `data/rsst/unavoidable.conf`.
 
 **The merge.** τ merges the ring vertices {1, 3}, {4, 7}.
 
-*τ is safe* (Lemma C of L004): C4 for two ring vertices in one block, C1 or C3 for two in
-different blocks.
+The rules C1, C3 and C4, what is counted on each side of a path and why one or two are needed, are explained
+in `notes/merge-chains-proofs.md`, "When a merge is safe", and proved in L004. In short: if the merge were not
+safe, the path would give a circuit of T of the length named, and T has none of length 3 or 4 with a vertex on
+each side and none of length 5 with two on each side.
+
+*τ is safe* (Lemma C of L004): C4 for two ring vertices in one block, C1 or C3 for two in different blocks.
 
 - 1 and 3 (same block), C4: path 1, 8, 3 (2 edges, so a circuit of length 3; 1 needed on each side).
   - One side: ring vertex 2 (joined to 8; different from 1 by C1 through 8; different from 3 by C1 through 8).
@@ -770,11 +854,16 @@ different blocks.
 | 1, 8, 9, 4 | 2, 3 | 5, 6, 7 | 10–5 |
 | 3, 8, 11, 7 | 4, 5, 6 | 1, 2 | 9–4 |
 
+In the last column "9–4" says: vertex 9 is joined to ring vertex 4. This is a way from 9 to the ring that
+avoids the path, so 9 lies on the side of 4.
+
 **Allowed colourings:** 9. None is missing: circuits of lengths 2, 2, 3, product 54, 54/6 = 9.
 
 **Lemmas used:** S3.1.
 
 **Classes and steps.**
+
+- σ2: read the ring as 3, 2, 1, 7, 6, 5, 4; the vertices 8, 9, 10, 11 go to 8, 11, 10, 9
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -786,13 +875,13 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| ababacb | = dcdcdac in C1 | ababcab | ababcdb | in C2 |  |
-| abacabc | = acabacb in C3 | abacbac | abacadc | = dbdcdac in C1 | abacdac |
-| abacbdc | = acabcdb in C2 | abacdbc |  |  |  |
+| ababacb | = dcdcdac in C1 | ababcab (σ2) | ababcdb | in C2 |  |
+| abacabc | = acabacb in C3 | abacbac (σ2) | abacadc | = dbdcdac in C1 | abacdac (σ2) |
+| abacbdc | = acabcdb in C2 | abacdbc (σ2) |  |  |  |
 
 So no allowed colouring is in S(K), and configuration 2 does not appear in T, given the drafts named above. ∎
 
-Lines: 3 classes, 0 swaps, 5 allowed colourings, 4 in the lemmas used, together 12; with 9 that justify the reducer 21. Comparisons: 136, without the reducer.
+Lines: 3 classes, 0 swaps, 5 allowed colourings, 4 in the lemmas used, together 12; with 9 that justify the reducer 21. Comparisons: 136, without the reducer: 103 here and 33 in the lemmas used.
 
 **The checks, one of each kind.**
 
@@ -815,30 +904,57 @@ Lines: 3 classes, 0 swaps, 5 allowed colourings, 4 in the lemmas used, together 
   7 only to 11, so a, b, d.
 - *An allowed colouring.* abacabc, renamed acabacb: the letters are in the sets ac, acd, a, b, a, c, abc of
   C3.
-- *Symmetry.* K has the symmetry that reads the ring as 3, 2, 1, 7, 6, 5, 4. It carries ababacb to ababcab, so
-  only one of the two is listed. (Both are allowed here.)
-- *The list is complete.* The merge turns the ring into circuits of lengths 2, 2 and 3; 3 · 3 · 6 = 54 and
-  54/6 = 9 (rule in `notes/merge-chains-proofs.md`).
+- *Symmetry.* K has the symmetry σ2 that reads the ring as 3, 2, 1, 7, 6, 5, 4 and exchanges the vertices 9
+  and 11. For instance the list of 9, that is 3, 4, 5, 10, 8, becomes 1, 7, 6, 10, 8, and this is the list of
+  11 reversed; so it is for all four lists. It carries ababacb to ababcab, so only one of the two is listed.
+  (Both are allowed here.)
+- *The list is complete.* The merge turns the ring into circuits of lengths 2, 2 and 3; 3 · 3 · 6 = 54. So
+  there are 4 · 54 colourings of the merged ring, 4 for the vertex where one starts. A circuit of odd length
+  needs a third colour, so each of them uses at least three colours, and each word stands for 24 of them; this
+  is why 54 is divided by 6. (If all lengths are even, there is also one word with two colours, which stands
+  for 12, and the number is (product + 3)/6.) How the circuits are found, and the proof of the count, are in
+  `notes/merge-chains-proofs.md`, "Why the list of allowed colourings is complete".
+- *The number 136.* By the rule in section 9: class C1 has 16 edges with an end in K. C2 and C3 have 10 edges
+  with an end in the two coloured vertices and a ring of 6, so 16 each, and for the shape 5 + 5 = 10 each. The
+  five allowed words take 7 each. Together 16 + 32 + 20 + 35 = 103. The lemma takes 9 edges for its class, 6
+  for finding the change edges and 3 · 6 for the swaps, together 33.
 
 ## 9. Numbers
 
 264 configurations were run: all 126 of rings 7 to 11, and the 138 of ring 12 whose older proof uses a merge.
 The 37 of ring 12 with a contract were not run, and ring 13 was not run with a fixed library. Five kinds of
 proofs are compared: the *older* ones (merge or contract, then Kempe steps on the ring of K only; for each
-configuration the shortest of those known, those behind L007 and some found later); a *control* with the same
-search program and the same time but without lemmas (12 seconds a configuration, 26 at ring 12), which has
-also symmetries and classes; and proofs with fixed libraries of 10, 20 and 40 lemmas (37, 74 and 157 lines).
-The libraries of 10, 20, 40 are contained in each other.
+configuration the shortest of those at hand: those behind L007, among them all of `results/merge_chains/`, and
+some found later); a *control* with the same search program and the same time but without lemmas (12 seconds a
+configuration, 26 at ring 12), which has also symmetries and classes; and proofs with fixed libraries of 10,
+20 and 40 lemmas (37, 74 and 157 lines). The libraries of 10, 20, 40 are contained in each other.
+
+*A correction.* The first version of this table left out the certificates of `results/merge_chains/` and a
+later set of the same kind among the older proofs. For the configurations 26, 109, 117, 328 and 334 these are
+shorter, by 53 lines together of 158,150. The percentages did not change. For the older proofs the colourings
+of K are those that the search listed or, where none were listed, those of a greedy choice; for no proof with
+a list did the greedy choice need fewer. That no shorter older proof or choice exists is not claimed.
 
 *Lines*: one for each class (older proofs: for each colouring of K), each allowed word and each swap. In the
 new proofs words that a symmetry carries into each other count once. The lemmas that a proof needs are counted
-in every proof again. *Comparisons*: of two colours or two neighbours, by the rules written in
-`src/check_part_lemmas.py` before `count`, the same for all kinds. *Reducer lines* justify the merge or the
+in every proof again. *Comparisons* are of two colours or two neighbours. They are counted by this rule, the
+same for all kinds:
+
+- a class E: the edges with an end in the piece (K, or the shape);
+- a class X: the edges with an end in a coloured vertex, and the number of positions of the ring of the part;
+  and for each place where a part is used (a part with its ring and its shape), once, the sum of the degrees
+  in the part;
+- a step: the length of the ring, to find the change edges;
+- a swap or an allowed word: the length of the ring, twice if a symmetry is used;
+- each symmetry used in this way, once: the sum of the degrees of the piece. (Symmetries that only name the
+  words in the column "Symmetric to it" are not counted.)
+
+The classes and steps of the lemmas that a proof needs are added. *Reducer lines* justify the merge or the
 contract, counted as in `results/merge_chains.csv`.
 
 | All 264, without reducer lines | lines, sum | median | comparisons, sum | median | at most 100 / 128 / 200 / 300 lines |
 |---|---|---|---|---|---|
-| older proofs | 158,150 | 481.5 | 2,318,339 | 7,281 | 15 / 22 / 46 / 71 |
+| older proofs | 158,097 | 481.5 | 2,317,496 | 7,281 | 15 / 22 / 46 / 71 |
 | no lemmas (control) | 150,431 | 455 | 2,253,971 | 6,972.5 | 22 / 30 / 51 / 81 |
 | 10 lemmas | 123,983 | 369 | 1,952,697 | 5,752 | 26 / 38 / 69 / 102 |
 | 20 lemmas | 121,221 | 360 | 1,918,370 | 5,764.5 | 27 / 37 / 70 / 106 |
@@ -846,17 +962,17 @@ contract, counted as in `results/merge_chains.csv`.
 
 | All, with reducer lines | lines, sum | median | at most 100 / 128 / 200 / 300 lines |
 |---|---|---|---|
-| older proofs | 168,483 | 514 | 14 / 20 / 40 / 67 |
+| older proofs | 168,427 | 514 | 14 / 20 / 40 / 67 |
 | 20 lemmas | 131,763 | 382 | 20 / 30 / 60 / 95 |
 
 | Ring | configurations | lines, sum: older / control / 20 lemmas | median | comparisons, sum | median |
 |---|---|---|---|---|---|
 | 7 | 1 | 20 / 13 / 12 | 20 / 13 / 12 | 179 / 123 / 136 | 179 / 123 / 136 |
 | 8 | 5 | 206 / 151 / 205 | 47 / 28 / 46 | 2,286 / 2,030 / 2,824 | 474 / 323 / 628 |
-| 9 | 8 | 645 / 520 / 523 | 80 / 60 / 61 | 7,686 / 6,939 / 7,497 | 999 / 797 / 832 |
-| 10 | 31 | 6,981 / 5,663 / 4,982 | 185 / 153 / 135 | 89,898 / 80,126 / 73,831 | 2,380 / 2,244 / 2,119 |
-| 11 | 81 | 36,126 / 33,266 / 28,414 | 361 / 337 / 283 | 497,244 / 471,154 / 422,540 | 5,061 / 4,858 / 4,232 |
-| 12 | 138 | 114,172 / 110,818 / 87,085 | 789 / 763.5 / 551 | 1,721,046 / 1,693,599 / 1,411,542 | 11,839.5 / 11,689.5 / 9,191.5 |
+| 9 | 8 | 642 / 520 / 523 | 80 / 60 / 61 | 7,641 / 6,939 / 7,497 | 999 / 797 / 832 |
+| 10 | 31 | 6,942 / 5,663 / 4,982 | 185 / 153 / 135 | 89,394 / 80,126 / 73,831 | 2,380 / 2,244 / 2,119 |
+| 11 | 81 | 36,117 / 33,266 / 28,414 | 361 / 337 / 283 | 497,046 / 471,154 / 422,540 | 5,061 / 4,858 / 4,232 |
+| 12 | 138 | 114,170 / 110,818 / 87,085 | 789 / 763.5 / 551 | 1,720,950 / 1,693,599 / 1,411,542 | 11,839.5 / 11,689.5 / 9,191.5 |
 
 The library itself has 74 lines and 861 comparisons. Printed once for all 264 proofs, it brings the sums to 115,289 lines and 1,851,773 comparisons. With the lemmas copied, 8 proofs have more lines than the older one and 22 more comparisons.
 
@@ -875,14 +991,15 @@ The library itself has 74 lines and 861 comparisons. Printed once for all 264 pr
 
 `results/part_lemmas/` has the library of 20 and the 106 proofs with at most 300 lines (reducer lines not
 counted); `results/part_lemmas.csv` has a row for each of the 264. The other proofs, and those with 0, 10 and
-40 lemmas, are kept outside the repository. All 1,056 proofs were accepted by `src/check_part_lemmas.py` on
-2026-12-24, and the older ones by `src/check_merge_chains.py`; without those files only the rows of the 106
-can be checked again.
+40 lemmas, are kept outside the repository†. All 1,056 proofs were accepted by `src/check_part_lemmas.py` on
+2026-12-24, and the older ones by `src/check_merge_chains.py`†; without those files only the rows of the 106
+can be checked again. (The fingerprints in the table allow it for the other 158 proofs with 20 lemmas if the
+files are supplied.)
 
 ## 10. What failed
 
-Numbers in this section come from scratch programs that are not in the repository. "Not found" does not mean
-"does not exist".
+† All numbers in this section come from scratch programs that are not in the repository. "Not found" does not
+mean "does not exist".
 
 - **Schematic Kempe steps.** The first idea was to give a step for a whole class of words at once, with sets
   of letters at some positions. The rule is sound, but the steps found settle 1.03 to 1.15 words each on
@@ -955,14 +1072,14 @@ None. Whether a configuration counts is decided in `lemmas/`, not here.
   - the general statements (section 6), the table and the traps of sections 4, 5 and 7;
   - every lemma of the library against the largest consistent set of its shape, computed without classes and
     lists of swaps;
-  - damaged proofs of every kind, each refused for the right reason, and random changes: what an accepted one
-    settles is still right;
+  - damaged proofs, library texts and folders of every kind, each refused for the right reason, and random
+    changes: what an accepted one settles is still right, and none ends in another error than a refusal;
   - that the library, the tables of the example and the numbers in this file are those of the files.
 - `python -m src.write_part_lemmas check`: `notes/part-lemmas-proofs.md` is exactly what the program writes.
 - `python -m src.import_part_lemmas` made the files from the results of the search; it needs files that are
   not in the repository.
-- Lemma 1 to Theorem 3 were also tested by separate programs, outside the repository, on about 50,000 parts of
-  random triangulations and completions of 17 configurations, with no exception.
+- Lemma 1 to Theorem 3 were also tested by separate programs, outside the repository†, on about 50,000 parts
+  of random triangulations and completions of 17 configurations, with no exception.
 - *By hand only:* Lemmas 1 to 6 and Theorems 1 to 7. A random test is evidence, not proof, and no test can try
   the theorems on a real minimal counterexample, since there is none.
 - *Before this can become a lemma:* a reader for this text, the adoption of L007, and a comparison of the

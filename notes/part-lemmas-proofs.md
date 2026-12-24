@@ -37,12 +37,17 @@ the list of allowed colourings is complete.
   have only letters that none of their coloured neighbours has.
 - **"word = renamed in C3"**: every letter of the renamed word is among those allowed at its position in C3.
 - **σ2 word**: K (or the shape) has symmetries; "read by σ2" is the word read in the order given for σ2. If it is settled, so is the word.
+  *Check σ itself:* put into every row of the table of neighbours the images of the vertices and of the positions; it must become the row of
+  the image, begun at another place, for all rows in the same direction or for all rows reversed.
 - **A step** Kn: find the change edges, see that the swaps are enough (the reason is given), and for each swap see that the result is right and settled
   by a class or by an *earlier* step.
-- **Allowed colourings**: one of each set that the symmetries carry into each other is treated, and the others are named next to it.
+- **Allowed colourings**: one of each set that the symmetries carry into each other is treated, and the others are named next to it, with the symmetry
+  by which the one treated has to be read to give them.
+- **The table of paths** below a merge says for each path which ring vertices are on which side. Its last column has, for each vertex of K that is
+  counted, a way from it to the ring that avoids the path: 9–4 means that vertex 9 is joined to ring vertex 4, so it is on the side of 4.
 
 *Lines* are the classes, the swaps and the allowed colourings treated, with the classes and swaps of the lemmas the proof needs (they are printed only once, below), and
-the lines that justify the merge or the contract. Not counted: why the swaps are enough, and that the list of allowed colourings is complete.
+the lines that justify the merge or the contract. *Comparisons* are counted by the rule in `notes/draft-L008-parts.md`, section 9. Not counted: why the swaps are enough, and that the list of allowed colourings is complete.
 
 ## The library
 
@@ -179,7 +184,7 @@ Neighbours: A: (1), (2), (3), B, (7); B: A, (3), (4), C, (7); C: B, (4), (5), (6
 
 Impossible on the ring: **S7.1** ababcbc; **S7.2** abacadb. (Lemma S7.n is step Kn.)
 
-- σ2: read the ring as 6, 5, 4, 3, 2, 1, 7
+- σ2: read the ring as 6, 5, 4, 3, 2, 1, 7; the vertices A, B, C go to C, B, A
 
 | Class | Colours | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
@@ -203,7 +208,7 @@ Neighbours: A: (1), (2), (3), B, C, (7); B: A, (3), (4), (5), C; C: A, B, (5), (
 
 Impossible on the ring: **S8.1** ababcdc; **S8.2** abacabd; **S8.3** abcacbd; **S8.4** abcbcad. (Lemma S8.n is step Kn.)
 
-- σ2: read the ring as 2, 1, 7, 6, 5, 4, 3
+- σ2: read the ring as 2, 1, 7, 6, 5, 4, 3; the vertices A, B, C go to A, C, B
 
 | Class | Colours | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
@@ -238,7 +243,7 @@ Neighbours: A: (1), (2), (3), B, C, (7); B: A, (3), (4), D, C; C: A, B, D, (6), 
 
 Impossible on the ring: **S9.1** abcacad; **S9.2** abcadad; **S9.3** ababcdb; **S9.4** ababcab. (Lemma S9.n is step Kn.)
 
-- σ2: read the ring as 2, 1, 7, 6, 5, 4, 3
+- σ2: read the ring as 2, 1, 7, 6, 5, 4, 3; the vertices A, B, C, D go to A, C, B, D
 
 | Class | Colours | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
@@ -359,6 +364,8 @@ different blocks.
 
 **Classes and steps.**
 
+- σ2: read the ring as 3, 2, 1, 7, 6, 5, 4; the vertices 8, 9, 10, 11 go to 8, 11, 10, 9
+
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|---|
 | C1 | 8=a, 9=b, 10=c, 11=b |  | cd | bcd | cd | acd | ad | ad | acd |
@@ -369,13 +376,13 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| ababacb | = dcdcdac in C1 | ababcab | ababcdb | in C2 |  |
-| abacabc | = acabacb in C3 | abacbac | abacadc | = dbdcdac in C1 | abacdac |
-| abacbdc | = acabcdb in C2 | abacdbc |  |  |  |
+| ababacb | = dcdcdac in C1 | ababcab (σ2) | ababcdb | in C2 |  |
+| abacabc | = acabacb in C3 | abacbac (σ2) | abacadc | = dbdcdac in C1 | abacdac (σ2) |
+| abacbdc | = acabcdb in C2 | abacdbc (σ2) |  |  |  |
 
 So no allowed colouring is in S(K), and configuration 2 does not appear in T, given the drafts named above. ∎
 
-Lines: 3 classes, 0 swaps, 5 allowed colourings, 4 in the lemmas used, together 12; with 9 that justify the reducer 21. Comparisons: 136, without the reducer.
+Lines: 3 classes, 0 swaps, 5 allowed colourings, 4 in the lemmas used, together 12; with 9 that justify the reducer 21. Comparisons: 136, without the reducer: 103 here and 33 in the lemmas used.
 
 ## Configuration 3
 
@@ -454,8 +461,8 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 1, 8, 7, 6, 5, 4, 3, 2
-- σ4: read the ring as 5, 6, 7, 8, 1, 2, 3, 4
+- σ2: read the ring as 1, 8, 7, 6, 5, 4, 3, 2; the vertices 9, 10, 11, 12, 13, 14, 15 go to 9, 13, 12, 11, 10, 15, 14
+- σ4: read the ring as 5, 6, 7, 8, 1, 2, 3, 4; the vertices 9, 10, 11, 12, 13, 14, 15 go to 9, 12, 13, 10, 11, 15, 14
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -509,15 +516,15 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abababab | which is K5 |  | abababcb | which is K1 | abcbabab |
-| ababacac | which is K3 |  | ababacbc | which is K4 | abcbacac |
-| ababacdc | which is K2 | abcbadad | abcbabcb | = dabadaba in C1 |  |
+| abababab | which is K5 |  | abababcb | which is K1 | abcbabab (σ2) |
+| ababacac | which is K3 |  | ababacbc | which is K4 | abcbacac (σ2) |
+| ababacdc | which is K2 | abcbadad (σ2) | abcbabcb | = dabadaba in C1 |  |
 | abcbabdb | = dabadaca in C1 |  | abcbacbc | which is K6 |  |
-| abcbacdc | read by σ2 acdcabcb = bcdcbaca in C2 | abcbadbd | abcbadcd | = bcdcbada in C2 |  |
+| abcbacdc | read by σ2 acdcabcb = bcdcbaca in C2 | abcbadbd (σ2) | abcbadcd | = bcdcbada in C2 |  |
 
 So no allowed colouring is in S(K), and configuration 3 does not appear in T, given the drafts named above. ∎
 
-Lines: 8 classes, 19 swaps, 10 allowed colourings, 24 in the lemmas used, together 61; with 15 that justify the reducer 76. Comparisons: 967, without the reducer.
+Lines: 8 classes, 19 swaps, 10 allowed colourings, 24 in the lemmas used, together 61; with 15 that justify the reducer 76. Comparisons: 967, without the reducer: 680 here and 287 in the lemmas used.
 
 ## Configuration 4
 
@@ -572,7 +579,9 @@ The products add up to 18, the number of rows above.
 
 **Classes and steps.**
 
-- σ2: read the ring as 3, 2, 1, 8, 7, 6, 5, 4
+- σ2: read the ring as 3, 2, 1, 8, 7, 6, 5, 4; the vertices 9, 10, 11, 12 go to 9, 12, 11, 10
+- σ3: read the ring as 5, 6, 7, 8, 1, 2, 3, 4; the vertices 9, 10, 11, 12 go to 11, 12, 9, 10
+- σ4: read the ring as 7, 6, 5, 4, 3, 2, 1, 8; the vertices 9, 10, 11, 12 go to 11, 10, 9, 12
 
 | Class | Colours | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -611,15 +620,15 @@ The products add up to 18, the number of rows above.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| ababcacb | = dcdcadac in C1 | abacbcbc | ababcacd | which is K1 | abacbcbd, abacbdbd, abacdadb |
-| ababcbcb | = cdcdadad in C1 |  | ababcbcd | = cdcdadab in C2 | abacdbdb |
-| ababcdcb | = cdcdabad in C1 | abacdcdc | ababcdcd | = cdcdabab in C2 | abacdcdb |
+| ababcacb | = dcdcadac in C1 | abacbcbc (σ3) | ababcacd | which is K1 | abacbcbd (σ4), abacbdbd (σ3), abacdadb (σ2) |
+| ababcbcb | = cdcdadad in C1 |  | ababcbcd | = cdcdadab in C2 | abacdbdb (σ2) |
+| ababcdcb | = cdcdabad in C1 | abacdcdc (σ3) | ababcdcd | = cdcdabab in C2 | abacdcdb (σ2) |
 | abacbabc | which is K4 |  | abacbabd | which is K5 |  |
-| abacbdbc | = cdcadbda in C1 | abacdadc | abacdbdc | = cbcadbda in C1 |  |
+| abacbdbc | = cdcadbda in C1 | abacdadc (σ3) | abacdbdc | = cbcadbda in C1 |  |
 
 So no allowed colouring is in S(K), and configuration 4 does not appear in T, given the drafts named above. ∎
 
-Lines: 2 classes, 13 swaps, 10 allowed colourings, 0 in the lemmas used, together 25; with 23 that justify the reducer 48. Comparisons: 288, without the reducer.
+Lines: 2 classes, 13 swaps, 10 allowed colourings, 0 in the lemmas used, together 25; with 23 that justify the reducer 48. Comparisons: 288, without the reducer: 288 here and 0 in the lemmas used.
 
 ## Configuration 5
 
@@ -682,7 +691,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 1, 8, 7, 6, 5, 4, 3, 2
+- σ2: read the ring as 1, 8, 7, 6, 5, 4, 3, 2; the vertices 9, 10, 11, 12, 13 go to 9, 13, 12, 11, 10
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -710,15 +719,15 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abababab | = dadadada in C1 |  | abababac | = dadadadb in C1 | abacacac |
-| ababcbab | = dadabada in C5 |  | ababcbac | which is K1 | abacbcac |
-| ababcbad | = dadabadc in C5 | abacdcac | abacacab | = cdcbcbcd in C2 |  |
+| abababab | = dadadada in C1 |  | abababac | = dadadadb in C1 | abacacac (σ2) |
+| ababcbab | = dadabada in C5 |  | ababcbac | which is K1 | abacbcac (σ2) |
+| ababcbad | = dadabadc in C5 | abacdcac (σ2) | abacacab | = cdcbcbcd in C2 |  |
 | abacacad | = dcdadadb in C1 |  | abacbcab | = dbdabadb in C4 |  |
-| abacbcad | = dbdabadc in C4 | abacdcad | abacdcab | which is K2 |  |
+| abacbcad | = dbdabadc in C4 | abacdcad (σ2) | abacdcab | which is K2 |  |
 
 So no allowed colouring is in S(K), and configuration 5 does not appear in T, given the drafts named above. ∎
 
-Lines: 6 classes, 7 swaps, 10 allowed colourings, 23 in the lemmas used, together 46; with 10 that justify the reducer 56. Comparisons: 628, without the reducer.
+Lines: 6 classes, 7 swaps, 10 allowed colourings, 23 in the lemmas used, together 46; with 10 that justify the reducer 56. Comparisons: 628, without the reducer: 357 here and 271 in the lemmas used.
 
 ## Configuration 8
 
@@ -772,6 +781,8 @@ different blocks.
 
 **Classes and steps.**
 
+- σ2: read the ring as 3, 2, 1, 8, 7, 6, 5, 4; the vertices 9, 10, 11, 12, 13, 14 go to 9, 11, 10, 14, 13, 12
+
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | C1 | 9=a, 10=b, 11=c, 12=b, 13=c, 14=d |  | ac | ad | ad | acd | ad | abd | ab | abc |
@@ -782,15 +793,15 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abababab | = cdcdcdcd in C2 |  | abababac | = adadadab in C1 | abacabab |
-| ababacab | = cdcdcacd in C2 |  | ababacac | = adadabab in C1 | abacacab |
-| ababacad | = adadabac in C1 | abacadab | abacabac | = adacadac in C1 |  |
+| abababab | = cdcdcdcd in C2 |  | abababac | = adadadab in C1 | abacabab (σ2) |
+| ababacab | = cdcdcacd in C2 |  | ababacac | = adadabab in C1 | abacacab (σ2) |
+| ababacad | = adadabac in C1 | abacadab (σ2) | abacabac | = adacadac in C1 |  |
 | abacabad | = adacadab in C1 |  | abacacac | = adacacac in C3 |  |
-| abacacad | = adacacab in C3 | abacadad | abacadac | = adacabac in C1 |  |
+| abacacad | = adacacab in C3 | abacadad (σ2) | abacadac | = adacabac in C1 |  |
 
 So no allowed colouring is in S(K), and configuration 8 does not appear in T, given the drafts named above. ∎
 
-Lines: 3 classes, 0 swaps, 10 allowed colourings, 4 in the lemmas used, together 17; with 6 that justify the reducer 23. Comparisons: 195, without the reducer.
+Lines: 3 classes, 0 swaps, 10 allowed colourings, 4 in the lemmas used, together 17; with 6 that justify the reducer 23. Comparisons: 195, without the reducer: 162 here and 33 in the lemmas used.
 
 ## Configuration 24
 
@@ -864,7 +875,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 3, 2, 1, 8, 7, 6, 5, 4
+- σ2: read the ring as 3, 2, 1, 8, 7, 6, 5, 4; the vertices 9, 10, 11, 12, 13 go to 9, 13, 12, 11, 10
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -911,15 +922,15 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abababab | which is K5 |  | abababac | read by σ2 abacabab = acabacac in C6 | abacabab |
+| abababab | which is K5 |  | abababac | read by σ2 abacabab = acabacac in C6 | abacabab (σ2) |
 | abacabac | = acabacab in C3 |  | abacabad | = acabacad in C3 |  |
-| abcacbab | = badbdaba in C4 | abcbcbac | abcacbac | = cbdcdbcd in C1 |  |
-| abcacbad | = cbdcdbca in C1 | abcdcbac | abcbcbab | which is K4 |  |
-| abcbcbad | read by σ2 cbadabcb = badcdaba in C5 | abcdcbab | abcdcbad | = cbdadbca in C1 |  |
+| abcacbab | = badbdaba in C4 | abcbcbac (σ2) | abcacbac | = cbdcdbcd in C1 |  |
+| abcacbad | = cbdcdbca in C1 | abcdcbac (σ2) | abcbcbab | which is K4 |  |
+| abcbcbad | read by σ2 cbadabcb = badcdaba in C5 | abcdcbab (σ2) | abcdcbad | = cbdadbca in C1 |  |
 
 So no allowed colouring is in S(K), and configuration 24 does not appear in T, given the drafts named above. ∎
 
-Lines: 8 classes, 15 swaps, 10 allowed colourings, 23 in the lemmas used, together 56; with 15 that justify the reducer 71. Comparisons: 746, without the reducer.
+Lines: 8 classes, 15 swaps, 10 allowed colourings, 23 in the lemmas used, together 56; with 15 that justify the reducer 71. Comparisons: 746, without the reducer: 490 here and 256 in the lemmas used.
 
 ## Configuration 6
 
@@ -1075,7 +1086,7 @@ different blocks.
 
 So no allowed colouring is in S(K), and configuration 6 does not appear in T, given the drafts named above. ∎
 
-Lines: 14 classes, 26 swaps, 27 allowed colourings, 23 in the lemmas used, together 90; with 10 that justify the reducer 100. Comparisons: 1255, without the reducer.
+Lines: 14 classes, 26 swaps, 27 allowed colourings, 23 in the lemmas used, together 90; with 10 that justify the reducer 100. Comparisons: 1255, without the reducer: 985 here and 270 in the lemmas used.
 
 ## Configuration 7
 
@@ -1155,7 +1166,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 2, 1, 9, 8, 7, 6, 5, 4, 3
+- σ2: read the ring as 2, 1, 9, 8, 7, 6, 5, 4, 3; the vertices 10, 11, 12, 13, 14 go to 10, 14, 13, 12, 11
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1278,18 +1289,18 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| ababcacab | which is K15 | ababcbcab | ababcacac | which is K10 | abcbcbcab |
-| ababcacad | which is K14 | abcbdbdab | ababcbcac | = cdcdadaca in C1 | abcbcacab |
-| ababcbcad | = cdcdadacb in C1 | abcbdadab | ababcdcab | = cdcdabacd in C2 |  |
-| ababcdcac | = cdcdabaca in C2 | abcbcdcab | ababcdcad | = cdcdbabca in C2 | abcbdcdab |
-| abcbcacac | read by σ2 bacacacbc = cdadadaca in C1 | abcbcbcac | abcbcacad | which is K17 | abcbdbdad |
-| abcbcbcad | = cdadadacb in C1 | abcbdadad | abcbcdcac | = cdadabaca in C2 |  |
-| abcbcdcad | which is K16 | abcbdcdad | abcbdadac | which is K13 | abcbdbdac |
+| ababcacab | which is K15 | ababcbcab (σ2) | ababcacac | which is K10 | abcbcbcab (σ2) |
+| ababcacad | which is K14 | abcbdbdab (σ2) | ababcbcac | = cdcdadaca in C1 | abcbcacab (σ2) |
+| ababcbcad | = cdcdadacb in C1 | abcbdadab (σ2) | ababcdcab | = cdcdabacd in C2 |  |
+| ababcdcac | = cdcdabaca in C2 | abcbcdcab (σ2) | ababcdcad | = cdcdbabca in C2 | abcbdcdab (σ2) |
+| abcbcacac | read by σ2 bacacacbc = cdadadaca in C1 | abcbcbcac (σ2) | abcbcacad | which is K17 | abcbdbdad (σ2) |
+| abcbcbcad | = cdadadacb in C1 | abcbdadad (σ2) | abcbcdcac | = cdadabaca in C2 |  |
+| abcbcdcad | which is K16 | abcbdcdad (σ2) | abcbdadac | which is K13 | abcbdbdac (σ2) |
 | abcbdcdac | = cdadbabca in C2 |  |  |  |  |
 
 So no allowed colouring is in S(K), and configuration 7 does not appear in T, given the drafts named above. ∎
 
-Lines: 8 classes, 55 swaps, 15 allowed colourings, 13 in the lemmas used, together 91; with 15 that justify the reducer 106. Comparisons: 1367, without the reducer.
+Lines: 8 classes, 55 swaps, 15 allowed colourings, 13 in the lemmas used, together 91; with 15 that justify the reducer 106. Comparisons: 1367, without the reducer: 1224 here and 143 in the lemmas used.
 
 ## Configuration 12
 
@@ -1357,7 +1368,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 2, 1, 9, 8, 7, 6, 5, 4, 3
+- σ2: read the ring as 2, 1, 9, 8, 7, 6, 5, 4, 3; the vertices 10, 11, 12, 13, 14, 15 go to 10, 11, 15, 14, 13, 12
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1402,18 +1413,18 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abcababac | = adbadadab in C1 | abcbababc | abcabacac | = adbadabab in C1 | abcbcbabc |
-| abcabadac | = bdabdbcba in C2 | abcbdbabc | abcacabac | = bdababdba in C2 | abcbabcbc |
-| abcacacac | = adbababab in C3 | abcbcbcbc | abcacadac | = bdababcba in C2 | abcbdbcbc |
-| abcadabac | = adbacadab in C1 | abcbabdbc | abcadacac | = adbacabab in C1 | abcbcbdbc |
-| abcadadac | = adbacacab in C4 | abcbdbdbc | abcdadadc | read by σ2 bacdadadc = cdbadadab in C1 | abcdbdbdc |
-| abcdadbdc | = cdbacadab in C1 |  | abcdadcdc | = cdbacabab in C1 | abcdcdbdc |
-| abcdbdadc | which is K5 |  | abcdbdcdc | = cdbadabab in C1 | abcdcdadc |
+| abcababac | = adbadadab in C1 | abcbababc (σ2) | abcabacac | = adbadabab in C1 | abcbcbabc (σ2) |
+| abcabadac | = bdabdbcba in C2 | abcbdbabc (σ2) | abcacabac | = bdababdba in C2 | abcbabcbc (σ2) |
+| abcacacac | = adbababab in C3 | abcbcbcbc (σ2) | abcacadac | = bdababcba in C2 | abcbdbcbc (σ2) |
+| abcadabac | = adbacadab in C1 | abcbabdbc (σ2) | abcadacac | = adbacabab in C1 | abcbcbdbc (σ2) |
+| abcadadac | = adbacacab in C4 | abcbdbdbc (σ2) | abcdadadc | read by σ2 bacdadadc = cdbadadab in C1 | abcdbdbdc (σ2) |
+| abcdadbdc | = cdbacadab in C1 |  | abcdadcdc | = cdbacabab in C1 | abcdcdbdc (σ2) |
+| abcdbdadc | which is K5 |  | abcdbdcdc | = cdbadabab in C1 | abcdcdadc (σ2) |
 | abcdcdcdc | = cdabababa in C3 |  |  |  |  |
 
 So no allowed colouring is in S(K), and configuration 12 does not appear in T, given the drafts named above. ∎
 
-Lines: 5 classes, 16 swaps, 15 allowed colourings, 11 in the lemmas used, together 47; with 11 that justify the reducer 58. Comparisons: 682, without the reducer.
+Lines: 5 classes, 16 swaps, 15 allowed colourings, 11 in the lemmas used, together 47; with 11 that justify the reducer 58. Comparisons: 682, without the reducer: 569 here and 113 in the lemmas used.
 
 ## Configuration 25
 
@@ -1492,7 +1503,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 6, 5, 4, 3, 2, 1, 9, 8, 7
+- σ2: read the ring as 6, 5, 4, 3, 2, 1, 9, 8, 7; the vertices 10, 11, 12, 13, 14, 15, 16 go to 10, 13, 12, 11, 15, 14, 16
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1526,18 +1537,18 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abababcac | which is K2 | abababcbc | abababcdc | which is K3 |  |
-| ababcbcac | read by σ2 bcbabacac = babdbdada in C5 | abacacbcb | ababcbcbc | read by σ2 bcbabacbc = babdbdaba in C3 | abacacbab |
-| ababcbcdc | read by σ2 bcbabacdc = babdbdaca in C3 | abacacbdb | ababcbdad | read by σ2 bcbabadad = babdbdcdc in C4 | abacacdcd |
-| ababcbdbd | read by σ2 bcbabadbd = babdbdcbc in C4 | abacacdad | ababcbdcd | which is K1 | abacacdbd |
-| abacbcbab | = babdadaba in C3 | abacbcbcb | abacbcbdb | = dadbabaca in C1 |  |
-| abacbcdad | = babdadcbc in C4 | abacbcdcd | abacbcdbd | = dcdbcbaca in C1 |  |
-| abacdcbab | read by σ2 cdcababab = dcdbababa in C1 | abacdcdcd | abacdcbcb | = dadbcbaba in C1 | abacdcdad |
-| abacdcbdb | = dadbcbaca in C1 | abacdcdbd |  |  |  |
+| abababcac | which is K2 | abababcbc (σ2) | abababcdc | which is K3 |  |
+| ababcbcac | read by σ2 bcbabacac = babdbdada in C5 | abacacbcb (σ2) | ababcbcbc | read by σ2 bcbabacbc = babdbdaba in C3 | abacacbab (σ2) |
+| ababcbcdc | read by σ2 bcbabacdc = babdbdaca in C3 | abacacbdb (σ2) | ababcbdad | read by σ2 bcbabadad = babdbdcdc in C4 | abacacdcd (σ2) |
+| ababcbdbd | read by σ2 bcbabadbd = babdbdcbc in C4 | abacacdad (σ2) | ababcbdcd | which is K1 | abacacdbd (σ2) |
+| abacbcbab | = babdadaba in C3 | abacbcbcb (σ2) | abacbcbdb | = dadbabaca in C1 |  |
+| abacbcdad | = babdadcbc in C4 | abacbcdcd (σ2) | abacbcdbd | = dcdbcbaca in C1 |  |
+| abacdcbab | read by σ2 cdcababab = dcdbababa in C1 | abacdcdcd (σ2) | abacdcbcb | = dadbcbaba in C1 | abacdcdad (σ2) |
+| abacdcbdb | = dadbcbaca in C1 | abacdcdbd (σ2) |  |  |  |
 
 So no allowed colouring is in S(K), and configuration 25 does not appear in T, given the drafts named above. ∎
 
-Lines: 7 classes, 9 swaps, 15 allowed colourings, 4 in the lemmas used, together 35; with 15 that justify the reducer 50. Comparisons: 639, without the reducer.
+Lines: 7 classes, 9 swaps, 15 allowed colourings, 4 in the lemmas used, together 35; with 15 that justify the reducer 50. Comparisons: 639, without the reducer: 606 here and 33 in the lemmas used.
 
 ## Configuration 26
 
@@ -1725,7 +1736,7 @@ different blocks.
 
 So no allowed colouring is in S(K), and configuration 26 does not appear in T, given the drafts named above. ∎
 
-Lines: 10 classes, 46 swaps, 27 allowed colourings, 15 in the lemmas used, together 98; with 10 that justify the reducer 108. Comparisons: 1227, without the reducer.
+Lines: 10 classes, 46 swaps, 27 allowed colourings, 15 in the lemmas used, together 98; with 10 that justify the reducer 108. Comparisons: 1227, without the reducer: 1064 here and 163 in the lemmas used.
 
 ## Configuration 27
 
@@ -1846,7 +1857,7 @@ different blocks.
 
 So no allowed colouring is in S(K), and configuration 27 does not appear in T, given the drafts named above. ∎
 
-Lines: 9 classes, 12 swaps, 27 allowed colourings, 18 in the lemmas used, together 66; with 10 that justify the reducer 76. Comparisons: 891, without the reducer.
+Lines: 9 classes, 12 swaps, 27 allowed colourings, 18 in the lemmas used, together 66; with 10 that justify the reducer 76. Comparisons: 891, without the reducer: 669 here and 222 in the lemmas used.
 
 ## Configuration 38
 
@@ -1932,7 +1943,7 @@ different blocks.
 
 So no allowed colouring is in S(K), and configuration 38 does not appear in T, given the drafts named above. ∎
 
-Lines: 7 classes, 0 swaps, 27 allowed colourings, 22 in the lemmas used, together 56; with 6 that justify the reducer 62. Comparisons: 773, without the reducer.
+Lines: 7 classes, 0 swaps, 27 allowed colourings, 22 in the lemmas used, together 56; with 6 that justify the reducer 62. Comparisons: 773, without the reducer: 492 here and 281 in the lemmas used.
 
 ## Configuration 324
 
@@ -2018,7 +2029,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 3, 2, 1, 9, 8, 7, 6, 5, 4
+- σ2: read the ring as 3, 2, 1, 9, 8, 7, 6, 5, 4; the vertices 10, 11, 12, 13, 14, 15 go to 10, 15, 14, 13, 12, 11
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -2048,17 +2059,17 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abababcab | = bcbcbcdbc in C2 | ababacbab | ababacdab | = dcdcdabdc in C1 |  |
-| ababcabcb | = dcdcadcac in C4 | ababcbacb | ababcadcb | read by σ2 ababcdacb = cdcdbacbd in C3 | ababcdacb |
-| ababcbdcb | read by σ2 ababcdbcb = dcdcbacbc in C3 | ababcdbcb | abacabcac | = dbdadbada in C1 | abacacbac |
-| abacabdac | = dbdcdbadc in C1 | abacadbac | abacacdac | = dcdadabda in C1 | abacadcac |
-| abacbacbc | = cbcdbcdbd in C2 | abacbcabc | abacbadbc | which is K2 | abacbdabc |
-| abacbcdbc | = cdcadabda in C1 | abacbdcbc | abacdabdc | read by σ2 abacdbadc = cacdbacbd in C3 | abacdbadc |
-| abacdacdc | = cacdbcdbd in C2 | abacdcadc | abacdbcdc | = cbcadbada in C1 | abacdcbdc |
+| abababcab | = bcbcbcdbc in C2 | ababacbab (σ2) | ababacdab | = dcdcdabdc in C1 |  |
+| ababcabcb | = dcdcadcac in C4 | ababcbacb (σ2) | ababcadcb | read by σ2 ababcdacb = cdcdbacbd in C3 | ababcdacb (σ2) |
+| ababcbdcb | read by σ2 ababcdbcb = dcdcbacbc in C3 | ababcdbcb (σ2) | abacabcac | = dbdadbada in C1 | abacacbac (σ2) |
+| abacabdac | = dbdcdbadc in C1 | abacadbac (σ2) | abacacdac | = dcdadabda in C1 | abacadcac (σ2) |
+| abacbacbc | = cbcdbcdbd in C2 | abacbcabc (σ2) | abacbadbc | which is K2 | abacbdabc (σ2) |
+| abacbcdbc | = cdcadabda in C1 | abacbdcbc (σ2) | abacdabdc | read by σ2 abacdbadc = cacdbacbd in C3 | abacdbadc (σ2) |
+| abacdacdc | = cacdbcdbd in C2 | abacdcadc (σ2) | abacdbcdc | = cbcadbada in C1 | abacdcbdc (σ2) |
 
 So no allowed colouring is in S(K), and configuration 324 does not appear in T, given the drafts named above. ∎
 
-Lines: 8 classes, 7 swaps, 14 allowed colourings, 11 in the lemmas used, together 40; with 19 that justify the reducer 59. Comparisons: 663, without the reducer.
+Lines: 8 classes, 7 swaps, 14 allowed colourings, 11 in the lemmas used, together 40; with 19 that justify the reducer 59. Comparisons: 663, without the reducer: 533 here and 130 in the lemmas used.
 
 ## Configuration 13
 
@@ -2156,7 +2167,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 6, 7, 8, 9, 10, 1, 2, 3, 4, 5
+- σ2: read the ring as 6, 7, 8, 9, 10, 1, 2, 3, 4, 5; the vertices 11, 12, 13, 14, 15, 16 go to 14, 16, 15, 11, 13, 12
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -2287,23 +2298,23 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| ababababab | which is K11 |  | ababababac | which is K8 | ababcbabab |
-| abababcbab | which is K9 | abacacacac | abababcbac | which is K14 | abacbcacac |
-| abababcbad | = dadadacadb in C9 | abacdcacac | ababcbabac | = cdcdadcdca in C1 |  |
-| ababcbabad | = cdcdadcdcb in C1 |  | ababcbcbab | which is K10 | abacacacab |
-| ababcbcbac | which is K4 | abacbcacab | ababcbcbad | read by σ2 bcbadababc = babcdcbcba in C8 | abacdcacab |
-| ababcbdbab | which is K2 | abacacacad | ababcbdbac | = dadabacadb in C9 | abacdcacad |
-| ababcbdbad | which is K12 | abacbcacad | abacacbcab | which is K7 | abacbcbcac |
-| abacacbcac | = dcdadacada in C6 |  | abacacbcad | = dcdadacadb in C6 | abacdcbcac |
-| abacacdcab | = dcdadabadc in C5 | abacdcdcac | abacacdcac | = dcdadabada in C5 |  |
-| abacacdcad | which is K13 | abacbcdcac | abacbcbcab | which is K15 |  |
-| abacbcbcad | which is K1 | abacdcbcab | abacbcdcab | which is K3 | abacdcdcad |
+| ababababab | which is K11 |  | ababababac | which is K8 | ababcbabab (σ2) |
+| abababcbab | which is K9 | abacacacac (σ2) | abababcbac | which is K14 | abacbcacac (σ2) |
+| abababcbad | = dadadacadb in C9 | abacdcacac (σ2) | ababcbabac | = cdcdadcdca in C1 |  |
+| ababcbabad | = cdcdadcdcb in C1 |  | ababcbcbab | which is K10 | abacacacab (σ2) |
+| ababcbcbac | which is K4 | abacbcacab (σ2) | ababcbcbad | read by σ2 bcbadababc = babcdcbcba in C8 | abacdcacab (σ2) |
+| ababcbdbab | which is K2 | abacacacad (σ2) | ababcbdbac | = dadabacadb in C9 | abacdcacad (σ2) |
+| ababcbdbad | which is K12 | abacbcacad (σ2) | abacacbcab | which is K7 | abacbcbcac (σ2) |
+| abacacbcac | = dcdadacada in C6 |  | abacacbcad | = dcdadacadb in C6 | abacdcbcac (σ2) |
+| abacacdcab | = dcdadabadc in C5 | abacdcdcac (σ2) | abacacdcac | = dcdadabada in C5 |  |
+| abacacdcad | which is K13 | abacbcdcac (σ2) | abacbcbcab | which is K15 |  |
+| abacbcbcad | which is K1 | abacdcbcab (σ2) | abacbcdcab | which is K3 | abacdcdcad (σ2) |
 | abacbcdcad | which is K16 |  | abacdcbcad | = dcdabacadb in C6 |  |
 | abacdcdcab | = dcdababadc in C5 |  |  |  |  |
 
 So no allowed colouring is in S(K), and configuration 13 does not appear in T, given the drafts named above. ∎
 
-Lines: 10 classes, 64 swaps, 25 allowed colourings, 7 in the lemmas used, together 106; with 19 that justify the reducer 125. Comparisons: 1663, without the reducer.
+Lines: 10 classes, 64 swaps, 25 allowed colourings, 7 in the lemmas used, together 106; with 19 that justify the reducer 125. Comparisons: 1663, without the reducer: 1588 here and 75 in the lemmas used.
 
 ## Configuration 14
 
@@ -2373,7 +2384,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 1, 10, 9, 8, 7, 6, 5, 4, 3, 2
+- σ2: read the ring as 1, 10, 9, 8, 7, 6, 5, 4, 3, 2; the vertices 11, 12, 13, 14, 15, 16 go to 11, 16, 15, 14, 13, 12
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -2450,23 +2461,23 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| ababababab | = dadadadada in C1 |  | ababababac | = dadadadadc in C1 | abacacacac |
-| abababacab | = dadadadbda in C1 | abacababab | abababacac | which is K8 | ababacacac |
-| abababacad | = dadadadbdc in C1 | abacadadad | ababacabab | = dadadcdada in C1 |  |
-| ababacabac | = dadadcdadc in C1 | abacabacac | ababacabad | = bababdbabc in C6 | abacadacac |
-| ababacacab | which is K7 | abacacabab | ababacacad | which is K6 | abacacadad |
-| ababacadab | = dadadcdbda in C1 | abacadabab | ababacadac | = dadadcdbdc in C1 | abacabadad |
-| ababacadad | = bababdbcbc in C6 |  | abacababac | = cbcdcbcbcd in C3 | abacacabac |
-| abacababad | = dadbdadadc in C1 | abacacadac | abacabacab | = dadbdadbda in C1 |  |
-| abacabacad | = dadbdadbdc in C1 | abacadacad | abacabadab | = dcdadcdbdc in C1 |  |
-| abacabadac | = dcdadcdbda in C1 | abacadabad | abacacabad | read by σ2 adabacacab = cacdcbcbcd in C3 | abacadadac |
+| ababababab | = dadadadada in C1 |  | ababababac | = dadadadadc in C1 | abacacacac (σ2) |
+| abababacab | = dadadadbda in C1 | abacababab (σ2) | abababacac | which is K8 | ababacacac (σ2) |
+| abababacad | = dadadadbdc in C1 | abacadadad (σ2) | ababacabab | = dadadcdada in C1 |  |
+| ababacabac | = dadadcdadc in C1 | abacabacac (σ2) | ababacabad | = bababdbabc in C6 | abacadacac (σ2) |
+| ababacacab | which is K7 | abacacabab (σ2) | ababacacad | which is K6 | abacacadad (σ2) |
+| ababacadab | = dadadcdbda in C1 | abacadabab (σ2) | ababacadac | = dadadcdbdc in C1 | abacabadad (σ2) |
+| ababacadad | = bababdbcbc in C6 |  | abacababac | = cbcdcbcbcd in C3 | abacacabac (σ2) |
+| abacababad | = dadbdadadc in C1 | abacacadac (σ2) | abacabacab | = dadbdadbda in C1 |  |
+| abacabacad | = dadbdadbdc in C1 | abacadacad (σ2) | abacabadab | = dcdadcdbdc in C1 |  |
+| abacabadac | = dcdadcdbda in C1 | abacadabad (σ2) | abacacabad | read by σ2 adabacacab = cacdcbcbcd in C3 | abacadadac (σ2) |
 | abacacacab | = dcdadadadc in C1 |  | abacacacad | which is K9 |  |
-| abacacadab | = dcdadadbdc in C1 | abacadadab | abacadabac | = cbcdcacbcd in C3 |  |
+| abacacadab | = dcdadadbdc in C1 | abacadadab (σ2) | abacadabac | = cbcdcacbcd in C3 |  |
 | abacadacab | = dadbdcdbda in C1 |  |  |  |  |
 
 So no allowed colouring is in S(K), and configuration 14 does not appear in T, given the drafts named above. ∎
 
-Lines: 8 classes, 33 swaps, 25 allowed colourings, 7 in the lemmas used, together 73; with 10 that justify the reducer 83. Comparisons: 1064, without the reducer.
+Lines: 8 classes, 33 swaps, 25 allowed colourings, 7 in the lemmas used, together 73; with 10 that justify the reducer 83. Comparisons: 1064, without the reducer: 989 here and 75 in the lemmas used.
 
 ## Configuration 19
 
@@ -2535,7 +2546,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 3, 2, 1, 10, 9, 8, 7, 6, 5, 4
+- σ2: read the ring as 3, 2, 1, 10, 9, 8, 7, 6, 5, 4; the vertices 11, 12, 13, 14, 15, 16, 17 go to 11, 13, 12, 17, 16, 15, 14
 
 | Class | Colours | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -2549,23 +2560,23 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| ababababab | = adadadadad in C5 |  | ababababac | = adadadadab in C1 | abacababab |
-| abababacab | = adadadabad in C2 | ababacabab | abababacac | = adadadacac in C1 | abacacabab |
-| abababacad | = adadadacab in C1 | abacadabab | ababacabac | = adadabadab in C1 | abacabacab |
-| ababacabad | = adadabadac in C1 | abacabadab | ababacacab | = adadababad in C2 |  |
-| ababacacac | = adadababab in C2 | abacacacab | ababacacad | = adadababac in C3 | abacadadab |
-| ababacadab | = adadabacad in C2 |  | ababacadac | = adadabacab in C1 | abacadacab |
-| ababacadad | = adadabacac in C1 | abacacadab | abacababac | = adacadadac in C1 |  |
-| abacababad | = adacadadab in C1 |  | abacabacac | = adacadacac in C1 | abacacabac |
-| abacabacad | = adacadacab in C1 | abacadabad | abacabadac | read by σ2 abacadabac = adacabadac in C1 | abacadabac |
-| abacabadad | = adacadabab in C2 | abacacabad | abacacacac | = adacacacac in C4 |  |
-| abacacacad | = adacacacab in C4 | abacadadad | abacacadac | = adacacabac in C3 | abacadacac |
+| ababababab | = adadadadad in C5 |  | ababababac | = adadadadab in C1 | abacababab (σ2) |
+| abababacab | = adadadabad in C2 | ababacabab (σ2) | abababacac | = adadadacac in C1 | abacacabab (σ2) |
+| abababacad | = adadadacab in C1 | abacadabab (σ2) | ababacabac | = adadabadab in C1 | abacabacab (σ2) |
+| ababacabad | = adadabadac in C1 | abacabadab (σ2) | ababacacab | = adadababad in C2 |  |
+| ababacacac | = adadababab in C2 | abacacacab (σ2) | ababacacad | = adadababac in C3 | abacadadab (σ2) |
+| ababacadab | = adadabacad in C2 |  | ababacadac | = adadabacab in C1 | abacadacab (σ2) |
+| ababacadad | = adadabacac in C1 | abacacadab (σ2) | abacababac | = adacadadac in C1 |  |
+| abacababad | = adacadadab in C1 |  | abacabacac | = adacadacac in C1 | abacacabac (σ2) |
+| abacabacad | = adacadacab in C1 | abacadabad (σ2) | abacabadac | read by σ2 abacadabac = adacabadac in C1 | abacadabac (σ2) |
+| abacabadad | = adacadabab in C2 | abacacabad (σ2) | abacacacac | = adacacacac in C4 |  |
+| abacacacad | = adacacacab in C4 | abacadadad (σ2) | abacacadac | = adacacabac in C3 | abacadacac (σ2) |
 | abacacadad | = adacacabab in C3 |  | abacadacad | = adacabacab in C1 |  |
 | abacadadac | = adacababac in C3 |  |  |  |  |
 
 So no allowed colouring is in S(K), and configuration 19 does not appear in T, given the drafts named above. ∎
 
-Lines: 5 classes, 0 swaps, 25 allowed colourings, 0 in the lemmas used, together 30; with 10 that justify the reducer 40. Comparisons: 440, without the reducer.
+Lines: 5 classes, 0 swaps, 25 allowed colourings, 0 in the lemmas used, together 30; with 10 that justify the reducer 40. Comparisons: 440, without the reducer: 440 here and 0 in the lemmas used.
 
 ## Configuration 45
 
@@ -2652,7 +2663,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 5, 4, 3, 2, 1, 10, 9, 8, 7, 6
+- σ2: read the ring as 5, 4, 3, 2, 1, 10, 9, 8, 7, 6; the vertices 11, 12, 13, 14, 15, 16, 17, 18, 19 go to 11, 13, 12, 16, 15, 14, 17, 19, 18
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -2718,24 +2729,24 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| ababababab | which is K6 |  | ababababac | which is K4 | ababacabab |
-| abababacab | = acacacabac in C2 |  | abababacac | which is K5 | ababacacab |
-| abababacad | = acacacabad in C2 | ababacadab | ababacabac | which is K7 |  |
+| ababababab | which is K6 |  | ababababac | which is K4 | ababacabab (σ2) |
+| abababacab | = acacacabac in C2 |  | abababacac | which is K5 | ababacacab (σ2) |
+| abababacad | = acacacabad in C2 | ababacadab (σ2) | ababacabac | which is K7 |  |
 | ababacabad | which is K2 |  | ababacacac | which is K3 |  |
-| ababacacad | which is K1 | ababacadad | ababacadac | = acacadabad in C2 |  |
-| abcbababab | = dabadadada in C3 |  | abcbababac | = dabadadadb in C3 | abcbacabab |
-| abcbababad | = dacadadadb in C3 | abcbadabab | abcbabacab | = dacadadcda in C1 |  |
-| abcbabacac | = acbcacabab in C5 | abcbacacab | abcbabacad | = dacadadcdb in C1 | abcbadacab |
-| abcbabadab | = dabadadcda in C1 |  | abcbabadac | = dabadadcdb in C1 | abcbacadab |
-| abcbabadad | = acdcacabab in C5 | abcbadadab | abcbacabac | = dbabdadbda in C6 |  |
-| abcbacabad | = dacadcdadb in C3 | abcbadabac | abcbacacac | = acbcababab in C5 |  |
-| abcbacacad | = dacadcdcdb in C1 | abcbadacac | abcbacadac | = dacadcdbdc in C9 |  |
-| abcbacadad | read by σ2 abcbadadac = dabadcdcdb in C1 | abcbadadac | abcbadabad | = dbabdcdbdc in C6 |  |
+| ababacacad | which is K1 | ababacadad (σ2) | ababacadac | = acacadabad in C2 |  |
+| abcbababab | = dabadadada in C3 |  | abcbababac | = dabadadadb in C3 | abcbacabab (σ2) |
+| abcbababad | = dacadadadb in C3 | abcbadabab (σ2) | abcbabacab | = dacadadcda in C1 |  |
+| abcbabacac | = acbcacabab in C5 | abcbacacab (σ2) | abcbabacad | = dacadadcdb in C1 | abcbadacab (σ2) |
+| abcbabadab | = dabadadcda in C1 |  | abcbabadac | = dabadadcdb in C1 | abcbacadab (σ2) |
+| abcbabadad | = acdcacabab in C5 | abcbadadab (σ2) | abcbacabac | = dbabdadbda in C6 |  |
+| abcbacabad | = dacadcdadb in C3 | abcbadabac (σ2) | abcbacacac | = acbcababab in C5 |  |
+| abcbacacad | = dacadcdcdb in C1 | abcbadacac (σ2) | abcbacadac | = dacadcdbdc in C9 |  |
+| abcbacadad | read by σ2 abcbadadac = dabadcdcdb in C1 | abcbadadac (σ2) | abcbadabad | = dbabdcdbdc in C6 |  |
 | abcbadacad | = acbcadabad in C2 |  | abcbadadad | = acdcababab in C5 |  |
 
 So no allowed colouring is in S(K), and configuration 45 does not appear in T, given the drafts named above. ∎
 
-Lines: 12 classes, 24 swaps, 28 allowed colourings, 17 in the lemmas used, together 81; with 15 that justify the reducer 96. Comparisons: 1374, without the reducer.
+Lines: 12 classes, 24 swaps, 28 allowed colourings, 17 in the lemmas used, together 81; with 15 that justify the reducer 96. Comparisons: 1374, without the reducer: 1174 here and 200 in the lemmas used.
 
 ## Configuration 46
 
@@ -2913,7 +2924,7 @@ different blocks.
 
 So no allowed colouring is in S(K), and configuration 46 does not appear in T, given the drafts named above. ∎
 
-Lines: 15 classes, 24 swaps, 41 allowed colourings, 17 in the lemmas used, together 97; with 15 that justify the reducer 112. Comparisons: 1490, without the reducer.
+Lines: 15 classes, 24 swaps, 41 allowed colourings, 17 in the lemmas used, together 97; with 15 that justify the reducer 112. Comparisons: 1490, without the reducer: 1290 here and 200 in the lemmas used.
 
 ## Configuration 48
 
@@ -3021,7 +3032,7 @@ different blocks.
 
 So no allowed colouring is in S(K), and configuration 48 does not appear in T, given the drafts named above. ∎
 
-Lines: 6 classes, 0 swaps, 41 allowed colourings, 7 in the lemmas used, together 54; with 10 that justify the reducer 64. Comparisons: 702, without the reducer.
+Lines: 6 classes, 0 swaps, 41 allowed colourings, 7 in the lemmas used, together 54; with 10 that justify the reducer 64. Comparisons: 702, without the reducer: 610 here and 92 in the lemmas used.
 
 ## Configuration 77
 
@@ -3097,6 +3108,8 @@ different blocks.
 
 **Classes and steps.**
 
+- σ2: read the ring as 1, 10, 9, 8, 7, 6, 5, 4, 3, 2; the vertices 11, 12, 13, 14, 15, 16, 17, 18 go to 16, 12, 18, 17, 15, 11, 14, 13
+
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | C1 | 11=a, 12=b, 13=c, 14=b, 15=c, 16=d, 17=b, 18=a |  | d | abd | ad | acd | ad | abd | ad | acd | cd | bcd |
@@ -3107,23 +3120,23 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| ababababab | = adadadadad in C2 |  | ababababac | = dadadadadb in C1 | abacacacac |
-| abababacab | = adadadacad in C2 | abacababab | abababacac | = dadadadcdc in C1 | ababacacac |
-| abababacad | = dadadadcdb in C1 | abacadadad | ababacabab | = adadabadad in C2 |  |
-| ababacabac | = dadadbdadb in C1 | abacabacac | ababacabad | = dadadbdadc in C1 | abacadacac |
-| ababacacab | = cbcbcdcdcb in C3 | abacacabab | ababacacad | = cbcbcdcdca in C3 | abacacadad |
-| ababacadab | = adadabacad in C2 | abacadabab | ababacadac | = dadadbdcdb in C1 | abacabadad |
-| ababacadad | = dadadbdcdc in C1 |  | abacababac | = dadcdadadc in C1 | abacacabac |
-| abacababad | = dadcdadadb in C1 | abacacadac | abacabacab | = dbdadbdadb in C1 |  |
-| abacabacad | = dadcdadcdb in C1 | abacadacad | abacabadab | = dbdadbdcdb in C1 |  |
-| abacabadac | = dbdcdbdadc in C1 | abacadabad | abacacabad | = cbcdcdcbca in C3 | abacadadac |
+| ababababab | = adadadadad in C2 |  | ababababac | = dadadadadb in C1 | abacacacac (σ2) |
+| abababacab | = adadadacad in C2 | abacababab (σ2) | abababacac | = dadadadcdc in C1 | ababacacac (σ2) |
+| abababacad | = dadadadcdb in C1 | abacadadad (σ2) | ababacabab | = adadabadad in C2 |  |
+| ababacabac | = dadadbdadb in C1 | abacabacac (σ2) | ababacabad | = dadadbdadc in C1 | abacadacac (σ2) |
+| ababacacab | = cbcbcdcdcb in C3 | abacacabab (σ2) | ababacacad | = cbcbcdcdca in C3 | abacacadad (σ2) |
+| ababacadab | = adadabacad in C2 | abacadabab (σ2) | ababacadac | = dadadbdcdb in C1 | abacabadad (σ2) |
+| ababacadad | = dadadbdcdc in C1 |  | abacababac | = dadcdadadc in C1 | abacacabac (σ2) |
+| abacababad | = dadcdadadb in C1 | abacacadac (σ2) | abacabacab | = dbdadbdadb in C1 |  |
+| abacabacad | = dadcdadcdb in C1 | abacadacad (σ2) | abacabadab | = dbdadbdcdb in C1 |  |
+| abacabadac | = dbdcdbdadc in C1 | abacadabad (σ2) | abacacabad | = cbcdcdcbca in C3 | abacadadac (σ2) |
 | abacacacab | = dbdadadadb in C1 |  | abacacacad | = dbdadadadc in C1 |  |
-| abacacadab | = dbdadadcdb in C1 | abacadadab | abacadabac | = dadcdbdadc in C1 |  |
+| abacacadab | = dbdadadcdb in C1 | abacadadab (σ2) | abacadabac | = dadcdbdadc in C1 |  |
 | abacadacab | = dbdcdadcdb in C1 |  |  |  |  |
 
 So no allowed colouring is in S(K), and configuration 77 does not appear in T, given the drafts named above. ∎
 
-Lines: 3 classes, 0 swaps, 25 allowed colourings, 4 in the lemmas used, together 32; with 11 that justify the reducer 43. Comparisons: 390, without the reducer.
+Lines: 3 classes, 0 swaps, 25 allowed colourings, 4 in the lemmas used, together 32; with 11 that justify the reducer 43. Comparisons: 390, without the reducer: 357 here and 33 in the lemmas used.
 
 ## Configuration 325
 
@@ -3210,9 +3223,9 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 1, 10, 9, 8, 7, 6, 5, 4, 3, 2
-- σ3: read the ring as 6, 5, 4, 3, 2, 1, 10, 9, 8, 7
-- σ4: read the ring as 6, 7, 8, 9, 10, 1, 2, 3, 4, 5
+- σ2: read the ring as 1, 10, 9, 8, 7, 6, 5, 4, 3, 2; the vertices 11, 12, 13, 14, 15, 16, 17 go to 11, 17, 16, 15, 14, 13, 12
+- σ3: read the ring as 6, 5, 4, 3, 2, 1, 10, 9, 8, 7; the vertices 11, 12, 13, 14, 15, 16, 17 go to 11, 14, 13, 12, 17, 16, 15
+- σ4: read the ring as 6, 7, 8, 9, 10, 1, 2, 3, 4, 5; the vertices 11, 12, 13, 14, 15, 16, 17 go to 11, 15, 16, 17, 12, 13, 14
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -3271,20 +3284,20 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abacbabacb | = dcdacdcdac in C2 | abcababcab | abacbabadb | which is K6 | abcababdab |
-| abacbabcab | = dcdacdcadc in C2 | abcababacb | abacbabcdb | = babdabadca in C4 | abcababdcb, abcdbabacb, abcdbabdab |
-| abacbabdab | which is K3 | abcababadb | abacbabdcb | read by σ4 abdcbabacb = badcababca in C9 | abcababcdb, abcdbabadb, abcdbabcab |
-| abacbacabc | = babdabdbad in C5 | abcabacbac | abacbacadc | read by σ4 acadcabacb = babdabcbac in C1 | abacbadabd, abcabacdac, abcabadbad |
-| abacbacbac | = babdabdabd in C5 | abcabacabc | abacbacbdc | = dcdacdacba in C3 | abcabacdbc, abcdbacabc, abcdbadbad |
-| abacbacdac | read by σ2 acadcabcab = babdabcabc in C1 | abacbadbad, abcabacadc, abcabadabd | abacbacdbc | read by σ3 abcabacbdc = dcadcdacba in C3 | abcabacbdc, abcdbacbac, abcdbadabd |
-| abacbadacd | = dcdacdbdab in C7 | abcabadcad | abacbadbcd | read by σ4 adbcdabacb = badcabdbcd in C8 | abcabadcbd, abcdbacadc, abcdbadcad |
-| abacbadcad | = dcdacdbadb in C7 | abcabadacd | abacbadcbd | read by σ2 adbcdabcab = badcabdcbd in C8 | abcabadbcd, abcdbacdac, abcdbadacd |
+| abacbabacb | = dcdacdcdac in C2 | abcababcab (σ2) | abacbabadb | which is K6 | abcababdab (σ2) |
+| abacbabcab | = dcdacdcadc in C2 | abcababacb (σ3) | abacbabcdb | = babdabadca in C4 | abcababdcb (σ3), abcdbabacb (σ4), abcdbabdab (σ2) |
+| abacbabdab | which is K3 | abcababadb (σ3) | abacbabdcb | read by σ4 abdcbabacb = badcababca in C9 | abcababcdb (σ3), abcdbabadb (σ4), abcdbabcab (σ2) |
+| abacbacabc | = babdabdbad in C5 | abcabacbac (σ2) | abacbacadc | read by σ4 acadcabacb = babdabcbac in C1 | abacbadabd (σ4), abcabacdac (σ3), abcabadbad (σ2) |
+| abacbacbac | = babdabdabd in C5 | abcabacabc (σ3) | abacbacbdc | = dcdacdacba in C3 | abcabacdbc (σ3), abcdbacabc (σ4), abcdbadbad (σ2) |
+| abacbacdac | read by σ2 acadcabcab = babdabcabc in C1 | abacbadbad (σ2), abcabacadc (σ3), abcabadabd (σ4) | abacbacdbc | read by σ3 abcabacbdc = dcadcdacba in C3 | abcabacbdc (σ3), abcdbacbac (σ2), abcdbadabd (σ4) |
+| abacbadacd | = dcdacdbdab in C7 | abcabadcad (σ2) | abacbadbcd | read by σ4 adbcdabacb = badcabdbcd in C8 | abcabadcbd (σ3), abcdbacadc (σ4), abcdbadcad (σ2) |
+| abacbadcad | = dcdacdbadb in C7 | abcabadacd (σ3) | abacbadcbd | read by σ2 adbcdabcab = badcabdcbd in C8 | abcabadbcd (σ3), abcdbacdac (σ2), abcdbadacd (σ4) |
 | abcdbabcdb | = cadbacadba in C10 |  | abcdbabdcb | = cadbacabda in C11 |  |
-| abcdbacbdc | read by σ2 acdbcabdcb = badcabcdac in C13 | abcdbadcbd | abcdbacdbc | read by σ3 abdcbacbdc = badcabcadc in C14 | abcdbadbcd |
+| abcdbacbdc | read by σ2 acdbcabdcb = badcabcdac in C13 | abcdbadcbd (σ2) | abcdbacdbc | read by σ3 abdcbacbdc = badcabcadc in C14 | abcdbadbcd (σ3) |
 
 So no allowed colouring is in S(K), and configuration 325 does not appear in T, given the drafts named above. ∎
 
-Lines: 15 classes, 17 swaps, 20 allowed colourings, 11 in the lemmas used, together 63; with 17 that justify the reducer 80. Comparisons: 1306, without the reducer.
+Lines: 15 classes, 17 swaps, 20 allowed colourings, 11 in the lemmas used, together 63; with 17 that justify the reducer 80. Comparisons: 1306, without the reducer: 1176 here and 130 in the lemmas used.
 
 ## Configuration 344
 
@@ -3456,7 +3469,7 @@ different blocks.
 
 So no allowed colouring is in S(K), and configuration 344 does not appear in T, given the drafts named above. ∎
 
-Lines: 12 classes, 25 swaps, 41 allowed colourings, 11 in the lemmas used, together 89; with 15 that justify the reducer 104. Comparisons: 1265, without the reducer.
+Lines: 12 classes, 25 swaps, 41 allowed colourings, 11 in the lemmas used, together 89; with 15 that justify the reducer 104. Comparisons: 1265, without the reducer: 1135 here and 130 in the lemmas used.
 
 ## Configuration 567
 
@@ -3538,7 +3551,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 3, 2, 1, 10, 9, 8, 7, 6, 5, 4
+- σ2: read the ring as 3, 2, 1, 10, 9, 8, 7, 6, 5, 4; the vertices 11, 12, 13, 14, 15, 16, 17 go to 11, 17, 16, 15, 14, 13, 12
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -3631,27 +3644,27 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| ababacbcab | = dcdcdacadc in C1 |  | ababacbcac | = dcdcdacada in C1 | abacacbcab |
-| ababacbcad | = dcdcdacadb in C4 | abacadbdab | ababacbdab | = dcdcdacbdc in C1 |  |
-| ababacbdac | = dcdcdacbda in C1 | abacadbcab | ababacbdad | read by σ2 abadadbcab = dcdadacbdc in C1 | abacacbdab |
-| abacacbcac | = dcdadacada in C1 |  | abacacbcad | = dcdadacadb in C4 | abacadbdad |
-| abacacbdac | = dcdadacbda in C1 | abacadbcac | abacacbdad | which is K11 |  |
+| ababacbcab | = dcdcdacadc in C1 |  | ababacbcac | = dcdcdacada in C1 | abacacbcab (σ2) |
+| ababacbcad | = dcdcdacadb in C4 | abacadbdab (σ2) | ababacbdab | = dcdcdacbdc in C1 |  |
+| ababacbdac | = dcdcdacbda in C1 | abacadbcab (σ2) | ababacbdad | read by σ2 abadadbcab = dcdadacbdc in C1 | abacacbdab (σ2) |
+| abacacbcac | = dcdadacada in C1 |  | abacacbcad | = dcdadacadb in C4 | abacadbdad (σ2) |
+| abacacbdac | = dcdadacbda in C1 | abacadbcac (σ2) | abacacbdad | which is K11 |  |
 | abacadbcad | which is K9 |  | abacadbdac | which is K8 |  |
-| abcacabcab | which is K3 | abcbcabcac | abcacabcac | which is K6 |  |
-| abcacabcad | which is K12 | abcdcabcac | abcacabdab | which is K10 | abcbcdbcac |
-| abcacabdac | which is K1 | abcacdbcac | abcacabdad | which is K2 | abcdcdbcac |
-| abcacdbcab | read by σ2 cbabacbdca = bcdcdbcabd in C3 | abcbcabdac | abcacdbcad | read by σ2 cbadacbdca = bcdadbcabd in C3 | abcdcabdac |
-| abcacdbdab | read by σ2 cbabadbdca = bcdcdacabd in C3 | abcbcdbdac | abcacdbdac | = cbdcdabacd in C5 |  |
-| abcacdbdad | = cbdcdabaca in C5 | abcdcdbdac | abcbcabcab | = bcdcdbcdbc in C2 |  |
-| abcbcabcad | = bcdcdbcdba in C2 | abcdcabcab | abcbcabdab | = bcdcdbcabc in C2 | abcbcdbcab |
-| abcbcabdad | = bcdcdbcaba in C2 | abcdcdbcab | abcbcdbcad | = bcdcdacdba in C2 | abcdcabdab |
-| abcbcdbdab | = bcdcdacabc in C2 |  | abcbcdbdad | = bcdcdacaba in C2 | abcdcdbdab |
-| abcdcabcad | = bcdadbcdba in C2 |  | abcdcabdad | = bcdadbcaba in C2 | abcdcdbcad |
+| abcacabcab | which is K3 | abcbcabcac (σ2) | abcacabcac | which is K6 |  |
+| abcacabcad | which is K12 | abcdcabcac (σ2) | abcacabdab | which is K10 | abcbcdbcac (σ2) |
+| abcacabdac | which is K1 | abcacdbcac (σ2) | abcacabdad | which is K2 | abcdcdbcac (σ2) |
+| abcacdbcab | read by σ2 cbabacbdca = bcdcdbcabd in C3 | abcbcabdac (σ2) | abcacdbcad | read by σ2 cbadacbdca = bcdadbcabd in C3 | abcdcabdac (σ2) |
+| abcacdbdab | read by σ2 cbabadbdca = bcdcdacabd in C3 | abcbcdbdac (σ2) | abcacdbdac | = cbdcdabacd in C5 |  |
+| abcacdbdad | = cbdcdabaca in C5 | abcdcdbdac (σ2) | abcbcabcab | = bcdcdbcdbc in C2 |  |
+| abcbcabcad | = bcdcdbcdba in C2 | abcdcabcab (σ2) | abcbcabdab | = bcdcdbcabc in C2 | abcbcdbcab (σ2) |
+| abcbcabdad | = bcdcdbcaba in C2 | abcdcdbcab (σ2) | abcbcdbcad | = bcdcdacdba in C2 | abcdcabdab (σ2) |
+| abcbcdbdab | = bcdcdacabc in C2 |  | abcbcdbdad | = bcdcdacaba in C2 | abcdcdbdab (σ2) |
+| abcdcabcad | = bcdadbcdba in C2 |  | abcdcabdad | = bcdadbcaba in C2 | abcdcdbcad (σ2) |
 | abcdcdbdad | = bcdadacaba in C2 |  |  |  |  |
 
 So no allowed colouring is in S(K), and configuration 567 does not appear in T, given the drafts named above. ∎
 
-Lines: 11 classes, 37 swaps, 33 allowed colourings, 11 in the lemmas used, together 92; with 15 that justify the reducer 107. Comparisons: 1445, without the reducer.
+Lines: 11 classes, 37 swaps, 33 allowed colourings, 11 in the lemmas used, together 92; with 15 that justify the reducer 107. Comparisons: 1445, without the reducer: 1315 here and 130 in the lemmas used.
 
 ## Configuration 21
 
@@ -3722,7 +3735,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 2, 1, 11, 10, 9, 8, 7, 6, 5, 4, 3
+- σ2: read the ring as 2, 1, 11, 10, 9, 8, 7, 6, 5, 4, 3; the vertices 12, 13, 14, 15, 16, 17, 18 go to 12, 13, 18, 17, 16, 15, 14
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -3785,7 +3798,7 @@ different blocks.
 
 So no allowed colouring is in S(K), and configuration 21 does not appear in T, given the drafts named above. ∎
 
-Lines: 10 classes, 0 swaps, 81 allowed colourings, 7 in the lemmas used, together 98; with 10 that justify the reducer 108. Comparisons: 1539, without the reducer.
+Lines: 10 classes, 0 swaps, 81 allowed colourings, 7 in the lemmas used, together 98; with 10 that justify the reducer 108. Comparisons: 1539, without the reducer: 1464 here and 75 in the lemmas used.
 
 ## Configuration 105
 
@@ -3921,7 +3934,7 @@ different blocks.
 
 So no allowed colouring is in S(K), and configuration 105 does not appear in T, given the drafts named above. ∎
 
-Lines: 12 classes, 0 swaps, 81 allowed colourings, 19 in the lemmas used, together 112; with 10 that justify the reducer 122. Comparisons: 1618, without the reducer.
+Lines: 12 classes, 0 swaps, 81 allowed colourings, 19 in the lemmas used, together 112; with 10 that justify the reducer 122. Comparisons: 1618, without the reducer: 1382 here and 236 in the lemmas used.
 
 ## Configuration 349
 
@@ -4012,7 +4025,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 6, 5, 4, 3, 2, 1, 11, 10, 9, 8, 7
+- σ2: read the ring as 6, 5, 4, 3, 2, 1, 11, 10, 9, 8, 7; the vertices 12, 13, 14, 15, 16, 17, 18, 19, 20 go to 12, 15, 14, 13, 18, 17, 16, 20, 19
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -4034,31 +4047,31 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abacbababab | = babdabababa in C12 | abcabababab | abacbababac | = dcdacdcdcda in C1 | abcabacabab |
-| abacbababad | = dcdacdcdcdb in C1 | abcabadabab | abacbabacab | = babdababdba in C7 | abcababacab |
-| abacbabacac | = dcdacdcdada in C3 | abcabacacab | abacbabacad | = dcdacdcdadb in C3 | abcabadacab |
-| abacbabadab | = dcdacdcdbdc in C10 | abcababadab | abacbabadac | = dcdacdcdbda in C2 | abcabacadab |
-| abacbabadad | = dcdacdcdbdb in C2 | abcabadadab | abacbacabab | = babdabdbaba in C12 | abcabababac |
-| abacbacabac | = dcdacdadcda in C1 | abcabacabac | abacbacabad | = dcdacdadcdb in C1 | abcabadabac |
-| abacbacacab | read by σ2 abcababacac = dcadcdcdada in C3 | abcababacac | abacbacacac | = dcdacdadada in C3 | abcabacacac |
-| abacbacacad | = dcdacdadadb in C3 | abcabadacac | abacbacadab | = dcdacdadbdc in C10 | abcababadac |
-| abacbacadac | = dcdacdadbda in C2 | abcabacadac | abacbacadad | = dcdacdadbdb in C2 | abcabadadac |
-| abacbadabab | read by σ2 abcabababad = dcadcdcdcdb in C1 | abcabababad | abacbadabac | = dcdacdbdcda in C11 | abcabacabad |
-| abacbadabad | = dcdacdbdcdb in C11 | abcabadabad | abacbadacab | = babdabcbdba in C7 | abcababacad |
-| abacbadacac | read by σ2 abcabacacad = dcadcdadadb in C3 | abcabacacad | abacbadacad | = babdabcbdbc in C7 | abcabadacad |
-| abacbadadab | read by σ2 abcababadad = dcadcdcdbdb in C2 | abcababadad | abacbadadac | = cacbacdcdcb in C13 | abcabacadad |
-| abacbadadad | = cacbacdcdcd in C13 | abcabadadad | abcdbababab | = cadbacacaca in C9 |  |
-| abcdbababac | = cadbacacacd in C9 | abcdbadabab | abcdbababad | read by σ2 abdcbadabab = badcabdbaba in C5 | abcdbacabab |
-| abcdbabacab | read by σ2 abdcbabacab = cadbacacbca in C4 | abcdbabadab | abcdbabacac | read by σ2 abdcbacacab = badcabcbcba in C6 | abcdbadadab |
-| abcdbabacad | read by σ2 abdcbadacab = cadbacdcbca in C4 | abcdbacadab | abcdbabadac | = cadbacacbcd in C4 | abcdbadacab |
-| abcdbabadad | = badcababcbc in C8 | abcdbacacab | abcdbacabac | read by σ2 abdcbacabac = badcabcbabc in C5 | abcdbadabad |
-| abcdbacabad | = badcabdbabc in C5 |  | abcdbacacac | read by σ2 abdcbacacac = badcabcbcbc in C6 | abcdbadadad |
-| abcdbacacad | read by σ2 abdcbadacac = badcabdbcbc in C6 | abcdbacadad | abcdbacadac | = cadbacdcbcd in C4 | abcdbadacad |
-| abcdbadabac | = cadbacbcacd in C9 |  | abcdbadacac | read by σ2 abdcbacacad = badcabcbcbd in C8 | abcdbadadac |
+| abacbababab | = babdabababa in C12 | abcabababab (σ2) | abacbababac | = dcdacdcdcda in C1 | abcabacabab (σ2) |
+| abacbababad | = dcdacdcdcdb in C1 | abcabadabab (σ2) | abacbabacab | = babdababdba in C7 | abcababacab (σ2) |
+| abacbabacac | = dcdacdcdada in C3 | abcabacacab (σ2) | abacbabacad | = dcdacdcdadb in C3 | abcabadacab (σ2) |
+| abacbabadab | = dcdacdcdbdc in C10 | abcababadab (σ2) | abacbabadac | = dcdacdcdbda in C2 | abcabacadab (σ2) |
+| abacbabadad | = dcdacdcdbdb in C2 | abcabadadab (σ2) | abacbacabab | = babdabdbaba in C12 | abcabababac (σ2) |
+| abacbacabac | = dcdacdadcda in C1 | abcabacabac (σ2) | abacbacabad | = dcdacdadcdb in C1 | abcabadabac (σ2) |
+| abacbacacab | read by σ2 abcababacac = dcadcdcdada in C3 | abcababacac (σ2) | abacbacacac | = dcdacdadada in C3 | abcabacacac (σ2) |
+| abacbacacad | = dcdacdadadb in C3 | abcabadacac (σ2) | abacbacadab | = dcdacdadbdc in C10 | abcababadac (σ2) |
+| abacbacadac | = dcdacdadbda in C2 | abcabacadac (σ2) | abacbacadad | = dcdacdadbdb in C2 | abcabadadac (σ2) |
+| abacbadabab | read by σ2 abcabababad = dcadcdcdcdb in C1 | abcabababad (σ2) | abacbadabac | = dcdacdbdcda in C11 | abcabacabad (σ2) |
+| abacbadabad | = dcdacdbdcdb in C11 | abcabadabad (σ2) | abacbadacab | = babdabcbdba in C7 | abcababacad (σ2) |
+| abacbadacac | read by σ2 abcabacacad = dcadcdadadb in C3 | abcabacacad (σ2) | abacbadacad | = babdabcbdbc in C7 | abcabadacad (σ2) |
+| abacbadadab | read by σ2 abcababadad = dcadcdcdbdb in C2 | abcababadad (σ2) | abacbadadac | = cacbacdcdcb in C13 | abcabacadad (σ2) |
+| abacbadadad | = cacbacdcdcd in C13 | abcabadadad (σ2) | abcdbababab | = cadbacacaca in C9 |  |
+| abcdbababac | = cadbacacacd in C9 | abcdbadabab (σ2) | abcdbababad | read by σ2 abdcbadabab = badcabdbaba in C5 | abcdbacabab (σ2) |
+| abcdbabacab | read by σ2 abdcbabacab = cadbacacbca in C4 | abcdbabadab (σ2) | abcdbabacac | read by σ2 abdcbacacab = badcabcbcba in C6 | abcdbadadab (σ2) |
+| abcdbabacad | read by σ2 abdcbadacab = cadbacdcbca in C4 | abcdbacadab (σ2) | abcdbabadac | = cadbacacbcd in C4 | abcdbadacab (σ2) |
+| abcdbabadad | = badcababcbc in C8 | abcdbacacab (σ2) | abcdbacabac | read by σ2 abdcbacabac = badcabcbabc in C5 | abcdbadabad (σ2) |
+| abcdbacabad | = badcabdbabc in C5 |  | abcdbacacac | read by σ2 abdcbacacac = badcabcbcbc in C6 | abcdbadadad (σ2) |
+| abcdbacacad | read by σ2 abdcbadacac = badcabdbcbc in C6 | abcdbacadad (σ2) | abcdbacadac | = cadbacdcbcd in C4 | abcdbadacad (σ2) |
+| abcdbadabac | = cadbacbcacd in C9 |  | abcdbadacac | read by σ2 abdcbacacad = badcabcbcbd in C8 | abcdbadadac (σ2) |
 
 So no allowed colouring is in S(K), and configuration 349 does not appear in T, given the drafts named above. ∎
 
-Lines: 13 classes, 0 swaps, 42 allowed colourings, 4 in the lemmas used, together 59; with 16 that justify the reducer 75. Comparisons: 1165, without the reducer.
+Lines: 13 classes, 0 swaps, 42 allowed colourings, 4 in the lemmas used, together 59; with 16 that justify the reducer 75. Comparisons: 1165, without the reducer: 1132 here and 33 in the lemmas used.
 
 ## Configuration 350
 
@@ -4221,7 +4234,7 @@ different blocks.
 
 So no allowed colouring is in S(K), and configuration 350 does not appear in T, given the drafts named above. ∎
 
-Lines: 21 classes, 0 swaps, 81 allowed colourings, 4 in the lemmas used, together 106; with 16 that justify the reducer 122. Comparisons: 1715, without the reducer.
+Lines: 21 classes, 0 swaps, 81 allowed colourings, 4 in the lemmas used, together 106; with 16 that justify the reducer 122. Comparisons: 1715, without the reducer: 1682 here and 33 in the lemmas used.
 
 ## Configuration 622
 
@@ -4307,7 +4320,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 3, 2, 1, 11, 10, 9, 8, 7, 6, 5, 4
+- σ2: read the ring as 3, 2, 1, 11, 10, 9, 8, 7, 6, 5, 4; the vertices 12, 13, 14, 15, 16, 17, 18, 19 go to 12, 19, 18, 17, 16, 15, 14, 13
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -4384,31 +4397,31 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abababacbab | which is K6 | abababcabab | abababacbac | = acacacabcab in C5 | abacabcabab |
-| abababacbad | = acacacabcad in C5 | abacabdabab | abababcabac | which is K1 | abacabacbab |
-| abababcabad | which is K5 | abacabadbab | abababcdbab | which is K7 |  |
-| abababcdbac | = bcbcbcdacbd in C7 | abacabdcbab | abababcdbad | = bcbcbcdacba in C7 | abacabcdbab |
-| ababacabcab | read by σ2 ababacbacab = adadacdacad in C6 | ababacbacab | ababacabcac | read by σ2 abacacbacab = adacacdacad in C6 | abacacbacab |
-| ababacabcad | which is K2 | abacadbadab | ababacadcab | = dcdcdadbadc in C8 | ababacdacab |
-| ababacadcac | = dcdcdadbada in C2 | abacacdacab | ababacadcad | = dcdcdadbadb in C2 | abacadcadab |
-| ababacbacac | = adadacdacac in C6 | abacacabcab | ababacbacad | read by σ2 abadacabcab = adabacadcad in C1 | abacadabdab |
-| ababacbdcab | = bdbdbcdacbd in C3 | ababacdbcab | ababacbdcac | = bdbdbcdacbc in C3 | abacacdbcab |
-| ababacbdcad | = dcdcdbcabda in C4 | abacadcbdab | ababacdacac | read by σ2 abacacadcab = adacacabcad in C5 | abacacadcab |
-| ababacdacad | read by σ2 abadacadcab = adabacabcad in C1 | abacadacdab | ababacdbcac | read by σ2 abacacbdcab = bdbcbcdacbd in C3 | abacacbdcab |
-| ababacdbcad | = dcdcdbacbda in C4 | abacadbcdab | abacabacbac | = acabacabcab in C1 | abacabcabac |
-| abacabacbad | = acabacabcad in C1 | abacabdabad | abacabadbac | = acabacadcab in C1 | abacabdabac |
-| abacabadbad | = acabacadcad in C1 | abacabcabad | abacabcdbac | = acabacbdcab in C1 | abacabdcbac |
+| abababacbab | which is K6 | abababcabab (σ2) | abababacbac | = acacacabcab in C5 | abacabcabab (σ2) |
+| abababacbad | = acacacabcad in C5 | abacabdabab (σ2) | abababcabac | which is K1 | abacabacbab (σ2) |
+| abababcabad | which is K5 | abacabadbab (σ2) | abababcdbab | which is K7 |  |
+| abababcdbac | = bcbcbcdacbd in C7 | abacabdcbab (σ2) | abababcdbad | = bcbcbcdacba in C7 | abacabcdbab (σ2) |
+| ababacabcab | read by σ2 ababacbacab = adadacdacad in C6 | ababacbacab (σ2) | ababacabcac | read by σ2 abacacbacab = adacacdacad in C6 | abacacbacab (σ2) |
+| ababacabcad | which is K2 | abacadbadab (σ2) | ababacadcab | = dcdcdadbadc in C8 | ababacdacab (σ2) |
+| ababacadcac | = dcdcdadbada in C2 | abacacdacab (σ2) | ababacadcad | = dcdcdadbadb in C2 | abacadcadab (σ2) |
+| ababacbacac | = adadacdacac in C6 | abacacabcab (σ2) | ababacbacad | read by σ2 abadacabcab = adabacadcad in C1 | abacadabdab (σ2) |
+| ababacbdcab | = bdbdbcdacbd in C3 | ababacdbcab (σ2) | ababacbdcac | = bdbdbcdacbc in C3 | abacacdbcab (σ2) |
+| ababacbdcad | = dcdcdbcabda in C4 | abacadcbdab (σ2) | ababacdacac | read by σ2 abacacadcab = adacacabcad in C5 | abacacadcab (σ2) |
+| ababacdacad | read by σ2 abadacadcab = adabacabcad in C1 | abacadacdab (σ2) | ababacdbcac | read by σ2 abacacbdcab = bdbcbcdacbd in C3 | abacacbdcab (σ2) |
+| ababacdbcad | = dcdcdbacbda in C4 | abacadbcdab (σ2) | abacabacbac | = acabacabcab in C1 | abacabcabac (σ2) |
+| abacabacbad | = acabacabcad in C1 | abacabdabad (σ2) | abacabadbac | = acabacadcab in C1 | abacabdabac (σ2) |
+| abacabadbad | = acabacadcad in C1 | abacabcabad (σ2) | abacabcdbac | = acabacbdcab in C1 | abacabdcbac (σ2) |
 | abacabcdbad | = acabacbdcad in C1 |  | abacabdcbad | = dbdadbcabdc in C4 |  |
-| abacacabcac | = dbdadadbada in C2 | abacacbacac | abacacabcad | = dbdadadbadc in C8 | abacadbadad |
-| abacacadcac | = dcdadadbada in C2 | abacacdacac | abacacadcad | = dcdadadbadb in C2 | abacadcadad |
-| abacacbacad | read by σ2 abadacabcac = dbdcdadbada in C2 | abacadabdad | abacacbdcac | = bdbcbcdacbc in C3 | abacacdbcac |
-| abacacbdcad | read by σ2 abadacdbcac = babdbcdacbc in C3 | abacadcbdad | abacacdacad | in C6 | abacadacdad |
-| abacacdbcad | = babcbcdacbd in C3 | abacadbcdad | abacadabdac | = adabacadcab in C1 | abacadbadac |
-| abacadacdac | = adabacabcab in C1 | abacadcadac | abacadbcdac | = dcdadbcabda in C4 | abacadcbdac |
+| abacacabcac | = dbdadadbada in C2 | abacacbacac (σ2) | abacacabcad | = dbdadadbadc in C8 | abacadbadad (σ2) |
+| abacacadcac | = dcdadadbada in C2 | abacacdacac (σ2) | abacacadcad | = dcdadadbadb in C2 | abacadcadad (σ2) |
+| abacacbacad | read by σ2 abadacabcac = dbdcdadbada in C2 | abacadabdad (σ2) | abacacbdcac | = bdbcbcdacbc in C3 | abacacdbcac (σ2) |
+| abacacbdcad | read by σ2 abadacdbcac = babdbcdacbc in C3 | abacadcbdad (σ2) | abacacdacad | in C6 | abacadacdad (σ2) |
+| abacacdbcad | = babcbcdacbd in C3 | abacadbcdad (σ2) | abacadabdac | = adabacadcab in C1 | abacadbadac (σ2) |
+| abacadacdac | = adabacabcab in C1 | abacadcadac (σ2) | abacadbcdac | = dcdadbcabda in C4 | abacadcbdac (σ2) |
 
 So no allowed colouring is in S(K), and configuration 622 does not appear in T, given the drafts named above. ∎
 
-Lines: 17 classes, 30 swaps, 42 allowed colourings, 11 in the lemmas used, together 100; with 15 that justify the reducer 115. Comparisons: 1884, without the reducer.
+Lines: 17 classes, 30 swaps, 42 allowed colourings, 11 in the lemmas used, together 100; with 15 that justify the reducer 115. Comparisons: 1884, without the reducer: 1754 here and 130 in the lemmas used.
 
 ## Configuration 100
 
@@ -4500,7 +4513,7 @@ different blocks.
 
 **Classes and steps.**
 
-- σ2: read the ring as 3, 2, 1, 12, 11, 10, 9, 8, 7, 6, 5, 4
+- σ2: read the ring as 3, 2, 1, 12, 11, 10, 9, 8, 7, 6, 5, 4; the vertices 13, 14, 15, 16, 17, 18, 19, 20 go to 13, 15, 14, 20, 19, 18, 17, 16
 
 | Class | Colours | Lemma | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -4516,42 +4529,42 @@ different blocks.
 
 | Word | Settled | Symmetric to it | Word | Settled | Symmetric to it |
 |---|---|---|---|---|---|
-| abababababab | = cdcdcdcdcdcd in C4 |  | abababababac | = cdcdcdcdcdcb in C4 | abacabababab |
-| ababababacab | = adadadadabad in C1 | ababacababab | ababababacac | = adadadadabab in C1 | abacacababab |
-| ababababacad | = adadadadacab in C1 | abacadababab | abababacabab | = cdcdcdcbcdcd in C4 |  |
-| abababacabac | = cdcdcdcbcdcb in C4 | abacabacabab | abababacabad | = adadadabadac in C5 | abacabadabab |
-| abababacacab | = adadadacacad in C1 | ababacacabab | abababacacac | = adadadacacac in C5 | abacacacabab |
-| abababacacad | = adadadacacab in C1 | abacadadabab | abababacadab | = adadadacabad in C1 | ababacadabab |
-| abababacadac | = cdcdcdcbcacb in C4 | abacadacabab | abababacadad | = adadadacabab in C1 | abacacadabab |
-| ababacababac | = adadabadadab in C2 | abacababacab | ababacababad | = adadabadadac in C2 | abacababadab |
-| ababacabacab | = adadabadabad in C1 |  | ababacabacac | = adadabadabab in C1 | abacacabacab |
-| ababacabacad | = adadabadabac in C2 | abacadabadab | ababacabadab | = adadabadacad in C1 |  |
-| ababacabadac | = adadabadacab in C1 | abacadabacab | ababacabadad | = adadacadabab in C2 | abacacabadab |
-| ababacacabac | = adadacacadac in C2 | abacabacacab | ababacacabad | = adadacacadab in C2 | abacabadadab |
-| ababacacacab | = adadacacacad in C6 |  | ababacacacac | read by σ2 abacacacacab = adacacacacad in C6 | abacacacacab |
-| ababacacacad | = adadacacacab in C6 | abacadadadab | ababacacadab | = adadacacabad in C6 | ababacadadab |
-| ababacacadac | = adadacacabac in C2 | abacadacacab | ababacacadad | = adadacacabab in C2 | abacacadadab |
-| ababacadabac | = adadabacadab in C2 | abacabadacab | ababacadabad | = adadabacadac in C2 | abacabacadab |
-| ababacadacab | = adadabacabad in C1 |  | ababacadacac | = adadabacabab in C1 | abacacadacab |
-| ababacadacad | = adadabacabac in C2 | abacadacadab | ababacadadac | = adadabacacab in C1 | abacadadacab |
-| ababacadadad | = adadabacacac in C5 | abacacacadab | abacabababac | = adabadadadab in C3 |  |
-| abacabababad | = adabadadadac in C3 |  | abacababacac | = adacadadacac in C3 | abacacababac |
-| abacababacad | = adacadadacab in C1 | abacadababad | abacababadac | = adabadadacab in C3 | abacadababac |
-| abacababadad | = adacadadabab in C1 | abacacababad | abacabacabac | = adabadabadab in C3 |  |
-| abacabacabad | = adabadabadac in C3 | abacabadabad | abacabacacac | = adacadacacac in C5 | abacacacabac |
-| abacabacacad | = adacadacacab in C1 | abacadadabad | abacabacadac | = adabadabacab in C3 | abacadacabac |
-| abacabacadad | = adacadacabab in C1 | abacacadabad | abacabadabac | = adacadabadac in C3 |  |
-| abacabadacac | = adacadabacac in C3 | abacacadabac | abacabadacad | = adacadabacab in C3 | abacadacabad |
-| abacabadadac | = adabadacacab in C7 | abacadadabac | abacabadadad | = adabadacacac in C7 | abacacacabad |
-| abacacabacac | = adacacadacac in C3 |  | abacacabacad | = adacacadacab in C3 | abacadabadad |
-| abacacabadac | = adacacadabac in C2 | abacadabacac | abacacabadad | = adacacadabab in C2 |  |
-| abacacacacac | = adacacacacac in C7 |  | abacacacacad | = adacacacacab in C6 | abacadadadad |
-| abacacacadac | = adacacacabac in C2 | abacadacacac | abacacacadad | = adacacacabab in C2 | abacacadadad |
-| abacacadacac | = adacacabacac in C3 |  | abacacadacad | = adacacabacab in C3 | abacadacadad |
-| abacacadadac | read by σ2 abacadadacac = adacababacac in C5 | abacadadacac | abacadabacad | = adacabadacab in C1 |  |
-| abacadabadac | = adacabadabac in C2 |  | abacadacacad | = adacabacacab in C1 | abacadadacad |
+| abababababab | = cdcdcdcdcdcd in C4 |  | abababababac | = cdcdcdcdcdcb in C4 | abacabababab (σ2) |
+| ababababacab | = adadadadabad in C1 | ababacababab (σ2) | ababababacac | = adadadadabab in C1 | abacacababab (σ2) |
+| ababababacad | = adadadadacab in C1 | abacadababab (σ2) | abababacabab | = cdcdcdcbcdcd in C4 |  |
+| abababacabac | = cdcdcdcbcdcb in C4 | abacabacabab (σ2) | abababacabad | = adadadabadac in C5 | abacabadabab (σ2) |
+| abababacacab | = adadadacacad in C1 | ababacacabab (σ2) | abababacacac | = adadadacacac in C5 | abacacacabab (σ2) |
+| abababacacad | = adadadacacab in C1 | abacadadabab (σ2) | abababacadab | = adadadacabad in C1 | ababacadabab (σ2) |
+| abababacadac | = cdcdcdcbcacb in C4 | abacadacabab (σ2) | abababacadad | = adadadacabab in C1 | abacacadabab (σ2) |
+| ababacababac | = adadabadadab in C2 | abacababacab (σ2) | ababacababad | = adadabadadac in C2 | abacababadab (σ2) |
+| ababacabacab | = adadabadabad in C1 |  | ababacabacac | = adadabadabab in C1 | abacacabacab (σ2) |
+| ababacabacad | = adadabadabac in C2 | abacadabadab (σ2) | ababacabadab | = adadabadacad in C1 |  |
+| ababacabadac | = adadabadacab in C1 | abacadabacab (σ2) | ababacabadad | = adadacadabab in C2 | abacacabadab (σ2) |
+| ababacacabac | = adadacacadac in C2 | abacabacacab (σ2) | ababacacabad | = adadacacadab in C2 | abacabadadab (σ2) |
+| ababacacacab | = adadacacacad in C6 |  | ababacacacac | read by σ2 abacacacacab = adacacacacad in C6 | abacacacacab (σ2) |
+| ababacacacad | = adadacacacab in C6 | abacadadadab (σ2) | ababacacadab | = adadacacabad in C6 | ababacadadab (σ2) |
+| ababacacadac | = adadacacabac in C2 | abacadacacab (σ2) | ababacacadad | = adadacacabab in C2 | abacacadadab (σ2) |
+| ababacadabac | = adadabacadab in C2 | abacabadacab (σ2) | ababacadabad | = adadabacadac in C2 | abacabacadab (σ2) |
+| ababacadacab | = adadabacabad in C1 |  | ababacadacac | = adadabacabab in C1 | abacacadacab (σ2) |
+| ababacadacad | = adadabacabac in C2 | abacadacadab (σ2) | ababacadadac | = adadabacacab in C1 | abacadadacab (σ2) |
+| ababacadadad | = adadabacacac in C5 | abacacacadab (σ2) | abacabababac | = adabadadadab in C3 |  |
+| abacabababad | = adabadadadac in C3 |  | abacababacac | = adacadadacac in C3 | abacacababac (σ2) |
+| abacababacad | = adacadadacab in C1 | abacadababad (σ2) | abacababadac | = adabadadacab in C3 | abacadababac (σ2) |
+| abacababadad | = adacadadabab in C1 | abacacababad (σ2) | abacabacabac | = adabadabadab in C3 |  |
+| abacabacabad | = adabadabadac in C3 | abacabadabad (σ2) | abacabacacac | = adacadacacac in C5 | abacacacabac (σ2) |
+| abacabacacad | = adacadacacab in C1 | abacadadabad (σ2) | abacabacadac | = adabadabacab in C3 | abacadacabac (σ2) |
+| abacabacadad | = adacadacabab in C1 | abacacadabad (σ2) | abacabadabac | = adacadabadac in C3 |  |
+| abacabadacac | = adacadabacac in C3 | abacacadabac (σ2) | abacabadacad | = adacadabacab in C3 | abacadacabad (σ2) |
+| abacabadadac | = adabadacacab in C7 | abacadadabac (σ2) | abacabadadad | = adabadacacac in C7 | abacacacabad (σ2) |
+| abacacabacac | = adacacadacac in C3 |  | abacacabacad | = adacacadacab in C3 | abacadabadad (σ2) |
+| abacacabadac | = adacacadabac in C2 | abacadabacac (σ2) | abacacabadad | = adacacadabab in C2 |  |
+| abacacacacac | = adacacacacac in C7 |  | abacacacacad | = adacacacacab in C6 | abacadadadad (σ2) |
+| abacacacadac | = adacacacabac in C2 | abacadacacac (σ2) | abacacacadad | = adacacacabab in C2 | abacacadadad (σ2) |
+| abacacadacac | = adacacabacac in C3 |  | abacacadacad | = adacacabacab in C3 | abacadacadad (σ2) |
+| abacacadadac | read by σ2 abacadadacac = adacababacac in C5 | abacadadacac (σ2) | abacadabacad | = adacabadacab in C1 |  |
+| abacadabadac | = adacabadabac in C2 |  | abacadacacad | = adacabacacab in C1 | abacadadacad (σ2) |
 | abacadacadac | = adacabacabac in C2 |  | abacadadadac | = adabacacacab in C7 |  |
 
 So no allowed colouring is in S(K), and configuration 100 does not appear in T, given the drafts named above. ∎
 
-Lines: 7 classes, 0 swaps, 70 allowed colourings, 5 in the lemmas used, together 82; with 15 that justify the reducer 97. Comparisons: 1210, without the reducer.
+Lines: 7 classes, 0 swaps, 70 allowed colourings, 5 in the lemmas used, together 82; with 15 that justify the reducer 97. Comparisons: 1210, without the reducer: 1159 here and 51 in the lemmas used.

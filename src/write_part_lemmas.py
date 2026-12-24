@@ -16,7 +16,7 @@ from __future__ import annotations
 import sys
 
 from .check_part_lemmas import (FOLDER, ROOT, SPLITS, Derivation, Library, Proof, change_edges, check_folder,
-                                places_of, reading, row_of, standard)
+                                places_of, reading, row_of, same_cycle, standard)
 from .rsst_format import parse
 from .write_merge_chains import contract_part, count_merge, dashes, merge_part, table, why_enough
 
@@ -62,12 +62,17 @@ the list of allowed colourings is complete.
   have only letters that none of their coloured neighbours has.
 - **"word = renamed in C3"**: every letter of the renamed word is among those allowed at its position in C3.
 - **σ2 word**: K (or the shape) has symmetries; "read by σ2" is the word read in the order given for σ2. If it is settled, so is the word.
+  *Check σ itself:* put into every row of the table of neighbours the images of the vertices and of the positions; it must become the row of
+  the image, begun at another place, for all rows in the same direction or for all rows reversed.
 - **A step** Kn: find the change edges, see that the swaps are enough (the reason is given), and for each swap see that the result is right and settled
   by a class or by an *earlier* step.
-- **Allowed colourings**: one of each set that the symmetries carry into each other is treated, and the others are named next to it.
+- **Allowed colourings**: one of each set that the symmetries carry into each other is treated, and the others are named next to it, with the symmetry
+  by which the one treated has to be read to give them.
+- **The table of paths** below a merge says for each path which ring vertices are on which side. Its last column has, for each vertex of K that is
+  counted, a way from it to the ring that avoids the path: 9–4 means that vertex 9 is joined to ring vertex 4, so it is on the side of 4.
 
 *Lines* are the classes, the swaps and the allowed colourings treated, with the classes and swaps of the lemmas the proof needs (they are printed only once, below), and
-the lines that justify the merge or the contract. Not counted: why the swaps are enough, and that the list of allowed colourings is complete.
+the lines that justify the merge or the contract. *Comparisons* are counted by the rule in `notes/draft-L008-parts.md`, section 9. Not counted: why the swaps are enough, and that the list of allowed colourings is complete.
 """
 
 
@@ -87,14 +92,30 @@ def reason_text(d: Derivation, raw: str, why) -> str:
     return text + (f" = {renamed}" if read != renamed else "") + f" in {label}"
 
 
-def derivation_text(d: Derivation, library: Library | None, letters: bool, reasons=()) -> list[str]:
-    """Symmetries, classes and steps. `letters`: the vertices are called A, B, ... and the positions (1), (2), ..."""
+def images_of_vertices(piece, symmetry) -> list[int]:
+    """Where the symmetry (a map of the positions) sends the vertices. The map is tested on every list, all in one direction."""
+    first = piece.vertices[0]
+    for direction in (1, -1):
+        for y in piece.near:
+            for turn in range(len(piece.near[y])):
+                image = {first: y, piece.near[first][0]: piece.near[y][turn]}
+                if piece.spread(image, first, direction) and tuple(image[i] for i in range(1, piece.r + 1)) == symmetry:
+                    lists = [(tuple(image[z] for z in piece.near[x]), piece.near[image[x]]) for x in piece.vertices]
+                    assert all(same_cycle(a[::direction], b) for a, b in lists)
+                    return [image[x] for x in piece.vertices]
+    raise ValueError(f"{symmetry} is not a symmetry")
+
+
+def derivation_text(d: Derivation, library: Library | None, letters: bool, reasons=(), named=()) -> list[str]:
+    """Symmetries, classes and steps. `letters`: the vertices are called A, B, ... and the positions (1), (2), ... `named`: numbers of
+    symmetries that are used elsewhere and are to be printed too."""
     piece, out = d.piece, []
     name = lambda v: rename_vertex(piece, v, letters)
     whys = [why for _, _, swaps in d.steps for _, _, why in swaps] + list(reasons)
-    used = sorted({why[1] for why in whys} - {0})
+    used = sorted(({why[1] for why in whys} | set(named)) - {0})
     if used:
-        out += [f"- σ{s + 1}: read the ring as {', '.join(map(str, piece.symmetries[s]))}" for s in used] + [""]
+        out += [f"- σ{s + 1}: read the ring as {', '.join(map(str, piece.symmetries[s]))}; the vertices {', '.join(map(name, piece.vertices))} go to "
+                f"{', '.join(map(name, images_of_vertices(piece, piece.symmetries[s])))}" for s in used] + [""]
     with_lemma = any(k["kind"] == "X" for k, _ in d.classes)
     out += ["| Class | Colours |" + (" Lemma |" if with_lemma else "") + "".join(f" {i} |" for i in range(1, piece.r + 1)),
             "|" + "---|" * (2 + with_lemma + piece.r)]
@@ -152,21 +173,26 @@ def proof_text(p: Proof) -> list[str]:
     out += ["", f"**Allowed colourings:** {len(p.allowed)}. {complete}", ""]
     if p.used:
         out += ["**Lemmas used:** " + ", ".join(row["lemmas"].split()) + ".", ""]
-    out += ["**Classes and steps.**", ""] + derivation_text(d, p.library, False, p.reasons.values())
     symmetric = len(d.piece.symmetries) > 1
-    out += ["**The allowed colourings.**", ""]
-    cells, named = [], set()
+    cells, named, carried = [], set(), set()
     for word, why in p.reasons.items():
-        images = {standard(word[i - 1] for i in s) for s in d.piece.symmetries}
-        others = sorted(images & p.allowed - {word})
+        images: dict[str, int] = {}                         # image -> the first symmetry that gives it
+        for s, symmetry in enumerate(d.piece.symmetries):
+            images.setdefault(standard(word[i - 1] for i in symmetry), s)
+        others = sorted(images.keys() & p.allowed - {word})
         named |= {word, *others}
-        cells.append((word, reason_text(d, word, why).removeprefix(word).removeprefix(", ").strip()) + ((", ".join(others),) if symmetric else ()))
+        carried |= {images[w] for w in others}
+        cells.append((word, reason_text(d, word, why).removeprefix(word).removeprefix(", ").strip())
+                     + ((", ".join(f"{w} (σ{images[w] + 1})" for w in others),) if symmetric else ()))
     assert named == p.allowed
+    out += ["**Classes and steps.**", ""] + derivation_text(d, p.library, False, p.reasons.values(), carried)
+    out += ["**The allowed colourings.**", ""]
     out += table(cells, 2, ("Word", "Settled") + (("Symmetric to it",) if symmetric else ()))
     out += ["", f"So no allowed colouring is in S(K), and configuration {c.index} does not appear in T, given the drafts named above. ∎", "",
             f"Lines: {row['classes']} classes, {row['swap_lines']} swaps, {row['allowed_lines']} allowed colourings, {row['lemma_lines']} in the lemmas used, "
             f"together {row['lines']}; with {row['justification_lines']} that justify the reducer {row['lines_with_justification']}. "
-            f"Comparisons: {row['comparisons']}, without the reducer.", ""]
+            f"Comparisons: {row['comparisons']}, without the reducer: {row['own_comparisons']} here and {row['comparisons'] - row['own_comparisons']} "
+            "in the lemmas used.", ""]
     return out
 
 

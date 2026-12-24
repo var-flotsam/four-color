@@ -18,8 +18,10 @@ negative result (`notes/cloud-transfer.md`); neither is counted as coverage.
 (`notes/draft-L008-parts.md`): lemmas about parts of a configuration, a library
 of 20 of them and proofs that use it, with a checker (`src/check_part_lemmas.py`).
 On 264 configurations of rings 7 to 12 the lines fall by 23 % and the
-comparisons by 17 % against the older proofs; the large proofs stay large. The
-revised proofs have had no second reader, and nothing is counted as coverage.
+comparisons by 17 % against the older proofs, but only by 19 % and 15 % against
+a control from the same search without lemmas; the large proofs stay large. The
+revised proofs were read once more and mended; the last repairs have had no
+second reader, and nothing is counted as coverage.
 Briefs 1 to 7 are kept below as the record of what was
 asked; where they differ from the rules here, the rules here are the current
 ones.
