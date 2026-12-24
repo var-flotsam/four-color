@@ -9,8 +9,10 @@ rule that was wrong as it was written**: the list of checks for a class with a l
 below. The text repaired in this way was then read once more, and the programs too. It showed a gap in Lemma 5
 (that φ keeps all cyclic lists in one direction was used and not said), two false side remarks (on the least
 number of positions of a shape, and on the number of words of Theorem 4), an example without its assumptions
-in the introduction, and several missing steps; no lemma or theorem was false. All this is repaired below, but
-**these last repairs have not been read by anyone but their writer**. No gap is known that is left open.
+in the introduction, and several missing steps; no lemma or theorem was false. All this is repaired below.
+A further reader then read these repairs, with Theorems 3 to 7 and Lemma 6, and found them right except for a
+missing definition and two missing reasons in section 4 and the missing hypotheses of Lemma 6. **These four
+insertions are the only part that nobody but their writer has read since.** No gap is known that is left open.
 
 *Not reproducible from the repository.* A few statements marked † were found by programs or with files that
 are not in the repository. No proof here rests on them.
@@ -282,7 +284,11 @@ by its name, a leaving edge by the number of its position. Such a list of lists 
 are called A, B, …, its positions 1, …, q. A *reading* of Σ onto a part L (of T, or of S₀) is a one-to-one map
 of the vertices of Σ onto those of L and of the positions of Σ onto those of the ring of L that carries every
 cyclic list of Σ to the list at the image, **either all in the same direction or all reversed**. A *symmetry*
-of Σ is a reading of Σ onto itself.
+of Σ is a reading of Σ onto itself. For S₀ we always mean a set L ⊆ K, and "part" means that there is one
+walk around L (Lemma 5). A reading of a shape Σ′ onto a set N of vertices of a shape Σ is defined in the same
+way, with the lists, the walk and the positions of N as described under "Parts inside a shape". So a symmetry
+of Σ is a reading of Σ onto the set of all its vertices, and a reading of Σ′ onto N, followed by a reading of
+Σ, is a reading of Σ′.
 
 The numbers of the positions need not be compared separately. By Lemma 1 the walk can be followed in the lists
 alone: after the leaving edge xy comes the next entry at x, or, if this is a vertex z, the entry after x in
@@ -292,8 +298,18 @@ the list of z.
 edges are the entries, in the lists of the vertices in N, that are not in N, that is, positions of Σ and
 vertices of Σ outside N. So the lists of Σ determine whether there is one walk around N, the positions of its
 ring (a step is a *stay* if the entry stays the same), and the word that a word λ on the ring of Σ and colours
-g of the vertices outside N give on the ring of N. A reading ρ of Σ onto L carries lists to lists in one
-direction, so it carries the walks around N to those around ρ(N). If N is connected and has one walk, ρ(N) is
+g of the vertices outside N give on the ring of N.
+
+The entry does decide what is a stay. Let a step for N be a stay, with the outer end y. If y is in L, the
+entry is the name y both times. If y is not in L, the third side of the region lies in N ⊆ L, so the step is a
+stay for L too, and the position is the same. If the step is a change, the two outer ends y ≠ y′ are
+neighbours. The entries are then two names, or a name and a position, or two successive positions of L, and
+these are different, since successive positions have different outer ends.
+
+A reading ρ of Σ onto L carries lists to lists in one direction, so it carries the walks around N to those
+around ρ(N). If the lists are reversed, "next" becomes "the one before". This rule gives the same walks, run
+backwards, because y comes after x in the list of z exactly if x comes before y there. H_{ρ(N)} contains H_L,
+so it has at least two vertices. If N is connected and has one walk, ρ(N) is
 therefore a part of T, its ring is the image of that of N, and the word on it is the same. This is meant by
 "inside Σ" below. A set onto which a shape Σ′ is read is connected and has one walk, since this holds for a
 part with the shape Σ′.
@@ -365,7 +381,10 @@ A *class* on the ring of L gives to each position i a set Tᵢ of letters. Its *
 
 **To check that a word belongs to a class:** the renaming is one-to-one, and every letter is in its set.
 
-**Lemma 6.** No member of a class that passes these checks is in S(L), up to renaming.
+**Lemma 6.** Let T be a minimal counterexample and L a part of T. Let the lemma named by a class X be an entry
+of a library all of whose entries are justified. Then no member of a class that passes these checks is in
+S(L), nor is a renaming of one. The same holds if the class is written for a shape Σ, or for a part of S₀, and
+carried to T by a reading.
 
 *Proof.* Let κ be a member. For a class E, 4 and 5 say that κ extends by g. For a class X, 4 and 5 give the
 first condition of Theorem 2; by 1 to 3 and because fixed letters are in their sets, the word κ′ is the word
