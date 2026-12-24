@@ -1,0 +1,54 @@
+# Proofs that use lemmas about parts, ring size 8. Checked by: python -m src.check_part_lemmas
+# "E abcd...": colours of the vertices r+1, ..., n of K. "X a..b S3.1 2,1,10,13,4,3 abacdb": colours outside a part (dots), the
+# lemma, the ring of the part in the order of the lemma, its colours. "step": colouring, split, swaps, as in results/merge_chains/.
+ring 8
+configuration 3 merge 1~5 2~4 6~8
+E abcbcdd
+X a.dcd.b S3.1 3,4,11,9,1,2 dcdabc
+E abcbcaa
+E abcbcad
+E abccbaa
+X a.dcd.a S3.1 3,4,11,9,1,2 dcdabc
+X ..a.abd S6.1 2,14,11,5,6,15,13,1 ababcdab
+X ...ab.d S9.4 12,13,1,2,3,4,5 ababcab
+step abababcb ad W1
+step ababacdc ac W1
+step ababacac ad 2-3 1-2+7-8 6-7 1-2+5-6
+step ababacbc ab W8
+step abababab ac 2-3 1-2+7-8 6-7 1-2+5-6
+step abcbacbc ac W4
+configuration 4 contract 1-9 3-9 5-11 7-11
+E abcb
+E abcd
+step ababcacd ac W3
+step abacbacd ad W2
+step abacbadc ab W8
+step abacbabc ac W4
+step abacbabd ab W8
+configuration 5 merge 1~3~7 4~6
+E abcbc
+X ..dab S3.1 2,3,11,12,13,1 dcdabc
+E abcdb
+X ...ca S8.3 5,4,3,2,1,13,12 badbdac
+X ...cb S8.4 5,4,3,2,1,13,12 badadbc
+X ..ac. S7.2 2,3,11,12,7,8,1 abacadb
+step ababcbac ac F1
+step abacdcab ad 1-2 2-3 3-4 3-6
+configuration 8 merge 1~3~5~7
+E abcbcd
+X ..baba S3.1 12,13,14,1,2,11 abacdb
+E abcdbd
+configuration 24 merge 1~7 2~6 3~5
+E abcdb
+E abcbc
+X b..dc S3.1 3,4,5,6,12,9 abacdb
+X ...dc S5.1 2,1,13,12,6,5,4,3 abcdadbd
+X ...dc S5.3 2,1,13,12,6,5,4,3 abcdadcd
+X b...d S7.2 3,4,5,6,7,13,9 abacadb
+E abcbd
+X ...dc S5.4 2,1,13,12,6,5,4,3 abcdcdad
+step abcbcadb ad W8
+step abcacbdb ad W6
+step abcbcbdb ab W3
+step abcbcbab ab W5
+step abababab ac 1-2+3-4 1-6+7-8 4-7 1-2+7-8 1-2

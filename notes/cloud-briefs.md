@@ -14,6 +14,12 @@ of them on the workers' machines only), see "Ring 13 as a whole" in
 `notes/cloud-witness-ring13.md`. `brief-14` (2026-12-24) adds a draft lemma
 (`notes/draft-L007-merge-then-chains.md`), its checker and certificates, and a
 negative result (`notes/cloud-transfer.md`); neither is counted as coverage.
+`brief-16` (2026-12-24, no brief was written) adds a second draft
+(`notes/draft-L008-parts.md`): lemmas about parts of a configuration, a library
+of 20 of them and proofs that use it, with a checker (`src/check_part_lemmas.py`).
+On 264 configurations of rings 7 to 12 the lines fall by 23 % and the
+comparisons by 17 % against the older proofs; the large proofs stay large. The
+revised proofs have had no second reader, and nothing is counted as coverage.
 Briefs 1 to 7 are kept below as the record of what was
 asked; where they differ from the rules here, the rules here are the current
 ones.
