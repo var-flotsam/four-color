@@ -1,0 +1,27 @@
+# Proof of the draft L010 for configuration 38. The format is described in src/check_merge_walk.py.
+configuration 38
+merge {2, 4, 6} {7, 9}
+paths
+| 2, 4 merged (C4) | 2, 13, 4 | ring 3; 10 |
+| 2, 6 merged (C4) | 2, 13, 14, 6 | ring 4; 10 |
+| 4, 6 merged (C4) | 4, 14, 6 | ring 5; 10 |
+| 7, 9 merged (C4) | 7, 15, 16, 9 | ring 8; 10 |
+| 2, 7 in different blocks (C3) | 2, 12, 10, 15, 7 | 13; 11 |
+| 2, 9 in different blocks (C3) | 2, 12, 11, 16, 9 | 10; ring 1 |
+| 4, 7 in different blocks (C3) | 4, 14, 15, 7 | ring 5; 10 |
+| 4, 9 in different blocks (C3) | 4, 14, 15, 16, 9 | ring 5; 10 |
+| 6, 7 in different blocks (C1) | common neighbour 15 | |
+| 6, 9 in different blocks (C3) | 6, 15, 16, 9 | ring 7; 10 |
+list
+ 1. abababcac  split ab | cd, k = 2, window
+      7                        abababdac  E abdcdcd
+      8                        abababcbc  E bcdcdad
+ 2. ababcadad  split ac | bd, k = 4, window (helper)
+      9                        ababcadab  E abdcdcd
+      2 3 4 5 6 7 8 9          adcdacbcb  E dbcabad
+      2                        adabcadad  E adbcdbc
+      3                        abcbcadad  E bdcadcb
+ 3. ababcbdbd  split ab | cd, k = 3, window
+      8                        ababcbdad  E bdcdacb
+      9                        ababcbdbc  E abdcdcd
+      5 6 7 8 9                ababdacac  entry 2 (as ababcadad)

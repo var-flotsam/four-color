@@ -1,0 +1,82 @@
+# Proof of the draft L010 for configuration 350. The format is described in src/check_merge_walk.py.
+configuration 350
+merge {1, 6, 8, 10} {2, 5}
+paths
+| first: 2 and 4 have different images (C3) | 2, 13, 14, 4 | ring 3; 12 |
+| 1, 6 merged (C4) | 1, 12, 6 | 13; 16 |
+| 1, 8 merged (C4) | 1, 18, 20, 8 | 12; ring 10 |
+| 1, 10 merged (C4) | 1, 18, 10 | 12; ring 11 |
+| 6, 8 merged (C4) | 6, 16, 19, 8 | ring 7; 12 |
+| 6, 10 merged (C4) | 6, 12, 18, 10 | 16; 13 |
+| 8, 10 merged (C4) | 8, 20, 10 | ring 9; 12 |
+| 2, 5 merged (C4) | 2, 13, 12, 15, 5 | 14, ring 4; 16, 17 |
+| 1, 2 in different blocks (C1) | common neighbour 13 | |
+| 1, 5 in different blocks (C3) | 1, 12, 15, 5 | 13; 16 |
+| 6, 2 in different blocks (C3) | 6, 12, 13, 2 | 16; 14 |
+| 6, 5 in different blocks (C1) | common neighbour 15 | |
+| 8, 2 in different blocks (C3) | 8, 19, 16, 12, 13, 2 | 17, 18; 14, 15 |
+| 8, 5 in different blocks (C3) | 8, 19, 16, 12, 15, 5 | 13, 14; ring 6 and 7 |
+| 10, 2 in different blocks (C3) | 10, 18, 12, 13, 2 | ring 1; 14 |
+| 10, 5 in different blocks (C3) | 10, 18, 12, 15, 5 | 13; 16 |
+list
+ 1. abacbababab  split ad | bc, k = 5, window
+      3                        abdcbababab  common swap
+      4 5                      ababcababab  common swap
+      6                        abacbdbabab  E bcdacaddc
+      7                        abacbacabab  E cdbdbaddc
+      8                        abacbabdbab  E cdbddbdac
+ 2. abacbabadad  split ad | bc, k = 3, window
+      3                        abdcbabadad  common swap
+      4 5                      ababcabadad  common swap
+      6                        abacbdbadad  E bcdaadccb
+ 3. abacbadabab  split ad | bc, k = 4, window
+      3                        abdcbadabab  common swap
+      4 5                      ababcadabab  common swap
+      6 7 8                    abacbdadbab  E bcdacadbc
+      9                        abacbadacab  E cdbdbadcb
+ 4. abacbadadad  split ab | cd, k = 4, window
+      4                        abadbadadad  E dcbcbaccb
+      5 6                      abacabdadad  E cdbdadbbc
+      7                        abacbacadad  E cdbdbabdc
+      8                        abacbadbdad  E cdbdbdbac
+ 5. abcabababab  split ad | bc, k = 5, tail family
+      2 3 4 5 6 7 8 9 10 11    acbdcdcdcdc  E cdabadbba
+      2 3                      acbabababab  common swap
+      7 9 11                   abcabacacac  E cdbdbaddb
+      9 11                     abcababacac  E cdbddabcd
+      11                       abcabababac  E cdbddabcd
+ 6. abcababadad  split ad | bc, k = 3, window
+      2 3 4 5 6 7              acbdcdcadad  E cdabadbbc
+      2 3                      acbababadad  common swap
+      4                        abcdbabadad  common swap
+ 7. abcabadabab  split ad | bc, k = 4, window
+      11                       abcabadabac  E cdbdbabcd
+      2 3 4 5 6 7 8 9 10 11    acbdcdadcdc  E cdabbdbca
+      2 3                      acbabadabab  common swap
+      4                        abcdbadabab  common swap
+ 8. abcabadadad  split ab | cd, k = 4, window
+      3                        abdabadadad  E dcbcbaccb
+      4 5 6                    abcbabdadad  E cdadadbbc
+      7                        abcabacadad  E cdbdbabdc
+      8                        abcabadbdad  E cdbdbdbac
+ 9. abcdbacacac  split ad | bc, k = 5, window
+      4                        abcabacacac  common swap
+      5                        abcdcacacac  common swap
+      6                        abcdbdcacac  E bdacacddb
+      7                        abcdbabacac  E bdaccaddb
+      8                        abcdbacdcac  E bdacdcdab
+10. abcdbacadad  split ad | bc, k = 3, window
+      4                        abcabacadad  common swap
+      5                        abcdcacadad  common swap
+      6                        abcdbdcadad  E cdbaadbbc
+11. abcdbadacac  split ad | bc, k = 4, window
+      4                        abcabadacac  common swap
+      5                        abcdcadacac  common swap
+      6 7 8                    abcdbdadcac  E cdbabadcb
+      9                        abcdbadabac  E bdaccadbc
+12. abcdbadadad  split ac | bd, k = 5, tail family
+      2 3 4 5 6 7 8 9 10 11    adabdcbcbcb  E bcdaacdda
+      2                        adcdbadadad  E dbacbaccb
+      7 9 11                   abcdbababab  E bdaccaddc
+      9 11                     abcdbadabab  E bdaccacbd
+      11                       abcdbadadab  E bdaccadbc

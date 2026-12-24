@@ -1,0 +1,52 @@
+# Proof of the draft L010 for configuration 45. The format is described in src/check_merge_walk.py.
+configuration 45
+merge {1, 5, 7, 9} {2, 4}
+paths
+| 1, 5 merged (C4) | 1, 11, 5 | 12; 14 |
+| 1, 7 merged (C4) | 1, 11, 14, 7 | 12; 15 |
+| 1, 9 merged (C4) | 1, 16, 9 | 11; ring 10 |
+| 5, 7 merged (C4) | 5, 14, 7 | ring 6; 11 |
+| 5, 9 merged (C4) | 5, 11, 16, 9 | 14; 12 |
+| 7, 9 merged (C4) | 7, 18, 19, 9 | ring 8; 11 |
+| 2, 4 merged (C4) | 2, 17, 4 | ring 3; 11 |
+| 1, 2 in different blocks (C1) | common neighbour 12 | |
+| 1, 4 in different blocks (C3) | 1, 11, 13, 4 | 12; 14 |
+| 5, 2 in different blocks (C3) | 5, 11, 12, 2 | 14; 13 |
+| 5, 4 in different blocks (C1) | common neighbour 13 | |
+| 7, 2 in different blocks (C3) | 7, 14, 11, 12, 2 | 15; 13 |
+| 7, 4 in different blocks (C3) | 7, 14, 11, 13, 4 | 12; ring 5 |
+| 9, 2 in different blocks (C3) | 9, 16, 11, 12, 2 | ring 1; 13 |
+| 9, 4 in different blocks (C3) | 9, 16, 11, 13, 4 | 12; 14 |
+list
+ 1. abababacab  split ad | bc, k = 5, window
+      2 3 4 5 6 7 8 9 10       acdcdcdbdc  E cdaadbbca
+      2                        acababacab  E dbccacdbd
+      3                        abdbabacab  E bcdcacabd
+      4                        abacabacab  E dcbcacdbd
+      5                        ababdbacab  E bcacacdbd
+ 2. abcbacacac  split ab | cd, k = 4, window
+      6                        abcbadacac  E bcdcadadb
+      7                        abcbacbcac  E bcddcdaab
+      8                        abcbacadac  E bcddadabc
+      9                        abcbacacbc  E bcddcdaba
+ 3. ababacacac  split ac | bd, k = 2, window
+      2                        adabacacac  E cbdbadcdb
+      3                        abcbacacac  entry 2
+ 4. abacababab  split ad | bc, k = 5, window (helper)
+      5                        abacdbabab  E bcacadddc
+      6                        abacacabab  E dcbbacdcd
+      7                        abacabdbab  E dcbcbcdad
+      8                        abacabacab  E dcbcacdbd
+      9                        abacababdb  E dcbcbcdda
+ 5. abacacacac  split ad | bc, k = 5, window (helper)
+      6                        abacabacac  E dcbcabdbd
+      7                        abacacdcac  E dcbbcbdad
+      8                        abacacabac  E dcbbabdcd
+      9                        abacacacdc  E dcbbcbdda
+      10                       abacacacab  E dcbbacddb
+ 6. ababababab  split ac | bd, k = 5, window
+      2 3 4 5 6 7 8 9 10       adcdcdcdcd  E dcaacbbba
+      2                        adabababab  entry 5 (as abacacacac)
+      3                        abcbababab  E bcdcadadc
+      4                        abadababab  entry 4 (as abacababab)
+      5                        ababcbabab  E bcadacdcd

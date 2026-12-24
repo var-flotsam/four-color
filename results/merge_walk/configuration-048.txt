@@ -1,0 +1,56 @@
+# Proof of the draft L010 for configuration 48. The format is described in src/check_merge_walk.py.
+configuration 48
+merge {2, 4, 6, 8, 10}
+paths
+| 2, 4 merged (C4) | 2, 13, 4 | ring 3; 11 |
+| 2, 6 merged (C4) | 2, 13, 14, 6 | ring 4; 11 |
+| 2, 8 merged (C4) | 2, 12, 11, 15, 8 | 13, 14; 16, 17 |
+| 2, 10 merged (C4) | 2, 12, 16, 10 | 11; ring 1 |
+| 4, 6 merged (C4) | 4, 14, 6 | ring 5; 11 |
+| 4, 8 merged (C4) | 4, 14, 15, 8 | ring 6; 11 |
+| 4, 10 merged (C4) | 4, 14, 11, 16, 10 | 15, 17; 12, 13 |
+| 6, 8 merged (C4) | 6, 15, 8 | ring 7; 11 |
+| 6, 10 merged (C4) | 6, 15, 16, 10 | 17; 11 |
+| 8, 10 merged (C4) | 8, 17, 10 | ring 9; 11 |
+list
+ 1. ababababcb  split ad | bc, k = 4, window
+      7                        abababdbcb  E bdcdacd
+      8 9 10                   abababacbc  E acdcdba
+      2 3 4 5 6 7 8 9 10       acdcdcdcbc  E cdababd
+      2                        acabababcb  E abdcdca
+ 2. ababcbabab  split ad | bc, k = 4, tail family
+      10                       ababcbabac  E adcdcbd
+      3 7 9                    abdbcbdbdb  E bcadadc
+      7 9                      ababcbdbdb  E bcdacda
+      9                        ababcbabdb  E bcdacda
+ 3. abcbababab  split ac | bd, k = 5, tail family
+      10                       abcbababad  E acdcdbc
+      3 5 7 9                  ababcbcbcb  E bdcadca
+      5 7 9                    abcbcbcbcb  E bdadacd
+      7 9                      abcbabcbcb  E bdacacd
+      9                        abcbababcb  E bcadcda
+ 4. abcbdbabab  split ac | bd, k = 4, tail family
+      10                       abcbdbabad  E acdcdbc
+      3 7 9                    ababdbcbcb  E bdcadca
+      7 9                      abcbdbcbcb  E bdacacd
+      9                        abcbdbabcb  E bcdacda
+ 5. ababababab  split ac | bd, k = 5, tail family
+      10                       ababababad  E acdcdbc
+      3 5 7 9                  abcbcbcbcb  E bdadacd
+      5 7 9                    ababcbcbcb  E bdcadca
+      7 9                      abababcbcb  E bdcdacd
+      9                        ababababcb  entry 1
+ 6. abacacdbad  split ad | bc, k = 4, tail family (helper)
+      2                        acacacdbad  E cdbdabc
+      2 3 4 6 8                acdbabdcad  E bdacacb
+      2 3 4 5 6 8              acdbdbdcad  E bdacacb
+      2 3 4 5 6 7 8            acdbdbacad  E bdacdcb
+ 7. abcbcbabac  split ac | bd, k = 4, fan (helper)
+      8                        abcbcbadac  E bcadcdb
+      3 4 5 6 7                abadadcbac  entry 6 (as abacacdbad)
+      5 6 7                    abcbadcbac  E dcacabd
+      7                        abcbcbcbac  E cdadabd
+ 8. abcbcbabab  split ad | bc, k = 3, window
+      9                        abcbcbabdb  E bcadcda
+      10                       abcbcbabac  entry 7
+      2 3 4 5 6 7 8 9 10       acbcbcdcdc  E cbadadb

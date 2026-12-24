@@ -1,0 +1,25 @@
+# Proof of the draft L010 for configuration 92. The format is described in src/check_merge_walk.py.
+configuration 92
+merge {1, 5, 7, 9, 11} {2, 4}
+paths
+| 1, 5 merged (C4) | 1, 13, 5 | 14; 16 |
+| 1, 7 merged (C4) | 1, 13, 16, 7 | 14; 17 |
+| 1, 9 merged (C4) | 1, 18, 21, 9 | 13; ring 11 |
+| 1, 11 merged (C4) | 1, 18, 11 | 13; ring 12 |
+| 5, 7 merged (C4) | 5, 16, 7 | ring 6; 13 |
+| 5, 9 merged (C4) | 5, 13, 17, 21, 9 | 16, 20; 14, 15 |
+| 5, 11 merged (C4) | 5, 13, 18, 11 | 16; 14 |
+| 7, 9 merged (C4) | 7, 20, 22, 9 | ring 8; 13 |
+| 7, 11 merged (C4) | 7, 16, 13, 18, 11 | 17, 20; 14, 15 |
+| 9, 11 merged (C4) | 9, 21, 11 | ring 10; 13 |
+| 2, 4 merged (C4) | 2, 19, 4 | ring 3; 13 |
+| 1, 2 in different blocks (C1) | common neighbour 14 | |
+| 1, 4 in different blocks (C3) | 1, 13, 15, 4 | 14; 16 |
+| 5, 2 in different blocks (C3) | 5, 13, 14, 2 | 16; 15 |
+| 5, 4 in different blocks (C1) | common neighbour 15 | |
+| 7, 2 in different blocks (C3) | 7, 16, 13, 14, 2 | 17; 15 |
+| 7, 4 in different blocks (C3) | 7, 16, 13, 15, 4 | 14; ring 5 |
+| 9, 2 in different blocks (C3) | 9, 21, 17, 13, 14, 2 | 18, ring 1; 15, 16 |
+| 9, 4 in different blocks (C3) | 9, 21, 17, 13, 15, 4 | 14, 18; 16, 20 |
+| 11, 2 in different blocks (C3) | 11, 18, 13, 14, 2 | ring 1; 15 |
+| 11, 4 in different blocks (C3) | 11, 18, 13, 15, 4 | 14; 16 |

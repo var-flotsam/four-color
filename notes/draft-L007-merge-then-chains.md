@@ -35,6 +35,9 @@ ring sizes 10 to 13; the paragraph of numbers and the passage on the search with
 after Lemma 11 on k = 7, on prime k and on the number of least families; the entry on Keller and Perles; the tests
 of these things and the longer range k ≤ 7 of the older ones; the section Check. The reviews saw only the certificates
 of ring sizes 6 to 13 as they were before. Lemmas, theorems and their proofs are unchanged.
+Also the definition of a minimal counterexample in the Setting: it was the property that every loopless planar
+graph with fewer vertices and no more edges has a 4-colouring. That is a consequence of RSST's definition (given
+here from memory) and weaker than it, so that (2.1) could not be quoted for it. The proofs use only this consequence and (2.1).
 
 The defects found in the first round were in remarks, wording and records too; their mending was not
 reviewed as such. The programs of the reviews are not in the repository; tests of the same kind are in
@@ -70,8 +73,8 @@ said. A *4-colouring* gives the two ends of every edge different colours, so a
 graph with a loop has none. Colours are a, b, c, d.
 
 **The counterexample.** T is a minimal counterexample: a plane graph without loops
-that has no 4-colouring, while every loopless planar graph with fewer vertices and
-no more edges has one. By RSST's (2.1), T is a triangulation and is *internally
+that has no 4-colouring and has the fewest vertices plus edges among these. So every
+loopless planar graph with fewer vertices and no more edges has a 4-colouring. By RSST's (2.1), T is a triangulation and is *internally
 6-connected*: it has no *short circuit*, that is, no circuit with at most 5 edges
 such that each of its two sides (open discs) contains a vertex of T, and at least
 two vertices if the circuit has 5 edges. As shown in L004 (start of Lemma C), T

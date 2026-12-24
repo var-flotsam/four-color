@@ -1,0 +1,49 @@
+# Proof of the draft L010 for configuration 344. The format is described in src/check_merge_walk.py.
+configuration 344
+merge {1, 3, 7, 9} {4, 6}
+paths
+| 1, 3 merged (C4) | 1, 11, 3 | ring 2; 12 |
+| 1, 7 merged (C4) | 1, 16, 18, 7 | 11; ring 9 |
+| 1, 9 merged (C4) | 1, 16, 9 | 11; ring 10 |
+| 3, 7 merged (C4) | 3, 11, 14, 17, 7 | 12, 13; 15, 16 |
+| 3, 9 merged (C4) | 3, 11, 16, 9 | 12; ring 1 |
+| 7, 9 merged (C4) | 7, 18, 9 | ring 8; 11 |
+| 4, 6 merged (C4) | 4, 12, 13, 6 | ring 5; 11 |
+| 1, 4 in different blocks (C3) | 1, 11, 12, 4 | ring 2; 13 |
+| 1, 6 in different blocks (C3) | 1, 11, 13, 6 | 12; 14 |
+| 3, 4 in different blocks (C1) | common neighbour 12 | |
+| 3, 6 in different blocks (C3) | 3, 11, 13, 6 | 12; 14 |
+| 7, 4 in different blocks (C3) | 7, 17, 14, 11, 12, 4 | 15, 16; 13, ring 5 |
+| 7, 6 in different blocks (C1) | common neighbour 17 | |
+| 9, 4 in different blocks (C3) | 9, 16, 11, 12, 4 | ring 1; 13 |
+| 9, 6 in different blocks (C3) | 9, 18, 17, 6 | 11; ring 7 |
+list
+ 1. ababcbabab  split ad | bc, k = 4, window
+      2                        acabcbabab  E bdacaddc
+      3                        abdbcbabab  E cadabddc
+      4 5 6                    abacbcabab  E cdabaddc
+      7                        ababcbdbab  E cdadbdac
+ 2. ababababab  split ac | bd, k = 5, own family
+      2 4                      adadababab  E bcdcaddc
+      5                        ababcbabab  entry 1
+      2 4 5 9 10               adadcbabcd  E cbadabcd
+      6                        ababadabab  E dcbabccd
+      4                        abadababab  E cbdabddc
+ 3. ababcabdad  split ac | bd, k = 4, own family (helper)
+      5 6 9                    ababacbdcd  E dcbacbda
+      4 5 6 7 8                abadacdbad  E cbdadbbc
+      3                        abcbcabdad  E dabcabdc
+      4                        abadcabdad  E cbdbabdc
+ 4. abacabadad  split ac | bd, k = 4, tail family (helper)
+      3 4 5                    abcacbadad  E dbacabdc
+      2 8 10                   adacababab  E bdcdaccd
+      2 10                     adacabadab  E bdcacddb
+      2                        adacabadad  E bdcadccb
+ 5. abababacac  split ac | bd, k = 3, window
+      4                        abadabacac  entry 4 (as abacabadad)
+      5                        ababcbacac  E cdadabcd
+      6                        ababadacac  E dcbacbbd
+ 6. ababcbadad  split ab | cd, k = 3, window
+      5                        ababdbadad  E dcacabdc
+      6 7                      ababcabdad  entry 3
+      8                        ababcbacad  E cdadabcd

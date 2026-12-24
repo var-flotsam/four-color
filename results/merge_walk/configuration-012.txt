@@ -1,0 +1,28 @@
+# Proof of the draft L010 for configuration 12. The format is described in src/check_merge_walk.py.
+configuration 12
+merge {2, 4, 6, 8}
+paths
+| 2, 4 merged (C4) | 2, 12, 4 | ring 3; 10 |
+| 2, 6 merged (C4) | 2, 12, 13, 6 | ring 4; 10 |
+| 2, 8 merged (C4) | 2, 11, 15, 8 | 10; ring 1 |
+| 4, 6 merged (C4) | 4, 13, 6 | ring 5; 10 |
+| 4, 8 merged (C4) | 4, 13, 14, 8 | ring 6; 10 |
+| 6, 8 merged (C4) | 6, 14, 8 | ring 7; 10 |
+list
+ 1. ababababc  split ac | bd, k = 4, window
+      7                        abababcbc  E bcdcad
+      8                        abababadc  E adcdcb
+      2 3 4 5 6 7 8            adcdcdcdc  E dcabab
+      2                        adabababc  E abcdcd
+ 2. abcbcacac  split ab | cd, k = 4, fan (helper)
+      5                        abcbdacac  E acdcbd
+      5 6 7                    abcbdbdac  E bcdacd
+      5 6 7 8 9                abcbdbdbd  E bdacac
+      4                        abcacacac  E acdbdb
+ 3. ababcacac  split ac | bd, k = 2, window (helper)
+      2                        adabcacac  E abcdbd
+      3                        abcbcacac  entry 2
+ 4. ababcbcbc  split ab | cd, k = 3, window
+      9                        ababcbcbd  E bdcadc
+      5 6 7 8 9                ababdadad  entry 3 (as ababcacac)
+      5                        ababdbcbc  E bcdcad

@@ -1,0 +1,19 @@
+# Proof of the draft L010 for configuration 82. The format is described in src/check_merge_walk.py.
+configuration 82
+merge {2, 4, 6, 8} {9, 11}
+paths
+| 2, 4 merged (C4) | 2, 15, 4 | ring 3; 12 |
+| 2, 6 merged (C4) | 2, 15, 16, 6 | ring 4; 12 |
+| 2, 8 merged (C4) | 2, 14, 12, 17, 8 | 15, 16; 13, 18 |
+| 4, 6 merged (C4) | 4, 16, 6 | ring 5; 12 |
+| 4, 8 merged (C4) | 4, 16, 17, 8 | ring 6; 12 |
+| 6, 8 merged (C4) | 6, 17, 8 | ring 7; 12 |
+| 9, 11 merged (C4) | 9, 18, 19, 11 | ring 10; 12 |
+| 2, 9 in different blocks (C3) | 2, 14, 12, 18, 9 | 15; 13 |
+| 2, 11 in different blocks (C3) | 2, 14, 13, 19, 11 | 12; ring 1 |
+| 4, 9 in different blocks (C3) | 4, 15, 12, 18, 9 | 16; 13 |
+| 4, 11 in different blocks (C3) | 4, 15, 12, 13, 19, 11 | 16, 17; 14, ring 1 |
+| 6, 9 in different blocks (C3) | 6, 17, 18, 9 | ring 7; 12 |
+| 6, 11 in different blocks (C3) | 6, 17, 18, 19, 11 | ring 7; 12 |
+| 8, 9 in different blocks (C1) | common neighbour 18 | |
+| 8, 11 in different blocks (C3) | 8, 18, 19, 11 | ring 9; 12 |

@@ -1,0 +1,59 @@
+# Proof of the draft L010 for configuration 383. The format is described in src/check_merge_walk.py.
+configuration 383
+merge {2, 4, 6, 8, 10} {1, 11}
+paths
+| 2, 4 merged (C4) | 2, 16, 4 | ring 3; 13 |
+| 2, 6 merged (C4) | 2, 16, 17, 6 | ring 4; 13 |
+| 2, 8 merged (C4) | 2, 15, 13, 18, 8 | 16, 17; 14, 19 |
+| 2, 10 merged (C4) | 2, 15, 13, 19, 10 | 16, 17; 14, 20 |
+| 4, 6 merged (C4) | 4, 17, 6 | ring 5; 13 |
+| 4, 8 merged (C4) | 4, 17, 18, 8 | ring 6; 13 |
+| 4, 10 merged (C4) | 4, 16, 13, 19, 10 | 17, 18; 14, 15 |
+| 6, 8 merged (C4) | 6, 18, 8 | ring 7; 13 |
+| 6, 10 merged (C4) | 6, 18, 19, 10 | ring 8; 13 |
+| 8, 10 merged (C4) | 8, 19, 10 | ring 9; 13 |
+| 1, 11 merged (C4) | 1, 20, 21, 11 | 13; ring 12 |
+| 2, 1 in different blocks (C1) | common neighbour 15 | |
+| 2, 11 in different blocks (C3) | 2, 15, 13, 19, 21, 11 | 16, 17; 14, 20 |
+| 4, 1 in different blocks (C3) | 4, 16, 15, 1 | 13; ring 2 |
+| 4, 11 in different blocks (C3) | 4, 16, 13, 19, 21, 11 | 17, 18; 14, 15 |
+| 6, 1 in different blocks (C3) | 6, 17, 13, 14, 1 | 18; 15 |
+| 6, 11 in different blocks (C3) | 6, 18, 19, 21, 11 | ring 7; 13 |
+| 8, 1 in different blocks (C3) | 8, 19, 14, 1 | 20; 13 |
+| 8, 11 in different blocks (C3) | 8, 19, 21, 11 | ring 9; 13 |
+| 10, 1 in different blocks (C3) | 10, 19, 14, 1 | 20; 13 |
+| 10, 11 in different blocks (C1) | common neighbour 21 | |
+list
+ 1. abcbdbababab  split ad | bc, k = 5, tail family
+      12                       abcbdbababac  E adcdcdcbd
+      5 7 9 11                 abcbabdbdbdb  E dbcacacda
+      7 9 11                   abcbdbdbdbdb  E dbcacacda
+      9 11                     abcbdbabdbdb  E abcdcdcda
+      11                       abcbdbababdb  E abcdcdcda
+ 2. abcbabdbabab  split ac | bd, k = 5, tail family
+      12                       abcbabdbabad  E bcdacadbc
+      3 5 9 11                 ababcbdbcbcb  E bdcdacacd
+      5 9 11                   abcbcbdbcbcb  E bdcadcacd
+      9 11                     abcbabdbcbcb  E bdcadcacd
+      11                       abcbabdbabcb  E dbcacacda
+ 3. ababcbdbabab  split ac | bd, k = 5, tail family
+      12                       ababcbdbabad  E acdcdcdbc
+      3 5 9 11                 abcbabdbcbcb  E bdcadcacd
+      5 9 11                   abababdbcbcb  E abdcdcdca
+      9 11                     ababcbdbcbcb  E bdcdacacd
+      11                       ababcbdbabcb  E abdcdcdca
+ 4. ababcbdbabac  split ad | bc, k = 5, fan
+      12                       ababcbdbabab  entry 3
+      3 4 5 6 7 8 9 10 11      abdcbcacdcdc  E cbdadbadb
+      7 8 9 10 11              ababcbacdcdc  E bcdcadadb
+      9 10 11                  ababcbdbdcdc  E bcdcacadb
+      11                       ababcbdbabdc  E acdcdcdba
+ 5. abcadabababd  split ad | bc, k = 4, window (helper)
+      10                       abcadababdbd  E adcdbdcba
+      11                       abcadababacd  E abcdbcdcb
+      2 3 4 5 6 7 8 9 10 11    acbdadcdcdcd  E cdbababca
+      2 3                      acbadabababd  E acbdbcdbc
+ 6. abcbdbababad  split ab | cd, k = 3, window
+      12                       abcbdbababac  E adcdcdcbd
+      3 4 5 6 7 8 9 10 11 12   abdacabababc  entry 5 (as abcadabababd)
+      3                        abdbdbababad  E bcdcacdbc
