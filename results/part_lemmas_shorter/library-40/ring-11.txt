@@ -1,0 +1,181 @@
+# Proofs that use lemmas about parts, ring size 11. Checked by: python -m src.check_part_lemmas
+# "E abcd...": colours of the vertices r+1, ..., n of K. "X a..b S3.1 2,1,10,13,4,3 abacdb": colours outside a part (dots), the
+# lemma, the ring of the part in the order of the lemma, its colours. "step": colouring, split, swaps, as in results/merge_chains/.
+ring 11
+configuration 17 merge 2~4~6 7~9~11
+E abcbdcb
+E abcbcdb
+X .d.d.ab S5.1 6,5,4,13,2,1,11,18,17,15 adadadcbad
+E abcbcad
+E abcbcda
+X .cdb.ab S2.2 17,18,11,1,2,13,14,15 ababacdb
+X .b.bacb S2.2 16,1,2,13,4,5,6,15 ababadcb
+X .ad.dbc S2.1 17,7,6,14,13,2,1,16 bdbdabcd
+E abcbdca
+E abcbdac
+E abcdbac
+X da..cdb S2.2 16,17,7,6,5,4,13,12 cdcdcbad
+X .ad.dba S2.1 17,7,6,14,13,2,1,16 bdbdabcd
+X ba..adb S2.2 5,4,13,12,16,17,7,6 ababadcb
+step abababcbdbd ad 1-2+9-10 1-2 2-3 1-8+9-10
+step abababcbcad ad W9
+step ababcbcacdc ac 1-2 2-3 1-2+9-10 1-6+9-10
+step ababcbdbdcd ac 2-3 1-2 1-11 1-9+10-11
+step abababcbcac ab F11
+step ababcbcacbc ac 1-2 2-3 1-2+9-10 1-6+9-10
+step ababacbcdbd ad 5-8 1-4 3-4 4-5
+step ababacdcdbd ac F7
+step abababcbcdc ad 2-3 1-2+10-11 9-10 1-2+3-11 1-9+10-11
+step ababcbcdcdc ad 1-2+3-11 10-11 1-11 9-10
+step abababcdcdc ac 2-3+4-5 1-2 5-6+9-10 1-5+6-10 2-3 4-5 3-4+5-8
+step abababcdcac ad 9-10 10-11 7-8+9-10 1-2+3-11 1-11
+step ababcbdcdcd ac 9-10 10-11 1-11 7-8+9-10 3-11
+step abababcacac ad 1-2 2-3 1-9+10-11 2-10 2-3+4-5
+step abcbcbdcdcd ac W9
+step ababcbcbcdc ac 6-7 7-8 1-6 4-5 5-6
+step abababcdcbc ab W10
+step abcbcbdcdbd ac 2-3 1-2 1-11 1-7+8-11
+step abababcbcbc ab W11
+configuration 335 merge 1~3~5~8~10
+E abcdbca
+E abcdcba
+X c...bdc S11.1 3,4,5,6,7,16,12 ababcbc
+X cad..a. S10.2 9,10,17,12,14,6,7,8 abacdcdb
+E abcbdba
+E abcdbda
+E abcbdbc
+X b..dacb S3.1 3,4,5,6,15,12 abacdb
+X da...ab S7.2 17,18,8,7,6,5,13,12 abcdadad
+E abcdcdb
+E abcdbdc
+E abcbcdb
+E abcbcba
+X ....bac S13.3 17,1,2,3,4,5,6,7,16 ababadacb
+X db...ab S7.1 17,18,8,7,6,5,13,12 abcdbdbd
+E abcbcda
+E abcbdca
+X bad...b S6.2 1,11,10,18,8,7,6,14,12 ababacadb
+X dac..c. S10.1 14,6,7,8,9,10,17,12 cdcdabcd
+X da..cab S3.1 7,16,12,13,5,6 dcdabc
+X b...cad S11.1 16,7,6,5,4,3,12 cacabab
+X b...dab S11.2 3,4,5,6,7,16,12 abacadb
+X ba..dac S3.1 13,5,6,7,16,12 abacdb
+E abcdcda
+E abcdcbd
+X d...bcd S11.2 16,7,6,5,4,3,12 bdbcbad
+X b..dacd S3.1 3,4,5,6,15,12 abacdb
+X ba..dcb S3.1 13,5,6,7,16,12 abacdb
+X ....bad S13.3 2,1,17,16,7,6,5,4,3 ababacadb
+X ....bac S13.3 2,1,17,16,7,6,5,4,3 ababacadb
+X c...bac S11.1 3,4,5,6,7,16,12 ababcbc
+X cbd..a. S10.2 9,10,17,12,14,6,7,8 abacdcdb
+X dbca..d S2.2 1,11,10,18,8,7,15,12 cdcdcbad
+X daca..d S2.2 1,11,10,18,8,7,15,12 cdcdcbad
+X bac..a. S10.1 9,10,17,12,14,6,7,8 ababcdab
+step abcbcbcbcad ac 2-3 1-2 1-2+10-11 3-4 2-7
+step abacbdbadac ad 6-7 7-10 3-7 1-7+10-11
+step abcabdbabac ac F1
+step abcacdcacab ad 1-3 3-4 1-11 3-4+5-6 1-9+10-11
+step abcacbcacad ac W1
+step abcbcbcacad ab W3
+step abababcacad ac 1-2 5-6 1-2+3-4 1-2+10-11 1-6+10-11
+step abababcabad ad 3-4 8-9 1-2+3-4 1-2+3-9 1-2+8-9
+step abacadcacac ab 7-8 5-7 3-4+5-7 8-9
+step abacdbcacac ad 7-8 3-4+5-7 8-9+10-11 4-8 8-9
+step abacdbcadad ab 3-5+6-7 7-8 6-7 7-10
+step abacdcbadad ad W4
+step abacacdadad ab 3-4+5-7 7-8 8-9 5-7
+step abacdcbacac ab W3
+step abacabcacac ab 3-4+6-7 7-8 8-9 6-7
+step abacacbacac ad W3
+step ababacbacab ac 6-7 7-10 10-11 1-2+10-11
+step ababacbabab ad 8-9+10-11 8-9 7-8 5-7 3-4+5-7
+step abacdcbcadc ad 1-2+5-8 1-2+10-11 2-3 8-10
+step abacdcbdacd ab W9
+step abacdcbdcad ac F10
+step abcdcbdadac ab 7-8 8-9 2-9+10-11 2-5+6-7
+step abababcdcad ad 7-8 1-2+5-7 3-7 1-2+3-7 4-8 1-2+3-4 1-3+4-9
+step abababcdcac ab W11
+step abababcacac ad 8-9+10-11 7-8 3-7 8-9 5-7
+step abacabdadad ad W3
+step abcdcabacab ad 6-7 7-8 5-6 7-8+9-10 1-4+5-7
+step abacadbadab ad 1-2 6-7 1-2+3-4 1-2+10-11 1-7+10-11
+step abacadbabab ac 1-2 1-9+10-11 8-9 1-2+5-7 1-2+10-11
+step abacacbacad ad 3-4 5-9 8-9 1-2+3-9 1-2+8-9
+step abacdcdadab ad 2-3 3-4 4-5 1-2+5-6
+step abacdcdacab ab W9
+step abacacdacab ad 4-5 3-4 5-6 1-2+3-4 5-6+8-9
+step abacacbacab ac W6
+step abacacbabab ad 8-9 8-9+10-11 7-8 3-4+5-7 5-7
+step abababcacab ad 1-2+3-11 8-9+10-11 10-11 3-4+5-7 1-2+10-11 3-4 1-2+3-4
+step ababacdadad ad W3
+step abacadbacab ad 1-2 8-9 1-9+10-11 1-2+3-4 1-2+10-11 8-9+10-11 6-7+8-9
+step abababcbdad ad F5
+step abababcadad ab W6
+configuration 402 merge 1~3~5 7~9~11
+E abcdbcd
+E abcdcbd
+E abcbdba
+X bcdac.. S3.1 9,10,11,1,12,16 dcdabc
+X bdcac.. S3.1 9,10,11,1,12,16 dcdabc
+X c...bda S11.1 3,4,5,6,7,16,12 ababcbc
+X .a.ba.c S9.1 2,3,13,5,6,15,16,18,11,1 abababacdb
+X b..dadc S3.1 3,4,5,6,15,12 abacdb
+E abcdbca
+E abcdcda
+E abcdcba
+X ....bad S13.1 2,1,17,16,7,6,5,4,3 ababcabdb
+E abcbdcb
+E abcbdbc
+E abcbcbd
+X d...bcd S11.2 16,7,6,5,4,3,12 bdbcbad
+X ....bad S13.3 17,1,2,3,4,5,6,7,16 ababadacb
+X c...bad S11.1 3,4,5,6,7,16,12 ababcbc
+X ba..dab S3.1 13,5,6,7,16,12 abacdb
+E abcdbdc
+E abcdbda
+E abcbcdb
+E abcbdca
+X bcdca.. S3.1 1,12,16,9,10,11 abacdb
+X c...bdc S11.1 3,4,5,6,7,16,12 ababcbc
+X b..dadb S3.1 3,4,5,6,15,12 abacdb
+X b...dcb S11.2 3,4,5,6,7,16,12 abacadb
+X ....bad S13.2 17,1,2,3,4,5,6,7,16 ababadbcb
+X ....bad S13.2 2,1,17,16,7,6,5,4,3 ababacbdb
+X ....bac S13.2 2,1,17,16,7,6,5,4,3 ababacbdb
+X dbca... S8.3 15,7,8,9,10,11,1,12 abcdadcd
+X dbca... S8.1 8,7,15,12,1,11,10,9 cbadcdbd
+step abacacbadbc ac W6
+step abacdcbadcd ab W11
+step abacacbadcd ad 3-4 5-7 4-5 1-2+3-4
+step abacacbadad ac 7-8 8-9 1-2+8-9 9-10
+step abacacbadac ab F10
+step abacacbabac ac F8
+step abacacbabab ad 10-11 7-8+9-10 9-10 2-10 1-2+3-11
+step abacacdadad ac W9
+step abacacdcdcd ac 10-11 1-2+10-11 1-2+6-11 9-10
+step abababcbcac ad 5-9 5-11 3-4 4-5
+step ababcbdacac ad 10-11 1-2+3-11 1-2+10-11 1-2+8-11 1-6+8-11
+step ababcbdadad ab 7-8 4-11 6-11 4-6+7-9 4-5+6-7
+step abababcdcac ad 4-5+7-8 1-2+3-4 4-5 3-4 4-10
+step ababacdbdad ad 5-6 4-5 3-4 1-2+3-4
+step abacadbcbab ad 1-2 6-11 10-11 1-11
+step abacadbabab ac W9
+step abacadbcbcb ac 1-2+10-11 9-10 10-11 1-2+5-11
+step abacabdcbcb ac 8-9 8-11 5-7 7-8
+step abacabcdbcb ab W6
+step abacadcacac ad 10-11 7-8+9-10 6-7+8-9 9-10 1-2+10-11
+step abababcbcbc ac 3-4 4-5 5-6 1-2+3-4 5-6+7-8
+step abacacbabcb ac 9-10 10-11 1-2+10-11 1-2+6-11
+step abacdcadacb ad 9-11 1-2+3-11 1-11 1-2+3-4
+step abacdcbdbcb ab W9
+step abacacbcbcb ac 9-10 10-11 1-2+10-11 1-2+6-11
+step ababacbcbcb ad W3
+step abacacbdbcb ad 5-7 5-11 3-4 4-5
+step abacadbdbdb ab 5-6 9-10 3-4+9-10 3-4+5-6 3-4+5-10
+step abababcbcdc ac 3-4 4-5 5-6 1-2+3-4 5-6+7-8
+step ababacdadad ac 10-11 7-8+9-10 9-10 6-7+8-9 1-2+10-11
+step abacadbdbab ac W10
+step ababacdcdad ad 5-6 4-5 3-4 1-2+3-4
+step ababacbabab ac 10-11 7-8+9-10 9-10 6-7+8-9 1-2+10-11
+step abababcacac ad 4-5 1-2+3-4 3-4 4-5+7-8 5-7+8-9

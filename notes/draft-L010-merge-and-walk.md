@@ -5,8 +5,9 @@ formalized). Nothing here is counted as coverage: that is decided in `lemmas/`.
 
 *Reading.* One reader went through an earlier version and refuted no proof, but asked for corrections. A second
 reader read the whole text, refuted nothing, and asked for 14 more corrections; they are taken in, see "Record"
-at the end. What was written after that second reading has been read by nobody else: the proof for odd d after
-Theorem A and the one after Theorem B, and the wording of the corrections. Section 9 was written by the second
+at the end. The proofs for odd d after Theorem A and after Theorem B were written after that second reading; they
+were read once more by hand, with no gap found. The wording of the corrections has been read by nobody else.
+Section 9 was written by the second
 reader and gone through once more by hand when it was put into this file.
 
 **What it rests on.** The adopted L004 (Lemma C) and the **draft** L007 (Lemmas 1 and 5 and Theorem 1 for all

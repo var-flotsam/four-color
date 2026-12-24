@@ -1,0 +1,134 @@
+# Proofs that use lemmas about parts, ring size 9. Checked by: python -m src.check_part_lemmas
+# "E abcd...": colours of the vertices r+1, ..., n of K. "X a..b S3.1 2,1,10,13,4,3 abacdb": colours outside a part (dots), the
+# lemma, the ring of the part in the order of the lemma, its colours. "step": colouring, split, swaps, as in results/merge_chains/.
+ring 9
+configuration 6 merge 1~8 2~4 5~7
+E abccbda
+E abccbdd
+E abccdda
+E abcbdda
+E abcdbaa
+E abccddb
+E abccdaa
+E abcbcda
+E abcdcdb
+E abccdab
+step ababcacac ab F5
+step abcbcacac ad F5
+step abcbcbdcd ad W8
+step abcbacabd ac W7
+step abcbababd ad W4
+step abcbabadb ac 6-7 7-9 2-7 1-2+3-9
+step abcbabdab ad F6
+step abcbabdad ac 3-4 1-2+3-9 8-9 5-9 3-7
+step abcbdbdad ad W6
+step abcbdadad ab 4-5 5-6 5-8 2-3+4-5
+configuration 7 merge 3~5~7~9
+E abcbd
+E abcbc
+E abcdb
+X .b.ba S2.2 14,1,2,11,4,5,6,13 ababadcb
+X ba..d S2.2 11,4,5,6,7,8,14,10 ababacdb
+X .d.dc S2.2 6,5,4,11,2,1,14,13 adadabcd
+X .b.ba S2.2 2,1,14,13,6,5,4,11 ababacdb
+step abcbcdacd ac 8-9 1-2+3-9 1-4+5-9 1-2+5-9 5-6
+step abcacdadc ab F2
+step abacbadac ad F2
+step abcabdcbc ad W1
+step abababcbd ad W8
+step abcadadcd ac 5-6 6-7 1-7+8-9 6-9
+step abcacbcbd ad W4
+step abcabcdac ac W7
+step abcabdcac ab F7
+step abcadbcac ac W6
+step abcacbcac ab 4-9 3-4 4-5 5-6
+step abcacacbc ab 3-4 2-3 2-9 2-7+8-9
+step abcbcabdc ac W3
+step abcbcacdc ad W5
+step abcacacdc ab W9
+step abcacdcac ad 3-4 4-5 5-6 1-3+4-9
+step abcadbcdc ad W3
+step abcacbcdc ab F4
+configuration 12 merge 1~4~6~8
+E abcbcd
+E abcbdc
+E abcdcd
+step abcabadad ab W8
+step abcababab ad 1-3 1-9 1-3+4-5 8-9
+step abcbcbcac ab F7
+step abcbcbcab ad W9
+step abcacacab ab W6
+configuration 25 merge 1~3 4~6 7~9
+E abcdcbd
+X a..cbcd S3.1 2,1,10,13,4,3 abacdb
+E abcbbcd
+X a..cbdc S3.1 2,1,10,13,4,3 abacdb
+X a..cbda S3.1 2,1,10,13,4,3 abacdb
+E abcbcda
+X cbab.a. S3.1 8,9,15,10,6,7 abacdb
+step ababcbdcd ab W9
+step abababcac ac F6
+step abababcdc ac 1-2 2-3 1-2+7-8 1-6+7-8
+configuration 26 merge 1~6~8 3~5
+E abcdc
+E abcbc
+E abcdb
+X ...dc S5.2 2,1,14,13,6,5,4,3 abcdbdad
+X ...dc S5.1 14,1,2,3,4,5,6,13 cbadcdbd
+X b..da S3.1 3,4,5,6,13,10 abacdb
+E abcbd
+X b..dc S3.1 3,4,5,6,13,10 abacdb
+step abcacadab ab W2
+step abcacadac ad W5
+step abcacabac ac W7
+step abcacabad ac F2
+step abcacacad ad W5
+step abcacacab ac W9
+step abcbcacab ab W2
+step abcbcacac ad W8
+step abcdcacac ac W1
+step abcacadad ab 4-5 5-6 6-7 2-5
+step abcacabab ac F1
+step abcbcacad ac W8
+step abcacbcac ab 2-7+8-9 2-3+8-9 2-3+4-5 6-7 2-3+5-6
+step abcacdcac ac W1
+step abcacacac ad 6-7 8-9 1-9 1-3+4-5 5-6
+configuration 27 merge 1~3~5~8
+E abcdbc
+E abcdcb
+E abcdca
+E abcdba
+X da..cd S3.1 15,14,10,11,5,6 dcdabc
+X bda.a. S3.1 12,10,14,8,7,6 abacdb
+E abcbca
+E abcbdc
+X ba..dc S3.1 11,5,6,15,14,10 abacdb
+X bca.c. S3.1 8,7,6,12,10,14 dcdabc
+step abcacabad ab F3
+step abcacadab ac F1
+step abcbdbdab ab F6
+step abacbcbab ab W6
+step ababcbcab ad F3
+step abababcab ac 5-6 3-4 1-2+3-4 4-5
+configuration 38 merge 1~4~6~8
+E abcdcdc
+E abcbdcd
+E abcdbdc
+E abcbcdc
+X .d..cac S8.3 4,3,2,1,11,15,14 badbdac
+X .a..acd S8.2 3,4,14,15,11,1,2 abacabd
+step abcacacac ab 2-3 2-9 8-9 2-3+4-5
+configuration 324 merge 1~3~5~8
+E abcdbc
+E abcdcb
+X c...bd S7.1 3,4,5,6,7,14,10 ababcbc
+E abcbcb
+E abcbcd
+E abcbdc
+X b...da S7.2 3,4,5,6,7,14,10 abacadb
+X d...bc S7.2 14,7,6,5,4,3,10 bdbcbad
+step abcacacad ab 3-4 2-3 2-3+8-9 3-6
+step abcababad ad F3
+step abacabdbd ad 1-6+7-8 5-6 5-8 4-5
+step ababcbcad ad W7
+step abababcad ac 4-5 3-4 1-2+3-4 5-6

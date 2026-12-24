@@ -1,0 +1,8 @@
+# Proofs that use lemmas about parts, ring size 6. Checked by: python -m src.check_part_lemmas
+# "E abcd...": colours of the vertices r+1, ..., n of K. "X a..b S3.1 2,1,10,13,4,3 abacdb": colours outside a part (dots), the
+# lemma, the ring of the part in the order of the lemma, its colours. "step": colouring, split, swaps, as in results/merge_chains/.
+ring 6
+configuration 1 merge 2~6 3~5
+E abcd
+E abcb
+step ababab ac F1

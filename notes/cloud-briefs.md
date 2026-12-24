@@ -47,7 +47,9 @@ words, and 12, 24, 27, 38, 45, 46, 48, 344, 350 and 383 in words plus a list of 
 for every even degree of the hub. `results/merge_walk_ranking.csv` ranks merges for
 the 496 configurations of ring size up to 13, as a help for choosing the next ones.
 `notes/families.md` records the search for other families, which found no further
-proof. L010 rests on the draft L007 or, by its section 9, on two facts of L009. Each draft
+proof. `results/part_lemmas_shorter/` has 143 proofs in the form of the draft L008 from a
+longer search, 107 of them shorter than before (`src/check_shorter_proofs.py`).
+L010 rests on the draft L007 or, by its section 9, on two facts of L009. Each draft
 was read by at least one second reader; what was changed after that is named in the
 drafts. L009 and L010 are drafts, and nothing in them is counted as coverage.
 

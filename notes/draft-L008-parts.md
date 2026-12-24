@@ -1015,6 +1015,15 @@ counted); `results/part_lemmas.csv` has a row for each of the 264. The other pro
 can be checked again. (The fingerprints in the table allow it for the other 158 proofs with 20 lemmas if the
 files are supplied.)
 
+*Shorter proofs.* A longer search took the 143 configurations whose best proof known had at most 400 lines, the
+lines that justify the merge or contract included. Its results are in `results/part_lemmas_shorter/`: 137 proofs
+with the library of 20, and 6 that are shorter with one of 40. They are not mixed into the table above, because
+that table compares libraries under equal conditions. Proofs with at most 128 lines: 34 (before 32); at most 200:
+66 (61); at most 300: 103 (97). All 143 together: 31,109 lines (32,000). The earlier numbers of configurations 1
+and 396 were counted by another rule; for 396 the new number is the larger one. Trying longer single runs, on five
+configurations, gained almost nothing; other weights in the search and a smaller choice of lemmas gained more†.
+That a proof is the shortest is claimed nowhere.
+
 ## 10. What failed
 
 † All numbers in this section come from scratch programs that are not in the repository. "Not found" does not
@@ -1083,6 +1092,8 @@ None. Whether a configuration counts is decided in `lemmas/`, not here.
 - `python -m src.check_part_lemmas`: the library and the 106 proofs, word by word and with every non-crossing
   pattern, and their rows in `results/part_lemmas.csv`. The checker shares no code with the search. It takes
   the test of merges and contracts from `src/check_merge_chains.py`.
+- `python -m src.check_shorter_proofs`: the 143 proofs in `results/part_lemmas_shorter/` with the same checker, and
+  every row of `results/part_lemmas_shorter.csv` except the columns "before".
 - `python -m src.test_part_lemmas`:
   - for all 136,448 connected sets of vertices in the 633 configurations, that the walks correspond to the
     components of the rest (Lemma 2); 134,663 are parts, and 11,539 of these have a vertex at two positions;

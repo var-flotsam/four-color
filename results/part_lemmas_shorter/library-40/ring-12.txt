@@ -1,0 +1,207 @@
+# Proofs that use lemmas about parts, ring size 12. Checked by: python -m src.check_part_lemmas
+# "E abcd...": colours of the vertices r+1, ..., n of K. "X a..b S3.1 2,1,10,13,4,3 abacdb": colours outside a part (dots), the
+# lemma, the ring of the part in the order of the lemma, its colours. "step": colouring, split, swaps, as in results/merge_chains/.
+ring 12
+configuration 175 merge 1~6~8~11 3~5
+E abcbcbddaa
+E abccbcddaa
+E abcbdbdacc
+E abccdbdbaa
+E abccbcddab
+E abcbdcdcaa
+X dcbcaba... S11.1 9,8,16,17,18,11,10 cacabab
+X dcbcaba... S11.2 11,18,17,16,8,9,10 abacadb
+X dbccaba... S11.1 9,8,16,17,18,11,10 cacabab
+X abcb.bd.a. S11.2 13,18,21,10,9,8,16 abacadb
+X acbb.bd.a. S11.2 13,18,21,10,9,8,16 abacadb
+E abccbcadaa
+E abcbcbadaa
+X c..dad.bcc S12.4 6,5,4,3,2,1,13 badadbc
+X acdc..b..d S16.3 1,12,11,10,22,16,13 babadca
+E abccdcaabb
+X adc..cb.d. S17.3 6,7,8,9,10,21,18,13 babcadca
+X adc..cb.d. S17.2 6,7,8,9,10,21,18,13 babdadca
+X adcc..b..d S16.3 1,12,11,10,22,16,13 babadca
+X acd..cb.d. S17.3 6,7,8,9,10,21,18,13 babcadca
+X acd..cb.d. S17.2 6,7,8,9,10,21,18,13 babdadca
+E abcbdbaacc
+X dcbcabd... S11.2 11,18,17,16,8,9,10 abacadb
+X abcb.ba.a. S11.2 13,18,21,10,9,8,16 abacadb
+E abccdbabaa
+E abcbdcacaa
+X dcbcabd... S11.1 9,8,16,17,18,11,10 cacabab
+X dbccabd... S11.1 9,8,16,17,18,11,10 cacabab
+X dbccabd... S11.2 11,18,17,16,8,9,10 abacadb
+X c..dba.acc S12.4 6,5,4,3,2,1,13 badadbc
+X c..dad.bca S12.4 6,5,4,3,2,1,13 badadbc
+X acbb.ba.a. S11.2 13,18,21,10,9,8,16 abacadb
+E abcdbcdcaa
+E abccdbabcd
+E abcbdcacbd
+X adc..ca.d. S17.3 6,7,8,9,10,21,18,13 babcadca
+X adc..ca.d. S17.2 6,7,8,9,10,21,18,13 babdadca
+X adcc..a..d S16.3 1,12,11,10,22,16,13 babadca
+X acdc..a..d S16.3 1,12,11,10,22,16,13 babadca
+X acd..ca.d. S17.3 6,7,8,9,10,21,18,13 babcadca
+X acd..ca.d. S17.2 6,7,8,9,10,21,18,13 babdadca
+X c..dba.acc S12.1 6,5,4,3,2,1,13 babacdc
+E abcdbddacc
+E abcdbddcab
+E abcdbddcaa
+E abcdcbdbac
+E abccdbabad
+E abccdbaacb
+E abccdbabca
+E abcbdcdcbd
+E abcbdcacba
+X dbcbacd.b. S3.1 17,21,10,9,8,16 abacdb
+X ..bbab.cdd S4.2 6,16,17,18,1,2,3,4,15 ababacadb
+X ..bbab.dcc S4.2 6,16,17,18,1,2,3,4,15 ababacadb
+X adcb..b..c S16.3 12,1,13,16,22,10,11 ababcdb
+X cada..c..d S16.2 12,1,13,16,22,10,11 abcadad
+X c..dba.adb S12.4 6,5,4,3,2,1,13 badadbc
+X acd..cb.b. S17.2 7,6,13,18,21,10,9,8 abacbcdb
+X adbb.bc.a. S11.2 13,18,21,10,9,8,16 abacadb
+step abcabababdab ac 1-2 2-4 2-6 1-10 1-12
+step abcabacacdac ac W10
+step abcacacacdac ad 1-3 3-4 4-5 1-9 1-12
+step abcacababdab ad 1-3 3-4 4-5 3-8 3-11
+step abcacacacdab ad 11-12 9-11 7-11 6-7+8-9 1-3+11-12
+step abcacacabdab ad 8-9 7-8 4-5+6-7 6-7 8-9+11-12
+step abcacacadbab ac W1
+step abcacacacdad ad W6
+step abcbcacabdad ad W6
+step abcacababdad ad W6
+step abcacabacdac ad 4-5+6-7 7-8 7-11 6-7 8-9+11-12
+step abcacababdac ad 1-3+11-12 9-11 8-9 11-12 6-7+8-9
+step abcbcadadbab ab 8-9 7-8 6-7 2-3+8-9
+step abcacabadcac ab 8-10 10-11 11-12 2-4+10-12
+step abcacabacdab ad 8-9 6-9 9-11 11-12 3-4+9-11
+step abcacacabdac ad 6-9 8-9 9-11 11-12 1-12
+configuration 560 merge 1~3~5~11 6~8~10
+E abcdbccaa
+E abcbdccbd
+X adcb....c S16.3 12,1,13,16,21,10,11 ababcdb
+X dbcbcb... S11.2 9,8,16,17,18,11,10 bdbcbad
+X b..dcdabb S3.1 3,4,5,6,16,13 abacdb
+X b..dacbda S3.1 3,4,5,6,16,13 abacdb
+X ac..bc.aa S9.1 7,8,21,10,20,17,13,14,5,6 abababacdb
+X acdc....d S16.3 1,12,11,10,21,16,13 babadca
+X adcb....c S16.4 12,1,13,16,21,10,11 ababcab
+X acdb....c S16.4 12,1,13,16,21,10,11 ababcab
+X abcd.b.c. S11.2 8,9,10,20,18,13,16 bdbcbad
+X bda..d.a. S13.1 7,6,15,13,18,20,10,9,8 ababdabcb
+X bda..a.d. S13.2 7,6,15,13,18,20,10,9,8 ababadbcb
+E abcbcdabc
+X bcda.cd.b S3.1 11,10,19,16,13,18 dcdabc
+X bada.cd.b S3.1 11,10,19,16,13,18 dcdabc
+X baca.cd.b S3.1 11,10,19,16,13,18 dcdabc
+E abcdcbbaa
+E abcbdbcaa
+E abcdcbadc
+E abcdcbbda
+E abcbdbacd
+E abcbcbdaa
+X bda..d.a. S13.3 15,6,7,8,9,10,20,18,13 ababacadb
+X cdbd..c.b S12.1 1,12,11,10,19,16,13 babacdc
+X cdab....c S16.2 1,12,11,10,21,16,13 badbcbc
+E abcbcbadc
+E abcbdbacc
+X b..dcdbaa S3.1 3,4,5,6,16,13 abacdb
+X b..dadbca S3.1 3,4,5,6,16,13 abacdb
+X cdad..c.b S12.1 1,12,11,10,19,16,13 babacdc
+X cadb..d.c S12.4 1,12,11,10,19,16,13 badadbc
+step abacacacacad ab 6-7 5-6 6-7+8-9 3-6 6-11
+step abababababac ac 6-7 5-10 2-5 4-5 5-6
+step ababacacacad ad 3-4 4-5 1-2+3-4 4-5+6-7 4-9
+step abacacbcbcab ac 8-9 9-11 11-12 1-2+11-12
+step abacacacacab ab 5-6 3-4+5-10 6-7 3-4+5-6
+step abacadadadab ab W3
+step ababacacacab ac W3
+step ababacacbcab ab W8
+step ababababcbac ad 1-2+3-4 4-5 3-4 4-5+6-7 5-6+7-10
+step abacababcbab ac 8-9 9-10 10-11 11-12 5-10
+step ababababcbab ad 6-7 5-6 4-5 3-4 1-2+3-4
+step abababcbcbab ac 3-4 4-5 5-6 6-7 1-2+3-4 5-10
+step ababacdcdcab ad 11-12 10-11 7-8+9-10 1-2+11-12 8-11 1-2+3-4+11-12
+step abacadbdcdab ac 10-11 1-2+11-12 11-12 8-11
+step ababacdcbcab ac 8-9 1-2+11-12 9-11 11-12 6-7+8-9
+step abababcbdbad ac 1-2+3-4 4-5 3-4 5-6+7-10 4-5+6-7
+step ababababcbad ad 4-5 1-2+3-4 4-7 3-4
+step ababacbcbcab ab W8
+step abababcbabad ac 3-4 4-5 5-6 6-7 1-2+3-4 5-10
+step abacadbdbdab ad 8-9 1-2+11-12 9-11 11-12 6-7+8-9
+step abababcbcbac ac 1-2+3-4 4-5 3-4 1-2+3-10 4-5+6-7
+step abababcbcbad ac 3-4 4-5 5-6 6-7 1-2+3-4 5-10
+step abacacdcdcad ac 8-9 9-11 11-12 1-2+11-12
+step abacabababad ad 6-7+8-9 2-3+4-5 5-6 3-4+5-6 6-7
+step abababababab ac 3-4 4-5 5-6 6-7 1-2+3-4 5-10
+configuration 633 merge 1~3~5~8~11
+E abcdbcdcb
+E abcdbcdbc
+E abcdcbdbc
+X bda...cad S11.1 19,9,8,7,6,15,13 cacabab
+X b...adcad S11.1 3,4,5,6,7,17,13 cacabab
+X bda...cda S11.1 19,9,8,7,6,15,13 cacabab
+X b...adcda S11.1 3,4,5,6,7,17,13 cacabab
+E abcbdcbcd
+E abcdbdbdc
+E abcbdcbdc
+E abcbcdbcb
+X dca..cacb S3.1 8,18,13,15,6,7 dcdabc
+X b....acdc S14.3 3,4,5,6,7,8,18,13 acacabab
+X bc....adc S14.5 19,9,8,7,6,5,14,13 abacadcb
+X b...acdac S11.2 17,7,6,5,4,3,13 abacadb
+X d....acba S14.5 3,4,5,6,7,8,18,13 cdcacbad
+X bda....ca S14.5 15,6,7,8,9,10,20,13 abacadcb
+E abcdbcbdc
+E abcbdbdbc
+E abcbdbcdc
+E abcbdbdcb
+E abcbcdbdb
+X dca..cbac S3.1 8,18,13,15,6,7 dcdabc
+X d....abac S14.4 3,4,5,6,7,8,18,13 cdcbcbad
+X d....acab S14.5 3,4,5,6,7,8,18,13 cdcacbad
+X d....abcb S14.5 3,4,5,6,7,8,18,13 cdcacbad
+X bdca..dad S3.1 16,7,8,9,19,13 abacdb
+X b....adcd S14.2 18,8,7,6,5,4,3,13 abacbdcb
+X baca..dad S3.1 16,7,8,9,19,13 abacdb
+X b...adcad S11.2 17,7,6,5,4,3,13 abacadb
+X c....adab S14.2 3,4,5,6,7,8,18,13 dcdacbac
+X c....abdb S14.2 3,4,5,6,7,8,18,13 dcdacbac
+X b...adcdc S11.2 17,7,6,5,4,3,13 abacadb
+X d...acaca S11.2 3,4,5,6,7,17,13 bdbcbad
+X d....abca S14.5 3,4,5,6,7,8,18,13 cdcacbad
+X ac..bcdbd S3.1 7,17,13,14,5,6 abacdb
+X c....adba S14.3 18,8,7,6,5,4,3,13 ababacac
+X bca...dca S11.2 15,6,7,8,9,19,13 abacadb
+X bc....ada S14.5 19,9,8,7,6,5,14,13 abacadcb
+X b...adcda S11.2 17,7,6,5,4,3,13 abacadb
+X b...adaca S11.2 17,7,6,5,4,3,13 abacadb
+X b....acda S14.4 18,8,7,6,5,4,3,13 abacacdb
+step ababcbdcdacd ab F10
+step ababcadcdbcb ac 4-6+7-8 2-3 3-4 3-7 3-12
+step ababcbdcdbcb ab W5
+step abababcacbab ad 3-4 11-12 1-2+3-4 3-4+5-7 1-2+11-12 8-10+11-12 1-2+3-12
+step abababcdabac ac 3-4 4-5 5-6 1-2+3-4 1-2+3-10
+step ababcbdacbac ad 6-11 2-3 3-6 6-8
+step abababcadcac ac 5-6 6-8 8-9 1-2+8-9
+step abababcacdad ad 5-7 4-5 3-4 1-2+3-4
+step abababcabdad ad 3-4 8-9 3-7 1-2+3-4 1-2+3-9
+step abababcadcdb ab W11
+step abababcadcab ad 3-4 11-12 1-2+3-12 1-2+3-4 1-2+11-12 10-11
+step abacacbabdad ac 8-10 10-11 11-12 1-2+11-12
+step abababcadbad ad 5-7 3-4 1-2+3-4 4-5
+step abababcadbac ad 7-9 9-10+11-12 9-10 3-4+5-7 5-7
+step ababcadcabcb ac 3-4 1-2+3-12 1-4 3-4+6-7 1-4+6-7 1-2+3-10 3-10
+step ababcadcbdbd ab F5
+step ababcabcdbdb ac 1-2+3-4 2-6 2-3 1-2+8-12 3-12
+step ababcbacdbcb ab F9
+step abababcadbab ad 3-4 11-12 1-2+3-4 3-4+5-7 1-2+11-12 9-10+11-12 1-2+3-12
+step abacacbacdad ac 9-10 7-9 6-7 1-2+6-7
+step abababcadcad ab W11
+step abcbcdababad ad F5
+step ababacdbdbac ad 1-2+11-12 10-11 9-10 7-8+9-10 5-8+9-10 1-10+11-12 6-9
+step abacadbcbcad ad W6
+step abacadbabcad ac 8-9 5-7 1-2+5-7 7-8
+step abacadbabdac ab 3-4+5-6 3-4+5-12 3-4+11-12 3-10+11-12

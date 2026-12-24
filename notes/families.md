@@ -73,8 +73,11 @@ Fan(5, 3) is configuration 1. For d ≥ 6 the shortest run that is D-reducible i
 | 12 | 13 | not in the list | 9,114 | 57,316 | empty | 8 |
 | 13 | 14 | not in the list | 22,415 | 176,876 | empty | 9 |
 
-No other of the 633 contains a fan with k ≥ d − 3 (tested for d ≤ 11, the largest degree in the 633). A proof
-for all d would settle 24, 324, 567, 622 and 633, besides 2, which has a proof already. **None was found.** What
+No other of the 633 contains a fan with k ≥ d − 3 and k ≥ 3 (tested for d ≤ 11, the largest degree in the 633;
+Fan(5, 2) is contained in 148 of them, but it passes no test). A second program found Fan(d, d − 3) D-reducible for
+d = 6, …, 17, and Fan(d, d − 4) not D-reducible for d = 6, …, 15. A proof for all d would settle 24, 324, 567, 622
+and 633 together, besides 2, which has a proof already. (24 has a proof by hand in the draft L010, and all five have
+one found by computer, `results/merge_chains.csv`; what is missing is one argument for all d.) **None was found.** What
 was tried:
 
 - *A merge alone.* For d = 6, …, 13 no merge that passes Lemma C has only constant colourings that extend.
@@ -111,7 +114,7 @@ kind was found that passes for every degree.
 Let u, w be consecutive neighbours of a vertex A of K whose common region other than the one with A lies outside
 of K. Put a new vertex of degree 5 (or 6) between u and w, joined to A, u and w; the degree of A goes up by one.
 Doing this again at the same place gives a family with a longer and longer run of fives (or sixes). 634 such
-families have at least two members in the list; 74 have three or more, and these 74 hold 145 configurations. The
+families have at least two members in the list; 74 have three or more, and these 74 hold 158 configurations. The
 largest:
 
 | Members in the list | Members up to ring size 13 |
@@ -125,14 +128,27 @@ largest:
 | 26, 328, 571, 624 | M – D D D |
 
 (The "–" is 328 itself; its contract in RSST's file has not been tried in this test.) In 64 of the 74 families
-every member up to ring size 13 passes; these hold 132 configurations of the list.
+every member up to ring size 13 passes; these hold 143 configurations of the list (132 up to ring size 13).
 
 *Why this gave no proof.* For each member up to ring size 12 the merge was taken that leaves the fewest constant
-colourings not extending, with none in C′. In all 74 families this number grows with the run (for the fans 2, 3,
-7, 12, 26, 39; for the family of 5 and 27 it is 1, 5, 15, 21, 56). So "one merge, then the same Kempe steps for
-every length" is not possible with these merges as long as each colouring is a step of its own; one argument
-would have to treat a growing number of colourings. For the wheels of L009 and for Theorems A and B of L010
-there is such an argument. For the other families none was found.
+colourings not extending, with none in C′. The run is made longer by a five in some families and by a six in the
+others. The behaviour of this number along the 74 families:
+
+| Behaviour, up to ring size 12 | Families |
+|---|---|
+| grows at every step (for the fans 2, 3, 7, 12, 26, 39; for 5, 27, … it is 1, 5, 15, 21, …) | 36 |
+| does not grow at every step (for example 1, 0, 1 for 8, 19, 100, and 31, 29 for 18, 81) | 10 |
+| some member has no such merge | 17 |
+| only one member up to ring size 12 | 11 |
+
+Where the number grows, one argument would have to treat a growing number of colourings; for the fans no such
+argument was found. For the other families the numbers show no obstacle, but these families were not studied one by
+one. 8, 19 and 100 are wheels of L009, where there is a proof for every length.
+
+**Corrected here.** The report of this search said that the number grows in all 74 families, and concluded that no
+proof with a bounded number of steps is possible with these merges. A second reader found that false: the table above
+was counted again from the stored numbers, and for 8, 19, 100, for 18, 81 and for 14, 51 the second reader computed
+them anew. The conclusion does not hold.
 
 ## 4. Wheels
 

@@ -1,0 +1,147 @@
+# Lemmas about parts of a configuration. Checked by: python -m src.check_part_lemmas
+# A shape: the neighbours of its vertices A, B, ... in cyclic order, all in one direction; 1, 2, ... are the positions of its ring.
+# "E ab": a class, the colours of A, B, ... "step abacdb ad W2": the first step after "shape S3" is lemma S3.1, which says that the
+# colouring abacdb of the ring is impossible. The format is described in src/check_part_lemmas.py.
+shape S1
+A 1 2 3 4 5 B 8
+B A 5 6 7 8
+E ab
+step ababacdb ad W4
+shape S2
+A 1 2 3 4 B 8
+B A 4 5 6 7 8
+E ab
+step ababcadb ab W7
+step ababacdb ad 5-6 6-7 4-5 1-2+5-6
+shape S3
+A 1 2 3 B 6
+B A 3 4 5 6
+E ab
+step abacdb ad W2
+shape S4
+A 1 2 3 4 5 B 9
+B A 5 6 C 9
+C B 6 7 8 9
+E abc
+E aba
+step ababacacb ad W4
+step ababacadb ab W8
+shape S5
+A 1 2 3 4 B 10
+B A 4 5 6 C 10
+C B 6 7 8 9 10
+E aba
+E abc
+step abababcdab ac 6-7 7-8 8-9 4-7 1-8+9-10
+shape S6
+A 1 2 3 4 B 9
+B A 4 5 6 C 9
+C B 6 7 8 9
+E aba
+E abc
+step ababacacb ad 5-6 6-7 4-5 1-2+5-6
+step ababacadb ab W8
+shape S7
+A 1 2 3 4 B 8
+B A 4 5 C 8
+C B 5 6 7 8
+E aba
+E abc
+step abcdbdbd ac W8
+step abcdadad ac 1-2 2-3 2-5 1-8
+shape S8
+A 1 2 3 4 B C 8
+B A 4 5 6 C
+C A B 6 7 8
+E abc
+step abcdadbd ac W8
+step abcdbdad ac W8
+step abcdadcd ac 1-2 2-3 1-6 1-8
+step abcdcdad ac 1-2 2-3 1-8 1-2+5-6
+shape S9
+A 1 2 3 B 6 7 C 10
+B A 3 4 5 6
+C A 7 8 9 10
+E abc
+E abb
+step abababacdb ad 6-7 7-8 8-9 9-10 1-2+9-10
+shape S10
+A 1 2 3 B 8
+B A 3 4 C 7 8
+C B 4 5 6 7
+E abc
+E aba
+step ababcdab ac W3
+step abacdcdb ad 2-3 3-4 1-2+3-8 1-2+7-8
+shape S11
+A 1 2 3 B 7
+B A 3 4 C 7
+C B 4 5 6 7
+E aba
+E abc
+step ababcbc ac W6
+step abacadb ab W6
+shape S12
+A 1 2 3 B C 7
+B A 3 4 5 C
+C A B 5 6 7
+E abc
+step ababcdc ac W1
+step abacabd ad W5
+step abcacbd ac W7
+step abcbcad ac W7
+shape S13
+A 1 2 3 4 B C D 9
+B A 4 5 6 C
+C A B 6 7 D
+D A C 7 8 9
+E abcd
+E abcb
+X b... S11.2 4,5,6,7,8,9,10 abacadb
+step ababcabdb ad 6-7 5-6 3-5 1-2+3-5
+step ababacbdb ac W3
+step ababacadb ab W8
+shape S14
+A 1 2 3 B 8
+B A 3 4 C 8
+C B 4 5 D 8
+D C 5 6 7 8
+E abac
+E abab
+E abca
+step abacadab ad W2
+step abacbdcb ad W2
+step ababacac ac W4
+step abacacdb ad 7-8 4-7 1-2+7-8 6-7
+step abacadcb ab W7
+shape S15
+A 1 2 3 B C 8
+B A 3 4 5 D C
+C A B D 7 8
+D B 5 6 7 C
+E abca
+E abcd
+X ad.. S3.1 6,5,10,9,8,7 dcdabc
+step abcbacad ac F1
+shape S16
+A 1 2 3 B C 7
+B A 3 4 D C
+C A B D 6 7
+D B 4 5 6 C
+E abca
+E abcd
+step abcacad ac W7
+step abcadad ab 4-7 2-5 2-7 4-5
+step ababcdb ac F4
+step ababcab ac W2
+shape S17
+A 1 2 3 B C D 8
+B A 3 4 5 C
+C A B 5 6 D
+D A C 6 7 8
+E abcb
+E abcd
+X b... S11.2 3,4,5,6,7,8,9 abacadb
+step ababcadb ab W7
+step abacbcdb ad W2
+step abacbdcb ab W7
