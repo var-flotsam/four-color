@@ -1,0 +1,59 @@
+# Proof of the draft L012 for configuration 25. The format is described in src/check_added_edges.py.
+configuration 25
+ring 9
+merge {1, 6} {2, 5}
+added edges 6-8
+neighbours
+10: 12 13 6 14 15 1 11
+11: 2 3 12 10 1
+12: 3 4 13 10 11
+13: 4 5 6 10 12
+14: 7 16 15 10 6
+15: 1 10 14 16 9
+16: 14 7 8 9 15
+paths
+| 2, 4 different (C3) | 2, 11, 12, 4 | ring 3; 10 |
+| 1, 6 merged (C4) | 1, 10, 6 | 11; 14 |
+| 2, 5 merged (C4) | 2, 11, 10, 13, 5 | 12, ring 4; 14, 15 |
+| 1, 5 different (C3) | 1, 10, 13, 5 | 11; 14 |
+| 1, 8 different (C3) | 1, 15, 16, 8 | 10; ring 9 |
+| 2, 6 different (C3) | 2, 11, 10, 6 | 12; 14 |
+| 6, 8 different (C3) | 6, 14, 16, 8 | ring 7; 10 |
+words
+cdbdbda  allows ab abc ac ac abc a cd bcd bc
+   abacbacbc abacbacdb abacbacdc abacbadbc abacbadcb abcabacbc abcabacdb abcabacdc abcabadbc abcabadcb
+cdbddba  allows a abc ac ac abc ab bc bcd cd
+   abacbabcd abacbabdc abacbacbd abcababcd abcababdc abcabacbd
+bdaccda  allows ac abc bc bd abd ad bd bcd bc
+   abcdbabcb abcdbabdb abcdbabdc abcdbadbc abcdbadcb
+bdacdca  allows a abc bc bd abd a bc bcd bd
+   abcdbabcd abcdbacbd abcdbacdb
+left over
+   abacbabcb abacbabdb abacbadbd abacbadcd abcababcb abcababdb abcabadbd abcabadcd abcdbacbc abcdbacdc
+   abcdbadbd abcdbadcd
+list
+part 12 13, colours 10 = c, 11 = d, 14 = b, 15 = d, 16 = a, ring 3 11 10 6 5 4 shows cdcabd: P1
+ 1. abcdbacbc
+ 2. abcdbacdc
+part 11 12, colours 10 = b, 13 = d, 14 = c, 15 = d, 16 = a, ring 2 1 10 13 4 3 shows babdca: P1
+ 3. abacbabcb
+ 4. abacbabdb
+part 14 16, colours 10 = c, 11 = d, 12 = b, 13 = d, 15 = b, ring 8 9 15 10 6 7 shows bdbcad: P1
+ 5. abacbadbd
+part 10 11 12 14 15 16, colours 13 = d, ring 2 3 4 13 6 7 8 9 1 shows bacdadada: P35
+ 6. abacbadad (helper)
+ 7. abacbadcd  split ac | bd, k = 4, window
+     6                        abacbcdcd  E bcdaacb
+     7                        abacbabcd  E cdbddba
+     8                        abacbadad  entry 6
+     9                        abacbadcb  E cdbdbda
+by symmetry
+abcababcb is entry 3 (as abacbabcb, read 6 5 4 3 2 1 9 8 7)
+abcababdb is entry 4 (as abacbabdb, read 6 5 4 3 2 1 9 8 7)
+abcabadbd is entry 5 (as abacbadbd, read 6 5 4 3 2 1 9 8 7)
+abcabadcd is entry 7 (as abacbadcd, read 6 5 4 3 2 1 9 8 7)
+abcdbadbd is entry 1 (as abdcbadbd, read 6 5 4 3 2 1 9 8 7)
+abcdbadcd is entry 2 (as abdcbadcd, read 6 5 4 3 2 1 9 8 7)
+count
+7 pairs, 4 colourings, 1 (no word is missing), 14 lines, 7 lines of P1, P34, P35: 33
+word by word: 55

@@ -1,0 +1,88 @@
+# Proof of the draft L012 for configuration 349. The format is described in src/check_added_edges.py.
+configuration 349
+ring 11
+merge {1, 6, 8, 10} {2, 5}
+added edges none
+neighbours
+12: 14 15 6 16 17 18 1 13
+13: 2 3 14 12 1
+14: 3 4 15 12 13
+15: 4 5 6 12 14
+16: 7 8 19 17 12 6
+17: 18 12 16 19 20
+18: 11 1 12 17 20 10
+19: 8 9 20 17 16
+20: 18 17 19 9 10
+paths
+| 2, 4 different (C3) | 2, 13, 14, 4 | ring 3; 12 |
+| 1, 6 merged (C4) | 1, 12, 6 | 13; 16 |
+| 1, 8 merged (C4) | 1, 12, 16, 8 | 13; 17 |
+| 1, 10 merged (C4) | 1, 18, 10 | 12; ring 11 |
+| 6, 8 merged (C4) | 6, 16, 8 | ring 7; 12 |
+| 6, 10 merged (C4) | 6, 12, 18, 10 | 16; 13 |
+| 8, 10 merged (C4) | 8, 19, 20, 10 | ring 9; 12 |
+| 2, 5 merged (C4) | 2, 13, 12, 15, 5 | 14, ring 4; 16, 17 |
+| 1, 5 different (C3) | 1, 12, 15, 5 | 13; 16 |
+| 2, 6 different (C3) | 2, 13, 12, 6 | 14; 16 |
+| 2, 8 different (C3) | 2, 13, 12, 16, 8 | 14; 17 |
+| 2, 10 different (C3) | 2, 13, 12, 18, 10 | 14; ring 1 |
+| 5, 8 different (C3) | 5, 15, 12, 16, 8 | ring 6; 13 |
+| 5, 10 different (C3) | 5, 15, 12, 18, 10 | 16; 13 |
+words
+cdbdbabcd  allows a abc ac ac abc a acd ad ab ac acd
+   abacbacabac abacbacabad abacbadabac abacbadabad abcabacabac abcabacabad abcabadabac abcabadabad
+cdbdbaddb  allows ab abc ac ac abc a acd ac ac ac abc
+   abacbacacab abacbacacac abacbadacab abacbadacac abcabacacab abcabacacac abcabadacab abcabadacac
+cdbdbadcb  allows ab abc ac ac abc a acd ad ad ac abc
+   abacbacadab abacbacadac abacbadadab abacbadadac abcabacadab abcabacadac abcabadadab abcabadadac
+cdbddabbd  allows a abc ac ac abc ab abc ac ac ac acd
+   abacbabacac abacbabacad abacbacacad abcababacac abcababacad abcabacacad
+cdbddabbc  allows a abc ac ac abc ab abc ac ad ad acd
+   abacbabadac abacbabadad abacbacadad abcababadac abcababadad abcabacadad
+bdaccacbd  allows a abc bc bd abd ad abd ad ac ab abd
+   abcdbabacab abcdbabacad abcdbadacab abcdbadacad
+bdaccaddc  allows ac abc bc bd abd ad abd ab ab ab abc
+   abcdbababab abcdbababac abcdbadabab abcdbadabac
+bdaccadbc  allows ac abc bc bd abd ad abd ad ad ab abc
+   abcdbabadab abcdbabadac abcdbadadab abcdbadadac
+cdbdbaddc  allows ab abc ac ac abc a acd ac ab ab abc
+   abacbacabab abacbadabab abcabacabab abcabadabab
+cdbddabcd  allows a abc ac ac abc ab abc ab ab ac acd
+   abacbababac abacbababad abcabababac abcabababad
+bdacdaccd  allows a abc bc bd abd a abc ab ab ab abd
+   abcdbababad abcdbacabab abcdbacabad
+bdacdaccb  allows a abc bc bd abd a abc ab ad ad abd
+   abcdbabadad abcdbacadab abcdbacadad
+bdaccaddb  allows ac abc bc bd abd ad abd ab ac ac abc
+   abcdbabacac abcdbadacac
+bdacdacbd  allows a abc bc bd abd a abc ac ac ab abd
+   abcdbacacab abcdbacacad
+cdbddadcb  allows ab abc ac ac abc ab abc ab ad ac abc
+   abacbabadab abcababadab
+bdacdadbc  allows ac abc bc bd abd a abc ac ad ab abc
+   abcdbacadac
+left over
+   abacbababab abacbabacab abacbadacad abacbadadad abcabababab abcababacab abcabadacad abcabadadad
+   abcdbacabac abcdbacacac abcdbadabad abcdbadadad
+list
+part 13 14, colours 12 = b, 15 = d, 16 = c, 17 = a, 18 = c, 19 = b, 20 = d, ring 1 2 3 4 15 12 shows abacdb: P1
+ 1. abacbabacab
+ 2. abacbadacad
+part 13 14, colours 12 = b, 15 = d, 16 = c, 17 = a, 18 = d, 19 = d, 20 = c, ring 1 2 3 4 15 12 shows abacdb: P1
+ 3. abacbababab
+part 13 14, colours 12 = d, 15 = c, 16 = b, 17 = a, 18 = b, 19 = c, 20 = d, ring 15 4 3 2 1 12 shows cdcbad: P1
+ 4. abcdbacabac
+part 17 19, colours 12 = c, 13 = d, 14 = b, 15 = d, 16 = b, 18 = b, 20 = c, ring 12 18 20 9 8 16 shows cbcdab: P1
+ 5. abacbadadad
+part 17 19, colours 12 = b, 13 = d, 14 = a, 15 = c, 16 = d, 18 = d, 20 = b, ring 12 18 20 9 8 16 shows bdbcad: P1
+ 6. abcdbacacac
+by symmetry
+abcabababab is entry 3 (as abacbababab, read 6 5 4 3 2 1 11 10 9 8 7)
+abcababacab is entry 1 (as abacbabacab, read 6 5 4 3 2 1 11 10 9 8 7)
+abcabadacad is entry 2 (as abacbadacad, read 6 5 4 3 2 1 11 10 9 8 7)
+abcabadadad is entry 5 (as abacbadadad, read 6 5 4 3 2 1 11 10 9 8 7)
+abcdbadabad is entry 4 (as abdcbadabad, read 6 5 4 3 2 1 11 10 9 8 7)
+abcdbadadad is entry 6 (as abdcbadadad, read 6 5 4 3 2 1 11 10 9 8 7)
+count
+14 pairs, 16 colourings, 1 (no word is missing), 11 lines, 3 lines of P1: 45
+word by word: 99

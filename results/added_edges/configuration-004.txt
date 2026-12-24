@@ -1,0 +1,50 @@
+# Proof of the draft L012 for configuration 4. The format is described in src/check_added_edges.py.
+configuration 4
+ring 8
+merge {1, 3} {5, 7}
+added edges 3-7
+neighbours
+9: 2 3 10 11 12 1
+10: 3 4 5 11 9
+11: 10 5 6 7 12 9
+12: 11 7 8 1 9
+paths
+| 1, 3 merged (C4) | 1, 9, 3 | ring 2; 10 |
+| 5, 7 merged (C4) | 5, 11, 7 | ring 6; 9 |
+| 1, 5 different (C3) | 1, 9, 10, 5 | ring 2; 11 |
+| 1, 7 different (C1) | common neighbour 12 | |
+| 3, 5 different (C1) | common neighbour 10 | |
+| 3, 7 different (C3) | 3, 9, 11, 7 | 10; 12 |
+words
+cdad  allows ab abd ab abc bc bcd bc abc
+   babacbca ababcbcb ababcdcb abacbcbc abacbdbc bdbacbca adabcdcb adabcbcb
+dbac  allows ab abc ac acd cd bcd bd abd
+   acacdcdb acacdbdb abacdbdb abacdcdb
+left over
+   ababcacd abacbabc abacbabd abacbcbd abacbdbd abacdadb
+list
+ 1. ababcacd  split ac | bd, k = 3, window
+     4                        abadcacd  E cbdb
+     5 6 7                    ababacad  E dcbc
+     8                        ababcacb  E cdbd
+ 2. abacbacd  split ad | bc, k = 3, window (helper)
+     3                        abdcbacd  E cadb
+     4 5                      ababcacd  entry 1
+     6                        abacbdcd  E cdab
+ 3. abacbadc  split ab | cd, k = 2, window (helper)
+     4                        abadbadc  entry 2 (as abacbacd)
+     5 6                      abacabdc  E dbcb
+ 4. abacbabc  split ac | bd, k = 3, window
+     5                        abacdabc  entry 3 (as abacbadc, read 3 2 1 8 7 6 5 4)
+     6                        abacbcbc  E cdad
+     7                        abacbadc  entry 3
+ 5. abacbabd  split ab | cd, k = 2, window
+     4                        abadbabd  entry 4 (as abacbabc)
+     5 6 7                    abacabad  E cbdb
+by symmetry
+abacbcbd is entry 1 (as bcbcabad, read 7 6 5 4 3 2 1 8)
+abacbdbd is entry 1 (as bdbdabac, read 5 6 7 8 1 2 3 4)
+abacdadb is entry 1 (as ababdadc, read 3 2 1 8 7 6 5 4)
+count
+6 pairs, 2 colourings, 1 (no word is missing), 16 lines: 25
+word by word: 35

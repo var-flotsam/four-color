@@ -1,0 +1,130 @@
+# Lemmas on parts of the draft L012. The format is described in src/check_added_edges.py.
+
+shape S1, ring 6, A: 1 2 3 B 6; B: A 3 4 5 6
+P1. abacdb  split ad | bc, k = 3, window
+     3                        abdcdb  E ca
+     4                        ababdb  E dc
+     5                        abacab  E cd
+
+shape S2, ring 8, A: 1 2 3 4 B 8; B: A 4 5 6 7 8
+P2. ababcadb  split ab | cd, k = 2, window
+     5                        ababdadb  E dc
+     6                        ababcbdb  E ca
+
+shape S3, ring 7, A: 1 2 3 B 7; B: A 3 4 C 7; C: B 4 5 6 7
+P3. ababcbc  part B C, colours A = d, ring A 3 4 5 6 7 shows dabcbc: P1 (as bcbadc, read 5 4 3 2 1 6)
+P4. abacadb  split ab | cd, k = 2, window
+     4                        abadadb  P3 (as dadabab, read 6 5 4 3 2 1 7)
+     5                        abacbdb  E cda
+
+shape S4, ring 8, A: 1 2 3 4 B C 8; B: A 4 5 6 C; C: A B 6 7 8
+P5. abcdbdad  split ac | bd, k = 3, tail family
+     2                        adcdbdad  E bac
+     1 7                      cbcdbdcd  E acb
+     1                        cbcdbdad  E acb
+P6. abcdadbd  split ac | bd, k = 3, tail family
+     2                        adcdadbd  E bca
+     1 5                      cbcdcdbd  E abc
+     1                        cbcdadbd  E abc
+
+shape S5, ring 7, A: 1 2 3 B C 7; B: A 3 4 5 C; C: A B 5 6 7
+P7. abacabd  part B C, colours A = c, ring 3 4 5 6 7 A shows acabdc: P1
+P8. abcacbd  split ac | bd, k = 2, window
+     2                        adcacbd  E bda
+     3 4 5                    abacabd  P7
+P9. ababcdc  split ac | bd, k = 3, window
+     2                        adabcdc  E bda
+     3                        abcbcdc  E dab
+     4                        abadcdc  E dba
+P10. abcbcad  split ac | bd, k = 3, tail family
+     2                        adcbcad  P9 (as dadacbc, read 2 1 7 6 5 4 3)
+     1 5 6                    cbcbacd  E adb
+     1                        cbcbcad  E adb
+
+shape S6, ring 9, A: 1 2 3 4 5 B 9; B: A 5 6 C 9; C: B 6 7 8 9
+P11. ababacacb  split ad | bc, k = 4, window
+     5                        ababdcacb  E cad
+     6                        abababacb  E dcd
+     7                        ababacdcb  E cda
+     8 9                      ababacabc  E dbd
+P12. ababacadb  split ab | cd, k = 2, window
+     6                        ababadadb  P11 (as ababacacb)
+     7                        ababacbdb  E cda
+
+shape S7, ring 8, A: 1 2 3 4 B 8; B: A 4 5 C 8; C: B 5 6 7 8
+P13. abcabcbc  split ac | bd, k = 3, window
+     2                        adcabcbc  E bda
+     3 4                      abacbcbc  E dad
+     5                        abcadcbc  E dba
+P14. abcdbdbd  split ac | bd, k = 2, window
+     2                        adcdbdbd  E bac
+     3                        abadbdbd  E cac
+
+shape S8, ring 8, A: 1 2 3 B 8; B: A 3 4 C 7 8; C: B 4 5 6 7
+P15. ababcdab  split ac | bd, k = 4, window
+     4                        abadcdab  E dcb
+     5                        ababadab  E cdc
+     6                        ababcbab  E dcd
+     7                        ababcdcb  E cda
+
+shape S9, ring 6, A: 1 2 B C 6; B: A 2 3 4 C; C: A B 4 5 6
+P16. abacdc  split ad | bc, k = 3, window
+     2                        acacdc  E bda
+     3                        abdcdc  E dab
+     4                        ababdc  E dca
+
+shape S10, ring 8, A: 1 2 3 B 8; B: A 3 4 C 8; C: B 4 D 7 8; D: C 4 5 6 7
+P17. abacdbcb  part A B, colours C = d, D = a, ring 1 2 3 4 C 8 shows abacdb: P1
+P18. ababcbcd  split ad | bc, k = 2, window
+     2                        acabcbcd  E bcad
+     3                        abdbcbcd  P17 (as cbcdabdb, read 5 6 7 8 1 2 3 4)
+P19. abacabdb  split ad | bc, k = 4, fan
+     6                        abacacdb  E cdab
+     6 7 8                    abacacac  E dbdb
+     3 4 5                    abdbdbdb  E caca
+     5                        abacdbdb  P18 (as dbdbabac, read 5 6 7 8 1 2 3 4)
+
+shape S11, ring 9, A: 1 2 3 4 B C 9; B: A 4 5 6 C; C: A B 6 D 9; D: C 6 7 8 9
+P20. abacdbcbc  part C D, colours A = d, B = a, ring A B 6 7 8 9 shows dabcbc: P1 (as bcbadc, read 5 4 3 2 1 6)
+P21. abcdabdbd  split ac | bd, k = 3, fan
+     2                        adcdabdbd  E bcac
+     2 3 4                    adababdbd  E cdac
+     2 3 4 5 6 7 8 9          adabcdbdb  P20 (as abacdbcbc)
+
+shape S12, ring 9, A: 1 2 3 B 9; B: A 3 4 C 9; C: B 4 5 D 9; D: C 5 6 E 9; E: D 6 7 8 9
+P22. ababcacdb  part C D E, colours A = d, B = c, ring B 4 5 6 7 8 9 shows cbcacdb: P4
+P23. ababcadcb  split ab | cd, k = 2, window
+     5                        ababdadcb  P22 (as ababcacdb)
+     6                        ababcbdcb  E cdada
+P24. abacabcbc  part D E, colours A = d, B = b, C = d, ring C 5 6 7 8 9 shows dabcbc: P1 (as bcbadc, read 5 4 3 2 1 6)
+P25. abacadbdb  part A B, colours C = d, D = c, E = a, ring 1 2 3 4 C 9 shows abacdb: P1
+P26. abacbcadb  split ab | cd, k = 3, fan
+     8                        abacbcacb  P24 (as cacbcabab, read 8 7 6 5 4 3 2 1 9)
+     5 6 7                    abacadbdb  P25
+     7                        abacbcbdb  E cdada
+P27. abacbdadb  part A B, colours C = d, D = a, E = c, ring 1 2 3 4 C 9 shows abacdb: P1
+P28. abacbdacb  split ab | cd, k = 3, window
+     6                        abacbcacb  P24 (as cacbcabab, read 8 7 6 5 4 3 2 1 9)
+     7                        abacbdbcb  E cdaca
+     8                        abacbdadb  P27
+
+shape S13, ring 8, A: 1 2 3 B C 8; B: A 3 4 5 D C; C: A B D E 8; D: B 5 6 E C; E: C D 6 7 8
+P29. abcbcadb  part C D, colours A = d, B = a, E = c, ring 5 6 E 8 A B shows cacbda: P1
+P30. abcdacbd  split ac | bd, k = 3, fan
+     2 3 4 5 6 7 8            adabcadb  E cdabc
+     4 5 6 7 8                abcbcadb  P29
+     7 8                      abcdacdb  E dbcda
+
+shape S14, ring 8, A: 1 2 3 B C D 8; B: A 3 4 5 C; C: A B 5 E D; D: A C E 7 8; E: C 5 6 7 D
+P31. abacacad  part B C, colours A = c, D = b, E = d, ring 3 4 5 E D A shows acadbc: P1
+P32. abcacacb  part C E, colours A = d, B = b, D = a, ring A B 5 6 7 D shows dbcaca: P1 (as cacbda, read 5 4 3 2 1 6)
+P33. abcacacd  split ac | bd, k = 2, window
+     2                        adcacacd  P32 (as abcacacb)
+     3 4 5 6 7                abacacad  P31
+
+shape S15, ring 9, A: 1 2 B C 9; B: A 2 3 4 C; C: A B 4 5 D E 9; D: C 5 6 F E; E: C D F 8 9; F: D 6 7 8 E
+P34. abcdbdbcb  part A B, colours C = a, D = c, E = d, F = a, ring 3 4 C 9 1 2 shows cdabab: P1 (as abadcb, read 5 4 3 2 1 6)
+P35. abcdbdbdb  split ab | cd, k = 3, fan
+     3 4 5 6 7 8              abdcacacb  E cadbad
+     6 7 8                    abcdbcacb  E dacadb
+     8                        abcdbdbcb  P34

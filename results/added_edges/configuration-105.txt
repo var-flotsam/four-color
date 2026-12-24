@@ -1,0 +1,71 @@
+# Proof of the draft L012 for configuration 105. The format is described in src/check_added_edges.py.
+configuration 105
+ring 11
+merge {1, 3, 5, 7}
+added edges 10-7, 7-9
+neighbours
+12: 15 16 17 18 13 14
+13: 12 18 20 1 14
+14: 2 3 15 12 13 1
+15: 3 4 5 16 12 14
+16: 5 6 7 17 12 15
+17: 7 8 9 19 18 12 16
+18: 13 12 17 19 20
+19: 9 10 11 20 18 17
+20: 11 1 13 18 19
+paths
+| 1, 3 merged (C4) | 1, 14, 3 | ring 2; 12 |
+| 1, 5 merged (C4) | 1, 14, 15, 5 | ring 3; 12 |
+| 1, 7 merged (C4) | 1, 13, 12, 16, 7 | 14, 15; 17, 18 |
+| 3, 5 merged (C4) | 3, 15, 5 | ring 4; 12 |
+| 3, 7 merged (C4) | 3, 15, 16, 7 | ring 5; 12 |
+| 5, 7 merged (C4) | 5, 16, 7 | ring 6; 12 |
+| 1, 9 different (C3) | 1, 20, 19, 9 | 12; ring 10 |
+| 1, 10 different (C3) | 1, 20, 19, 10 | 12; ring 11 |
+| 3, 9 different (C3) | 3, 14, 12, 17, 9 | 15; 13 |
+| 3, 10 different (C3) | 3, 14, 12, 17, 19, 10 | 15, 16; 13, 18 |
+| 5, 9 different (C3) | 5, 16, 17, 9 | ring 6; 12 |
+| 5, 10 different (C3) | 5, 16, 17, 19, 10 | ring 6; 12 |
+| 7, 9 different (C1) | common neighbour 17 | |
+| 7, 10 different (C3) | 7, 17, 19, 10 | ring 8; 12 |
+words
+adcdcbcab  allows a abd ab abc ab abd ad acd cd bcd cd
+   abababacdbc abababacdbd abababacdcd ababadadcbd ababadadcbc ababadadcdc ababadacdbd ababadacdbc ababadacdcd adacadadcdc
+   adacadadcbd adacadadcbc adabadadcdc adabadadcbd adabadadcbc adacadacdcd adacadacdbd adacadacdbc abacabacdbc abacabacdbd
+   abacabacdcd adabadacdbd adabadacdbc adabadacdcd abacabadcbc abacabadcbd abacabadcdc adababadcdc adababadcbd adababadcbc
+   adababacdbd adababacdbc adababacdcd adacabadcdc adacabadcbd adacabadcbc adacabacdcd adacabacdbd adacabacdbc abacadacdbc
+   abacadacdbd abacadacdcd abacadadcbc abacadadcbd abacadadcdc
+adcdbdbac  allows ab abd ab abc ac acd ac abc bc bcd bd
+   ababacabcbd ababacabcdb ababadabcbd ababadabcdb ababacacbcb ababacacbcd ababacacbdb ababadacbdb ababadacbcb ababadacbcd
+   adabadabcbd adabadacbcd abacacabcbd abacacabcdb abacacacbcb abacacacbcd abacacacbdb adacacacbdb adacacacbcd adacacacbcb
+   adacacabcdb adacacabcbd abacadabcbd abacadacbcd adabacabcbd adabacacbcd
+adcdbdcab  allows a abd ab abc ac acd ac abc bc bcd cd
+   ababacabcbc ababacabcdc ababadabcbc ababadabcdc ababacacbdc ababadacbdc abacacabcbc abacacabcdc abacacacbdc adacacacbdc
+   adacacabcdc adacacabcbc
+abcdcbdac  allows ad abd ab abc ab abd ad acd cd bcd bd
+   abababacdcb ababadadcdb ababadacdcb adacadadcdb adabadadcdb adacadacdcb adabadacdcb adababadcdb adababacdcb
+abcdcdcad  allows a abd ab abc ab abd ab abc bc bcd bc
+   ababababcbc ababababcdb ababababcdc abababacbcb abababacbdb abababacbdc
+adcdbcbac  allows ab abd ab abc ac acd ad abd bd bcd bd
+   abacadabdbd abacadabdcb abacadabdcd abacadadbcb abacadadbcd abacadadbdb
+adcdcdbac  allows ab abd ab abc ab abd ab abc bc bcd bd
+   ababababcbd abababacbcd
+left over
+   abacadabdbc abacadadbdc
+list
+part 13 19 20, colours 12 = a, 14 = c, 15 = b, 16 = c, 17 = d, 18 = c, ring 17 9 10 11 1 14 12 18 shows dabcacac: P14
+ 1. abacadababc (helper)
+ 2. abacadadadc  as adacabababc (helper)
+ 3. abacadabdbc  split ad | bc, k = 4, tail family
+     9                        abacadababc  entry 1
+     2 4 8                    acabadacdbc  E acbdcbdab
+     4 8                      ababadacdbc  E abcdcbcad
+     8                        abacadacdbc  E abcbcbcad
+ 4. abacadadbdc  split ab | cd, k = 4, tail family
+     9                        abacadadadc  entry 2
+     4 6 8                    abadacacbdc  E abdcbdcad
+     6 8                      abacacacbdc  E abcdbdcad
+     8                        abacadacbdc  E abcbcdcad
+count
+14 pairs, 7 colourings, 1 (no word is missing), 9 lines, 2 lines of P14: 33
+word by word: 133

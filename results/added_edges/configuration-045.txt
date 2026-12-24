@@ -1,0 +1,52 @@
+# Proof of the draft L012 for configuration 45. The format is described in src/check_added_edges.py.
+configuration 45
+ring 10
+merge {1, 5, 7, 9}
+added edges 1-3
+neighbours
+11: 13 5 14 15 16 1 12
+12: 2 17 13 11 1
+13: 5 11 12 17 4
+14: 6 7 18 15 11 5
+15: 16 11 14 18 19
+16: 10 1 11 15 19 9
+17: 12 2 3 4 13
+18: 7 8 19 15 14
+19: 16 15 18 8 9
+paths
+| 1, 5 merged (C4) | 1, 11, 5 | 12; 14 |
+| 1, 7 merged (C4) | 1, 11, 14, 7 | 12; 15 |
+| 1, 9 merged (C4) | 1, 16, 9 | 11; ring 10 |
+| 5, 7 merged (C4) | 5, 14, 7 | ring 6; 11 |
+| 5, 9 merged (C4) | 5, 11, 16, 9 | 14; 12 |
+| 7, 9 merged (C4) | 7, 18, 19, 9 | ring 8; 11 |
+| 1, 3 different (C3) | 1, 12, 17, 3 | ring 2; 11 |
+| 3, 5 different (C3) | 3, 17, 13, 5 | ring 4; 11 |
+| 3, 7 different (C3) | 3, 17, 12, 11, 14, 7 | 13, ring 4; 15, 16 |
+| 3, 9 different (C3) | 3, 17, 12, 11, 16, 9 | 13, 14; ring 1 and 2 |
+words
+bdccadadc  allows ac bc bcd bd ad abd ab ab ab abc
+   abcbababab abcbababac abdbababac abdbadabab abdbadabac abcbadabab abcbadabac abcdababab abcdababac acbdababac
+   acbdababab acdbadabac acdbadabab abcdadabab abcdadabac acbdadabac acbdadabab acdbababac acdbababab
+bdcdacacb  allows a bc bcd bd a abc ab ad ad abd
+   abdbabadab abdbabadad abcbabadab abcbabadad abcbacadab abcbacadad abdbacadab abdbacadad acdbacadad acdbacadab
+   abcdabadab acbdacadab abcdabadad acbdabadab acdbabadab
+bdcdacabd  allows a bc bcd bd a abc ac ac ab abd
+   abcbabacad abdbabacad abcbacacab abcbacacad abdbacacab abdbacacad acbdacacad abcdabacab acbdabacab acbdabacad
+   abcdacacad acdbabacab
+bdccacabd  allows a bc bcd bd ad abd ad ac ab abd
+   abdbadacad abcbadacad
+bdcdacacd  allows a bc bcd bd a abc ab ab ab abd
+   abcdacabab acdbababad
+left over
+   abcbacabac abcbacacac abcbadabad abcbadadad
+list
+part 15 18 19, colours 11 = b, 12 = c, 13 = d, 14 = d, 16 = d, 17 = a, ring 9 8 7 14 11 16 shows acadbd: P16
+ 1. abcbacacac
+ 2. abcbadadad  as abdbacacac
+part 12 13 17, colours 11 = d, 14 = b, 15 = a, 16 = b, 18 = c, 19 = d, ring 5 11 1 2 3 4 shows adabcb: P16
+ 3. abcbacabac
+ 4. abcbadabad
+count
+10 pairs, 5 colourings, 1 (no word is missing), 2 lines, 3 lines of P16: 21
+word by word: 68

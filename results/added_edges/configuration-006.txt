@@ -1,0 +1,92 @@
+# Proof of the draft L012 for configuration 6. The format is described in src/check_added_edges.py.
+configuration 6
+ring 9
+merge {2, 4} {6, 8}
+added edges 1-5, 5-9
+neighbours
+10: 12 5 13 14 1 11
+11: 2 15 12 10 1
+12: 5 10 11 15 4
+13: 6 16 14 10 5
+14: 9 1 10 13 16 8
+15: 11 2 3 4 12
+16: 13 6 7 8 14
+paths
+| 2, 4 merged (C4) | 2, 15, 4 | ring 3; 10 |
+| 6, 8 merged (C4) | 6, 16, 8 | ring 7; 10 |
+| 1, 4 different (C3) | 1, 10, 12, 4 | 11; 13 |
+| 1, 5 different (C1) | common neighbour 10 | |
+| 2, 5 different (C3) | 2, 11, 10, 5 | 12; 13 |
+| 2, 6 different (C3) | 2, 11, 10, 13, 6 | 12; 14 |
+| 2, 8 different (C3) | 2, 11, 10, 14, 8 | 12; ring 1 |
+| 4, 6 different (C3) | 4, 12, 10, 13, 6 | ring 5; 11 |
+| 4, 8 different (C3) | 4, 12, 10, 14, 8 | 13; 11 |
+| 5, 8 different (C3) | 5, 10, 14, 8 | 13; 11 |
+| 5, 9 different (C3) | 5, 10, 14, 9 | 13; 11 |
+condition (b)
+1-5 and {2, 4}: 1
+1-5 and {6, 8}: 5
+5-9 and {2, 4}: 5
+5-9 and {6, 8}: 5
+words
+bcadcdb  allows ad ab abc bc c ac acd ad abd
+   ababcacab ababcacad ababcadab ababcadad abcbcacab abcbcacad abcbcadab abcbcadad dbcbcadab dbcbcacab
+   dbabcadab dbabcacab
+bcadcda  allows ad ab abc bc c bc bcd bd abd
+   ababcbcbd ababcbdbd dbcbcbdba abcbcbcbd abcbcbdbd dbabcbdba dbabcbcba
+bcaacdb  allows ad ab abc bc cd cd acd ad abd
+   ababcdadb ababcdcdb dbabcdadb dbabcdada dbabcdcdb dbabcdcda
+dcabcdd  allows ab ab abc bc c ac abc ab abd
+   ababcabab ababcabad abcbcabab abcbcabad
+dcabcda  allows ab ab abc bc c cd bcd bd abd
+   ababcdbdb abcbcdbdb
+bcaacdd  allows ad ab abc bc cd bc abc ab abd
+   ababcbabd dbabcbaba
+left over
+   abcbdabab abcbdabac abcbdcbcb
+list
+part 13 16, colours 10 = d, 11 = c, 12 = a, 14 = b, 15 = d, ring 7 8 14 10 5 6 shows babdca: P1
+ 1. abcbcabac (helper)
+ 2. ababcabac (helper)
+part 12 15, colours 10 = d, 11 = c, 13 = b, 14 = c, 16 = a, ring 2 3 4 5 10 11 shows bcbadc: P1
+ 3. abcbadbdb (helper)
+part 13 16, colours 10 = d, 11 = c, 12 = b, 14 = b, 15 = d, ring 7 8 14 10 5 6 shows bcbdac: P1
+ 4. abacacbcd (helper)
+ 5. ababacbcd  split ad | bc, k = 3, fan (helper)
+     5                        ababdcbcd  E cdaabcd
+     2 3 4                    acdcacbcd  E cbddbaa
+     4                        abacacbcd  entry 4
+ 6. abcbacbcd  split ac | bd, k = 4, tail family (helper)
+     3                        ababacbcd  entry 5
+     2 7 9                    adcbacdcb  E cbdbdaa
+     2 9                      adcbacbcb  E cbdbdaa
+     2                        adcbacbcd  E cbddbaa
+ 7. abcbdcbcd  split ad | bc, k = 2, window (helper)
+     2 3 4                    acbcdcbcd  E cbaabdd
+     5                        abcbacbcd  entry 6
+ 8. abcdbabad  split ac | bd, k = 4, tail family (helper)
+     2                        adcdbabad  E dbccbad
+     1 6 8                    cbcdbcbcd  E adcdbaa
+     1 8                      cbcdbabcd  E adccbad
+     1                        cbcdbabad  E adccbad
+ 9. abcbdabad  split ac | bd, k = 4, tail family (helper)
+     4 5                      abcdbabad  entry 8
+     1 3 8                    cbabdabcd  E baccadd
+     1 3                      cbabdabad  entry 7 (as abcbdcbcd)
+     3                        ababdabad  entry 2 (as ababcabac)
+10. abcbdabac  split ab | cd, k = 3, window
+     5                        abcbcabac  entry 1
+     6 7 8                    abcbdbabc  E bcaaddc
+     9                        abcbdabad  entry 9
+11. abcbdabab  split ad | bc, k = 3, tail family
+     1                        dbcbdabab  entry 3 (as abcbadbdb)
+     7 9                      abcbdacac  E bcacddb
+     9                        abcbdabac  entry 10
+12. abcbdcbcb  split ac | bd, k = 4, window
+     7                        abcbdcdcb  E bcaaddb
+     8                        abcbdcbab  E bcaacdd
+     9                        abcbdcbcd  entry 7
+     2 3 4 5 6 7 8 9          adadbadad  E cbadbcc
+count
+11 pairs, 6 colourings, 1 (no word is missing), 30 lines, 3 lines of P1: 51
+word by word: 79

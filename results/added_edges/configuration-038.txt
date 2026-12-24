@@ -1,0 +1,48 @@
+# Proof of the draft L012 for configuration 38. The format is described in src/check_added_edges.py.
+configuration 38
+ring 9
+merge {1, 4, 6, 8}
+added edges none
+neighbours
+10: 13 14 15 11 12
+11: 10 15 16 1 12
+12: 2 13 10 11 1
+13: 2 3 4 14 10 12
+14: 4 5 6 15 10 13
+15: 6 7 8 16 11 10 14
+16: 8 9 1 11 15
+paths
+| 1, 4 merged (C4) | 1, 12, 13, 4 | ring 2; 10 |
+| 1, 6 merged (C4) | 1, 11, 15, 6 | 10; 16 |
+| 1, 8 merged (C4) | 1, 16, 8 | 10; ring 9 |
+| 4, 6 merged (C4) | 4, 14, 6 | ring 5; 10 |
+| 4, 8 merged (C4) | 4, 14, 15, 8 | ring 6; 10 |
+| 6, 8 merged (C4) | 6, 15, 8 | ring 7; 10 |
+words
+abcdcdc  allows ad ab abc ab abd ab abc ab abd
+   abcababab abcababad abcabacab abcabacad abcadabab abcadabad abcadacab abcadacad
+abcdbcd  allows a ab abc ac acd ad abd ab abc
+   abcacabab abcacabac abcacadab abcacadac abcadabac abcadadab abcadadac
+abcdbdc  allows ad ab abc ac acd ac abc ab abd
+   abcacabad abcacacab abcacacad
+adcdcbc  allows ab ab abc ab abd ad acd ad abd
+   abcabadab abcabadad abcadadad
+adcdbcb  allows a ab abc ac acd ad abd ad acd
+   abcacadad
+left over
+   abcababac abcabacac abcabadac abcacacac abcadacac
+list
+part 10 12, colours 11 = c, 13 = d, 14 = c, 15 = d, 16 = b, ring 15 14 13 2 1 11 shows dcdbac: P1
+ 1. abcababac
+ 2. abcabacac
+ 3. abcadacac
+part 13 14, colours 10 = a, 11 = c, 12 = d, 15 = b, 16 = d, ring 5 6 15 10 12 2 3 4 shows babadbca: P2
+ 4. abcabadac
+ 5. abcacacac  split ab | cd, k = 4, tail family
+     1 2                      bacacacac  E acdbdbd
+     5 7 9                    abcadadad  E adcdbcb
+     7 9                      abcacadad  E adcdbcb
+     9                        abcacacad  E abcdbdc
+count
+6 pairs, 5 colourings, 1 (no word is missing), 6 lines, 5 lines of P1, P2: 23
+word by word: 42

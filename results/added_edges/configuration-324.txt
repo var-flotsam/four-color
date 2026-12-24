@@ -1,0 +1,66 @@
+# Proof of the draft L012 for configuration 324. The format is described in src/check_added_edges.py.
+configuration 324
+ring 9
+merge {1, 3} {4, 9} {5, 8}
+added edges none
+neighbours
+10: 2 3 11 12 13 14 15 1
+11: 3 4 5 12 10
+12: 11 5 6 13 10
+13: 12 6 7 14 10
+14: 13 7 8 15 10
+15: 14 8 9 1 10
+paths
+| 4, 1 different (C3) | 4, 11, 10, 1 | 12; ring 2 |
+| 9, 3 different (C3) | 9, 15, 10, 3 | ring 1; 11 |
+| 5, 1 different (C3) | 5, 11, 10, 1 | 12; ring 2 |
+| 1, 3 merged (C4) | 1, 10, 3 | ring 2; 11 |
+| 4, 9 merged (C4) | 4, 11, 10, 15, 9 | 12, 13; ring 1 and 3 |
+| 5, 8 merged (C4) | 5, 11, 10, 14, 8 | 12, 13; 15, ring 1 |
+| 1, 8 different (C1) | common neighbour 15 | |
+| 3, 5 different (C1) | common neighbour 11 | |
+| 3, 8 different (C3) | 3, 10, 14, 8 | 11; 15 |
+| 4, 8 different (C3) | 4, 11, 10, 14, 8 | 12; 15 |
+| 5, 9 different (C3) | 5, 11, 10, 15, 9 | 12; ring 1 |
+words
+cdbabd  allows ab abd ab abc ac cd cd ac abc
+   ababacdab adacadcac adabadcab adacacdac abacacdac adabacdab abacadcac babcacdac babcadcac bdbcadcac
+   bdbcacdac
+dbabcb  allows ac abc ac acd cd cd ad ad acd
+   cacadcada acacdcadc cbcadcada abacdcadc
+left over
+   abababcab ababacbab ababcadcb ababcbdcb ababcdacb ababcdbcb abacbacbc abacbadbc abacbcabc abacbdabc
+   abacdabdc abacdbadc
+list
+part 13 14, colours 10 = c, 11 = d, 12 = b, 15 = d, ring 15 8 7 6 12 10 shows dcdabc: P1
+ 1. ababcadcb
+ 2. ababcbdcb  as babacadca
+ 3. abacdabdc  as adabcadcb
+part 12 13, colours 10 = c, 11 = d, 14 = b, 15 = d, ring 14 7 6 5 11 10 shows bcbadc: P1
+ 4. abababcab
+ 5. abacbacbc  as babcabcac
+part 12 13, colours 10 = d, 11 = b, 14 = a, 15 = c, ring 5 11 10 14 7 6 shows dbdacb: P1
+ 6. abcadbcbd (helper)
+part 11 12, colours 10 = d, 13 = b, 14 = c, 15 = b, ring 13 6 5 4 3 10 shows bdbcad: P1
+ 7. abacbdadc (helper)
+part 12 13 14, colours 10 = d, 11 = b, 15 = c, ring 15 8 7 6 5 11 10 shows cdcacbd: P4
+ 8. abcacacdb (helper)
+ 9. abcababdc  split ad | bc, k = 4, tail family (helper)
+     2 3                      acbababdc  entry 8 (as abcacacdb)
+     1 6 8                    dbcabdbac  entry 6 (as cbdcabdba, read 3 2 1 9 8 7 6 5 4)
+     1 8                      dbcababac  E adcdcb
+     1                        dbcababdc  E adcdcb
+10. abacbadbc  split ac | bd, k = 3, fan
+     6                        abacbcdbc  E cdabad
+     2 3 4 5                  adcadadbc  entry 9 (as abcababdc)
+     5                        abacdadbc  entry 7 (as abacbdadc, read 3 2 1 9 8 7 6 5 4)
+by symmetry
+ababacbab is entry 4 (as abababcab, read 3 2 1 9 8 7 6 5 4)
+ababcdacb is entry 1 (as ababcadcb, read 3 2 1 9 8 7 6 5 4)
+ababcdbcb is entry 2 (as ababcbdcb, read 3 2 1 9 8 7 6 5 4)
+abacbcabc is entry 5 (as abacbacbc, read 3 2 1 9 8 7 6 5 4)
+abacbdabc is entry 10 (as abacbadbc, read 3 2 1 9 8 7 6 5 4)
+abacdbadc is entry 3 (as abacdabdc, read 3 2 1 9 8 7 6 5 4)
+count
+11 pairs, 2 colourings, 1 (no word is missing), 18 lines, 6 lines of P1, P3, P4: 38
+word by word: 54

@@ -64,6 +64,17 @@ in a scan. The draft also keeps the candidates and the dead ends. It rests on L0
 does, two readers have gone through it, and it is not adopted: nothing in it is counted
 as coverage.
 
+`brief-19` (2026-12-24, no brief was written) adds the draft `notes/draft-L012-added-edges.md`,
+with hand proofs of 18 configurations, among them nine of ring size at most 9: 3, 4, 6, 7, 24,
+25, 27, 38 and 324. New edges may be drawn across the disc along with a merge, and 35 lemmas
+on small parts are used again and again. Five of the proofs (24, 45, 48, 349, 350) are in
+words, the others are short lists in `results/added_edges/`. For 26, 134, 236, 390 and 567
+there are only candidates. The draft prints two counts of what a reader has to check; by the
+stricter one only seven of the lists stay within 60. `src/check_added_edges.py` and
+`src/test_added_edges.py` check the steps. It rests on L007 as L010 does and also on the
+draft L008; two readers have gone through an earlier version, and it is not adopted: nothing
+in it is counted as coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort

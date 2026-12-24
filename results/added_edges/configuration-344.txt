@@ -1,0 +1,61 @@
+# Proof of the draft L012 for configuration 344. The format is described in src/check_added_edges.py.
+configuration 344
+ring 10
+merge {1, 3, 7, 9}
+added edges 3-5
+neighbours
+11: 2 3 12 13 14 15 16 1
+12: 3 4 5 13 11
+13: 12 5 6 14 11
+14: 13 6 17 15 11
+15: 14 17 18 16 11
+16: 15 18 9 10 1 11
+17: 14 6 7 18 15
+18: 15 17 7 8 9 16
+paths
+| 1, 3 merged (C4) | 1, 11, 3 | ring 2; 12 |
+| 1, 7 merged (C4) | 1, 16, 18, 7 | 11; ring 9 |
+| 1, 9 merged (C4) | 1, 16, 9 | 11; ring 10 |
+| 3, 7 merged (C4) | 3, 11, 14, 17, 7 | 12, 13; 15, 16 |
+| 3, 9 merged (C4) | 3, 11, 16, 9 | 12; ring 1 |
+| 7, 9 merged (C4) | 7, 18, 9 | ring 8; 11 |
+| 1, 5 different (C3) | 1, 11, 12, 5 | ring 2; 13 |
+| 3, 5 different (C1) | common neighbour 12 | |
+| 5, 7 different (C3) | 5, 13, 14, 17, 7 | ring 6; 11 |
+| 5, 9 different (C3) | 5, 12, 11, 16, 9 | 13; ring 1 |
+words
+cdababcd  allows ad abd ab abc bc d ab abc ac acd
+   ababcdabac ababcdabad ababcdacac ababcdacad abacbdabac abacbdabad abacbdacac abacbdacad adabcdabad adacbdacac
+   adabcdabac adabcdacad adacbdabac adabcdacac
+cbadabbd  allows ad abd ad acd cd c ac abc ac acd
+   adacdcacad adacdcacac adacdcabad adacdcabac abacdcabac abacdcabad abacdcacac abacdcacad
+cdabadcb  allows ab abd ab abc bc d ad acd ac abc
+   ababcdacab ababcdadab ababcdadac abacbdacab abacbdadab abacbdadac adabcdadab adabcdadac
+dbabacdb  allows ab abc ac acd cd c ac acd ad abd
+   acacdcacad acacdcacab acacdcadad acacdcadab abacdcacab abacdcadab abacdcadad
+cbabaddc  allows ab abd ad acd cd c ab abd ab abc
+   adacdcadac adacdcadab adacdcabab abacdcabab abacdcadac
+dbababdc  allows ac abc ac acd cd c ab abd ad acd
+   acacdcadac acacdcabac acacdcabad
+dbcabccd  allows ab abc ac acd ad bd ab abc ab abd
+   acacdbabab abacdbabab
+cbabaddb  allows ab abd ad acd cd c ac acd ac abc
+   adacdcacab
+cbababdc  allows ad abd ad acd cd c ab abd ad acd
+   adacdcadad
+left over
+   ababcbabab ababcbadad ababcdabab abacbdabab abacbdadad
+list
+part 12 13, colours 11 = d, 14 = c, 15 = a, 16 = c, 17 = b, 18 = d, ring 6 14 11 3 4 5 shows dcdabc: P1
+ 1. ababcdabab
+part 12 13, colours 11 = d, 14 = b, 15 = a, 16 = c, 17 = c, 18 = d, ring 6 14 11 3 4 5 shows dbdacb: P1
+ 2. abacbdabab
+part 12 13, colours 11 = d, 14 = b, 15 = a, 16 = c, 17 = c, 18 = b, ring 6 14 11 3 4 5 shows dbdacb: P1
+ 3. abacbdadad
+part 15 17, colours 11 = c, 12 = d, 13 = a, 14 = d, 16 = d, 18 = c, ring 11 16 18 7 6 14 shows cdcabd: P1
+ 4. ababcbabab
+part 12 13 14 17, colours 11 = d, 15 = a, 16 = c, 18 = b, ring 7 18 15 11 3 4 5 6 shows abadabcb: P19
+ 5. ababcbadad
+count
+10 pairs, 9 colourings, 1 (no word is missing), 5 lines, 10 lines of P1, P17, P18, P19: 35
+word by word: 75
