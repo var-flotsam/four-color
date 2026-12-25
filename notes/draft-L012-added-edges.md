@@ -23,6 +23,8 @@ through. RSST's list has 15 configurations of ring size at most 9: 1 to 8, 12, 2
 have ring size 10.) Proofs of 1, 2, 5 and 8 are adopted, 12 has one in L010, and nine more are here: 3, 4, 6, 7, 24, 25,
 27, 38 and 324. **For 26 there is only a candidate**: a complete list, checked in every line, but above the limit of
 about 60 things to check that was set for this work.
+(The later draft [L014](draft-L014-two-fronts-and-tables.md) has a case table for 26 with 53 things to check by a kinder
+count of its own. Counted as here it has 94 and 101, more than the list here.)
 
 The columns "List" and "Word by word" are two ways to count what a reader has to check in the list, "In words" is the
 count for the argument in section 4. The column "In L010 or L011" has the counts of those drafts; it was copied by hand.
@@ -670,6 +672,24 @@ is replaced: for the configurations that occur twice there are now two proofs. F
 22 things to check by its own count, and the list here is a second proof. 349 was a candidate in L010 (64); the argument in
 section 4 brings it below the limit. For 3 L010 has a checked list of 42 lines for another merge, which it calls a candidate
 and did not write up. 4, 6, 7, 25, 324 and 355 have no other proof in L010 or L011.
+
+**Later: L014.** The draft [L014](draft-L014-two-fronts-and-tables.md) proves 45, 46, 70, 71, 72, 92, 93, 107 and 108 by one
+argument in words. It also has case tables for some configurations that sections 6 and 7 name as candidates or as too long.
+Its own count is kinder than the two here, so both are given; "List" is the first count of this draft.
+
+| Configuration | Own count of L014 | List | Word by word |
+|---|---|---|---|
+| 26 | 53 | 94 | 101 |
+| 30 | 53 | 113 | 160 |
+| 31 | 42 | 121 | 158 |
+| 325 | 40 | 102 | 109 |
+| 326 | 49 | 74 | 108 |
+| 11 (candidate) | 67 | 108 | 136 |
+| 29 (candidate) | 64 | 147 | 181 |
+| 115 (candidate) | 90 | 153 | 213 |
+| 567 (candidate) | 64 | 86 | 114 |
+
+By the first count of this draft none of them is within the limit of about 60.
 
 **Older proofs by lists.** Older lists for all six stand in `results/merge_chains/` and `results/part_lemmas/`, and for
 all but 355 they are printed in `notes/merge-chains-proofs.md` and `notes/part-lemmas-proofs.md`. The second kind rests

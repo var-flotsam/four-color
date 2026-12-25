@@ -302,6 +302,8 @@ checked in every line. The six lemmas P36 to P41 on a run of four fives, which o
   `results/added_edges/L013-026-b.txt`, with the merge {3, 5}, {6, 8} and the added edges 1–6 and 2–6. The candidate
   of L012 for 26 has 78 (word by word 92). The variant with 71 that L012 mentions is shorter by the first count, but
   that count leaves out comparing 18 families of swaps with all patterns.
+  The later draft [L014](draft-L014-two-fronts-and-tables.md) has a case table for 26 with 53 things to check by a
+  kinder count of its own; counted as here it has 94 (word by word 101), so by the rules used here 26 is still open.
 - **622: candidate.** For 622 there is a list with 106 (word by word 154), `results/added_edges/L013-622.txt`.
 
 **One more tool: new vertices.** Lemma 1 of L012, with all its assumptions, stays true if one also puts new vertices
