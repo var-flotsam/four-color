@@ -288,9 +288,15 @@ lemma settles most pairs of the merges, Theorems A and B of L010 give way to a r
 each of 12, 21, 38 and 82, and some lists are new. `src/check_proposed_walks.py` reads the tables
 and lists from the text and follows them for the 21 on the matrices of the RSST file, and for all
 rows of units up to 13 ring vertices (tried once up to 15); `src/test_proposed_walks.py` has second
-ways and damage tests. The general proofs, and the prose, are read by no program, and nobody but the
-writer has read this text. **It is a proposal: nothing in it is adopted or counted as coverage.**
-Its last section says what adopting it would take; the steps there were not tried. The page
+ways and damage tests. The general proofs, and the prose, are read by no program. Two readers have gone through the
+first form, one by hand as a student, one with programs of his own to refute it; neither found a
+false step. The text was then mended: pictures (one lacked an edge) that the program now compares
+with the tables, a table that says which split to take, one meaning for each letter, the credit for
+12 and 21, places of the fans and tail families in the lists, and tests for three conditions of the
+checker that no test had covered. Its section "Corrected after two readings" has the list. Nobody
+but the writer has read the mended form. **It is a proposal: nothing in it is adopted or counted as
+coverage.** Its last section says what adopting it would take; only moving the file was tried, on a
+copy. The page
 `notes/overview-of-proofs.md` names it at its proposal for an order.
 
 ## Which kind of session

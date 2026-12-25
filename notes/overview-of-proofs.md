@@ -232,8 +232,9 @@ and steps 4 to 9 with L021 and L021b) and by its readers. Theorem 1 of L019: onl
 brings only 344. **L009 is as strong as Theorem 1:** it needs no draft and is shorter than both, but it has had one reader, gives
 definitions of RSST from memory, and brings only 100; it can stand anywhere among the three. **For steps 1 and 3 there is one text in the
 form of a lemma,** `notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; two readers of its first form, none of
-the mended one). **For what steps 4 to 7 bring there is another,** `notes/proposed-lemma-short-walks.md` (a proposal, no reader yet): 21
-configurations in three parts, the first of which stands alone.
+the mended one). **For what steps 4 to 7 bring there is another,** `notes/proposed-lemma-short-walks.md` (a proposal, not adopted; two
+readers of its first form, none of the mended one): the 20 configurations of these steps, and 344 of step 3, in three parts, the first of
+which stands alone.
 
 - *Before any step:* compare (2.1), (3.3) and the definitions with the paper of RSST, once for all. And let someone read the passages that
   are unread since the last corrections (section 5).

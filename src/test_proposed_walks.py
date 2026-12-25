@@ -2,15 +2,19 @@
 
 Usage:  python -m src.test_proposed_walks        (some minutes; exit code 0 only if all is right)
 
-1. Second ways, by programs that share no code with the first checker or its tools in src/foundation.py:
+1. Second ways. The text is read by the functions of the first checker in all of them. What is shared besides is said each time.
    (a) the ten lists by src/check_merge_walk.py, for patterns and also for all divisions of the arcs into classes; the merges and printed
-       paths by the test of Lemma C of L004 and by src/merge_walk.py; (b) the tables of Theorem 2 are, cell by cell, those of the draft L014,
-       which src/check_two_fronts.py follows; the fronts of Theorems 3, 4 and of section 15 are the configurations of
-       src/merge_walk_hubs.py and src/merge_walk_families.py; (c) for every member with at most 11 ring vertices single Kempe steps settle
-       every constant word, without the tables; (d) rows that the theorems leave out are refused, so the conditions on m are used.
+       paths by the test of Lemma C of L004 and by src/merge_walk.py; nothing else is shared; (b) the tables of Theorem 2 are, cell by cell, those of the draft L014,
+       with the names of the vertices changed, and src/check_two_fronts.py follows those; the fronts of Theorems 3, 4 and of section 15 are the configurations of
+       src/merge_walk_hubs.py and src/merge_walk_families.py (compared by shape_of of src/foundation.py with the members that the first
+   checker builds); (c) for every member with at most 11 ring vertices single Kempe steps settle
+       every constant word, without the tables, but with `settle` of src/foundation.py and the members and merges of the first checker; (d) rows that the theorems
+   leave out are refused by the first checker itself, so the conditions on m are used. (c) and (d) are no independent programs.
 2. Damage. In every line between the marks, and in the theorems, each number, colour, name and sign is changed once, and each line is left
    out. The checker has to refuse. A change that is accepted has to be true: it is confirmed by a second way (another colouring that fits,
    another vertex that counts, another set J), or it is named in HARMLESS with the reason. A program error is no refusal.
+3. Single conditions. For some conditions of the checker there is a false text that has to be refused by this condition, as the words of
+   the refusal show: the number of counted vertices in Lemma 3, "union of blocks" in the tables of cases, and (K4).
 """
 from __future__ import annotations
 
@@ -35,24 +39,21 @@ ERRORS: list = []                                       # program errors; none i
 CONFIGS = parse(new.REPO / "data" / "rsst" / "unavoidable.conf")
 
 # (block, the line after the change, or a part of it): why it is still true
-SAME_ARC, SAME_COUNT, TWO_NAMES = "another name for the same arc", "another vertex that counts", "both names fit for two swaps"
+SAME_ARC, SAME_COUNT = "another name for the same arc", "another vertex that counts"
 IMPLIED = "follows from the other conditions, or from A0, which is asked first"
 HARMLESS = {
     ("PATHS 2", "| 1, 4 | different | 1, y₁, y₂, 4 | h | y₃ |"): SAME_COUNT,
-    ("PATHS 2", "| z, 2 | different | z, y₂, y₁, 2 | h | y₃ |"): SAME_COUNT,
-    ("PATHS 4", "| u, o | not adjacent | u, g, f, o | h | s |"): SAME_COUNT,
+    ("PATHS 2", "| o, 2 | different | o, y₂, y₁, 2 | h | y₃ |"): SAME_COUNT,
+    ("PATHS 4", "| u, o | not adjacent | u, g, f, o | h | y |"): SAME_COUNT,
+    ("PATHS 4", "| u, v, for v shared by x_j and x_{j+1}, j ≤ m−2 | not adjacent | u, g, h, x_j, v | x_{j+1}, x_m | f, y |"): SAME_COUNT,
     ("PATHS 350", "| 8, 5 | different | 8, 19, 17, 12, 15, 5 | 13, 14 | 6, 7 |"): "another path",
     ("CASES W", "| 6P6 | ab ∣ cd | {n₁}, {n₂}, {n₄} | rule |"): "a comma for the word or",
     ("CASES W", "| P66 or PP | ad ∣ bc | the arc of 3 | rule |"): SAME_ARC,
     ("CASES W", "| 66P | ad ∣ bc | the arc of 3 | rule |"): SAME_ARC,
     ("CASES A", "| A1 | n₁ = c or n_m = c | ac ∣ bd | 3 ≁ 4 | D(2) | a, c, d, b, c | walk from c, end not c |"): IMPLIED,
-    ("CASES A", "| A2 | n₁ = b | ad ∣ bc | 3 ≁ 4 ~ n₁ | {z} | a, c, a, d, b | x₁ = c, walk on, end not b |"): IMPLIED,
+    ("CASES A", "| A2 | n₁ = b | ad ∣ bc | 3 ≁ 4 ~ n₁ | {o} | a, c, a, d, b | x₁ = c, walk on, end not b |"): IMPLIED,
     ("CASES A", "| A4 | n₁ = b | ad ∣ bc | 3 ≁ 4, n₁ ≁ 2, n₁ ≁ 4 | D(n₁) | an a-word with n₁ = c | |"): IMPLIED,
     ("CASES B", "| B2 | n₁ ≁ 2, and n_m ~ 4 or n_m ~ n₁ | D(2) | a, c, d, b, c | walk from c, end not c |"): IMPLIED,
-    ("LIST 12", " 4. babacbcbc  split ad ∣ bc, fan (helper)"): TWO_NAMES,
-    ("LIST 38", " 1. cacacabcb  split ac ∣ bd, fan"): TWO_NAMES,
-    ("LIST 24", " 7. abdbcdab  split ab ∣ cd, fan (helper)"): TWO_NAMES,
-    ("LIST 27", "10. abababcbc  split ab ∣ cd, fan"): TWO_NAMES,
 }
 
 
@@ -118,9 +119,13 @@ def old_table(draft, name):
 def against_drafts(text) -> None:
     draft = (new.REPO / "notes" / "draft-L014-two-fronts-and-tables.md").read_text(encoding="utf-8")
     n = 0
-    for name, old in [(f"CASES {x}",) * 2 for x in "KWAB"] + [("MEMBERS 2", "MEMBERS")]:
+
+    def renamed(x):                                     # L014 has z for o, s for f, and K1 to K4 for C1 to C4
+        x = re.sub(r"\bK(?=[1-4]\b)", "C", x.replace("(∗)", "(1)"))
+        return re.sub(r"(?<![\w'])[zs](?!\w)", lambda m: {"z": "o", "s": "f"}[m[0]], x)
+    for name, old in [("CASES C", "CASES K")] + [(f"CASES {x}",) * 2 for x in "WAB"] + [("MEMBERS 2", "MEMBERS")]:
         mine = [[x.strip() for x in line[1:-1].split("|")] for line in new.marked(text, name).split("\n")]
-        theirs = [[x.replace("(∗)", "(1)") for x in r[:len(mine[0])]] for r in old_table(draft, old)]
+        theirs = [[renamed(x) for x in r[:len(mine[0])]] for r in old_table(draft, old)]
         new.need(mine == theirs, f"second way: {name} is not the table of L014")
         n += len(mine) - 2
     made = 0
@@ -200,7 +205,10 @@ def tester(name, text0, D, base):
     """The part of the checker that reads this block."""
     kind, _, i = name.partition(" ")
     run = lambda text: None
-    if i.isdigit() and int(i) in new.LISTS and int(i) > 5:
+    if kind == "FIGURE" and i != "21" or name in ("LISTS 45", "LISTS 105", "LISTS 396"):
+        def run(text):
+            new.check_pictures(text, D)
+    elif i.isdigit() and int(i) in new.LISTS and int(i) > 5:
         n = int(i)
 
         def run(text):
@@ -226,7 +234,7 @@ def tester(name, text0, D, base):
     elif kind == "UNREAD":
         return None
     else:
-        sec = 2 if i in "KAWB" else int(i)
+        sec = 2 if i in "CAWB" else int(i)
 
         def run(text):
             used = set(x for x in base["used"] if x[0] != sec)
@@ -246,7 +254,9 @@ def true_after_all(name, old, line, text, base) -> str | None:
         n = int(i)
         c = CONFIGS[n - 1]
         if kind == "LIST" and " E " in line and " E " in old and old.split(" E ")[0] == line.split(" E ")[0]:
-            word, colours = line.split()[-3], line.split()[-1]
+            word, colours = re.search(r"([abcd]+)  E ([abcd]+)", line).groups()
+            if re.sub(r"E [abcd]+", "", old) != re.sub(r"E [abcd]+", "", line):
+                return None
             if is_colouring(c, word, dict(enumerate(colours, c.r + 1))):
                 return "another colouring that fits"
         if kind == "PATHS" and old.split("|")[:4] == line.split("|")[:4]:
@@ -286,8 +296,8 @@ def damage(text, D) -> None:
             if not line or line.startswith("|---") or line == "```":
                 at = end + 1
                 continue
-            options = [(line2, text[:at] + line2 + text[end:]) for line2 in changes(line)] if name != "FIGURE 21" else [
-                (line[:k] + "x" + line[k + 1:], text[:at] + line[:k] + "x" + line[k + 1:] + text[end:]) for k in range(0, len(line), 3)]
+            options = [(line2, text[:at] + line2 + text[end:]) for line2 in changes(line)] if not name.startswith("FIGURE") else [
+                (line[:k] + "#" + line[k + 1:], text[:at] + line[:k] + "#" + line[k + 1:] + text[end:]) for k in range(0, len(line), 3)]
             options.append(("", text[:at] + text[end + 1:]))
             for line2, text2 in options:
                 tried[group] += 1
@@ -344,9 +354,38 @@ def damage_of_program(text, D) -> None:
     keep_walks = new.walks
     swapped_out(new, "walks", lambda s, n, o="bcd": keep_walks(s, n, o)[:0], lists)
     swapped_out(new, "forced", lambda s, n: None, cases)
-    swapped_out(new, "family_kind", lambda *a: set(), lists)
+    swapped_out(new, "is_family", lambda *a: False, lists)
+    swapped_out(new, "is_family", lambda *a: True, lists)
     swapped_out(new, "same_lists", lambda c, d: False, lists)
     print(f"damage of the program: {count} false changes noticed")
+
+
+def single_conditions(text) -> None:
+    """False texts, each of which has to be refused by the condition that is meant. The words are those of the refusal."""
+    def exchanged(old, false):
+        new.need(text.count(old) == 1, f"single conditions: {old!r}")
+        return text.replace(old, false)
+    third, fourth = "| II | ac ∣ bd | p ~ q | {u} | a, a, b, c, d, d or", "| II | ac ∣ bd | p ≁ q | D(p) | state I | |\n| E5"
+    crossed = exchanged(third, third.replace("~", "≁")).replace(fourth, fourth.replace("≁", "~"))
+    new.need(crossed.count("p ≁ q") == text.count("p ≁ q"), "single conditions: E3 and E4")
+    front = new.marked(text, "FRONT 2")
+    longer = front.replace("| f | h, x₁, o, y₂,", "| f | h, x₁, o, 5, y₂,").replace("| f, o, 5, 4, y₃, y₁ |", "| f, 5, 4, y₃, y₁ |")
+    tests = [
+        ("5 edges, one vertex on a side", "too few", lambda: new.follow(
+            exchanged("x_j, v | y₂, y₃ | x_{j+1}, 1 |", "x_j, v | y₂ | x_{j+1}, 1 |"), 2, SMALL, set())),
+        ("4 edges, one vertex on a side", "too few", lambda: new.check_list_configuration(
+            exchanged("| 2, 12, 11, 15, 8 | 13, 14 | 16, 17 |", "| 2, 12, 11, 15, 8 | 13 | 16, 17 |"), 48, read_data())),
+        ("a swap that is no union of blocks", "is no union of blocks", lambda: new.follow(crossed, 3, SMALL, set())),
+        ("two runs, one with two members", "K4: corners at the cut vertex", lambda: new.Member(text.replace(front, longer), 2, "second", "6P6")),
+    ]
+    for name, words, run in tests:
+        why = ""
+        try:
+            run()
+        except Refused as err:
+            why = str(err)
+        new.need(words in why, f"single conditions: {name}: {why or 'accepted'}")
+    print(f"single conditions: {len(tests)} false texts are refused for the right reason")
 
 
 def main() -> int:
@@ -357,6 +396,7 @@ def main() -> int:
         against_drafts(text)
         without_tables(text)
         other_sizes(text)
+        single_conditions(text)
         damage_of_program(text, D)
         damage(text, D)
     except (Refused, second.Rejected) as err:

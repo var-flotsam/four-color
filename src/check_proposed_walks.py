@@ -8,9 +8,9 @@ The exit code is 0 only if all is right. The text is looked for in notes/, and a
 READ FROM THE TEXT: everything between marks BEGIN and END but the box at the head and the last section. That is: the parts, the numbers
 under "Covers" and the tally; for each configuration the lists of neighbours, the merge with the sets J, the paths with what is counted on
 their sides, the rule, the list with every split, family, swap, new word, colouring and reference; for 21 also the picture, the walks left
-over and the table with all patterns; for Theorems 2 to 4 and section 15 the fronts, sets J, paths, states, tables of cases and members;
+over and the table with all patterns; for Theorems 2 to 4 and section 15 the fronts with their pictures, the lists of 45, 105 and 396, sets J, paths, states, tables of cases and members;
 Theorems 1 to 5 word by word. NOT READ, so that a false change is accepted: all other prose, that is, the definitions, the reasons in
-the cases, Lemmas 1 to 10 with their proofs, the examples in words and all pictures but that of 21.
+the cases, Lemmas 1 to 10 with their proofs, the examples in words, and the pictures in sections 2 to 7 but that of 21.
 
 What is done:
   1 lists      (K1) to (K5); the box is the configuration with this number in data/rsst/unavoidable.conf; each pair of the merge is settled
@@ -148,20 +148,28 @@ def read_merge(text, name):
     return [numbers(a) for a, _ in rows], [numbers(b) for _, b in rows]
 
 
-def read_list(text, i):
-    out = []
+def read_list(text, i, whole=False):
+    """Entries (word, split, family, helper, lines). whole: the family with its place, and the sets behind "for"."""
+    out, instead = [], {}
     for line in fenced(text, f"LIST {i}"):
-        head = re.fullmatch(r" ?(\d+)\. ([abcd]+)  split ([abcd]{2}) ∣ ([abcd]{2}), (window|fan|tail family|own family)( \(helper\))?", line)
+        head = re.fullmatch(r" ?(\d+)\. ([abcd]+)  split ([abcd]{2}) ∣ ([abcd]{2}), "
+                            r"(window|fan from \d+\|\d+|tail family from \d+ to \d+|own family)( \(helper\))?", line)
         if head:
             need(int(head[1]) == len(out) + 1, f"list {i}: numbers")
             out.append((head[2], f"{head[3]}|{head[4]}", head[5], bool(head[6]), []))
         else:
-            m = re.fullmatch(r"      (\d+(?: \d+)*) +([abcd]+)  (E [abcd]+|entry \d+)", line)
+            m = re.fullmatch(r"      (\d+(?: \d+)*) +([abcd]+)  (E [abcd]+|entry \d+)(?:  for (\d+(?: \d+)*))?", line)
             need(m and out, f"list {i}: line {line!r}")
             u = [int(x) for x in m[1].split()]
             need(u == sorted(set(u)), f"list {i}: {m[1]}")
             out[-1][4].append((frozenset(u), m[2], m[3]))
-    return out
+            if m[4]:
+                v = [int(x) for x in m[4].split()]
+                need(v == sorted(set(v)), f"list {i}: {m[4]}")
+                instead[len(out), frozenset(u)] = frozenset(v)
+    if whole:
+        return out, instead
+    return [(w, split, kind.split(" from ")[0], helper, swaps) for w, split, kind, helper, swaps in out]
 
 
 # ==================================================================================================
@@ -317,28 +325,37 @@ def forced(start, labels):
     return start
 
 
-def family_kind(w, split, swaps):
-    """The names of Lemma 7 that fit. By the remark there U can be replaced by the other arcs of a type; `same` is one form for all."""
+def families(w, split, kind):
+    """The families of Lemma 7 for this kind, with their place written as in the lists: exactly the sets that the lemma names."""
     A = arcs(w, split)
     n, k = len(A), len(A) // 2
-    types = [frozenset(x for a in A[t::2] for x in a) for t in (0, 1)]
-    same = lambda u: min(tuple(sorted(frozenset(u) ^ x)) for x in (frozenset(), types[0], types[1], types[0] | types[1]))
-    if len(swaps) != k or k < 2:
-        return set()
-    out = set()
-    for e in range(n):
-        ways = {"window": [A[(e + j) % n] for j in range(k)],
-                "fan": [sum((A[(e + i) % n] for i in range(t)), ()) for t in range(1, n, 2)],
-                "fan back": [sum((A[(e - i) % n] for i in range(t)), ()) for t in range(1, n, 2)]}
-        T = [A[(e + 2 * j) % n] for j in range(k)]
-        ways["tail family"] = [sum(T[j:], ()) for j in range(1, k)] + [A[(e - 1) % n]]
-        T = T[::-1]
-        ways["tail family back"] = [sum(T[j:], ()) for j in range(1, k)] + [A[(e - 1) % n]]
-        out |= {kind.split(" back")[0] for kind, s in ways.items() if sorted(map(same, s)) == sorted(map(same, swaps))}
+    join = lambda some: frozenset(x for a in some for x in a)
+    out = []
+    for e in range(n) if k >= 2 else ():
+        if kind == "window":
+            out.append(("window", [frozenset(A[(e + j) % n]) for j in range(k)]))
+        for turn in (1, -1):
+            if kind.startswith("fan"):
+                ends = (A[(e - 1) % n][-1], A[e][0]) if turn == 1 else (A[(e + 1) % n][0], A[e][-1])
+                out.append(("fan from %d|%d" % ends, [join(A[(e + turn * i) % n] for i in range(t)) for t in range(1, n, 2)]))
+            if kind.startswith("tail family"):
+                T = [A[(e + 2 * turn * j) % n] for j in range(k)]
+                out.append((f"tail family from {T[0][0]} to {T[-1][0]}", [join(T[j:]) for j in range(1, k)] + [frozenset(A[(e - turn) % n])]))
     return out
 
 
-def check_list(c, entries, i):
+def is_family(w, split, kind, swaps, instead):
+    """Are the sets of the lines, with what stands behind "for" in place of the set of its line, a family of Lemma 7 with the place named?
+    A set may stand for another only by the remark after the lemma: for each type, equal or all other arcs of this type."""
+    A = arcs(w, split)
+    types = [frozenset(x for a in A[t::2] for x in a) for t in (0, 1)]
+    for u, v in instead.items():
+        need(u != v and u ^ v in (types[0], types[1], types[0] | types[1]), f"family: {sorted(u)} cannot stand for {sorted(v)}")
+    sets = Counter(instead.get(u, u) for u in swaps)
+    return any(kind == name and Counter(family) == sets for name, family in families(w, split, kind))
+
+
+def check_list(c, entries, i, instead):
     lines = tried = 0
     place, helper_used = {}, set()
     for n, (w, split, kind, helper, swaps) in enumerate(entries, 1):
@@ -356,8 +373,12 @@ def check_list(c, entries, i):
             else:
                 need(place.get(standard(v)) == int(why[6:]), f"{what}: reference after {sorted(u)}")
                 helper_used.add(int(why[6:]))
-        got = family_kind(w, split, [u for u, _, _ in swaps])
-        need(kind in got if kind != "own family" else not got, f"{what}: no {kind}")
+        U, here = [u for u, _, _ in swaps], {u: v for (k, u), v in instead.items() if k == n}
+        if kind == "own family":
+            need(not here and not any(is_family(w, split, name, U, {}) for t in ("window", "fan", "tail family") for name, _ in families(w, split, t)),
+                 f"{what}: is a family of Lemma 7")
+        else:
+            need(is_family(w, split, kind, U, here), f"{what}: no {kind}")
         for blocks in all_blocks(len(A) // 2):
             tried += 1
             B = [frozenset(x for a in b for x in A[a]) for b in blocks]
@@ -481,8 +502,8 @@ def check_list_configuration(text, i, D):
     check_merge(c, merge, sets, f"merge {i}")
     rows = printed_paths(text, f"PATHS {i}") if f"<!-- BEGIN PATHS {i} -->" in text else []
     printed, pairs = check_paths(c, merge, rows, f"paths {i}")
-    entries = read_list(text, i)
-    lines, tried = check_list(c, entries, i)
+    entries, instead = read_list(text, i, whole=True)
+    lines, tried = check_list(c, entries, i, instead)
     n = check_rule(text, c, merge, entries, i) if i in RULED else 0
     return c, merge, entries, (printed, pairs, len(entries), lines, tried, n)
 
@@ -570,8 +591,8 @@ class Member:
         self.sec, self.kind, self.units = sec, kind, row
         self.m = m = sum(2 if u == "P" else 1 for u in row)
         X = [f"x{j}" for j in range(1, m + 1)]
-        before = {2: ["1", "2", "3", "4"] + ["5"] * (kind == "second") + ["z"], 3: ["o"], 4: ["o"], 5: ["q", "o"]}[sec]
-        after = {2: [], 3: ["t", "p", "u", "q", "s"], 4: ["t", "p", "u", "q", "s"], 5: ["t", "p", "g", "q2", "y"]}[sec]
+        before = {2: ["1", "2", "3", "4"] + ["5"] * (kind == "second") + ["o"], 3: ["o"], 4: ["o"], 5: ["q", "o"]}[sec]
+        after = {2: [], 3: ["t", "p", "u", "q", "s"], 4: ["t", "p", "u", "q", "s"], 5: ["t", "p", "u", "q2", "s"]}[sec]
         ring, self.shared, self.label = list(before), [], []       # shared: (name, j) for v shared by x_j and x_(j+1)
         sees, j = {x: [] for x in X}, 0
         last = before[-1]
@@ -619,7 +640,7 @@ class Member:
         self.B = [self.ring[v] for v, _ in self.shared]
 
     def expand(self, y, x, X, sees):
-        first, last = {2: ("s", "s"), 3: ("f", "g"), 4: ("f", "g"), 5: ("f", "u")}[self.sec]
+        first, last = {2: ("f", "f"), 3: ("f", "g"), 4: ("f", "g"), 5: ("f", "g")}[self.sec]
         j = X.index(x) if x in X else None
         if y == "its ring vertices":
             return sees[x]
@@ -655,13 +676,72 @@ class Member:
         return out
 
     def merge(self, text):
-        what = {"A": ["1", "z"], "B": {3: ["o", "t", "u"], 4: ["o", "t", "u"]}.get(self.sec)}
+        what = {"A": ["1", "o"], "B": {3: ["o", "t", "u"], 4: ["o", "t", "u"]}.get(self.sec)}
         merge, sets = [], []
         for b, J in table(text, f"SETS {self.sec}", "| Merged | J |"):
             merge.append(sorted([self.num[x] for x in what[b]] + self.B) if what.get(b) else self.place(b))
             J = J.replace("x₁, …, x_m", ", ".join(f"x{j}" for j in range(1, self.m + 1)))
             sets.append(list(self.c.K) if J == "all of K" else self.place(J))
         return merge, sets
+
+
+# ==================================================================================================
+# the pictures of the fronts and of configuration 45
+# ==================================================================================================
+PICTURES = {                                            # section or number: row, the lines with (name, column) in each, what is not drawn
+    2: ("66666", {0: "x_m 1, f 27, x₁ 54", 4: "1 9, y₁ 21, y₂ 33, o 45", 8: "2 15, y₃ 27, 4 39", 11: "3 27"}),
+    3: ("666", {0: "x_m 1, g 25, k 45, f 61, x₁ 73", 5: "t 10, p 20, u 30, y 40, z 55, o 67", 9: "q 36, s 49"}),
+    4: ("6666", {0: "x_m 1, g 30, f 58, x₁ 73", 5: "t 10, p 20, u 30, y 40, z 51, o 66", 9: "q 35, s 46"}),
+    5: ("666", {0: "x_m 1, g 30, w 49, f 61, x₁ 75", 5: "t 10, p 20, u 30, z₂ 39, z 48, q 58, o 69", 9: "q₂ 36, s 46"}),
+    45: ("", {0: "3 37", 3: "2 23, 17 37, 4 51", 7: "8 1, 9 10, 10 19, 1 26, 12 33, 13 41, 5 48, 6 56, 7 64, 8 73",
+              12: "19 5, 16 17, 11 37, 14 56, 18 69"}),
+    24: ("", {0: "4 11, 5 25, 6 39, 7 53, 8 67", 4: "3 2, 10 18, 11 32, 12 46, 13 60, 1 76", 9: "9 39", 12: "2 39"}),
+    27: ("", {0: "7 48", 4: "4 9, 5 23, 6 36, 15 48, 8 60, 9 71", 8: "3 2, 11 16, 12 30, 13 43, 14 58, 1 76", 13: "10 39", 16: "2 39"}),
+    48: ("", {0: "9 58", 4: "2 2, 3 10, 4 18, 5 26, 6 34, 7 42, 8 50, 17 58, 10 66, 1 74", 8: "12 4, 13 15, 14 28, 15 45, 16 63, 12 76"}),
+    82: ("", {0: "11 65", 4: "2 2, 3 8, 4 14, 5 20, 6 26, 7 32, 8 38, 9 46, 10 54, 19 63, 1 72", 9: "14 4, 15 12, 16 21, 17 32, 18 49, 13 66, 14 76"}),
+    38: ("", {0: "9 60", 4: "2 2, 3 10, 4 18, 5 25, 6 32, 7 40, 8 48, 16 58, 1 69", 9: "12 4, 13 14, 14 26, 15 43, 11 61, 12 74"}),
+    350: ("", {0: "2 32, 3 40, 4 48, 5 56", 4: "8 2, 9 9, 10 16, 11 22, 1 28, 13 36, 14 44, 15 52, 6 60, 7 68, 8 76", 9: "20 8, 18 23, 12 43, 16 62, 19 73"}),
+}
+HIDDEN = {45: {"18", "19"}, 350: {"19", "20"}, 48: {"1", "2"}, 82: {"1", "2"}, 38: {"1", "2"}}     # the edge that is only named in the text
+
+
+def sketch(lines, edges):
+    """A picture with straight edges; an edge joins the nearest copies of its ends."""
+    places = {}
+    for r, line in lines.items():
+        for x in line.split(", "):
+            places.setdefault(x.split()[0], []).append((r, int(x.split()[1])))
+    rows = [[" "] * 80 for _ in range(max(lines) + 1)]
+    for a, b in edges(set(places)):
+        (r, c), (s, d) = sorted(min(((x, y) for x in places[a] for y in places[b]), key=lambda q: (abs(q[0][1] - q[1][1]), q)))
+        need(r < s or not any(t == r and c < x < d for at in places.values() for t, x in at), f"picture: the edge {a} {b} runs over a vertex")
+        for k in range(c, d) if r == s else ():
+            rows[r][k] = "-"
+        for k in range(r + 1, s):
+            rows[k][round(c + (d - c) * (k - r) / (s - r))] = "|" if c == d else "\\" if d > c else "/"
+    for name, at in places.items():
+        for r, c in at:
+            c -= (len(name) - 1) // 2
+            for k, x in enumerate(f" {name} ", c - 1):
+                if k >= 0:
+                    rows[r][k] = x
+    return ["".join(x).rstrip() for x in rows]
+
+
+def check_pictures(text, D):
+    """Each picture has exactly the edges of the table of its front (of the lists, for 45) between the vertices that it shows."""
+    for n, (row, lines) in PICTURES.items():
+        if n < 6:
+            M = Member(text, n, "first" if n == 2 else "", row)
+            c, number = M.c, lambda name: M.num[f"x{M.m}" if name == "x_m" else plain(name)]
+        else:
+            c, number = read_lists_of(text, n), int
+        edges = lambda names: [(a, b) for a, b in combinations(sorted(names), 2) if number(b) in c.nb[number(a)] and {a, b} != HIDDEN.get(n)]
+        need(fenced(text, f"FIGURE {n}") == sketch(lines, edges), f"figure {n}: not the picture of the table")
+    for i in (45, 105, 396):
+        c = read_lists_of(text, i)
+        check_completion(c)
+        need(same_lists(c, D[i]), f"lists {i}: not the configuration of the file")
 
 
 # ==================================================================================================
@@ -674,21 +754,22 @@ class Cases:
         self.M, self.c, self.used = M, M.c, used
         self.settled, self.open = set(), set()
         self.pairs, self.Q = 0, None
-        self.first, self.last = {2: ("s", "s"), 3: ("f", "g"), 4: ("f", "g"), 5: ("f", "u")}[M.sec]     # before x_1 and after x_m
+        self.first, self.last = {2: ("f", "f"), 3: ("f", "g"), 4: ("f", "g"), 5: ("f", "g")}[M.sec]     # before x_1 and after x_m
         if M.sec == 2:
-            head = "| Case | For | Split | If | Swap | h, y₃, y₂, y₁, s | The x_j |"
-            self.K, self.A = table(text, "CASES K", head), table(text, "CASES A", head)
-            self.Bs = table(text, "CASES B", "| Case | If | Swap | h, y₃, y₂, y₁, s | The x_j |")
+            head = "| Case | For | Split | If | Swap | h, y₃, y₂, y₁, f | The x_j |"
+            self.C, self.A = table(text, "CASES C", head), table(text, "CASES A", head)
+            self.Bs = table(text, "CASES B", "| Case | If | Swap | h, y₃, y₂, y₁, f | The x_j |")
+            self.order = table(text, "ORDER A", "| For | (1) | Split | Rows |")
             self.W = table(text, "CASES W", "| Row | Split | Swap | Result |")
-            self.front = ["h", "y3", "y2", "y1", "s"]
+            self.front = ["h", "y3", "y2", "y1", "f"]
         elif M.sec in (3, 4):
-            self.front = ["h", "y", "z", "k", "g", "f"] if M.sec == 3 else ["h", "z", "w", "g", "f"]
+            self.front = ["h", "y", "z", "k", "g", "f"] if M.sec == 3 else ["h", "y", "z", "g", "f"]
             self.S = table(text, f"CASES {M.sec}", "| Case | State | Split | If | Swap | " + ", ".join(self.front) + " | The x_j |")
             self.states = table(text, f"STATES {M.sec}", "| State | p, q, s | e | Walk |")
         else:
-            self.front = ["h", "u", "w", "z", "z2", "f"]
-            self.S = table(text, "CASES 5", "| Case | Split | If | Swap | h, u, w, z, z₂, f | The x_j |")
-            self.R = table(text, "RULES 5", "| Words | h, u, w, z, z₂, f | The x_j |")
+            self.front = ["h", "g", "w", "z", "z2", "f"]
+            self.S = table(text, "CASES 5", "| Case | Split | If | Swap | h, g, w, z, z₂, f | The x_j |")
+            self.R = table(text, "RULES 5", "| Words | h, g, w, z, z₂, f | The x_j |")
 
     # ---- small things
     def at(self, w, name):
@@ -696,8 +777,8 @@ class Cases:
 
     def vertex(self, name):
         name = plain(name).strip()
-        if m := re.fullmatch(r"(z|r)([+−])(\d)|r", name):
-            base = self.M.num["z"] if m[1] == "z" else self.M.r
+        if m := re.fullmatch(r"(o|r)([+−])(\d)|r", name):
+            base = self.M.num["o"] if m[1] == "o" else self.M.r
             return base + (int(m[3] or 0) if m[2] == "+" else -int(m[3] or 0))
         if m := re.fullmatch(r"n(\d)", name):
             return self.M.at_label[int(m[1]) - 1]
@@ -778,14 +859,14 @@ class Cases:
             need((m[1], m[2]) == said, f"cases: {s!r} is not the walk between {said}")
             return ends(walks(value(m[1]), n), value(m[2]))
         if m := re.fullmatch(r"x₁ = (\w), walk on, end not (\w)", s):
-            need(m[2] == col["s"], f"cases: {s!r}, but s = {col['s']}")
+            need(m[2] == col["f"], f"cases: {s!r}, but f = {col['f']}")
             return ends([(m[1], *x) for x in walks(m[1], n[1:])], m[2])
         if s == "the walk of (1)":
             return [("c", *x) for x in walks("c", self.labels(old_w)[1:])]
         if s == "walk from b along n₁, …, n_{m−1}, end not d; x_m = d":
             return [(*x, "d") for x in ends(walks("b", n[:-1]), "d")]
-        if s == "d and b in turn from s to x_{i−1}; x_i = β; walk on, end not d":
-            need(col["s"] == "d", f"cases: {s!r}")
+        if s == "d and b in turn from f to x_{i−1}; x_i = β; walk on, end not d":
+            need(col["f"] == "d", f"cases: {s!r}")
             head = tuple("bd"[j % 2] for j in range(self.i - 1))
             return ends([(*head, self.beta, *x) for x in walks(self.beta, n[self.i:])], "d")
         if s == "from x_Q on as before; before x_Q a walk from f":
@@ -840,7 +921,7 @@ class Cases:
         n = self.labels(w)
         five = self.at(w, "5") if "5" in self.M.ring else None
         test = {"first kind, or 5 = d": five in (None, "d"), "5 = c": five == "c", "n₁ = c or n_m = c": "c" in (n[0], n[-1]),
-                "n₁ = b": n[0] == "b", "second kind, n₁ = d": five is not None and n[0] == "d"}
+                "n₁ = b": n[0] == "b", "second kind": five is not None, "second kind, n₁ = d": five is not None and n[0] == "d"}
         need(s in test, f"cases: for {s!r}")
         return test[s]
 
@@ -855,7 +936,7 @@ class Cases:
                                               for x in walks("b", self.labels(w)) if x[-1] != "b")
 
     def step_2(self, w):
-        need(w[0] == "a" and w[1] == w[3] == "b" and w[2] in "ac" and self.at(w, "z") == "a", f"section 8: names {w}")
+        need(w[0] == "a" and w[1] == w[3] == "b" and w[2] in "ac" and self.at(w, "o") == "a", f"section 8: names {w}")
         n = self.labels(w)
         if w[2] == "c":
             end = forced("b", n)
@@ -871,21 +952,28 @@ class Cases:
             self.beta, self.Q = before[self.i - 1], self.M.at_label[self.i - 1]
             need(i < self.M.m and set(n[:i - 1]) <= {"c"} and {n[i - 1], self.beta} == {"b", "d"}, f"section 8: i and Q for {w}")
             keep = self.i, self.beta, self.Q
-            rows = [r for r in self.K if self.for_2(r[1], w)]
+            rows = [r for r in self.C if self.for_2(r[1], w)]
             for split, A, B, D in self.same_split(rows, w):
                 self.i, self.beta, self.Q = keep
-                self.apply_2(self.one(rows, 3, w, D, "K"), w, split, A, B, D)
+                self.apply_2(self.one(rows, 3, w, D, "C"), w, split, A, B, D)
             return
         one = forced("c", n[1:]) == n[0]                                     # (1)
         five = "5" in self.M.ring
         rows = [r for r in self.A if self.for_2(r[1], w)]
-        first, rows = [r for r in rows if r[0] == "A0"], [r for r in rows if r[0] != "A0"]
-        if "c" in (n[0], n[-1]):
-            rows = [r for r in rows if r[0] == "A1"]
-        elif one:
-            need(five and {n[0], n[-1]} == {"b", "d"} and forced("c", n) != "c", f"section 8: what is left for the last table, {w}")
+        first = [r for r in rows if r[0] == "A0"]
+        need(all(r[1] in ("any", "true", "false") for r in self.order), "order: column (1)")
+        choice = next((r for r in self.order if self.for_2(r[0], w) and r[1] in ("any", "true" if one else "false")), None)
+        need(choice and first and w[2] == "a", f"section 8: no split for {w}")
+        self.used.add((2, "order", choice[0], choice[1]))
+        named, table_b = choice[3].split(", "), [r[0] for r in self.Bs]
+        if named == ["A0", *table_b]:
+            need(one and five and {n[0], n[-1]} == {"b", "d"} and forced("c", n) != "c", f"section 8: what is left for the last table, {w}")
+            need(choice[2] == "ac ∣ bd", "order: split of the last table")
             rows = self.Bs
-        need(first and rows and w[2] == "a", f"section 8: no table for {w}")
+        else:
+            rows = [r for r in rows if r[0] in named and r[0] != "A0"]
+            need([r[0] for r in rows] == [x for x in named if x != "A0"] and {r[2] for r in rows} == {choice[2]}, f"order: rows and split for {w}")
+            need(("A0" in named) == (choice[2] != "ab ∣ cd"), "order: A0")
         for split, A, B, D in self.by_pattern(w, "ac ∣ bd") if rows is self.Bs else self.same_split(rows, w):
             if split in ("ac|bd", "ad|bc") and self.holds(first[0][3], w, D):
                 need(first[0][2] == "ac ∣ bd or ad ∣ bc", "case A0: split")
@@ -911,7 +999,7 @@ class Cases:
         x = v
         if colours.endswith(", after the exchange of the names c and d"):
             x = self.rename(v, "cd", "dc")
-        elif name in ("A0", "K4"):
+        elif name in ("A0", "C4"):
             x = self.canon(v)
         kind = colours.removesuffix(", after the exchange of the names c and d")
         n = self.labels(x)
@@ -937,7 +1025,7 @@ class Cases:
                 if result == "rule":
                     need(self.rule_2(self.canon(v)), f"cases W: the rule fails for {v}")
                     continue
-                m = re.fullmatch(r"h = (\w), s = (\w), (?:(y as in the rule)|y₃, y₂, y₁ = (\w, \w, \w) if 5 = d and (\w, \w, \w) if not); "
+                m = re.fullmatch(r"h = (\w), f = (\w), (?:(y as in the rule)|y₃, y₂, y₁ = (\w, \w, \w) if 5 = d and (\w, \w, \w) if not); "
                                  r"x = (\w, \w, \w, \w)", result)
                 need(m, f"cases W: {result!r}")
                 y = self.y_rule(w) if m[3] else (m[4] if five == "d" else m[5]).split(", ")
@@ -965,7 +1053,7 @@ class Cases:
             n = self.labels(v)
             if walk == "any":
                 ok = True
-            elif m := re.fullmatch(r"any, but that from (\w) is not forced to (\w)", walk):
+            elif m := re.fullmatch(r"that from (\w) is not forced to (\w)", walk):
                 ok = forced(m[1], n) != m[2]
             else:
                 m = re.fullmatch(r"from (\w), forced to (\w)", walk)
@@ -1018,9 +1106,9 @@ class Cases:
 
     # ---- section 15
     def split_5(self, words, w):
-        test = {"p ≠ b, y = a": lambda: self.at(w, "p") != "b" and self.at(w, "y") == "a",
-                "p ≠ b, y = c": lambda: self.at(w, "p") != "b" and self.at(w, "y") == "c",
-                "p = b, y = c": lambda: self.at(w, "p") == "b" and self.at(w, "y") == "c"}
+        test = {"p ≠ b, s = a": lambda: self.at(w, "p") != "b" and self.at(w, "s") == "a",
+                "p ≠ b, s = c": lambda: self.at(w, "p") != "b" and self.at(w, "s") == "c",
+                "p = b, s = c": lambda: self.at(w, "p") == "b" and self.at(w, "s") == "c"}
         need(words in test, f"rules 5: {words!r}")
         return test[words]()
 
@@ -1047,7 +1135,7 @@ class Cases:
             elif row[4] == "a word with p ≠ b":
                 need(self.at(v, "p") != "b" and self.rule_5(v), f"{what}: {v}")
             else:
-                need(row[4] == "a c-word with the same labels" and self.at(v, "y") == "c" and self.labels(v) == self.labels(w), f"{what}: {v}")
+                need(row[4] == "a c-word with the same labels" and self.at(v, "s") == "c" and self.labels(v) == self.labels(w), f"{what}: {v}")
                 ok &= v not in left
         return ok
 
@@ -1082,14 +1170,15 @@ def follow(text, sec, rmax, used):
 
 
 def check_used(text, used):
-    want = {(2, r[0]) for t in ("K", "A") for r in table(text, f"CASES {t}", "| Case | For | Split | If | Swap | h, y₃, y₂, y₁, s | The x_j |")}
-    want |= {(2, r[0]) for r in table(text, "CASES B", "| Case | If | Swap | h, y₃, y₂, y₁, s | The x_j |")}
-    names = {"CASES K": "K1 K2 K3 K4", "CASES A": "A0 A1 A2 A3 A4 A5 A6", "CASES B": "B1 B2 B3 B4 B5", "CASES 3": "E1 E2 E3 E4 E5 E6",
+    want = {(2, r[0]) for t in ("C", "A") for r in table(text, f"CASES {t}", "| Case | For | Split | If | Swap | h, y₃, y₂, y₁, f | The x_j |")}
+    want |= {(2, r[0]) for r in table(text, "CASES B", "| Case | If | Swap | h, y₃, y₂, y₁, f | The x_j |")}
+    want |= {(2, "order", r[0], r[1]) for r in table(text, "ORDER A", "| For | (1) | Split | Rows |")}
+    names = {"CASES C": "C1 C2 C3 C4", "CASES A": "A0 A1 A2 A3 A4 A5 A6", "CASES B": "B1 B2 B3 B4 B5", "CASES 3": "E1 E2 E3 E4 E5 E6",
              "STATES 3": "I II III", "CASES 4": "G1 G2 G3 G4 G5 G6 G7 G8", "STATES 4": "I II III IV", "CASES 5": "D1 D2 D3 D4"}
     for t, x in names.items():
         need([line.split(" | ")[0][2:] for line in marked(text, t).split("\n")[2:]] == x.split(), f"cases: names in {t}")
     want |= {(2, "W", r[2], r[3], r[0]) for r in table(text, "CASES W", "| Row | Split | Swap | Result |")}
-    for sec, front in ((3, "h, y, z, k, g, f"), (4, "h, z, w, g, f")):
+    for sec, front in ((3, "h, y, z, k, g, f"), (4, "h, y, z, g, f")):
         want |= {(sec, r[0]) for r in table(text, f"CASES {sec}", f"| Case | State | Split | If | Swap | {front} | The x_j |")}
         want |= {(sec, "state", r[0]) for r in table(text, f"STATES {sec}", "| State | p, q, s | e | Walk |")}
     need(used == want, f"cases: not used or unknown: {sorted(map(str, used ^ want))}")
@@ -1115,7 +1204,7 @@ def check_members(text, D):
         need(ALLOWED[2](M.m, "P" in row), f"member {num}: the row {row} is not in Theorem 2")
         parts = [numbers(x) for x in K.split("; ")]
         need([len(p) for p in parts] == [1, 1, 3, M.m], f"member {num}: K")
-        names = ["h", "s", "y1", "y2", "y3"] + [f"x{j}" for j in range(1, M.m + 1)]
+        names = ["h", "f", "y1", "y2", "y3"] + [f"x{j}" for j in range(1, M.m + 1)]
         places = [int(x) for x in ring.split()]
         need(len(places) == M.r, f"member {num}: ring")
         there = dict(zip(names, sum(parts, []))) | {M.name[i]: x for i, x in enumerate(places, 1)}
@@ -1123,8 +1212,8 @@ def check_members(text, D):
         out[2].append(int(num))
         merges[int(num)] = whole(M, there)
     heads = {3: "| Configuration | Row | h; f; x₁, …, x_m; g; k; y; z | Ring from o on |",
-             4: "| Configuration | Row | h; f; x₁, …, x_m; g; w; z | Ring from o on |",
-             5: "| Configuration | Row | h; u; w; f; x₁, …, x_m; z; z₂ | Ring from q on |"}
+             4: "| Configuration | Row | h; f; x₁, …, x_m; g; y; z | Ring from o on |",
+             5: "| Configuration | Row | h; g; w; f; x₁, …, x_m; z; z₂ | Ring from q on |"}
     for sec, head in heads.items():
         names = plain(head.split(" | ")[2]).split("; ")
         for num, row, K, ring in table(text, f"MEMBERS {sec}", head):
@@ -1147,18 +1236,18 @@ def check_members(text, D):
 
 def check_15(text, members, lists, used):
     """Section 15: the words of 383 and 344 by the tables of the text, and what is left over by the lists."""
-    left_rows = {int(r[0]): r[1:] for r in table(text, "LEFT 5", "| Configuration | c is forced to c | d to d | d to b | c-words left over | "
-                                                 "a-words left over |")}
+    left_rows = {int(r[0]): r[1:] for r in table(text, "LEFT 5", "| Configuration | c is forced to c | d to d | d to b | the last, before the swap in D3 | "
+                                                 "c-words left over | a-words left over |")}
     need(set(left_rows) == {i for i, _, _ in members}, "left 5: configurations")
     total = 0
     for i, M, there in members:
         c, merge, entries, _ = lists[i]
         back = {x: n for n, x in there.items()}
         G = [{back[x] for x in b} for b in merge]
-        need(G == [{"o", "t", "g"} | {v for v, _ in M.shared}, {"q", "q2"}], f"section 15, {i}: the merge")
+        need(G == [{"o", "t", "u"} | {v for v, _ in M.shared}, {"q", "q2"}], f"section 15, {i}: the merge")
         T = Cases(text, M, used)
         entry = {standard(e[0]) for e in entries if not e[3]}
-        words = lambda n, y: "".join({"q": "b", "q2": "b", "p": "b", "y": y}.get(M.name[k], "a") if k not in M.at_label else n[M.at_label.index(k)]
+        words = lambda n, s: "".join({"q": "b", "q2": "b", "p": "b", "s": s}.get(M.name[k], "a") if k not in M.at_label else n[M.at_label.index(k)]
                                      for k in range(1, M.r + 1))
         labels = list(product("bcd", repeat=M.m))
         c_left = {n for n in labels if T.rule_5(words(n, "c")) is False}
@@ -1168,11 +1257,17 @@ def check_15(text, members, lists, used):
         a_left = {n for n in labels if n not in good and other(n) not in good}
         ends = {(s, e): {n for n in labels if forced(s, n) == e} for s in "cd" for e in "bcd"}
         cells = [ends["c", "c"], ends["d", "d"], ends["d", "b"], c_left]
-        for name, cell, want in zip(("c to c", "d to d", "d to b", "c-words"), left_rows[i], cells):
+        mask = lambda n: ["c" if x == "c" else "b or d" for x in n]
+        before = {n for n in labels if any(mask(n) == mask(v) for v in ends["d", "b"])}
+        meant = [set(product(*({"x": "bd", "y": "bd"}.get(x, x) for x in form))) for form in left_rows[i][3].split(", ")]
+        need(sum(map(len, meant)) == len(set().union(*meant)) and set().union(*meant) == before, f"left 5, {i}, before the swap: should be {sorted(before)}")
+        fails = cells[0] | cells[1] | before            # the argument of the text gives the last column
+        for name, cell, want in zip(("c to c", "d to d", "d to b", "c-words"), left_rows[i][:3] + left_rows[i][4:5], cells):
             need(cell.split(", ") == sorted("".join(n) for n in want), f"left 5, {i}, {name}: should be {sorted(want)}")
-        said = [tuple(x) for x in left_rows[i][4].split(", ")]
+        said = [tuple(x) for x in left_rows[i][5].split(", ")]
         need(not any(other(n) in said[:k] for k, n in enumerate(said)), f"left 5, {i}: twice")
         need(set(said) | set(map(other, said)) == a_left, f"left 5, {i}, a-words: should be {sorted(a_left)}")
+        need(a_left == fails & set(map(other, fails)), f"left 5, {i}: the argument gives {sorted(fails & set(map(other, fails)))}")
 
         def in_file(w):                                 # the word with the numbers of the file
             v = [""] * M.r
@@ -1205,6 +1300,8 @@ def check_lemmas(most=7):
             count += 1
             of = {a: b for b in blocks for a in b}
             need(all(len({a % 2 for a in b}) == 1 for b in blocks), "a block with two types")
+            for p, q in combinations(blocks, 2):
+                need(not any(a < x < b and not a < y < b for a, b in combinations(sorted(p), 2) for x in q for y in q), "Lemma 6 (d)")
             for a in range(n):
                 for s in (2, 4):
                     if s < n and of[a] == of[(a + s) % n]:
@@ -1304,12 +1401,13 @@ def check(text, rmax=RMAX, say=lambda s: None, verdict=True):
         say(f"configuration {i}: {pairs} pairs of the merge, {p} rows of paths; {e} entries, {lines} lines, {tried} pairs of a word and a pattern"
             + (f"; the rule for {n} words" if n else ""))
     check_21(text, lists[21][0], lists[21][2])
+    check_pictures(text, D)
     members = check_members(text, D)
     used5 = set()
     pairs = check_15(text, members[3], lists, used5)
     say(f"section 15: the words of 383 and 344 without a list, {pairs} pairs of a word and a pattern")
-    need(used5 == {(5, r[0]) for r in table(text, "CASES 5", "| Case | Split | If | Swap | h, u, w, z, z₂, f | The x_j |")} |
-         {(5, r[0]) for r in table(text, "RULES 5", "| Words | h, u, w, z, z₂, f | The x_j |")}, "section 15: a case without use")
+    need(used5 == {(5, r[0]) for r in table(text, "CASES 5", "| Case | Split | If | Swap | h, g, w, z, z₂, f | The x_j |")} |
+         {(5, r[0]) for r in table(text, "RULES 5", "| Words | h, g, w, z, z₂, f | The x_j |")}, "section 15: a case without use")
     all_ = check_numbers(text, members, lists)
     say(f"21 numbers under Covers, parts and tally: {all_}")
     used, total = set(), 0
