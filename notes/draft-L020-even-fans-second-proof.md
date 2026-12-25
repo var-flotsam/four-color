@@ -1,20 +1,25 @@
 # L020 — For every even k ≥ 8, a second and shorter proof: a vertex with a path of k fives around it is not in a minimal counterexample
 
 **Status:** draft. The lemmas and Theorem 1 are hand proofs for all even k ≥ 8. The main step, Theorem T, is a **proof
-by cases: 34 rows with 255 swaps, the same for every k. The cases were found by a search program and are checked by
-programs, for all k. They are written out so that they can be followed by hand, but no person has followed all of
-them.** Not adopted; not formalized. Nothing here is counted as coverage: that is decided in `lemmas/`.
+by cases: 34 rows, written out in 264 lines, the same for every k. The cases were found by a search program and are
+checked by programs, for all k. They are written out so that they can be followed by hand, but no person has followed
+all of them.** Not adopted; not formalized. Nothing here is counted as coverage: that is decided in `lemmas/`.
 
 The statement is that of the draft [L017](draft-L017-even-fans.md). The reducer, the cases and most of the argument
 are others. *Which of the two to read:* section 9 recommends this one, and says why, and what speaks for L017.
 
-*Reading.* One reader besides the writer went through an earlier version. Nothing that the theorem needs was refuted.
-Lemmas K and S, Theorem 1 with the use of the short ring, and the reducer in an older form were read by hand; Theorem
-1 and the rows were checked for all k with programs written separately. Found were false side remarks, among them a
-wrong count, and missing reasons for some words; they are mended (see the Record). **What is newer has been read by
-nobody else:** the direct proof of Lemma 2, Lemma L with its table, Lemma R as stated here, the wider meaning of
-"normal", the list of cases with its reasons, the end of section 7, and that 64 of the 193 families of the earlier
-version are left out.
+*Reading.* Two readers besides the writer, one after the other. The first went through an earlier version. Nothing that
+the theorem needs was refuted. Lemmas K and S, Theorem 1 with the use of the short ring, and the reducer in an older
+form were read by hand; Theorem 1 and the rows were checked for all k with programs written separately. Found were
+false side remarks, among them a wrong count, and missing reasons for some words; they are mended (see the Record).
+
+The second reader went through this text and refuted nothing that the theorem needs. By hand: Lemmas 2, P, K, S, A, B,
+R and L, all five parts of Theorem 1, the short ring, the end of section 7, and 15 of the 34 rows (1, 2, 4, 5, 8, 9,
+10, 11, 13, 14, 15, 19, 20, 31, 34; in row 1 one front was only sampled). By programs of the reader's own: all rows,
+all lines of the list and the table of Lemma L for all even k, by another method. Found were one false reason in the
+list, a false claim about what the program reads and a wrong count (see the Record). *The other 19 rows have only been
+checked by programs.* **What is newer has been read by nobody else:** the corrections after that, the columns of the
+list that say what is swapped and which labels result, and the reworded counts.
 
 A *fan* Fan(k), k ≥ 3, is a vertex h, the *hub*, of degree k + 3 with a path v₁, …, v_k of vertices of degree 5
 (*fives*) around it. Configuration 633 of the list of Robertson, Sanders, Seymour and Thomas (RSST) is Fan(8).
@@ -37,6 +42,12 @@ repeated here. The reducer is proved by one contraction, so **L012 and L013 are 
 them. Lemmas A and B are quoted from L017, with the reason in a line each, so L017 need not be open either. To follow
 the cases one needs this text and `results/even_fans/second-proof-cases.txt`.
 
+**The case k = 8.** Configuration 633 is D-reducible: by the table of our own checker (`results/stage1.csv`) the swaps
+alone, in as many rounds as needed, exclude every word that does not extend. So for k = 8 a proof needs no reducer.
+That is a statement by a program with long rounds of swaps, no short proof. Here the reducer of Lemma 2 is used for all
+k at once, also for k = 8, because it leaves only 33 fronts and the rows need not treat the others. The second reader's
+program found by swaps alone, without the rows and without the reducer, that nothing is left for k = 3, …, 10.
+
 **How long it is.** The reference counts of this project are the two columns of L012, "List" and "Word by word". Both
 count the entries of a list for one configuration. Theorem V is one proof for a whole family and has **no list, so it
 has no value in either column**, also not for 633. For orientation only, against L017, each line in one unit:
@@ -44,17 +55,23 @@ has no value in either column**, also not for 633. For orientation only, against
 | | L017 | here | factor |
 |---|---|---|---|
 | what the reducer leaves | table with 72 cells | table with 33 lines | 2.2 |
-| fronts with cases of their own | 113 | 51, and the 5 parts of Theorem 1 | 2.0 |
-| swaps written out | 476 | 255, and 10 in Theorem 1 | 1.8 |
-| the same, a front that stands twice in a row counted once | 476 | 232, and 10 | 2.0 |
-| file with the cases | 668 lines, 46.9 kB, with the 72 cells | 319 lines, 16.1 kB, without the 33 lines | 2.1; 2.9 |
+| fronts with cases of their own, in each row anew | 113 | 51, and the 5 parts of Theorem 1 | 2.0 |
+| lines, each with a swap and its result | 476 | 264, and 10 in Theorem 1 | 1.7 |
+| the same, a new front that comes twice from one front of a row counted once | 476 | 232, and 10 | 2.0 |
+| partners, or pairs of partners, that these lines name | 578 | 384, and 18 in Theorem 1 | 1.4 |
+| file with the cases | 668 lines, 46.9 kB, with the 72 cells | 328 lines, 22.9 kB, without the 33 lines | 2.0; 2.0 |
 
-So by the number of things to look at it is **shorter by a factor of about 1.8 to 2.0, and not by 3 or 4**, as a first
-count had it that set rows with several fronts against single fronts, and printed lines against single swaps. For the
-version that was read (358 swaps, 68 fronts) the factor was about 1.5: 1.3 in swaps, 1.7 in fronts. It named some
-families two or three times, and it had others that nothing leads to; both are left out now. L017 has none of either
-kind (tested once, by a program that is not in the repository), so the comparison is fair. It is still a table of
-cases, and no proof by some 30 short lemmas.
+*What a line is.* In both files a line has one swap with its result, and before it all partners that lead to this swap
+and this result. So a line is one thing to compute, but the reader has to see for each partner that the line fits it.
+That is why both are counted. The last unit is unkind to this draft: here the first and the last change edge of the
+tail have names of their own, T1 and T2, and one partner "in the tail" is often named three times.
+
+So by the number of things to look at it is **shorter by a factor of about 1.4 to 2.0, depending on what is counted,
+and not by 3 or 4**, as a first count had it that set rows with several fronts against single fronts, and printed lines
+against single swaps. For the version that the first reader had (358 lines, 68 fronts) the factor was about 1.5: 1.3 in
+lines, 1.7 in fronts. It named some families two or three times, and it had others that nothing leads to; both are left
+out now. L017 has none of either kind (tested once, by a program that is not in the repository), so the comparison is
+fair. It is still a table of cases, and no proof by some 30 short lemmas.
 
 **Prior work.** *The statement is not new.* The public repository `github.com/jepatti/four-color` (commit c7883e4 of
 2026-12-24, MIT licence) states that the "n−3 fan" is reducible for every hub degree n ≥ 6, and reports this as
@@ -435,29 +452,39 @@ what to swap:
 
 - `f₁ f₂ … : A` (or `N`): swap all arcs of type A (or N) on one side of the chord ef (Lemma K).
 - `f₁ … : ask e₂ : g₁ … -> X region ; …`: ask also for the partner g of e₂, and swap the arcs of type X in the region
-  named: `beyond-e2` is the side of e₂g away from ef, `between` the region between the chords, `beyond-e` the side of
-  ef away from e₂g.
+  named. In the regions of Lemma K, `beyond-e2` is the side of e₂g away from ef, and `between` the region between the
+  chords. To see which vertices these are, go around the ring and mark the four edges e, f, e₂, g: e₂ and g lie on one
+  side of ef. The third region, the side of ef away from e₂g, is never swapped.
 
 Edges are named by their ends: p|q, q|t, t|x0, x0|x1, x1|x2, x2|x3, xe|y2 (that is x_{k−3}|x_{k−2}), y2|y1, y1|y0,
 y0|p. In the tail, between x₃ and x_{k−3}, T1 is the first change edge, T2 the last one, and *tail* any other. An edge
 that a line names may be no change edge for some front of the piece, or no possible partner by parity; then it is
 passed over. Every partner that can occur is named in exactly one line.
 
-**The proof** goes along the rows. Every swap gives a word that extends, or to which Theorem 1 applies, or that lies
-in a family of an **earlier** row. So no word of the row is in S, by consistency and Lemma K. The rows have 129
-families with 51 fronts, and 46 first questions. No family stands in two rows, and all are needed.
+**The proof** goes along the rows. Every swap gives a word that extends, or to which Theorem 1 applies, or that lies in
+a family of an **earlier** row. So no word of the row is in S, by consistency and Lemma K. The rows have 129 families
+and 46 first questions. There are 51 pairs of a row and a front in it, with 48 different fronts, because `bca bcd adb`
+and `bca bcd adc` stand in rows 15 and 18 and `bca cbd bdb` in rows 20 and 24, each time with other label sets. No
+family stands in two rows, and all are needed.
 
 **The list of cases belongs to the proof.** `results/even_fans/second-proof-cases.txt` writes out every swap, in 64
 pieces, one for each front of a `FOR` line. The head of a piece gives row, front, label sets, split and the edge asked
-about. Then each line has
+about. Then each of the 264 lines has
 
-    partners -> new front : reason
+    partners, swap -> new front, labels : reason
 
 - *Partners:* those that lead to this new front. `f+g` means f for the first question and g for the second.
-- *New front:* y₂y₁y₀ pqt x₀x₁x₂ after the swap. For a rule with one question the side is chosen where the new front
-  is simplest; the other side gives the same up to renaming. `tail c` after it means that all odd vertices of the tail
-  now have the colour c, and `tail *` that they no longer have one colour.
-- *Reason.* If it depends on the label set after the swap, each reason is followed by `for` and these sets.
+- *Swap:* the type and the arcs that are swapped. `N with p` means all arcs of type N on the side of the chord ef on
+  which p lies, `N without p` those on the other side. The side is chosen where the new front is simplest, so it can
+  change from line to line; the other side gives the same up to renaming. After a second question it is `between` or
+  `beyond-e2`, as in the row.
+- *New front:* y₂y₁y₀ pqt x₀x₁x₂ after the swap. `tail c` after it means that all odd vertices of the tail now have the
+  colour c, and `tail *` that they no longer have one colour.
+- *Labels:* the label sets that the new word can have, for all label sets of the piece and all partners of the line
+  together. With `tail *` they are left out: Lemma R asks only for the shape of the tail, and which shape it is follows
+  from the partner and the swap.
+- *Reason.* If it depends on the label set after the swap, each reason is followed by `for` and these sets. Every
+  reason holds for all words of the line, or for all with these sets.
 
 | reason | meaning |
 |---|---|
@@ -471,13 +498,13 @@ about. Then each line has
 
 *Two examples.* Row 1, front `bca cbd acb`, labels d or b and d, split ab, asks for the partner of y2|y1.
 
-    p|q -> bca cbc adb : A[d|c]
-    T2 -> aca cbd acb tail * : R[c|cd] right end, hub = a, beta = b, l = d
+    p|q, N without p -> bca cbc adb, labels c,bc : A[d|c]
+    T2, A without p -> aca cbd acb tail * : R[c|cd] right end, hub = a, beta = b, l = d
 
 *First line.* The partner is p|q and the rule says N, so c and d are exchanged on one side of the chord. On the side
-of q, t, x₀, … these are t = d, x₁ = c and the labels d; so t = c, x₁ = d. Hub a: from the left t x₀ x₁ x₂ = c a d b,
-so v₁ = b, v₂ = c, v₃ = d; from the right p y₀ y₁ y₂ = c a c b, so v_{k−1} = d, v_k = b and v_{k−2} = c. The sets {d}
-and {c} together have two colours: Lemma A.
+without p, that is, of q, t, x₀, … these are t = d, x₁ = c and the labels d; so t = c, x₁ = d, and the label sets d and
+bd become c and bc. Hub a: from the left t x₀ x₁ x₂ = c a d b, so v₁ = b, v₂ = c, v₃ = d; from the right p y₀ y₁ y₂ = c
+a c b, so v_{k−1} = d, v_k = b and v_{k−2} = c. The sets {d} and {c} together have two colours: Lemma A.
 
 *Second line.* The partner is the last change edge of the tail, which comes after the last label d, and the rule says
 A. On the side away from p lie the last vertices of the tail and y₂. There a and b are exchanged: y₂ = a, the odd
@@ -505,9 +532,22 @@ can be reached, for tails with any number of labels: 778 end states for Theorem 
 every end the new word falls under a reason of the list. Lemmas A, B and R apply exactly when item 5 says that the new
 word extends; the edges asked about are change edges; every partner that can occur is named; and no line is
 superfluous. *This part, that the list is complete, is done by program and not by hand.* The program can have errors.
-What speaks for it is the separate check of the rows by explicit words up to k = 18, and of the list of cases up to k
-= 14, with other code, the program of the reader for the earlier version, and the false changes that are refused
-(section 11).
+What speaks for it is the separate check of the rows by explicit words up to k = 18, and of the list of cases up to k =
+14, with other code, the programs of the two readers (that of the second for all even k, by the argument that follows),
+and the false changes that are refused (section 11).
+
+Two things in this need care. While one reads, one does not know whether a change edge of the tail is the last one. So
+one follows both cases, "this is T2" and "another one comes", and gives up the first if another one does come. And item
+4 needs the new colour of the last odd vertex: it is known from item 1 and the swap, because all odd vertices had the
+colour a.
+
+*The same without states, by hand* (the argument is due to the second reader). A label of type A gives no change edge.
+A label of type N gives two, one on each side of it. So how many labels lie somewhere never matters for parity: only on
+which side of its label a chord ends in the tail. What a swap does to the front depends on the front, on the named
+edges, and on these sides. Whether the tail stays normal, or has the shape of Lemma R, and which label sets result,
+depends besides only on the *sets* of labels before, between and after the ends of the chords. For T1 all labels before
+it are of type A, and for T2 all labels after it. So there are finitely many cases, the same for every k. To go through
+them all is still left to a program.
 
 ## 8. The rows
 
@@ -815,21 +855,23 @@ The details are in the list of cases.
 
 *Proof.* If it did, S would contain a word of a family with a row, by Lemma L. By Theorem T it does not. ∎
 
-For k = 8 this is configuration 633. The rows need a label, so nothing is said for k = 4 and 6 (24 and 567, with lists
-in L012 and L013). The table of all fans is in section 7 of L017.
+For k = 8 this is configuration 633. That it is reducible is known; it is even D-reducible (see the head). The rows
+need a label, so nothing is said for k = 4 and 6 (24 and 567, with lists in L012 and L013). The table of all fans is in
+section 7 of L017.
 
 **Recommendation: read this proof, and keep L017 as a second, independent set of cases.** The reasons:
 
-- *It is shorter,* by a factor of about 1.8 to 2.0 in what a reader has to look at (see the head).
+- *It is shorter,* by a factor of about 1.4 to 2.0 in what a reader has to look at (see the head).
 - *A swap has one definite result.* The rules of L017 swap the block of an arc, and the reader first has to find by
   (P4) which other arcs can be in it. Here all arcs of one type on one side of a chord are swapped.
 - *More of it is argued in words.* Theorem 1 settles whole classes of words, and Lemma L leaves 33 fronts by a short
   proof.
 
-*What speaks for L017:* it has been read more. Two readers went through it, and 33 of its 113 rows were followed from
-the text by a person; here one reader went through an earlier version, and nobody has followed the 255 swaps. Its
-reducer is that of the outside repository. And it needs Lemma 3 of L016 only for the ring of the fan, not for a short
-ring.
+*What speaks for L017:* two readers went through it, and 33 of its 113 rows were followed from the text by a person,
+with some of the colour sets left to a program; here two readers went through the text, one of them through an earlier
+version, and 15 of the 34 rows were followed. So by reading the two are now about equal, and nobody has followed all
+rows of either. Its reducer is that of the outside repository. And it needs Lemma 3 of L016 only for the ring of the
+fan, not for a short ring.
 
 *How far the two are independent.* The reducers, the rows and the programs are different. Both rest on section 1 and
 Lemmas 1 and 3 of L016 and on Lemmas A and B. An error there would hit both.
@@ -877,17 +919,21 @@ number of rows below is an upper bound**; none shows that a reducer or a kind of
 `python -m src.check_even_fans_second` and `python -m src.test_even_fans_second`.
 
 **What is read from this text, and what is not.** Read and compared are what stands between the marks `BEGIN` and
-`END`, the two examples of section 7 (they have to be lines of the list of cases), the numbers of rows, questions,
-fronts, families, swaps, pieces, lines, end states and changes, and that the files named exist. Every line of the list
-of cases is read. *Everything else is not read:* the proofs of the lemmas and of Theorem 1, the two small tables and
-the cases in the proof of Lemma L, and the explanations in section 7. **So a false change of the prose is accepted.**
+`END`, the two examples of section 7 (they have to be lines of the list of cases), and that the files named exist.
+Every line of the list of cases is read. Of the numbers in the text those are compared that stand in the sentences and
+table cells listed under `SENTENCES` in the program, each in its place: the counts of rows, questions, fronts,
+families, pieces, lines, partners and end states, and the factors computed from them, and by the test program the
+number of false changes. Other numbers are not read, such as those of sections 9 and 10 and of the Record. *Everything
+else is not read:* the proofs of the lemmas and of Theorem 1, the two small tables and the cases in the proof of Lemma
+L, and the explanations in section 7. **So a false change of the prose is accepted;** the second reader made four, and
+all four passed.
 
 Results of 2026-12-25:
 
 - **Lemma 2** (`src/check_even_fans_second.py`), for even k from 8 to 40, on the lists of neighbours: M and N are
-  connected by the edges that are contracted and have no common vertex; what is left has no loop, if ring vertices
-  with numbers that differ by at least 2 are not adjacent; the edges from m to p, q, t and from n to t, x₀ are there.
-  Lemma 1 of L016 and the topology are not checked.
+  connected by the edges that are contracted and have no common vertex; what is left has no loop, if ring vertices with
+  numbers that differ by at least 2 are not adjacent; the edges from m to p, q, t and from n to t, x₀ are there. Lemma
+  1 of L016 and the topology are not checked.
 - **Theorem 1 and Theorem T, all even k ≥ 8,** by the finite system of states of section 7, for both sides of every
   chord. The list of cases, the table of results and the table of Lemma L have to be exactly what is computed. No
   family stands in two rows, and every family is reached from Lemma L.
@@ -897,20 +943,21 @@ Results of 2026-12-25:
   also not the reading of this text. "Extends" along the path of fives against trying all colours, for random words.
   Theorem 1: every short word with 1 to 7 labels, every partner, both sides. Lemmas A, B and R against "extends" for
   all words with k = 8 and 10; a normal word extends *exactly* if Lemma A or Lemma B applies (this is not used). Every
-  word that Lemma 2 allows for k = 8, 10, 12, 14, and every front in all colours with every label set. Theorem T:
-  every word of every family for k = 8, 10, 12, 14 with every partner and second partner, for k = 8 and 10 also with
-  every pattern. The list of cases: every swap of these words has a line with a reason that is true of the new word
-  (the sets, the conditions of the lemma, the renaming and the earlier row are computed again), and no partner and no
-  reason in it is superfluous. With the option 18 the rows were also gone through for k = 16 and 18, and nothing wrong
-  was found.
+  word that Lemma 2 allows for k = 8, 10, 12, 14, and every front in all colours with every label set. Theorem T: every
+  word of every family for k = 8, 10, 12, 14 with every partner and second partner, for k = 8 and 10 also with every
+  pattern. The list of cases: every swap of these words, made as the line says, has a line with its new front and label
+  set, *every* reason that the line gives for this word is true (the sets, the conditions of the lemma, the renaming
+  and the earlier row are computed again), and no partner, no label set and no reason in it is superfluous. With the
+  option 18 the rows were also gone through for k = 16 and 18, and nothing wrong was found.
 - **The merge of Lemma 2 with its four added edges** is drawable and safe by the tests used for L012 and L013, for k =
   8 to 20. So Lemma 2 follows from these drafts too.
-- **Damage** (`src/test_even_fans_second.py`): 496 of 502 changes of the program, the rows, Theorem 1, the tables and
-  the list of cases are refused: every swap letter, every other split, another first question for every piece, one
-  partner moved to the neighbouring line, every row put before each row that it uses, label sets left out, every other
-  entry in the lines of Theorem 1, and random changes in the list of cases and in two tables. The other 6 are true
-  statements by the check of explicit words for k = 8, 10, 12: five times a partner may stand in the neighbouring line
-  as well, and part 3 of Theorem 1 is also true with only a part of its condition.
+- **Damage** (`src/test_even_fans_second.py`): 564 of 570 changes of the program, the rows, Theorem 1, the tables, the
+  list of cases and the numbers in the text are refused: every swap letter, every other split, another first question
+  for every piece, one partner moved to the neighbouring line, every row put before each row that it uses, label sets
+  left out, every other entry in the lines of Theorem 1, random changes in every part of a line of the list of cases
+  and in two tables, the false reason that the second reader found, and every number in the sentences that are
+  compared. The other 6 are true statements by the check of explicit words for k = 8, 10, 12: five times a partner may
+  stand in the neighbouring line as well, and part 3 of Theorem 1 is also true with only a part of its condition.
 
 **By hand only:** Lemmas P, K, S and R as general statements, Lemma 2 but for the finite steps named, the use of Lemma
 3 on the short ring, and that the five data of section 7 are enough. What is taken from L016, and (2.1) of RSST.
@@ -919,25 +966,42 @@ Section 10 and what is said of the outside repository are reports.
 ## Record
 
 - The reducer and the rows were found by the searches of section 10, not by thought.
-- **Found by the reader of the earlier version,** each tested before it was mended. (1) *False:* a count of the fronts
-  and label sets that the reducer allows, 3024 for 4032 (in all colours), because the program had left out x₁ = a. (2)
-  39 of the swaps led to words that extend but are not normal, and the text gave no reason for them; now Lemma R does.
-  (3) *False:* the side that is swapped in part 2 of Theorem 1 when t|x₀ is the partner. (4) *False:* s|h was named as
-  a partner in parts 1 to 3. (5) *False:* the claim that the proof is three times shorter than that of L017, with four
-  times fewer swaps; the units were different. (6) An earlier reservation for k ≥ 20 was dropped, since the check
-  without k covers all k.
+- **Found by the first reader, in the earlier version,** each tested before it was mended. (1) *False:* a count of the
+  fronts and label sets that the reducer allows, 3024 for 4032 (in all colours), because the program had left out x₁ =
+  a. (2) 39 of the swaps led to words that extend but are not normal, and the text gave no reason for them; now Lemma R
+  does. (3) *False:* the side that is swapped in part 2 of Theorem 1 when t|x₀ is the partner. (4) *False:* s|h was
+  named as a partner in parts 1 to 3. (5) *False:* the claim that the proof is three times shorter than that of L017,
+  with four times fewer swaps; the units were different. (6) An earlier reservation for k ≥ 20 was dropped, since the
+  check without k covers all k.
 - **Found while this draft was made.** (1) *A gap:* "normal" included a ∉ {p, q, t}, and Lemma B was stated for normal
   words, but the list of cases uses it for words in which q has the tail colour, for example `bcb cac bcb` in row 1.
   The proof of the lemma does not need the condition. "Normal" now means what it means in L017, and the condition
   stands where it is needed. The older programs did not show this, because they had copied the lemma without the
   condition. (2) Of the 193 families of the 34 rows 38 were a family already settled in an earlier place, under the
   same or another name, and 26 of the 155 others were not needed. They are taken out; 129 families are left, with 255
-  swaps for 358 and 51 fronts for 68. Nothing was added, so every swap here is one of those that were checked before.
+  lines for 358 and 51 fronts for 68 (counted in each row anew). Nothing was added, so every swap here is one of those
+  that were checked before.
+- **Found by the second reader,** each tested before it was mended. (1) *A false reason in the list of cases:* row 7,
+  partner y0|p, gave Lemma R from the left end and from the right end. From the left end it holds only if exactly one
+  label is not b; for k = 10 and the labels d, d it does not. The reason from the right end holds for every tail, so
+  the row was right. The program printed for each tail the first end that serves, and the word check was content if one
+  reason of a line was true. Now one reason has to serve for all tails of a line, and the word check asks that every
+  reason is true. (2) *False:* section 11 said that the numbers are "read and compared". The program only looked
+  whether each number stood somewhere in the text, and accepted "128 families" in section 7. Now the sentences are
+  compared. (3) *False:* "129 families with 51 fronts". There are 48 different fronts; 51 counts pairs of a row and a
+  front. (4) The 255 "swaps" were lines, and they name 384 partners. The factor of 1.8 to 2.0 against L017 was given
+  without this; counted by partners it is 1.4. (5) Nothing was said of the D-reducibility of 633. (6) The list did not
+  say what is swapped, nor which label sets result, and `beyond-e` was explained but never used. It says both now. Nine
+  lines that stood for different swaps with the same result had to be split, so there are 264 lines for 255; no swap is
+  new. (7) Section 7 left two small points to the reader: that the last change edge of the tail has to be guessed while
+  one reads, and where the new colour of the last odd vertex comes from. Both are there now, with that reader's
+  argument without states. That reader's stricter program, which asks for every reason, refuses the old list only at
+  row 7 and accepts the new one, run without the two new columns, which it does not know.
 - **New in this version:** Lemma 2 by one contraction, where Lemma F of L013 and Lemma 1 of L012 were used before;
   Lemma L with its table, which was a step by program only; the argument why Lemma 3 of L016 holds on the short ring,
   written out.
 - **Faults of the programs, found while they were written.** The check without k first demanded a label before ℓ in
-  Lemma R; for j = 2 there is none. It first did not test that the edge asked about is a change edge, and then
-  accepted 9 false changes of Theorem 1 for which there was nothing to run; the damage test showed it. The word check
-  first mixed up two pieces of one row, and in its present form first compared label sets with repeated letters, so
-  that it refused a true line of row 13.
+  Lemma R; for j = 2 there is none. It first did not test that the edge asked about is a change edge, and then accepted
+  9 false changes of Theorem 1 for which there was nothing to run; the damage test showed it. The word check first
+  mixed up two pieces of one row, and in its present form first compared label sets with repeated letters, so that it
+  refused a true line of row 13.

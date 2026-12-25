@@ -255,8 +255,11 @@ def collect(hand) -> dict[int, Row]:
         for i, n in zip(who, own):
             need(i in lines, "L010:", i, "is not in the table between the marks")
             has_list = lines.pop(i) > 0
-            proof(i, "L010", title[0] if title else "section " + x["Section"], SHORT if has_list else WORDS,
-                  "free parameter" in x["Section"] and not has_list, n)
+            # Theorems A and B have a free parameter, the hub degree d, but only for even d. 12 and 38 have d = 5: they are no members, their
+            # proof is the argument of the theorem and a list for what it leaves over. So they are not named as if the theorem had them.
+            free = "free parameter" in x["Section"]
+            name = "section " + x["Section"] if not title else "section " + x["Section"].split(",")[0] if free and has_list else title[0]
+            proof(i, "L010", name, SHORT if has_list else WORDS, free and not has_list, n)
     need(not lines, "L010: not in the table at the head:", lines)
 
     # L011
@@ -278,8 +281,9 @@ def collect(hand) -> dict[int, Row]:
         listed(index_of(x["Configuration"]), number(x["List"]), number(x["Word by word"]), "L013")
 
     # L014: Theorem T and the case tables
-    for x in marked("L014", "MEMBERS", "Configuration", "Things to check"):
-        proof(index_of(x["Configuration"]), "L014", "Theorem T", WORDS, True, number(x["Things to check"]))
+    # (of its two counts the one that it says is to be compared with L010 and L011)
+    for x in marked("L014", "MEMBERS", "Configuration", "By the rule of L011"):
+        proof(index_of(x["Configuration"]), "L014", "Theorem T", WORDS, True, number(x["By the rule of L011"]))
     for x in marked("L014", "COUNTS", "Configuration", "Things to check", "List (L012)", "Word by word (L012)"):
         i = index_of(x["Configuration"])
         listed(i, number(x["List (L012)"]), number(x["Word by word (L012)"]), "L014")
@@ -474,36 +478,45 @@ def steps(rows, rest) -> list[list[str]]:
 
     cases = len(re.findall(r"^ROW \d+ ", read(draft_path("L020")), re.M)), read("results/even_fans/second-proof-cases.txt").count(" -> ")
 
-    def own(*pairs) -> str:
-        found = [p.own for r in rows.values() for p in r.proofs for draft, form in pairs if (p.draft, p.form) == (draft, form)]
-        return f"{min(found)} to {max(found)} things to check, by its own count"
+    def own(draft, form, rule="its own count") -> str:
+        found = [p.own for r in rows.values() for p in r.proofs if (p.draft, p.form) == (draft, form)]
+        return f"{min(found)} to {max(found)} things to check, by {rule}"
+
+    # Theorem T against the proofs of the same configurations in L010 and L011
+    count = lambda i, *drafts: next((p.own for p in rows[i].proofs if p.draft in drafts), None)
+    nine = {i: (count(i, "L014"), count(i, "L010", "L011")) for i, r in rows.items() if count(i, "L014")}
+    fewer, more = ([i for i, (a, b) in nine.items() if b and (a < b) == x] for x in (True, False))
+    need((fewer, more, len(nine)) == ([45, 46], [92, 93, 107, 108], 9), "the sentence on Theorem T is out of date", nine)
 
     plan = [
         ("**L016, Theorem O**: all odd fans", ["L016"], of("L016", WORDS),
          f"{lemmas} lemmas; {chars(length('L016', ('## 1.', '## 7.')))}",
          "rests on least: one statement of RSST and no other text; two readers for its source, a third for all"),
         ("**L009**: wheels of sixes and pairs of fives", ["L009"], of("L009", WORDS),
-         f"one Kempe step; {chars(length('L009', ('## Statement', '## Configuration 100')))}",
-         "no draft behind it, and the shortest text; one reader; its Facts 1 and 2 serve step 4"),
+         f"one Kempe step; {chars(length('L009', ('## Statement', '## What is used, exactly')))}",
+         "no draft behind it, and a short text; one reader; its Facts 1 and 2 serve steps 4 and 5"),
         ("**L019, Theorem 1**: HexTail, even hub", ["L019"], title("L019", "Theorem 1"),
          f"{tables('1')}; {chars(length('L019', ('## 1.', '## 7.')))}",
-         "very short once section 3 of L016 is read; the second reader of L019 did all of it by hand"),
+         f"{length('L019', ('## 6.', '## 7.'))} of these thousand are the theorem itself, the rest are general sections that step 10 needs too; the second "
+         "reader of L019 did all of it by hand"),
         ("**L010 in words**: Theorems A, B, C without lists", ["L010, by its section 9"], of("L010", WORDS),
-         own(("L010", WORDS)), "with section 9 and L009 in place of L007"),
-        ("**L010 with short lists**", ["L010, by its section 9"], of("L010", SHORT), own(("L010", SHORT)),
-         "the same foundations; the lists are tables"),
-        ("**L014, Theorem T**: a seven with a triangle behind it", ["L014, Theorem T"], of("L014", WORDS), own(("L014", WORDS)),
-         "one argument for nine configurations; for 45 and 46 shorter than step 5"),
-        ("**L011, Theorems E, F, G**", ["L011"], of("L011", WORDS), own(("L011", WORDS)), "F is needed only if Theorem T is not taken"),
+         own("L010", WORDS),
+         "with section 9 and L009 in place of L007. **The proofs of section 9 are by hand, and no program checks them;** it is by the second reader and was gone "
+         "through once more. (A program runs the steps of the theorems for the wider divisions too, for smaller members.)"),
+        ("**L010 with short lists**", ["L010, by its section 9"], of("L010", SHORT), own("L010", SHORT),
+         "the same foundations, so the same reservation about section 9; the lists are tables"),
+        ("**L014, Theorem T**: a seven with a triangle behind it", ["L014, Theorem T"], of("L014", WORDS), own("L014", WORDS, "the rule of L011"),
+         f"one argument for {len(nine)} configurations. By this count it is shorter than L010 for {names(fewer)}, and *not* shorter than L010 and L011 for {names(more)}"),
+        ("**L011, Theorems E, F, G**", ["L011"], of("L011", WORDS), own("L011", WORDS), "F is needed only if Theorem T is not taken"),
         ("**L012**: section 4 in words, and lists within 60 word by word", ["L012"],
-         lambda r: of("L012", WORDS)(r) or word(r), own(("L012", WORDS)),
+         lambda r: of("L012", WORDS)(r) or word(r), own("L012", WORDS),
          "the first step that needs parts (L008) and added edges"),
         ("**Lists within 60 by List only**: L012, L015, L018", ["L012", "L015", "L018"], lambda r: r.short,
          "up to 60 by List, more word by word", "whether List is enough has to be decided first"),
         ("**L020**, and **L019, Theorems 2 to 5**", ["L020", "L019"],
          lambda r: of("L020", CASES)(r) or title("L019", *(f"Theorem {n}" for n in range(2, 6)))(r),
-         f"L020: {cases[0]} rows with {cases[1]} swaps; L019: {tables('2', '3', '4', '5')}",
-         "they rest on little (L016, L004), but no person has gone through all the cases; L020 rather than L017: half the swaps, but read less"),
+         f"L020: {cases[0]} rows, {cases[1]} lines; L019: {tables('2', '3', '4', '5')}",
+         "they rest on little (L016, L004), but no person has gone through all the cases; L020 rather than L017, because it has fewer cases (476 lines there)"),
         ("**L019, Theorem 6**", ["L019"], title("L019", "Theorem 6"), tables("6"), "very long for one configuration"),
     ]
     need(not any(word(r) for r in rows.values() if r.short and not (r.adopted or r.proofs or r.best_word[2] == "L012")), "steps 8 and 9")
@@ -534,9 +547,12 @@ def page_text(rows, hand) -> str:
     kinder = [r.index for r in has["F"] if any(int(n) <= LIMIT for x in r.other for n in re.findall(r"\[(\d+)\]", x))]
     only_b = [r.index for r in has["B"] if not (r.adopted or r.short or r.forms(SHORT))]
     only_e = [r.index for r in has["E"] if not (r.adopted or r.short or r.forms(WORDS, SHORT))]
+    tables14 = [r.index for r in every if any(x.startswith("L014 table") and int(re.search(r"\[(\d+)\]", x)[1]) <= LIMIT for x in r.other)]
+    by_list = [x[0] for i in tables14 for x in rows[i].lists if x[2] == "L014"]
     stage1 = table("results/stage1.csv")
     need(len(stage1) == len(rows) and all(x["verdict"] in ("C-reducible", "D-reducible") for x in stage1), "results/stage1.csv")
     need([r.index for r in small if r.only_candidate or r.only_long] == [26] and kinder == [26], "the sentences on 26 are out of date")
+    need(tables14 == [14, 26, 30, 31, 113, 325, 326] and [i for i in tables14 if not rows[i].short] == [26], "the sentences on the tables of L014 are out of date")
     need([r.index for r in none_small] == [36, 116, 334], "the sentences on 36, 116 and 334 are out of date")
 
     out = ["# Overview: what the drafts settle, and what could be adopted", ""]
@@ -549,14 +565,16 @@ def page_text(rows, hand) -> str:
     out += wrap("""**Credit.** That all 633 are reducible is known (Robertson, Sanders, Seymour and Thomas, RSST, 1997). Fan families were reported
         earlier, for every size and as checked by the Lean kernel, by the public repository `github.com/jepatti/four-color` (commit c7883e4 of
         2026-12-24, MIT licence); its page names Jeff Patti, with an AI assistant, as authors. The statements of L016, L017, L019 and L020 are there,
-        and the reducers of L016 and L017 and of Theorems 0 to 3 of L019 as well. Its proofs were not built or judged here. See the drafts.""")
+        and the reducers of L016 and L017 and of Theorems 0 to 3 of L019 as well. For fans of single sizes the repository names earlier
+        hand proofs by Franklin, Winn and Chojnacki, and for Theorem 1 of L019 Franklin (see L016 and L019; the papers were not opened). Its proofs were not built or judged here. See the drafts.""")
 
     out += ["", "## 1. The kinds of evidence", ""]
     for x in (
             "**A, adopted.** A lemma in `lemmas/`. Only this is coverage.",
             """**B, a proof in words** in a draft: an argument that a person can follow without a long list (some use a few lines of lemmas on
             parts, or one window of swaps). Often it is one theorem for a whole family of any size.""",
-            f"**C, words and a short list** (L010): a rule in words settles most colourings, a list of {min(listed)} to {max(listed)} lines the rest.",
+            f"**C, words and a short list** (L010): a rule in words settles most colourings, a list of {min(listed)} to {max(listed)} lines the rest. "
+            "Theorems A and B of L010 are families, but only for a hub of even degree. 12 and 38 have a hub of degree 5: they are no members and need their lists.",
             f"""**D, a short list:** at most {LIMIT} things to check by the column "List" of L012. The stricter column "Word by word" counts every ring
             colouring that a line settles. Two numbers a / b are always List / Word by word, the smallest known of each; they can
             belong to different lists.""",
@@ -566,8 +584,12 @@ def page_text(rows, hand) -> str:
             """**G, only a certificate for a program:** nothing but the long list of Kempe steps of L007 (`results/merge_chains.csv`, all 633) or
             L008 (`results/part_lemmas.csv`, `results/part_lemmas_shorter.csv`). Its lines are counted by other rules."""):
         out += item(x)
+    out += ["", *wrap(f"""*In none of these kinds* are the case tables of L014 for {names(tables14)}. They are tables without an argument in words. L014 has them within {LIMIT} by its own, kinder
+        count; by List they have {min(by_list)} to {max(by_list)}. All but 26 have a list within {LIMIT} by List elsewhere, so no count here changes. (In `results/overview.csv` they are in
+        the column of lists with other counts.)""")]
     out += ["", *wrap("""A family proof has no list, so it has no value in either column. A number in [ ] is a draft's own count of things to check, by its
-        own rule; these must not be compared with List or Word by word, and hardly with each other. **The kinds overlap and are of different
+        own rule; these must not be compared with List or Word by word. Those of L010, L011 and Theorem T of L014 can be compared with each other: L014 has two counts for Theorem T, and
+        shown is the one "By the rule of L011", which it names for this purpose; its main count is lower. **The kinds overlap and are of different
         worth. They must not be added up, and no sum of them is coverage.**""")]
 
     out += ["", "## 2. Counts by ring size", "", *wrap("""Each column is counted for itself: a configuration with a proof in words and a short list is in B and in D. F and G are
@@ -637,7 +659,8 @@ def page_text(rows, hand) -> str:
             """*A choice at step 6.* L014 and L011 name L007 as their foundation. Section 9 of L010 replaces L007 for L010 only. That it does so for
             L011 and L014 too is claimed by neither; their programs do test the wider divisions that it needs. Writing that out would save L007 up to step 7.""",
             """*A choice at step 9.* By the strict column all the new lists here are above 60. If only that column counts, step 9 brings nothing.""",
-            """*L013 and L017* are in no step: L013's best list for 567 is longer than that of L018, and L017 proves the theorem of L020 with more cases (it has been read more)."""):
+            """*L013, L017 and the case tables of L014* are in no step: L013's best list for 567 is longer than that of L018, L017 proves the theorem of L020 with more cases
+            (both have had two readers), and the tables of L014 are longer by List than the lists of steps 8 and 9 or, for 26, than the candidate in L018."""):
         out += item(x)
 
     out += ["", "## 7. How this page is made", ""]
@@ -646,8 +669,14 @@ def page_text(rows, hand) -> str:
         counts with the files of the lists. Typed by hand, in `{HAND}`: the members of L009, L016, L017 and L020, and the table of section 5 but for what is computed in it. Each has a quotation that has to stand in the section of the draft that is named, and what it names has to occur in the quotation;
         that the remarks say the same is seen by reading only. The prose of this page stands in the program: its numbers are mostly computed, its judgements are not. The
         proofs of the drafts are checked by their own programs, not by this one.""")
+    out += ["", *wrap("""*Corrected after one reading of the first version* (its counts by kind, the dependencies and the readers were confirmed there). (1) For Theorem T of L014 the page had the lower of its two
+        counts, 29 to 41, beside those of L010 and L011, so that it looked shorter for 107 and 108. (2) It did not say that no program checks the proofs of section 9 of L010, on which steps 4 and 5 rest.
+        (3) It passed over the case tables of L014. (4) It called L009 "the shortest text", which it is not (section 2 of L014 is shorter, but needs L007), and measured it without the
+        section on 100; it called Theorem 1 of L019 "very short" beside a length of 28 thousand. (5) It left out the earlier hand proofs for fans, and that some colour sets were left to a program
+        when 33 rows of L017 were followed. *Not taken over:* that 12 is a member of Theorem A of L010. The theorem is stated for an even degree of the hub, at least 6, and 12 has degree 5; but the name
+        "Theorem A" in its row was misleading, and so was "Theorem B" for 38. Both now have the number of the section.""")]
     text = "\n".join(out) + "\n"
-    need(text.count("\n") <= 212, "the page has", text.count("\n"), "lines")
+    need(text.count("\n") <= 230, "the page has", text.count("\n"), "lines")
     return text
 
 

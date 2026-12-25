@@ -124,7 +124,7 @@ def damage_tables(truth) -> None:
     """Every number in the columns that are read, one higher."""
     reads = (("L010", "TABLE", ("Configuration", "Ring")), ("L011", "TABLE", ("Configuration", "Theorem", "Ring", "Separate things to check")),
              ("L012", "TABLE", ("Configuration", "Ring", "In words", "List", "Word by word")),
-             ("L013", "LISTS", ("Configuration", "List", "Word by word")), ("L014", "MEMBERS", ("Configuration", "Things to check")),
+             ("L013", "LISTS", ("Configuration", "List", "Word by word")), ("L014", "MEMBERS", ("Configuration", "By the rule of L011")),
              ("L014", "COUNTS", ("Configuration", "Things to check", "List (L012)", "Word by word (L012)")),
              ("L015", "TABLE", ("Configuration", "List", "Word by word", "By two sides: List / Word by word (kinder)")),
              ("L018", "SHORTER", ("Configuration", "Ring", "List", "Word by word")),

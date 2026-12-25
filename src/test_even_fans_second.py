@@ -15,6 +15,8 @@ Usage:
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import random
 import re
 import sys
@@ -397,14 +399,15 @@ def inside(n, e, f, e2) -> set[int]:
 
 
 def moves(piece, split, w, e, f, seconds):
-    """What the piece says for the partner f of e: the new words (two for a rule with one question), one entry for each second partner.
-    seconds(e2) gives the second partners to look at."""
+    """What the piece says for the partner f of e: what is swapped and the new word (two for a rule with one question, with and without
+    p), one entry for each second partner. seconds(e2) gives the second partners to look at."""
     n = len(w)
     found = [z for z in piece["answers"] if edge_name(f, w, split) in z[0]]
     must(len(found) == 1, "partner not named, or twice", edge_name(f, w, split), w)
     _, move, sub = found[0]
     if sub is None:
-        yield edge_name(f, w, split), {swapped(w, split, side(n, *g), move) for g in ((e, f), (f, e))}
+        yield edge_name(f, w, split), {f"{move} {'with' if 0 in side(n, *g) else 'without'} p": swapped(w, split, side(n, *g), move)
+                                       for g in ((e, f), (f, e))}
         return
     e2 = edge_called(move, w, split, (e, f))
     near = inside(n, e, f, e2)
@@ -412,8 +415,10 @@ def moves(piece, split, w, e, f, seconds):
         found = [z for z in sub if edge_name(g, w, split) in z[0]]
         must(len(found) == 1, "second partner not named, or twice", edge_name(g, w, split), w)
         beyond = next(z for z in (side(n, e2, g), side(n, g, e2)) if z <= near)
-        places = {"beyond-e2": beyond, "between": near - beyond, "beyond-e": set(range(n)) - near}[found[0][2]]
-        yield f"{edge_name(f, w, split)}+{edge_name(g, w, split)}", {swapped(w, split, places, found[0][1])}
+        places = {"beyond-e2": beyond, "between": near - beyond}
+        must(found[0][2] in places, "unknown region", found[0][2])
+        yield (f"{edge_name(f, w, split)}+{edge_name(g, w, split)}",
+               {f"{found[0][1]} {found[0][2]}": swapped(w, split, places[found[0][2]], found[0][1])})
 
 
 def second_partners(w, split, e, f):
@@ -446,12 +451,12 @@ def check_rows(rows, parts, ks) -> tuple[dict, Counter]:
                         for f in partners(edges, e):
                             for name, new in moves(piece, split, w, e, f, second_partners(w, split, e, f)):
                                 count["cases"] += 1
-                                must(len({standard(z) for z in new}) == 1, "the two sides differ", w)
-                                must(all(map(good, new)), "row", row["n"], w, name, new)
+                                must(len({standard(z) for z in new.values()}) == 1, "the two sides differ", w)
+                                must(all(map(good, new.values())), "row", row["n"], w, name, new)
                         for pattern in patterns(edges) if k <= 10 else ():
                             count["patterns"] += 1
                             for _, new in moves(piece, split, w, e, pattern[e], lambda e2: [pattern[e2]]):
-                                must(all(map(good, new)), "row", row["n"], w, "pattern", pattern)
+                                must(all(map(good, new.values())), "row", row["n"], w, "pattern", pattern)
         for z in mine:
             must(z not in settled, "a family stands in two rows", z)
             settled[z] = row["n"]
@@ -508,11 +513,12 @@ def read_cases(cases: str) -> tuple[dict, int]:
             must(key not in out, "list of cases: twice", ln)
             now = out[key] = [a[2], []]
         else:
-            left, why = ln.strip().split(" : ", 1)
-            names, new = left.split(" -> ")
+            m = re.fullmatch(r"  (\S+(?: \S+)*), ([AN] \S+(?: p)?) -> (\w{3} \w{3} \w{3})(?: tail (.))?(?:, labels ([a-d,]+))? : (.*)", ln)
+            must(m, "list of cases: no such line", ln)
+            names, how, shape, tail, labels, why = m.groups()
             n += 1
             reasons = [(u.split(" for ")[0], set(u.split(" for ")[1].split(",")) if " for " in u else None) for u in why.split(" ; ")]
-            now[1].append((n, set(names.split()), *(new.split(" tail ") + ["a"])[:2], reasons))
+            now[1].append((n, set(names.split()), how, shape, tail or "a", labels.split(",") if labels else [], reasons))
     return out, n
 
 
@@ -534,23 +540,28 @@ def check_cases(rows, parts, cases: str, ks) -> tuple[int, int]:
                         for f in partners(changes(w, split), e):
                             for name, new in moves(piece, split, w, e, f, second_partners(w, split, e, f)):
                                 swaps += 1
-                                found = False
-                                for no, names, shape, tail, reasons in listed[key][1]:
-                                    if name not in names:
+                                found = 0
+                                for no, names, how, shape, tail, sets, reasons in listed[key][1]:
+                                    if name not in names or how not in new:
                                         continue
-                                    for z in new:
-                                        odd = {z[i] for i in odd_places(k)}
-                                        if front_of(z) != shape or (odd.pop() if len(odd) == 1 else "*") != tail:
-                                            continue
-                                        Q = shown(z[7:k:2])
-                                        for i, (why, sets) in enumerate(reasons):
-                                            if (sets is None or Q in sets) and reason_true(why, z, row["n"], families, parts):
-                                                found = True
-                                                used |= {(no, name), (no, i)}
-                                must(found, "list of cases: row", row["n"], front, w, name, "gives", new, "and no line with a true reason")
+                                    z = new[how]
+                                    odd = {z[i] for i in odd_places(k)}
+                                    Q = shown(z[7:k:2])
+                                    if front_of(z) != shape or (odd.pop() if len(odd) == 1 else "*") != tail or (tail != "*" and Q not in sets):
+                                        continue
+                                    found += 1
+                                    used |= {(no, name)} | {(no, "labels", Q) for _ in range(tail != "*")}
+                                    given = [i for i, (_, some) in enumerate(reasons) if some is None or Q in some]
+                                    must(given, "list of cases: row", row["n"], front, w, name, "gives", z, "and no reason is given")
+                                    for i in given:                          # every reason that is printed for this word has to be true
+                                        used.add((no, i))
+                                        must(reason_true(reasons[i][0], z, row["n"], families, parts), "list of cases: row", row["n"], front, w,
+                                             name, "gives", z, "false reason", reasons[i][0])
+                                must(found == 1, "list of cases: row", row["n"], front, w, name, "gives", new, "lines:", found)
     must(keys == set(listed), "list of cases: other entries")
     if max(ks) >= 12:
-        want = {(no, z) for _, some in listed.values() for no, names, _, _, reasons in some for z in [*names, *range(len(reasons))]}
+        want = {z for _, some in listed.values() for no, names, _, _, _, sets, reasons in some
+                for z in [*((no, x) for x in [*names, *range(len(reasons))]), *((no, "labels", Q) for Q in sets)]}
         must(want == used, "list of cases: never needed", sorted(want - used, key=str)[:5])
     return lines, swaps
 
@@ -576,7 +587,7 @@ def words(text: str, cases: str, kmax: int, say) -> None:
     say(f"Lemma L, all fronts in all colours: {c['all']} pairs of a front and a label set, Theorem 1 {c['Theorem 1']}, rows {c['rows']}, A {c['A']}, B {c['B']}")
     small = [k for k in ks if k <= 14]
     lines, swaps = check_cases(rows, parts, cases, small)
-    say(f"list of cases, k = 8 to {small[-1]}: {lines} lines, {swaps} swaps of words, each in a line with a true reason; nothing in it is idle")
+    say(f"list of cases, k = 8 to {small[-1]}: {lines} lines, {swaps} swaps of words, each in one line and all its reasons true; nothing in it is idle")
 
 
 # --------------------------------------------------------------------------
@@ -695,12 +706,24 @@ def damage_cases(text: str, cases: str, pick: random.Random, many: int):
     at = [i for i, ln in enumerate(L) if ln.startswith("  ")]
     n = 0
     while n < many:
-        i, kind = pick.choice(at), ("new front", "reason", "row", "partner", "label set")[n % 5]
+        i, kind = pick.choice(at), ("new front", "reason", "row", "partner", "label set", "swap", "labels")[n % 7]
         left, why = L[i].split(" : ", 1)
         names, new = left.strip().split(" -> ")
+        names, how = names.split(", ")
         if kind == "new front":
             j = pick.choice([j for j in range(11) if new[j] != " "])
             new = new[:j] + pick.choice([c for c in "abcd" if c != new[j]]) + new[j + 1:]
+        elif kind == "swap":
+            how = pick.choice([z for z in ("A with p", "A without p", "A between", "A beyond-e2", "N with p", "N without p", "N between", "N beyond-e2")
+                               if z != how])
+        elif kind == "labels":
+            if ", labels " not in new:
+                continue
+            new, sets = new.split(", labels ")
+            sets = sets.split(",")
+            z = pick.choice(["a", "b", "c", "d", "bc", "bd", "cd", "bcd"])
+            sets = [u for u in sets if u != z] if z in sets and len(sets) > 1 else sets + [z] if z not in sets else ["ab"]
+            new += ", labels " + ",".join(sets)
         elif kind == "partner":
             f = pick.choice(names.split())
             g = pick.choice([z for z in EDGES if z not in names.split()])
@@ -715,9 +738,43 @@ def damage_cases(text: str, cases: str, pick: random.Random, many: int):
                 if kind == "row" else old.split(",", 1)[1] if "," in old else pick.choice([z for z in ("cd", "bcd", "d") if z != old])
             why = why[:m.start()] + put + why[m.end():]
         n += 1
-        line = f"  {names} -> {new} : {why}"
+        line = f"  {names}, {how} -> {new} : {why}"
         yield f"list of cases: {kind}", line.strip(), \
             (lambda i=i, line=line: check_cases(rows, parts, "\n".join(L[:i] + [line] + L[i + 1:]), (8, 10, 12))), None
+
+
+def damage_reasons(text: str, cases: str):
+    """A second reason of Lemma R that holds for some tails only. The list had one until the second reader found it: row 7, y0|p."""
+    rows, parts, L = read_rows(text), read_parts(text), cases.rstrip("\n").split("\n")
+    old = "  y0|p, A without p -> acb cdc acb tail * : R[c|cd] right end, hub = a, beta = b, l = d"
+    i, = [i for i, ln in enumerate(L) if ln == old]
+    false = "R[cd|c] left end, hub = b, beta = a, l = d"
+    for line in (f"{old.split(' : ')[0]} : {false} ; {old.split(' : ')[1]}", f"{old} ; {false}", f"{old.split(' : ')[0]} : {false}"):
+        yield "list of cases: a reason that holds for some tails", line.strip(), \
+            (lambda line=line: check_cases(rows, parts, "\n".join(L[:i] + [line] + L[i + 1:]), (8, 10, 12))), None
+
+
+def damage_sentences(text: str):
+    """Every number in the sentences of the draft that are compared, one higher (a factor: one in the last digit)."""
+    value = {}
+    real = second.check_sentences
+    second.check_sentences = lambda draft, v: value.update(v)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            second.check(text, second.CASES.read_text(encoding="utf-8"))
+    finally:
+        second.check_sentences = real
+    flat = " ".join(text.split())
+    for form, x in zip(second.SENTENCES, second.sentences(value), strict=True):
+        at = 0
+        for fixed, name in re.findall(r"([^{}]*)\{(\w+)\}", form):
+            at = x.index(fixed, at) + len(fixed)
+            old = re.match(r"[\d.]*\d", x[at:])[0]
+            new = f"{float(old) + 0.1:.1f}" if "." in old else str(int(old) + 1)
+            changed = flat.replace(x, x[:at] + new + x[at + len(old):])
+            at += len(old)
+            must(changed != flat, "test", "nothing changed", x)
+            yield "a number in the text", f"{name}: {new} for {old}: {x}", (lambda changed=changed: real(changed, value)), None
 
 
 def damage_left(text: str, pick: random.Random, many: int):
@@ -776,7 +833,7 @@ def damage(text: str, cases: str, say) -> tuple[int, list[str]]:
     pick = random.Random(13)
     total, accepted, per_kind = 0, [], Counter()
     for source in (damage_program(), damage_rows(text, cases, pick), damage_families(text, pick, 12), damage_parts(text),
-                   damage_cases(text, cases, pick, 60), damage_left(text, pick, 40)):
+                   damage_cases(text, cases, pick, 84), damage_reasons(text, cases), damage_left(text, pick, 40), damage_sentences(text)):
         for kind, what, run, new in source:
             total += 1
             per_kind[kind] += 1
@@ -802,7 +859,8 @@ def main(args: list[str]) -> int:
         if not only:
             total, accepted = damage(text, cases, say)
             say(f"{total - len(accepted)} of {total} changes refused; accepted, and true by words for k = 8, 10, 12: {'; '.join(accepted)}")
-            must(f"{total - len(accepted)} of {total} changes" in " ".join(text.split()), "the draft does not say:", total - len(accepted), "of", total)
+            sentence = f"{total - len(accepted)} of {total} changes of the program, the rows,"
+            must(" ".join(text.split()).count(sentence) == 1, "the draft does not say:", sentence)
     except (second.Rejected, Wrong, RejectedThere) as err:
         print("FAILED", err)
         return 1

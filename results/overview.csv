@@ -10,7 +10,7 @@ configuration,ring,adopted_lemma,drafts,proofs_in_words,proofs_in_words_and_a_li
 9,10,,L014 L015,,,,no,L015 102 / 140; L014 154 / 160,102,L015,140,L015,yes,L014 table [71],no,yes,no,214,yes,138,yes
 10,10,,L014 L015,,,,no,L015 111 / 150; L014 176 / 199,111,L015,150,L015,yes,L014 table [80],no,yes,no,250,yes,137,yes
 11,10,,L014 L015 L018,,,,no,L018 70 / 111; L015 81 / 121; L014 108 / 136,70,L018,111,L018,yes,L014 table [67],no,yes,no,384,yes,217,yes
-12,9,,L010,,L010 Theorem A [27],,no,,,,,,,,no,no,no,52,yes,52,yes
+12,9,,L010,,L010 section 2 [27],,no,,,,,,,,no,no,no,52,yes,52,yes
 13,10,,L014 L015 L018,,,,no,L018 82 / 134; L015 88 / 142; L014 118 / 156,82,L018,134,L018,yes,L014 table [76],no,yes,no,190,yes,116,yes
 14,10,,L014 L015 L018,,,,no,L018 47 / 88; L015 53 / 94; L014 61 / 94,47,L018,88,L018,yes,L014 table [38],no,no,no,170,yes,83,yes
 15,11,,L018,,,,no,L018 366 / 449,366,L018,449,L018,"no, counts copied",,no,yes,no,515,yes,368,yes
@@ -36,15 +36,15 @@ configuration,ring,adopted_lemma,drafts,proofs_in_words,proofs_in_words_and_a_li
 35,10,,L015,,,,no,L015 141 / 200,141,L015,200,L015,yes,,no,yes,no,329,yes,282,yes
 36,10,,,,,,no,,,,,,,,no,no,yes,702,yes,590,no
 37,10,,L015,,,,no,L015 129 / 155,129,L015,155,L015,yes,,no,yes,no,246,yes,169,yes
-38,9,,L010 L012 L019,,L010 Theorem B [33],L019 Theorem 2,yes,L012 23 / 42,23,L012,42,L012,yes,,yes,no,no,50,yes,49,yes
+38,9,,L010 L012 L019,,L010 section 3 [33],L019 Theorem 2,yes,L012 23 / 42,23,L012,42,L012,yes,,yes,no,no,50,yes,49,yes
 39,11,,L018,,,,no,L018 193 / 249,193,L018,249,L018,"no, counts copied",,no,yes,no,444,yes,185,yes
 40,11,,L018,,,,no,L018 839 / 909,839,L018,909,L018,"no, counts copied",,no,yes,no,1531,yes,1384,no
 41,11,,L018,,,,no,L018 125 / 217,125,L018,217,L018,"no, counts copied",,no,yes,no,384,yes,246,yes
 42,11,,L018,,,,no,L018 199 / 325,199,L018,325,L018,"no, counts copied",,no,yes,no,571,yes,455,no
 43,11,,L018,,,,no,L018 196 / 299,196,L018,299,L018,"no, counts copied",,no,yes,no,467,yes,307,yes
 44,11,,L018,,,,no,L018 187 / 311,187,L018,311,L018,"no, counts copied",,no,yes,no,410,yes,322,yes
-45,10,,L010 L012 L014 L015 L018,L012 section 4 [22]; L014 Theorem T [29],L010 Theorem C [50],,yes,L012 21 / 68; L015 22 / 69; L018 28 / 68; L015 29 / 69,21,L012,68,L012,yes,,yes,no,no,128,yes,87,yes
-46,10,,L010 L012 L014 L015 L018,L014 Theorem T [30],L010 Theorem C [43],,yes,L012 36 / 74; L018 38 / 74; L015 39 / 77; L015 41 / 77,36,L012,74,L012,yes,,yes,no,no,128,yes,103,yes
+45,10,,L010 L012 L014 L015 L018,L012 section 4 [22]; L014 Theorem T [34],L010 Theorem C [50],,yes,L012 21 / 68; L015 22 / 69; L018 28 / 68; L015 29 / 69,21,L012,68,L012,yes,,yes,no,no,128,yes,87,yes
+46,10,,L010 L012 L014 L015 L018,L014 Theorem T [36],L010 Theorem C [43],,yes,L012 36 / 74; L018 38 / 74; L015 39 / 77; L015 41 / 77,36,L012,74,L012,yes,,yes,no,no,128,yes,103,yes
 47,11,,L018,,,,no,L018 512 / 606,512,L018,606,L018,"no, counts copied",,no,yes,no,718,yes,430,no
 48,10,,L010 L012 L015,L012 section 4 [25],L010 section 6 [49],,no,L012 24 / 58; L015 24 / 58,24,L012,58,L012,yes,,yes,no,no,82,yes,64,yes
 49,11,,L018,,,,no,L018 408 / 451,408,L018,451,L018,"no, counts copied",,no,yes,no,383,yes,363,yes
@@ -68,9 +68,9 @@ configuration,ring,adopted_lemma,drafts,proofs_in_words,proofs_in_words_and_a_li
 67,12,,,,,,no,,,,,,,,no,no,yes,899,no,536,no
 68,12,,,,,,no,,,,,,,,no,no,yes,975,no,704,no
 69,12,,,,,,no,,,,,,,,no,no,yes,714,no,303,yes
-70,11,,L014 L018,L014 Theorem T [40],,,yes,L018 62 / 148; L018 64 / 148,62,L018,148,L018,yes,,yes,no,no,234,yes,196,yes
-71,11,,L014 L018,L014 Theorem T [40],,,yes,L018 59 / 145; L018 61 / 145,59,L018,145,L018,yes,,yes,no,no,235,yes,194,yes
-72,11,,L014 L018,L014 Theorem T [39],,,yes,L018 50 / 114; L018 52 / 114; L018 55 / 114,50,L018,114,L018,yes,,yes,no,no,184,yes,153,yes
+70,11,,L014 L018,L014 Theorem T [50],,,yes,L018 62 / 148; L018 64 / 148,62,L018,148,L018,yes,,yes,no,no,234,yes,196,yes
+71,11,,L014 L018,L014 Theorem T [50],,,yes,L018 59 / 145; L018 61 / 145,59,L018,145,L018,yes,,yes,no,no,235,yes,194,yes
+72,11,,L014 L018,L014 Theorem T [48],,,yes,L018 50 / 114; L018 52 / 114; L018 55 / 114,50,L018,114,L018,yes,,yes,no,no,184,yes,153,yes
 73,12,,,,,,no,,,,,,,,no,no,yes,6104,no,,
 74,12,,,,,,no,,,,,,,,no,no,yes,5765,no,,
 75,12,,,,,,no,,,,,,,,no,no,yes,2120,no,1570,no
@@ -90,8 +90,8 @@ configuration,ring,adopted_lemma,drafts,proofs_in_words,proofs_in_words_and_a_li
 89,12,,,,,,no,,,,,,,,no,no,yes,710,no,499,no
 90,12,,,,,,no,,,,,,,,no,no,yes,1095,no,541,no
 91,13,,,,,,no,,,,,,,,no,no,yes,1284,no,,
-92,12,,L010 L014,L010 Theorem C [30]; L014 Theorem T [31],,,yes,,,,,,,,yes,no,no,347,yes,209,yes
-93,12,,L010 L014,L010 Theorem C [30]; L014 Theorem T [31],,,yes,,,,,,,,yes,no,no,345,yes,227,yes
+92,12,,L010 L014,L010 Theorem C [30]; L014 Theorem T [35],,,yes,,,,,,,,yes,no,no,347,yes,209,yes
+93,12,,L010 L014,L010 Theorem C [30]; L014 Theorem T [35],,,yes,,,,,,,,yes,no,no,345,yes,227,yes
 94,12,,,,,,no,,,,,,,,no,no,yes,465,yes,283,yes
 95,13,,,,,,no,,,,,,,,no,no,yes,17766,no,,
 96,13,,,,,,no,,,,,,,,no,no,yes,2732,no,,
@@ -105,8 +105,8 @@ configuration,ring,adopted_lemma,drafts,proofs_in_words,proofs_in_words_and_a_li
 104,13,,,,,,no,,,,,,,,no,no,yes,16664,no,,
 105,11,,L010 L011 L012 L018,L011 Theorem E [22],,,yes,L012 33 / 133; L018 33 / 133,33,L012,133,L012,yes,L010 (earlier list),yes,no,no,144,yes,118,yes
 106,13,,,,,,no,,,,,,,,no,no,yes,1183,no,,
-107,13,,L011 L014,L011 Theorem F [46]; L014 Theorem T [41],,,yes,,,,,,,,yes,no,no,625,no,,
-108,13,,L011 L014,L011 Theorem F [46]; L014 Theorem T [41],,,yes,,,,,,,,yes,no,no,622,no,,
+107,13,,L011 L014,L011 Theorem F [46]; L014 Theorem T [48],,,yes,,,,,,,,yes,no,no,625,no,,
+108,13,,L011 L014,L011 Theorem F [46]; L014 Theorem T [48],,,yes,,,,,,,,yes,no,no,622,no,,
 109,12,,,,,,no,,,,,,,,no,no,yes,230,yes,213,yes
 110,14,,,,,,no,,,,,,,,no,no,yes,4398,no,,
 111,10,,L015,,,,no,L015 129 / 161,129,L015,161,L015,yes,,no,yes,no,248,yes,136,yes

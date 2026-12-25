@@ -14,13 +14,14 @@ read by nobody else:** in section 6 the part on long tails, which was written ou
 the part on partners that a rule names but that are not possible, and the examples of a renaming and of label sets.
 
 *A second proof exists.* The later draft [L020](draft-L020-even-fans-second-proof.md) proves the same theorem with
-another reducer and other cases: 34 rows with 51 fronts and 255 swaps, and a theorem in words on the ends of the ring.
-**Recommendation: who wants to follow one of the two should read L020,** because it is shorter, by a factor of about
-1.8 to 2.0 in fronts and swaps, and because each of its swaps has one definite result, so that no blocks have to be
-found. This draft stays as a second set of cases. For it speaks that it has been read more: two readers went through
-it and 33 of its rows were followed from the text, while L020 has had one reader, for an earlier version, and nobody
-has followed all of its swaps either. L020 quotes Lemmas A and B from section 4 here; nothing here depends on L020.
-(This paragraph is younger than the readings.)
+another reducer and other cases: 34 rows with 264 lines (51 fronts, counted in each row anew), and a theorem in words
+on the ends of the ring. **Recommendation: who wants to follow one of the two should read L020,** because it is
+shorter, by a factor of about 1.4 to 2.0, depending on what is counted (the 476 swaps here are lines too, and they name
+578 partners; those of L020 name 384), and because each of its swaps has one definite result, so that no blocks have to
+be found. This draft stays as a second set of cases. Its two readers followed 33 of its 113 rows from the text; L020
+has had two readers as well, the first for an earlier version, and 15 of its 34 rows were followed. Nobody has followed
+all rows of either. L020 quotes Lemmas A and B from section 4 here; nothing here depends on L020. (This paragraph is
+younger than the readings.)
 
 A *fan* Fan(k), k ≥ 3, is a vertex h, the *hub*, of degree k + 3 with a path v₁, …, v_k of vertices of degree 5
 (*fives*) around it. The configurations 2, 24, 324, 567, 622 and 633 of the list of Robertson, Sanders, Seymour and

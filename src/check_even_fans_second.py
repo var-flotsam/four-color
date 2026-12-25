@@ -10,8 +10,8 @@ outcome depends on is a state from a finite set: the region that the vertex is i
 region, whether T1 and T2 have been passed, the labels seen, the new labels and the shape of the new tail, and the colours that the
 last five can have for every colour of the hub. All states that can be reached are listed, and so all lengths of the tail.
 
-Read from the draft is what stands between the marks BEGIN and END, the table of Theorem 1, the two examples of section 7 and some
-printed numbers; from results/even_fans/second-proof-cases.txt every line is read. The proofs of the lemmas are not read: a false
+Read from the draft is what stands between the marks BEGIN and END, the table of Theorem 1, the two examples of section 7 and the
+sentences with numbers that SENTENCES lists; from results/even_fans/second-proof-cases.txt every line is read. The proofs of the lemmas are not read: a false
 change there is accepted. Nothing is imported from the other programs of the repository; src/test_even_fans_second.py goes through
 explicit words with other code.
 """
@@ -132,20 +132,22 @@ def lemma_b(L, R, o, P):
     return f"B[{text(left)}|{text(right)}]" if any(u != v for u in left for v in right) else None
 
 
-def lemma_r(L, R, shape):
-    """shape = ("S", o1, o2, l, labels before, labels after): the odd vertices of the tail are o1 .. o1 o2 .. o2, l stands between."""
+def lemma_r(L, R, shape) -> tuple:
+    """shape = ("S", o1, o2, l, labels before, labels after): the odd vertices of the tail are o1 .. o1 o2 .. o2, l stands between.
+    All ways to apply Lemma R; it may apply from both ends."""
     if shape[0] != "S":
-        return None
+        return ()
+    ways = []
     _, o1, o2, l, before, after = shape
     if before <= {o2} and o2 not in L[:3]:
         near, far = end_set(o2, L[2], L[3:] + (o1,)), end_set(o2, L[0], R[::-1] + (o2,))
         if l in near and far - {o1}:
-            return f"R[{text(near)}|{text(far)}] left end, hub = {o2}, beta = {o1}, l = {l}"
+            ways.append(f"R[{text(near)}|{text(far)}] left end, hub = {o2}, beta = {o1}, l = {l}")
     if after <= {o1} and o1 not in L[:3]:
         near, far = end_set(o1, L[0], R[::-1] + (o2,)), end_set(o1, L[2], L[3:] + (o1,))
         if l in near and far - {o2}:
-            return f"R[{text(far)}|{text(near)}] right end, hub = {o1}, beta = {o2}, l = {l}"
-    return None
+            ways.append(f"R[{text(far)}|{text(near)}] right end, hub = {o1}, beta = {o2}, l = {l}")
+    return tuple(ways)
 
 
 def end_type(t, xs, o):
@@ -267,13 +269,16 @@ def check_heading(row) -> None:
 def run(L, R, left_names, right_names, P, split, marks, typ, where, hubs):
     """All results of one swap, for tails with any number of labels, the set of labels being P.
     marks: {"e": name, "f": name}, and "e2", "g" for a second question. left_names are the edges after each vertex of L (the last one
-    joins x3), right_names those from the tail to R[0], ..., and the last one closes the ring. where: "side0", "side1" or a region.
+    joins x3), right_names those from the tail to R[0], ..., and the last one closes the ring. where: "side0", "side1" or a region;
+    p lies on side0.
     Yields new L, new R, the shape of the new tail, the colours of the five before the last vertex per hub, and the last vertex."""
     roles, two = list(marks), "e2" in marks
     for miss in ([(0, 1), (1, 0), (1, 1)] if two else [None]):      # the region that does not exist; p lies in region (0, 0)
         if two:
             a, b = miss
-            chosen = {"between": (1 - a, 1 - b), "beyond-e2": (1 - a, b), "beyond-e": (a, 1 - b)}[where]
+            regions = {"between": (1 - a, 1 - b), "beyond-e2": (1 - a, b)}
+            need(where in regions, "row", "unknown region", where)
+            chosen = regions[where]
         else:
             chosen = int(where[-1]), 0
 
@@ -427,7 +432,8 @@ def free_hubs(new):
 
 
 def swaps_of(piece, front, Ps, split, count):
-    """Yields (line, part of the line, partner, second partner, results of one side of the chord ...) for one front of a piece."""
+    """Yields (line, part of the line, partner, second partner, label set, [(what is swapped, results), ...]) for one front of a piece. For
+    a rule with one question there are two entries at the end, one for each side of the chord."""
     L, R = split_front(front)
     ask = piece["ask"]
     named = {}
@@ -463,9 +469,9 @@ def swaps_of(piece, front, Ps, split, count):
                         need(not possible(marks | {"e2": e2, "g": g}, "between"), "row", *what, "second partner", g, "is not named")
             for i, g, typ, region in todo:
                 both = marks | {"e2": e2, "g": g} if g else marks
-                results = [set(run(L, R, LEFT_EDGES, RIGHT_EDGES, P, split, both, typ, side, free_hubs))
-                           for side in ([region] if g else ["side0", "side1"])]
-                count["ends"] += sum(map(len, results))
+                results = [(f"{typ} {how}", set(run(L, R, LEFT_EDGES, RIGHT_EDGES, P, split, both, typ, side, free_hubs)))
+                           for side, how in ([(region, region)] if g else [("side0", "with p"), ("side1", "without p")])]
+                count["ends"] += sum(len(z) for _, z in results)
                 yield named[f], i, f, g, P, results
 
 
@@ -489,11 +495,11 @@ def check_row(row, parts, settled, printed, out=None, table=None, count=None, us
             entries = {}
             for line, i, f, g, P, results in swaps_of(piece, front, sets, row["split"], count):
                 sides = []
-                for some in results:
+                for how, some in results:
                     got = set()
                     for new, right, shape, reach, last in some:
                         o, Q = shape[1] if shape[0] != "X" else "*", shape[2] if shape[0] == "N" else None
-                        why = lemma_r(new, right, shape) if Q is None else lemma_a(new, right, o, Q) or lemma_b(new, right, o, Q)
+                        why = lemma_r(new, right, shape) or None if Q is None else lemma_a(new, right, o, Q) or lemma_b(new, right, o, Q)
                         what = row["n"], front, text(P), "partners", f, g, "new front", "".join(right + new)
                         need(extends(new, right, reach, last) == (why is not None), "row", *what, "extends, or not, against", why)
                         if why is None and Q is not None and o not in new[:3]:
@@ -505,29 +511,36 @@ def check_row(row, parts, settled, printed, out=None, table=None, count=None, us
                                     m = re.match(r"#\d+ (\w+ \w+ \w+) ", why)
                                     uses.add((one_name(front, P), m[1], text(new_labels(why, Q))))
                         need(why, "row", *what, shape, "has no reason")
-                        used[line][i].add("Th1" if why[0] == "T" else why.split()[0] if why[0] == "#" else why[0])
+                        used[line][i].add("R" if Q is None else "Th1" if why[0] == "T" else why.split()[0] if why[0] == "#" else why[0])
                         w = "".join(right + new)
                         got.add((f"{w[:3]} {w[3:6]} {w[6:]}", o if Q is not None else "*", "" if Q is None else text(Q), why))
                     if got:
-                        sides.append(got)
+                        sides.append((how, got))
                 if sides and out is not None:
                     old = front.replace(" ", "")
 
                     def cost(some):                                   # the side of the chord where the new front is simplest
                         return (sum(z[1] != "a" for z in some), sum(sum(u != v for u, v in zip(z[0].replace(" ", ""), old)) for z in some),
                                 len(some), sorted(str(z if z[2] else (*z[:2], None, z[3])) for z in some))
-                    for new, o, Q, why in min(sides, key=cost):
-                        partners, reasons = entries.setdefault((new, o), (set(), {}))
+                    how, best = min(sides, key=lambda z: cost(z[1]))
+                    for new, o, Q, why in best:
+                        partners, reasons = entries.setdefault((how, new, o), (set(), {}))
                         partners.add(f + ("+" + g if g else ""))
                         reasons.setdefault(why, set()).add(Q)
             if out is not None:
                 order = LEFT_EDGES + TAIL + RIGHT_EDGES
                 rank = lambda z: [order.index(u) for u in z.split("+")]
                 out.append(f"ROW {row['n']} | {front} : {','.join(sets)} | a{row['split']} | ask {piece['ask']}")
-                for (new, o), (partners, reasons) in sorted(entries.items(), key=lambda z: min(map(rank, z[1][0]))):
+                for (how, new, o), (partners, reasons) in sorted(entries.items(), key=lambda z: min(map(rank, z[1][0]))):
+                    if o == "*":                                      # one reason that is true for every tail on this line
+                        common = set.intersection(*map(set, reasons))
+                        need(common, "row", row["n"], front, new, "no reason of Lemma R serves for all tails")
+                        reasons = {min(common, key=lambda z: ("right end" in z, z)): {""}}
+                    sets = sorted(set().union(*reasons.values()), key=lambda u: (len(u), u))
                     say = [why + (" for " + ",".join(sorted(Q, key=lambda u: (len(u), u))) if len(reasons) > 1 and "" not in Q else "")
                            for why, Q in sorted(reasons.items())]
-                    out.append(f"  {' '.join(sorted(partners, key=rank))} -> {new}{'' if o == 'a' else ' tail ' + o} : {' ; '.join(say)}")
+                    out.append(f"  {' '.join(sorted(partners, key=rank))}, {how} -> {new}{'' if o == 'a' else ' tail ' + o}"
+                               f"{'' if o == '*' else ', labels ' + ','.join(sets)} : {' ; '.join(say)}")
         for (names, _, answers), results in zip(piece["lines"], used):
             for (second, *_), some in zip(answers, results):
                 count["lines"] += 1
@@ -603,6 +616,51 @@ def left_over(parts, settled, printed) -> tuple[int, list[str]]:
 
 
 # --------------------------------------------------------------------------
+# the numbers in the text
+# --------------------------------------------------------------------------
+
+# Each has to stand in the draft exactly once, with the numbers computed here (line breaks do not count).
+SENTENCES = (
+    "by cases: {rows} rows, written out in {lines} lines, the same for every k.",
+    "| Lemma L | what is left of the words of Lemma 2: {leftfronts} fronts |",
+    "| Theorem T | no word of the {rows} rows is in S |",
+    "because it leaves only {leftfronts} fronts and the rows",
+    "| what the reducer leaves | table with 72 cells | table with {leftfronts} lines | {f_left} |",
+    "| fronts with cases of their own, in each row anew | 113 | {fronts}, and the 5 parts of Theorem 1 | {f_fronts} |",
+    "| lines, each with a swap and its result | 476 | {lines}, and 10 in Theorem 1 | {f_lines} |",
+    "| the same, a new front that comes twice from one front of a row counted once | 476 | {once}, and 10 | {f_once} |",
+    "| partners, or pairs of partners, that these lines name | 578 | {partners}, and {partners1} in Theorem 1 | {f_partners} |",
+    "| file with the cases | 668 lines, 46.9 kB, with the 72 cells | {file} lines, {kb} kB, without the {leftfronts} lines | {f_file}; {f_kb} |",
+    "**shorter by a factor of about {f_partners} to {f_fronts}, depending on what is counted, and not by 3 or 4**",
+    "Written out, {leftfronts} fronts are left:",
+    "These are {left} families; {by_b} of them extend by Lemma B, and {by_row} have a row.",
+    "of the {pairs} pairs of a front and a label set that Lemma 2 allows with t = b and x₂ = c just these {left} families are not settled",
+    "The rows have {families} families and {questions} first questions.",
+    "There are {fronts} pairs of a row and a front in it, with {different} different fronts, because",
+    "writes out every swap, in {pieces} pieces, one for each front of a `FOR` line.",
+    "Then each of the {lines} lines has",
+    "with any number of labels: {ends1} end states for Theorem 1 and {ends} end states for the rows.",
+    "- *It is shorter,* by a factor of about {f_partners} to {f_fronts} in what a reader has to look at (see the head).",
+    "Lemma L leaves {leftfronts} fronts by a short proof.",
+    "and for all {pairs} pairs of a front and a label set that the two cases")
+
+
+def sentences(value: dict) -> list[str]:
+    v = dict(value)
+    for name, there, here in (("left", 72, v["leftfronts"]), ("fronts", 113, v["fronts"] + 5), ("lines", 476, v["lines"] + 10),
+                              ("once", 476, v["once"] + 10), ("partners", 578, v["partners"] + v["partners1"]), ("file", 668, v["file"]),
+                              ("kb", 46.9, float(v["kb"]))):
+        v["f_" + name] = f"{there / here:.1f}"
+    return [x.format(**v) for x in SENTENCES]
+
+
+def check_sentences(draft: str, value: dict) -> None:
+    flat = " ".join(draft.split())
+    for x in sentences(value):
+        need(flat.count(x) == 1, "draft", "does not say, or not once:", x)
+
+
+# --------------------------------------------------------------------------
 
 def check(draft: str, cases: str, write: bool = False) -> str:
     t0 = time.time()
@@ -626,13 +684,14 @@ def check(draft: str, cases: str, write: bool = False) -> str:
         if ln.startswith("ROW"):
             head = ln.split(" : ")[0]
         else:
-            different.add((head, ln.split(" -> ")[1].split(" : ")[0]))
+            different.add((head, re.split(", labels| : ", ln.split(" -> ")[1])[0]))
     pieces = sum(len(r["pieces"]) for r in rows)
     fronts = {(r["n"], front) for r in rows for piece in r["pieces"] for front, _ in piece["fam"]}
     say(f"rows, any number of labels: {len(rows)} rows, {pieces} first questions, {len(fronts)} fronts, {len(printed)} families, "
         f"{count['lines']} lines, {count['ends']} end states")
     kinds = [sum(any(z.startswith(x) for z in ln.split(" : ")[1].split(" ; ")) for ln in swaps) for x in ("A[", "B[", "R[", "Th1", "#")]
-    say(f"written out: {len(out) - len(swaps)} pieces, {len(swaps)} swaps, {len(different)} different in a row; "
+    named = sum(len(ln.split(", ")[0].split()) for ln in swaps)
+    say(f"written out: {len(out) - len(swaps)} pieces, {len(swaps)} lines, {len(different)} different in a row, {named} partners named; "
         f"with an entry A, B, R, Theorem 1, row: {', '.join(map(str, kinds))}")
     pairs, left = left_over(parts, settled, printed)
     families = sum(len(ln.split(" | ")[0].split(" : ")[1].split(",")) for ln in left)
@@ -658,12 +717,11 @@ def check(draft: str, cases: str, write: bool = False) -> str:
     need(cases == "\n".join(out) + "\n", "cases", "the list of cases differs from what the rows give")
     need(block(draft, "RESULTS")[2:] == table, "draft", "the table RESULTS differs")
     need(block(draft, "LEFT") == left, "draft", "the table LEFT differs")
-    flat = " ".join(draft.split())
-    for x in (f"{len(rows)} rows", f"{pieces} first questions", f"{len(fronts)} fronts", f"{len(printed)} families", f"{len(swaps)} swaps",
-              f"{len(out) - len(swaps)} pieces", f"{len(different)}, and 10", f"{pairs} pairs of a front and a label set", f"{families} families",
-              f"{len(left)} fronts are left", f"{by_b} of them extend by Lemma B", f"{ends} end states", f"{count['ends']} end states",
-              f"{len(out)} lines"):
-        need(x in flat, "draft", "the draft does not say:", x)
+    check_sentences(draft, dict(
+        rows=len(rows), questions=pieces, fronts=len(fronts), different=len({front for _, front in fronts}), families=len(printed),
+        pieces=len(out) - len(swaps), lines=len(swaps), once=len(different), partners=named, partners1=sum(map(len, partners.values())),
+        pairs=pairs, left=families, leftfronts=len(left), by_b=by_b, by_row=families - by_b, ends1=ends, ends=count["ends"], file=len(out),
+        kb=f"{len(cases.encode()) / 1000:.1f}"))
     listed = set(cases.splitlines())
     examples = [ln for ln in draft.splitlines() if re.match(r"    \S.* -> .* : [ABRT#]", ln)]
     need(len(examples) == 2 and all(ln[2:] in listed for ln in examples), "draft", "an example is not in the list of cases")
