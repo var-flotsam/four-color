@@ -18,6 +18,11 @@ and forced, the Walk Lemma (a), (b); window. Sections 3 and 4 use besides Lemma 
 adopted L004 and the **draft** L007, and on the statements (2.1) and (3.3) of Robertson, Sanders, Seymour and Thomas (RSST),
 *The Four-Colour Theorem*, J. Combin. Theory Ser. B 70 (1997), as those drafts quote them. The paper was not opened.
 
+**Theorem T may rest on L021 instead.** The later draft [L021](draft-L021-one-foundation.md) proves the facts that Theorem T takes from
+section 1 of L010, but for the Walk Lemma, which is proved there, from (2.1) alone. With it neither L004 nor L007 nor (3.3) is needed for
+Theorem T. Section 2 would stay word for word; section 5 of L021 names the paragraphs that would change. For sections 3 and 4 nothing
+changes, as Lemma 1 of L012 is not in L021.
+
 **Later: L018.** The draft [L018](draft-L018-ring-11-and-shorter.md) has shorter derivations by both columns of L012 (List / Word by word) for 11,
 13, 14, 26, 29, 31, 33, 115, 325, 326, 329 (59 / 100) and 567 (59 / 93). 14, 31, 325, 326, 329 and 567 are within 60 by List there, none by Word
 by word; 26 (67 / 78) is within 60 by neither. For 71 and 72, proved here in words, it has lists with

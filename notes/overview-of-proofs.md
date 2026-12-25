@@ -1,6 +1,6 @@
 # Overview: what the drafts settle, and what could be adopted
 
-**Status:** a collection, not a proof. It is made by `python -m src.make_overview` from the tables of the drafts L007 to L020, and nothing
+**Status:** a collection, not a proof. It is made by `python -m src.make_overview` from the tables of the drafts L007 to L021, and nothing
 here has been proved or checked again. **Nothing here is counted as coverage.** Coverage is decided in `lemmas/` and is now 7 of 633:
 configurations 1, 2, 5, 8, 19, 77, 99. **Whether anything is adopted, and in which order, is the collaborator's decision.** Section 6 is a
 proposal and nothing more.
@@ -160,10 +160,13 @@ Readers are counted besides the writer; the column is shortened by hand from the
 | L009 | L004 | none | (2.1) (3.3) | definitions of RSST from memory | One. The definitions of RSST, given from memory, have to be compared with the paper. |
 | L010 | L004, L007 | L007 | (2.1) (3.3) | definitions of RSST from memory | One for an earlier version, a second for the whole text. The proofs for odd d after Theorems A and B are newer; the wording of the corrections is unread. Section 9 is by the second reader. |
 | L010, by its section 9 | L004, L009 | L009 | (2.1) (3.3) | the proofs of section 9 are by hand and checked by no program | see above |
+| L010, by L021 | L021 | L021 | (2.1) | sections 2 to 7 of L010 stay word for word | see above |
 | L011 | L004, L007, L010 | L007, L010 | (2.1) (3.3) | section 1 of L010 only | One for an earlier version, a second for the whole text. The wording of the corrections is unread. |
+| L011, by L021 | L021, L010 | L010, L021 | (2.1) | of L010 the terms and the Walk Lemma | see above |
 | L012 | L004, L007, L008, L010 | L007, L008, L010 | (2.1) (3.3) | Lemma 1 (added edges) is new there | Three: two for earlier versions, the third for the file. Last changes of wording unread. |
 | L013 | L004, L012, L007, L008, L010 | L007, L008, L010, L012 | (2.1) (3.3) |  | Three; for section 8 two others and then a third. Corrections after that unread. |
 | L014, Theorem T | L004, L010, L007 | L007, L010 | (2.1) (3.3) | section 1 of L010 only | Three; the second did Theorem T for 70 and 71 and the table of 26 by pencil; the mended counts are unread. |
+| L014, Theorem T, by L021 | L021, L010 | L010, L021 | (2.1) | of L010 the terms and the Walk Lemma | see above |
 | L014, tables | L004, L010, L012, L007 | L007, L008, L010, L012 | (2.1) (3.3) |  | see above |
 | L015 | L004, L012, L010, L007, L008 | L007, L008, L010, L012 | (2.1) (3.3) |  | Three, with programs of their own. Later corrections unread. |
 | L016 | none | none | (2.1) |  | Two for the source of sections 4 to 6 and 8, a third for the whole text. Unread since: the reason under (∗) for no parallel edges, a remark on even k, names in section 3. |
@@ -171,6 +174,7 @@ Readers are counted besides the writer; the column is shortened by hand from the
 | L018 | L004, L012, L015, L010, L007, L008 | L007, L008, L010, L012, L015 | (2.1) (3.3) |  | Two for the derivations, one for the file. Later corrections unread. |
 | L019 | L004, L016 | L016 | (2.1) (3.3) | section 3 of L016; C0, C1, C2 of L004 | Two. Theorems 0 and 1 all by hand by the second. By hand by nobody: Lemmas 13 to 27 of Theorem 2, 15 to 23 of Theorem 3, the tables of Theorems 4, 5 and 6. |
 | L020 | L016 | L016 | (2.1) | section 1, Lemmas 1 and 3 of L016 | Two, the first for an earlier version. The second read all lemmas and Theorem 1 by hand and followed 15 of 34 rows, 19 by programs only. The corrections after that are unread. |
+| L021 | none | none | (2.1) | one foundation for L010, L011 and Theorem T of L014 | One, line by line, for an earlier wording. The corrections and the present wording are unread. |
 
 ## 6. A proposal for the order of adoption
 
@@ -181,29 +185,28 @@ step before has, which would have to be read and adopted first.
 | Step | What | New | Needs | Length | Why here |
 |---|---|---|---|---|---|
 | 1 | **L016, Theorem O**: all odd fans | 324, 622 | none | 14 lemmas; 33 thousand characters | rests on least: one statement of RSST and no other text; two readers for its source, a third for all |
-| 2 | **L009**: wheels of sixes and pairs of fives | 100 | none | one Kempe step; 26 thousand characters | no draft behind it, and a short text; one reader; its Facts 1 and 2 serve steps 4 and 5 |
+| 2 | **L009**: wheels of sixes and pairs of fives | 100 | none | one Kempe step; 26 thousand characters | no draft behind it, and a short text; one reader |
 | 3 | **L019, Theorem 1**: HexTail, even hub | 344 | none | 5 lemmas with 11 lines; 28 thousand characters | 7 of these thousand are the theorem itself, the rest are general sections that step 10 needs too; the second reader of L019 did all of it by hand |
-| 4 | **L010 in words**: Theorems A, B, C without lists | 21, 82, 92, 93 | none | 17 to 30 things to check, by its own count | with section 9 and L009 in place of L007. **The proofs of section 9 are by hand, and no program checks them;** it is by the second reader and was gone through once more. (A program runs the steps of the theorems for the wider divisions too, for smaller members.) |
-| 5 | **L010 with short lists** | 12, 24, 27, 38, 45, 46, 48, 350, 383 | none | 27 to 59 things to check, by its own count | the same foundations, so the same reservation about section 9; the lists are tables |
-| 6 | **L014, Theorem T**: a seven with a triangle behind it | 70, 71, 72, 107, 108 | L007 | 34 to 50 things to check, by the rule of L011 | one argument for 9 configurations. By this count it is shorter than L010 for 45, 46, and *not* shorter than L010 and L011 for 92, 93, 107, 108 |
+| 4 | **L010 in words**: Theorems A, B, C without lists | 21, 82, 92, 93 | L021 | 17 to 30 things to check, by its own count; L021: 6 lemmas, 24 thousand characters | with L021 in place of L004, L007 and (3.3). **L021 is the foundation of steps 4 to 7,** so it has to be read first; its present wording has had no reader but the writer |
+| 5 | **L010 with short lists** | 12, 24, 27, 38, 45, 46, 48, 350, 383 | none | 27 to 59 things to check, by its own count | the same foundation; the lists are tables |
+| 6 | **L014, Theorem T**: a seven with a triangle behind it | 70, 71, 72, 107, 108 | none | 34 to 50 things to check, by the rule of L011 | one argument for 9 configurations. By this count it is shorter than L010 for 45, 46, and *not* shorter than L010 and L011 for 92, 93, 107, 108 |
 | 7 | **L011, Theorems E, F, G** | 105, 396 | none | 22 to 46 things to check, by its own count | F is needed only if Theorem T is not taken |
-| 8 | **L012**: section 4 in words, and lists within 60 word by word | 3, 4, 25, 349 | L008 | 22 to 26 things to check, by its own count | the first step that needs parts (L008) and added edges |
+| 8 | **L012**: section 4 in words, and lists within 60 word by word | 3, 4, 25, 349 | L007, L008 | 22 to 26 things to check, by its own count | the first step that needs L007, parts (L008) and added edges; L021 does not cover added edges |
 | 9 | **Lists within 60 by List only**: L012, L015, L018 | 6, 7, 14, 30, 31, 113, 134, 202, 325, 326, 329, 355, 368, 567, 583 | none | up to 60 by List, more word by word | whether List is enough has to be decided first |
 | 10 | **L020**, and **L019, Theorems 2 to 5** | 572, 633 | none | L020: 34 rows, 264 lines; L019: 119 lemmas with 252 lines | they rest on little (L016, L004), but no person has gone through all the cases; L020 rather than L017, because it has fewer cases (476 lines there) |
 | 11 | **L019, Theorem 6** | 405 | none | 171 lemmas with 366 lines | very long for one configuration |
 
-**Are L016 and Theorem 1 of L019 the strongest?** L016: yes, by what it rests on (neither L004 nor (3.3); only L017 and L020 do without
-them too, and they rest on it) and by its readers; it is not the shortest. Theorem 1 of L019: only after L016. Its Lemma K is Lemma 3 of
-L016, so an error there would hit both, and it brings only 344, because 8 is adopted. **L009 is as strong as Theorem 1:** it needs no
-draft and is shorter than both, but it has had one reader, gives some definitions of RSST from memory, and brings only 100. So these three
-come first, L016 before Theorem 1; L009 can stand anywhere among them. **For steps 1 and 3 there is one text in the form of a lemma,**
+**Are L016 and Theorem 1 of L019 the strongest?** L016: yes, by what it rests on (neither L004 nor (3.3); so do L017 and L020 through it,
+and steps 4 to 7 with L021) and by its readers. Theorem 1 of L019: only after L016. Its Lemma K is Lemma 3 of L016, and it brings only
+344. **L009 is as strong as Theorem 1:** it needs no draft and is shorter than both, but it has had one reader, gives definitions of RSST
+from memory, and brings only 100; it can stand anywhere among the three. **For steps 1 and 3 there is one text in the form of a lemma,**
 `notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; two readers of its first form, none of the mended one).
 
 - *Before any step:* compare (2.1), (3.3) and the definitions with the paper of RSST, once for all. And let someone read the passages that
   are unread since the last corrections (section 5).
-- *A choice at step 6.* L014 and L011 name L007 as their foundation. Section 9 of L010 replaces L007 for L010 only. That it does so for
-  L011 and L014 too is claimed by neither; their programs do test the wider divisions that it needs. Writing that out would save L007 up
-  to step 7.
+- *What L021 changes.* Steps 4 to 7 need L021 and (2.1) only; L007 is first needed at step 8. Without L021 the ways of section 5 remain:
+  section 9 of L010 for steps 4 and 5, L007 for 6 and 7. The steps, their order and what they bring are as before. Section 5 of L021 names
+  the paragraphs that would change.
 - *A choice at step 9.* By the strict column all the new lists here are above 60. If only that column counts, step 9 brings nothing.
 - *L013, L017 and the case tables of L014* are in no step: L013's best list for 567 is longer than that of L018, L017 proves the theorem
   of L020 with more cases (both have had two readers), and the tables of L014 are longer by List than the lists of steps 8 and 9 or, for
@@ -219,12 +222,9 @@ is named, and what it names has to occur in the quotation; that the remarks say 
 stands in the program: its numbers are mostly computed, its judgements are not. The proofs of the drafts are checked by their own
 programs, not by this one.
 
-*Corrected after one reading of the first version* (its counts by kind, the dependencies and the readers were confirmed there). (1) For
-Theorem T of L014 the page had the lower of its two counts, 29 to 41, beside those of L010 and L011, so that it looked shorter for 107 and
-108. (2) It did not say that no program checks the proofs of section 9 of L010, on which steps 4 and 5 rest. (3) It passed over the case
-tables of L014. (4) It called L009 "the shortest text", which it is not (section 2 of L014 is shorter, but needs L007), and measured it
-without the section on 100; it called Theorem 1 of L019 "very short" beside a length of 28 thousand. (5) It left out the earlier hand
-proofs for fans, and that some colour sets were left to a program when 33 rows of L017 were followed. *Not taken over:* that 12 is a
-member of Theorem A of L010. The theorem is stated for an even degree of the hub, at least 6, and 12 has degree 5; but the name "Theorem
-A" in its row was misleading, and so was "Theorem B" for 38. Both now have the number of the section. *Later:* the credit to Franklin
-belongs to no theorem of L019, but to Fan2 with an even hub.
+*Corrected after one reading of the first version* (which confirmed its counts, dependencies and readers). (1) For Theorem T of L014 it
+had the lower of two counts, so that this looked shorter for 107 and 108. (2) It did not say that no program checks section 9 of L010. (3)
+It passed over the case tables of L014. (4) It called L009 "the shortest text", which it is not, and Theorem 1 of L019 "very short" at 28
+thousand characters. (5) It left out earlier hand proofs for fans, and that some colour sets of L017 were left to a program. *Not taken
+over:* that 12 is a member of Theorem A of L010; that asks for an even degree of the hub, and 12 has degree 5. *Later:* the credit to
+Franklin belongs to Fan2 with an even hub, no theorem of L019; steps 4 to 7 were put on L021.

@@ -17,6 +17,10 @@ Lemma are those of **section 1 of L010**. Nothing else of L010 is used in the pr
 counterexample* is a plane graph without loops that has no 4-colouring and for which the number of vertices plus
 the number of edges is as small as possible.
 
+**It may rest on L021 instead.** The later draft [L021](draft-L021-one-foundation.md) proves the facts taken here from
+section 1 of L010, but for the Walk Lemma, which is proved there, from (2.1) alone. With it neither L004 nor L007 nor
+(3.3) is needed. Sections 2 to 4 would stay word for word; section 5 of L021 names the paragraphs that would change.
+
 | Section | Configurations | Form of the proof | Separate things to check |
 |---|---|---|---|
 | 2, Theorem E (free parameter: any row with an odd number of vertices) | 105 | words, no list | 22 |

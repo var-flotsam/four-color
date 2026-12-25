@@ -18,6 +18,11 @@ the statements are taken as L004 quotes them, the definitions are given from mem
 the paper before adoption. Section 9 shows how L007 can be replaced by two facts of the draft L009 and a page of
 proof. Everything else that is used is proved here. The words used in the table are explained in section 1.
 
+**It may rest on L021 instead.** The later draft [L021](draft-L021-one-foundation.md) proves (S1), (S2), (S3), Lemma
+C and what is said below on windows and fans from (2.1) alone. With it neither L004 nor L007 nor (3.3) is needed, nor
+is section 9 with L009. Sections 2 to 7 would stay word for word; section 5 of L021 names the paragraphs that would
+change. Nothing in this text has been changed for it.
+
 | Section | Configurations | Form of the proof | Separate things to check |
 |---|---|---|---|
 | 2, Theorem A (free parameter) | 21; 12 with a short list | words; 12: words and 13 lines | 17; 27 |

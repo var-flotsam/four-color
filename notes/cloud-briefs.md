@@ -220,6 +220,19 @@ counted as coverage.** Its last section says what adopting it would take. The pa
 `notes/overview-of-proofs.md` names it at steps 1 and 3 of its proposal for an order, and a credit
 to Franklin there is mended.
 
+`brief-29` (2026-12-25, no brief was written) adds the draft `notes/draft-L021-one-foundation.md`: six
+lemmas that give the drafts L010, L011 and Theorem T of L014 one foundation, RSST's (2.1), in place of
+L007, L009, L004 and (3.3). The contraction and the Kempe steps with patterns are classical and no
+novelty is claimed. New against our drafts is that two ring vertices may have the same image in the
+minimal counterexample; for 70, 93, 107 and 108 this cannot be excluded by (2.1) alone. The three drafts
+are not changed but for a pointer each; section 5 of L021 names the paragraphs that would change on adoption.
+`src/check_foundation.py` (with `src/foundation.py`) checks the finite steps, `src/test_foundation.py`
+damages them. One reader went through an earlier wording and refuted nothing; the corrections and the
+present wording have been read by nobody but the writer. In the proposal for an order in
+`notes/overview-of-proofs.md`, steps 4 to 7 now need L021 and no longer L007, L009 or L004. The lemma
+number proposed in `notes/proposed-lemma-odd-fans.md` became L022. Nothing here is adopted or counted as
+coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort
