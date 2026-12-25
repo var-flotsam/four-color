@@ -27,9 +27,10 @@ proof. Everything else that is used is proved here. The words used in the table 
 | 6 | 24, 27, 48 | colouring rule in words, then a list of 36, 38, 33 lines | 50, 52, 49 |
 | 7 | 350 | colouring rule and two common swaps in words, then 32 lines | 58 |
 
-The draft [L011](draft-L011-hubs.md) goes on from here: with the tools of section 1 it proves 105, 107, 108 and
-396 in words. For 24, 27, 38, 45, 46, 48, 344, 349, 350 and 383 the draft [L012](draft-L012-added-edges.md) has proofs
-with fewer things to check, which use added edges or lemmas on parts and so rest on more, also on the draft L008.
+The draft [L011](draft-L011-hubs.md) goes on from here: with the tools of section 1 it proves 105, 107, 108 and 396 in
+words. For 24, 27, 38, 45, 46, 48, 344, 349, 350 and 383 the draft [L012](draft-L012-added-edges.md) has proofs with
+fewer things to check by its first count, though word by word only for 24. They use added edges or lemmas on parts and
+so rest on more, also on the draft L008. (349 is only a candidate here.)
 
 These are 14 configurations. Only 21, 82, 92 and 93 are free of lists. **The lists of the other ten are tables,
 not arguments in words**; they are short because of three families of swaps that need no look at patterns. In

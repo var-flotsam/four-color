@@ -413,7 +413,8 @@ def damage_draft(cfgs, proofs, found, counts, text: str, fold, rng) -> None:
     # numbers in sentences
     for old in ("proofs of 18 configurations", "38, 48 and 324 have", "(79, 87 and 61)", "35\nlemmas", "76 lines",
                 "10 tests for (b)", "78 families", "32 windows", "**26** (78, word by word 92)", "**390** (78, word",
-                "6: 0 7 1 5 9", "`src/test_added_edges.py`"):
+                "list has 15 configurations", "here: 3, 4, 6", "2–4 leaves 17", "*Merge* {1, 5}; *added edges*",
+                "edges* 1–3 and 5–7", "*Merge* {1, 3} and", "edge* 3–7", "6: 0 7 1 5 9", "`src/test_added_edges.py`"):
         pattern = re.escape(old).replace(r"\ ", r"\s+").replace("\\\n", r"\s+")
         need(m := re.search(pattern, text), "test", f"the draft does not have {old!r}")
         digits = re.search(r"\d", m[0])

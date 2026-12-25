@@ -179,8 +179,15 @@ def check_draft(text: str, cfgs, proofs, found, counts) -> None:
     above = {i: found[i]["by_word"] for i in small if i in results and found[i]["by_word"] > LIMIT}
     kinds = [k for f in found.values() for k in f["kinds"]]
     lemmas = read_parts((FOLDER / "parts.txt").read_text(encoding="utf-8"))
+    listed = lambda numbers: ", ".join(map(str, numbers[:-1])) + f" and {numbers[-1]}"
+    need(found[236]["left"] == found[390]["left"], "draft", "236 and 390")
     say = [
         f"proofs of {len(results)} configurations",
+        f"RSST's list has {len(small)} configurations of ring size at most 9: 1 to 8, 12, 24 to 27, 38 and 324.",
+        f"and nine more are here: {listed(sorted(SMALL))}.",
+        f"with the added edge 2–4 leaves {found[236]['left']}.",
+        *(f"*Merge* {braces(proofs[i].merge).replace('}, {', '} and {')}; *added edge{'s' * (len(proofs[i].edges) > 1)}* "
+          + " and ".join(f"{x}–{y}" for x, y in proofs[i].edges) + "." for i in PRINTED),
         f"only those of {', '.join(map(str, below[:-1]))} and {below[-1]} have at most {LIMIT}",
         "Counted word by word, " + ", ".join(map(str, list(above)[:-1])) + f" and {list(above)[-1]} are above {LIMIT} as "
         f"well ({', '.join(map(str, list(above.values())[:-1]))} and {list(above.values())[-1]})",

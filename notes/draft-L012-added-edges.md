@@ -3,10 +3,12 @@
 **Status:** draft (hand proofs; the finite steps are checked by computer, see section 9; not adopted; not
 formalized). Nothing here is counted as coverage: that is decided in `lemmas/`.
 
-*Reading.* Two readers, one after the other, went through an earlier version. The first refuted no proof, but found a
-false statement among the dead ends (section 7) and asked for corrections. The second read the corrected text, refuted
-nothing, and asked for 13 more corrections; each was checked again and all are taken in, see "Record" at the end. The
-wording of these corrections, and what was changed when the text was put into this file, have been read by nobody else.
+*Reading.* Three readers, one after the other. The first two went through an earlier version. The first refuted no
+proof, but found a false statement among the dead ends (section 7) and asked for corrections. The second read the
+corrected text, refuted nothing, and asked for 13 more corrections; each was checked again and all are taken in, see
+"Record" at the end. The third read this file, recomputed the lists, the lemmas on parts and the arguments in words with
+programs of their own, and refuted no proof, list or lemma, but found wrong and missing statements about the text; they
+are mended. The wording of these last changes has been read by nobody else.
 
 **What it rests on.** The adopted L004 (Lemma C, with its parts C1, C3, C4); the **draft** L007 (Lemmas 1, 2 and 5, Fact
 F, Theorem 1, and Lemmas 8 and 10 for the lists); the **draft** L008 (Lemma 5, Theorems 1 to 3, section 4); section 1
@@ -31,7 +33,7 @@ count for the argument in section 4. The column "In L010 or L011" has the counts
 |---|---|---|---|---|---|---|---|---|---|
 | 3 | 8 | {1, 5} | 1–3, 5–7 | 24 | 4 |  |  | 20 | 39 |
 | 4 | 8 | {1, 3}, {5, 7} | 3–7 | 18 | 6 |  |  | 25 | 35 |
-| 24 | 8 | {2, 6} | 2–4, 6–8 | 24 | 6 | 21 | 50 | 20 | 39 |
+| 24 | 8 | {2, 6} | 2–4, 6–8 | 24 | 6 | 22 | 50 | 20 | 39 |
 | 6 | 9 | {2, 4}, {6, 8} | 1–5, 5–9 | 36 | 3 |  |  | 51 | 79 |
 | 7 | 9 | {4, 6, 8} | 1–8, 2–8 | 36 | 5 |  |  | 59 | 87 |
 | 25 | 9 | {1, 6}, {2, 5} | 6–8 | 36 | 12 |  |  | 33 | 55 |
@@ -339,9 +341,9 @@ these two.
 
 So exactly these words are left: (A) l₁ = l₇ = l₉, and (B) l₁ = l₃ = l₅ = l₇ ≠ l₉.
 
-*(A)* Let l₁ = x, and name the others such that l₅ ≠ z. Colour 14 = z, 15 = y, 17 = z, and 13 with x or y, not l₃; call
-this colour t. This fits. Now the part 11, 12, 16 has the ring 17, 10, 1, 2, 13, 14, 15 with the word z a x a t z y. For
-t = x and for t = y this is P10, read in one of its two directions.
+*(A)* Let l₁ = x, and name the other two colours of b, c, d y and z such that l₅ ≠ z. Colour 14 = z, 15 = y, 17 = z, and
+13 with x or y, not l₃; call this colour t. This fits. Now the part 11, 12, 16 has the ring 17, 10, 1, 2, 13, 14, 15 with
+the word z a x a t z y. For t = x and for t = y this is P10, read in one of its two directions.
 
 *(B)* Let l₁ = x, l₉ = y, and let z be the third colour. Colour 14 = y, 15 = z, 16 = y, 17 = x. Now the part 11, 12, 13 has
 the ring 3, 4, 14, 15, 16, 1, 2 with the word x a y z y x a. This is P9, read backwards. ∎
@@ -372,7 +374,7 @@ and z the fourth colour. (8 is y or z, because it is next to 7.)
   that case uses P1 alone. ∎
 
 Reader: 5 pairs; 1 for "only 2 and 6 have colour a"; 2 for the rule; 1 for what is left; 1 for the case 1 ≠ y; 1 for the
-case 1 = y; 7 lines of its two entries; 3 lines of P1: **21**.
+case 1 = y; 7 lines of its two entries; 1 for entry 3; 3 lines of P1: **22**.
 
 ### Configuration 45 (ring 10)
 
@@ -590,8 +592,9 @@ word by word: 35
 **The other lists** (`results/added_edges/configuration-NNN.txt`) are read in the same way; the format is described in
 `src/check_added_edges.py`. There are 78 families in the lists of the configurations: 32 windows, 20 fans and 26 tail
 families. No other kind of family is used here, so nothing has to be compared with patterns. The proofs of L010 for 24, 27,
-38, 45, 46, 48, 344, 349, 350 and 383 have more things to check by the counts in the table, but they rest on less: no added
-edges and no L008.
+38, 45, 46, 48, 344, 350 and 383, and its candidate for 349, have more things to check than the column "List" has here, and
+more than "In words" where there is such an argument. Against "Word by word" this holds for 24 only: for the other nine that
+count is larger than the number in L010. What L010 has rests on less: no added edges and no L008.
 
 ## 6. Candidates (not results)
 
@@ -660,7 +663,14 @@ L010 has proofs of 12, 21, 24, 27, 38, 45, 46, 48, 82, 92, 93, 344, 350 and 383;
 is replaced: for the configurations that occur twice there are now two proofs. For 105 the proof of L011 is in words, with
 22 things to check by its own count, and the list here is a second proof. 349 was a candidate in L010 (64); the argument in
 section 4 brings it below the limit. For 3 L010 has a checked list of 42 lines for another merge, which it calls a candidate
-and did not write up. 4, 6, 7, 25, 324 and 355 have no other proof in these drafts.
+and did not write up. 4, 6, 7, 25, 324 and 355 have no other proof in L010 or L011.
+
+**Older proofs by lists.** Older lists for all six stand in `results/merge_chains/` and `results/part_lemmas/`, and for
+all but 355 they are printed in `notes/merge-chains-proofs.md` and `notes/part-lemmas-proofs.md`. The second kind rests
+on the drafts L007 and L008. With the lines for the merge or contract it has 48 lines for 4, 100 for 6, 106 for 7, 50
+for 25, 59 for 324 and 141 for 355. (A longer search, in `results/part_lemmas_shorter/`, has 84 for 6, 97 for 7, 54 for
+324 and 132 for 355.) Lines are counted there by other rules, so these numbers cannot be compared with those of the
+table in the head.
 
 ## 9. Programs
 
@@ -682,16 +692,24 @@ definitions; from the rest of the repository come the data file, the tests for L
   conditions are taken from this text and carried out as they stand here; the rules are compared with all colourings, both
   ways; the numbers for the reader, their sums, the pairs and the lines of lemmas.
 - **The table of section 7**; the sentence on 4 in section 1 for all 90 merges that pass Lemma C; the example for (b).
-- **This text**: what stands between the marks `BEGIN` and `END`, and the numbers named in the head and in sections 3, 5 and 6.
+- **This text**: what stands between the marks `BEGIN` and `END`, and those sentences with numbers outside the marks
+  that `check_draft` in `src/added_edges_draft.py` looks for: how many proofs there are and which of ring size at most
+  9, which stay within 60 word by word, the numbers of shapes, lemmas, lines, tests for (b) and families, the merges and
+  added edges of 3 and 4 in section 5, and in section 6 the two counts and the 17 for 236 and 390. **Other numbers and
+  sentences of the prose are not compared**, for example the arcs in the example of section 3, the 58 in section 6, the
+  numbers taken from L010, L011 and the older proofs in section 8, and in section 4 the merges, added edges, degrees and
+  neighbours and the names of the lemmas (the programs take these from the data file or have their own copy, and test
+  that).
 - **Damage**: `src/test_added_edges.py` changes the files, this text, and formulas in text and program at once, one place at a time;
-  11723 changes are refused, each for a reason expected; 74 more give another right line, which is shown separately (a
+  11732 changes are refused, each for a reason expected; 74 more give another right line, which is shown separately (a
   second colouring that fits, or a second name for a small family). It also computes readings, walks, blocks, families, words
   and rounds in a second way, and that no word of an entry or a lemma is in the largest consistent set of its ring.
 
-**By hand only** (no program checks them): the proof of (∗) and of Lemma 1; that L008 may be used for parts and symmetries as
-section 2 says; Lemma C and what is taken from L004, L007, L008, L010 and RSST; in section 4 the reasons, that is the
-sentences between the formulas, and the numbers for the reader other than pairs and lines; the column "In L010 or L011"; and
-in sections 4 (end) and 7 all that is said to come from programs that are not in the repository.
+**By hand only** (no program checks them): the proof of (∗) and of Lemma 1; that L008 may be used for parts and
+symmetries as section 2 says; Lemma C and what is taken from L004, L007, L008, L010 and RSST; in section 4 the reasons,
+that is the sentences between the formulas, and the numbers for the reader other than the pairs, the lines, and for 24
+entry 3; the column "In L010 or L011"; and in sections 4 (end) and 7 all that is said to come from programs that are not
+in the repository.
 
 ## Record
 
@@ -718,4 +736,16 @@ in sections 4 (end) and 7 all that is said to come from programs that are not in
   Lemma C was left open before and is computed now. The first run of the damage test found a fault in the
   new checker: for a part with no words at the start of a list it stopped with a program error and did not refuse. One
   sentence of the test itself was wrong: a walk around a part may have a single position.
+- **Third reading**, of this file. No proof, list, lemma or table row was refuted. Each finding was tested again before
+  the text was changed. (1) Section 9 said that the numbers named in the head and in sections 3, 5 and 6 are compared.
+  That was false: a copy with "14 configurations of ring size at most 9", "ten more are here", or a wrong merge for 3 in
+  the prose of section 5 was accepted. These places are compared now, and section 9 says what is not. (2) Section 5
+  counted 349 among the proofs of L010, where it is a candidate, and said that those of L010 have more to check "by the
+  counts in the table"; for the count word by word that is false for nine of the ten. A sentence in L010 that points
+  here said the same and is mended too. (3) Section 8 said that 4, 6, 7, 25, 324 and 355 have no other proof "in these
+  drafts" and was silent on the older proofs by lists, which all six have. (4) In 24 the number for the reader left out
+  entry 3, a part with its colours, which the list counts; it is 22 and not 21. (5) In 48 (A) the letters y and z were
+  used without saying what they are: a sentence on this was lost when the text was put into this file. (6) The new
+  comparisons add nine changes to the damage test (11723 before). Row 633 of the table in section 7 was not reached by
+  the third reader's program; it rests on the program here.
 - **Limits.** Lists and arguments are those found, not shown to be shortest.

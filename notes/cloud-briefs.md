@@ -72,8 +72,8 @@ words, the others are short lists in `results/added_edges/`. For 26, 134, 236, 3
 there are only candidates. The draft prints two counts of what a reader has to check; by the
 stricter one only seven of the lists stay within 60. `src/check_added_edges.py` and
 `src/test_added_edges.py` check the steps. It rests on L007 as L010 does and also on the
-draft L008; two readers have gone through an earlier version, and it is not adopted: nothing
-in it is counted as coverage.
+draft L008; two readers have gone through an earlier version and a third through this one, and
+it is not adopted: nothing in it is counted as coverage.
 
 ## Which kind of session
 

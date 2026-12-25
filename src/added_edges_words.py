@@ -197,6 +197,7 @@ def argue_24(t: Argument, proof) -> int:
          "text", "24: abcdcbcd")
     need((len(four.swaps), four.kind, len(five.swaps), five.kind) == (4, "fan", 3, "window"), "text", "24: families")
     t.says("a fan with four and a window with three swaps")
+    t.says(f"{len(four.swaps) + len(five.swaps)} lines of its two entries; 1 for entry 3")
     return n
 
 
