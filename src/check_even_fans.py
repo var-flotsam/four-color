@@ -6,8 +6,8 @@ Usage:
 
 The exit code is 0 only if all is right. What no program checks stands in the draft, section 9.
 
-Read from the draft are what stands between the marks BEGIN and END (the rules, the table SETS, the cells, the rows) and the new fronts
-in the examples; read from results/even_fans/cases.txt is every line. The proofs of the lemmas, the sentences and the colourings in the examples are
+Read from the draft are what stands between the marks BEGIN and END (the rules, the table SETS, the cells, the rows), the new fronts
+in the examples and some printed numbers; read from results/even_fans/cases.txt is every line. The proofs of the lemmas, the sentences and the colourings in the examples are
 not read: a false change there is accepted. Order of the work: the contraction of Lemma 2 on the lists of neighbours; (P4) and the
 blocks; Lemmas A, B, R against "extends"; Theorem L; every row for every word and every pattern; cases.txt; last a check that uses no
 length k. Nothing is imported from the other programs of the repository. src/test_even_fans.py does the same in a second way.
@@ -615,6 +615,38 @@ def follow(rule, partner, edge, arc, path=None):
         rule = ans
 
 
+def names_in_rules(rules, rows):
+    """What section 6 of the draft says about the edges a rule names. Returns the rows in which a named partner is no change edge, with
+    these partners, and the rows in which a partner named under the first question is a change edge but cut off by parity."""
+    no_change, parity = {}, {}
+
+    def crossing(front, pair, e):
+        """(type of the arc before e, type of the arc after e); T| goes from T, which has the type with a, to L"""
+        if e == "T|":
+            return True, False
+        ring = "a" + front + "a"
+        return ring[EDGE[e]] in pair, ring[EDGE[e] + 1] in pair
+
+    def go(no, r, rule, reached, first):
+        e, ex, default = rule
+        ce = crossing(r["front"], r["pair"], e)
+        need(not reached or ce[0] != ce[1], "rule", "asks about an edge that is no change edge", no, e)
+        for g, ans in ex.items():
+            cg = crossing(r["front"], r["pair"], g)
+            if reached and cg[0] == cg[1]:
+                no_change.setdefault(no, set()).add(g)
+            elif reached and cg == ce:                  # an odd number of change edges between e and g
+                need(first, "rule", "a second question names a partner cut off by parity", no, g)
+                parity.setdefault(no, set()).add(g)
+            if not isinstance(ans, str):
+                go(no, r, ans, reached and cg[0] != cg[1] and cg != ce, False)
+        need(isinstance(default, str), "rule", "a question after else")
+
+    for no, r in enumerate(rows, 1):
+        go(no, r, rules[r["rule"]], True, True)
+    return no_change, parity
+
+
 def check_rows(rules, rows, where, k, collect=None):
     pairs_done = 0
     for no, r in enumerate(rows, 1):
@@ -961,6 +993,12 @@ def check(text: str, cases: str, kmax: int = KMAX) -> None:
     for k, allowed, left in cnt:
         say(f"Theorem L, k = {k}: {allowed} words allowed (names of two colours fixed), {left} do not extend, all of them in rows")
     say(f"the 72 cells name {used} rows")
+    no_change, parity = names_in_rules(rules, rows)
+    need({no: s for no, s in no_change.items() if s != {"y1|y0"}} == {92: {"y0|p"}, 112: {"y1|y0", "t|x0"}}, "rule", "no change edges", no_change)
+    fronts = {r["front"] for r in rows}
+    classes = {family(f, "")[0] for f in fronts}
+    say(f"named partners that are no change edge in {len(no_change)} rows, cut off by parity in {len(parity)} rows; "
+        f"{len(fronts)} fronts, {len(classes)} up to renaming and reflection")
     tests = check_without_k(rules, rows, where)
     say(f"without k: {tests} tests")
     total, C12, swaps = 0, None, 0
@@ -981,7 +1019,9 @@ def check(text: str, cases: str, kmax: int = KMAX) -> None:
         flat = " ".join(text.split())
         for x in (f"{len(rows)} rows", f"{len(rules)} rules", f"{len(where)} families", f"{swaps} swaps", f"{facts} patterns", f"{tests} tests",
                   f"{total} pairs of a word and a pattern", f"{sum(r['result'] == {a: {'E'} for a in r['result']} for r in rows)} of the rows lead only to E",
-                  f"level is {max(lev for _, lev in where.values())}"):
+                  f"level is {max(lev for _, lev in where.values())}", f"happens in {len(no_change)} rows",
+                  f"happens in {len(parity)} rows: {', '.join(map(str, sorted(parity)))}.",
+                  f"{len(fronts)} different fronts, which are {len(classes)} up to renaming and reflection"):
             need(x in flat, "draft", "the draft does not say:", x)
     for name in re.findall(r"`((?:src|results|notes)/[\w/.-]+)`", text):
         need((ROOT / name).exists(), "draft", f"{name} does not exist")

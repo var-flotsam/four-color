@@ -5,12 +5,13 @@ rows with 476 swaps, the same for every k. The cases were found by a search prog
 are written out so that they can be followed by hand, but no person has followed all of them.** Not adopted; not
 formalized. Nothing here is counted as coverage: that is decided in `lemmas/`.
 
-*Reading.* One reader besides the writer went through an earlier version, read its hand proofs, and tested Theorems L
-and T and every line of the list of cases with programs written separately. The reader refuted nothing that the
-theorem needs, found no wrong row, and asked for corrections, mostly of what is said about the searches (see the
-Record). **What is newer has been read by nobody else:** Lemma 2 with its proof by one contraction, the partners, the
-label sets and the renamings in `results/even_fans/cases.txt`, six of the nine examples in section 6, and sections 7
-and 8.
+*Reading.* Two readers besides the writer went through earlier versions, one after the other. Each read the hand
+proofs, and each tested Theorems L and T and every line of the list of cases with programs written separately. Neither
+refuted anything that the theorem needs or found a wrong row; both asked for corrections (see the Record). The last
+reader also followed the nine examples and 24 further rows from the text and `results/even_fans/cases.txt`, with some
+of the colour sets left to a program. *The other 80 rows have only been checked by programs.* **What is newer has been
+read by nobody else:** in section 6 the part on long tails, which was written out after an argument of that reader,
+the part on partners that a rule names but that are not possible, and the examples of a renaming and of label sets.
 
 A *fan* Fan(k), k ≥ 3, is a vertex h, the *hub*, of degree k + 3 with a path v₁, …, v_k of vertices of degree 5
 (*fives*) around it. The configurations 2, 24, 324, 567, 622 and 633 of the list of Robertson, Sanders, Seymour and
@@ -37,8 +38,9 @@ of L010, on which an earlier version rested. (They give Lemma 2 and the consiste
 **How long it is.** The reference counts of this project are the two columns of L012, "List" and "Word by word". Both
 count the entries of a list for one configuration. Theorem V is one proof for a whole family and has **no list, so it
 has no value in either column**, also not for 633. For orientation only, and not to be compared with these columns:
-there are 113 rows, 17 rules and 476 swaps to look at, and 51 of the rows lead only to E. *This is long.* That a
-person can go through it in reasonable time is a hope; nobody has tried.
+there are 113 rows, 17 rules and 476 swaps to look at, and 51 of the rows lead only to E. *This is long.* The last
+reader estimates about 50 small steps for a row and 5000 to 6000 for the table; that is an estimate from 24 rows and
+not a measured time. That a person can go through it in reasonable time is a hope; nobody has gone through all of it.
 
 **Prior work.** *The statement is not new, and the reducer is not new either.* The public repository
 `github.com/jepatti/four-color` (commit c7883e4 of 2026-12-24, MIT licence) states that the "n−3 fan" is reducible for
@@ -291,10 +293,21 @@ reaches when walking from x₃ into the tail, and L is the arc after it. These r
 together with b, say, and some label is c or d (and in the same way for the other splits). Then L is the first such
 label, a single vertex.
 
-One rule serves for rows with different fronts. So it may name a partner that is no change edge in some row, because
-its two ends have colours of one type there. **Such an edge is passed over:** it cannot be the partner, and the other
-cases stay as they are. This happens in 18 rows, always with y1|y0, in row 92 also with y0|p and in row 112 also with
-t|x0. The edges that a rule *asks* about are change edges in every row that uses it.
+One rule serves for rows with different fronts. So in some rows it names an edge that cannot be the partner. **Such an
+edge is passed over,** with the second question behind it if there is one; the other cases stay as they are. There are
+two reasons:
+
+- *It is no change edge,* because its two ends have colours of one type. Among the partners named this happens in 18
+  rows: in row 92 with y0|p, in row 112 with y1|y0 and t|x0, and in the 16 others with y1|y0.
+- *It is a change edge, but an odd number of change edges lies between it and the edge asked about.* By (P4) these two
+  cannot be partners. Under the first question this happens in 11 rows: 20, 24, 30, 34, 45, 86, 87, 92, 93, 106, 111.
+  For example, rule 2 names y1|y0 as a partner of x1|x2. In row 20, `bab dcb adb` with split ad | bc, y1|y0 is a
+  change edge, but between the two lie the change edges y0|p, p|q and t|x0, and these are three.
+
+The edge of the *first* question is a change edge in every row that uses the rule. A *second* question is asked only
+after a partner that is possible in the row, and then its edge is a change edge too. In row 92, for example, the
+second question of rule 11 would be about y1|y0, which is no change edge there; but it stands behind y0|p, which is
+passed over.
 
 <!-- BEGIN RULES -->
 ```
@@ -327,19 +340,50 @@ to it. A second question cuts the stretch once more. For the tail this means:
 
 - *Type without a.* The arcs of this type in the tail are single labels. So some labels may be exchanged with the
   block, and nothing else changes in the tail. The new word is normal. Its label set can be any set that arises from P
-  by exchanging the two colours of the type at some of the labels that have them.
+  by exchanging the two colours of the type at some of the labels that have them. If the type is cd, say, this means:
+  a label b stays. If P contains c but not d, the labels c give c alone (none is exchanged), d alone (all are) or both
+  c and d. If P contains c and d, these labels give c alone, d alone or both. For example, P = {b, c} gives bc, bd or
+  bcd, and P = {b} gives only b.
 - *Type with a*, say ab. If no label is c or d, the whole tail is one arc. If it is swapped, all xᵢ with odd i ≥ 3
   become b and all labels become a: the new word is normal with b in the place of a. If some label is c or d, the
   rules are such that the block contains no arc of the tail or just T; in the second case Lemma R is applied.
 
-**Why one table serves for every k.** The rules ask only about edges of the front and about T|. The partner is an edge
-of the front, or T|, or another edge of the tail (x2|a and y2|a among them). In the last case the stretch in question
-ends somewhere in the tail. So the front arcs in the stretch are the same wherever this is. What the swap does to the
-front does therefore not depend on k, and the new label set is always one of the sets described above. In the second
-case with type a and b, where T is in the block, T| is one of the partners, so no other arc of the tail lies in that
-stretch together with T. For the lemmas and for the table only the front, the label set and, in Lemma R, ℓ matter. (By
-program: the possible blocks were computed for tails with 1 to 6 labels c or d. They are the same for 3, 4, 5 and 6,
-and every new label set that is conceivable was tested, section 9.)
+**Why one table serves for every k.** For the lemmas and for the table only the front, the label set and, in Lemma R, ℓ
+matter. So it is enough to see that a long tail allows no swap that a short one does not allow already. The *part* of
+a block *in the front* means the vertices of the front in it. Take a normal word, a split and a pattern, and let n be
+the number of labels that have the type without a. Each of them is an arc by itself. If n = 0, the whole tail is one
+arc, however long it is.
+
+*Let n ≥ 6. Then the word can be shortened to one with n − 1 such labels so that the rule swaps a block with the same
+part in the front, or the swapped block is {L} and nothing changes in the front.* (Hand proof.)
+
+- *Two partners in the tail.* Between x₃ and x_{k−3} there are 2n ≥ 12 change edges, one on each side of each of the n
+  labels. Outside there are at most 10, x2|a and y2|a among them. So there are partners e, f that both lie between x₃
+  and x_{k−3}. Choose them with as few change edges as possible between them on the way through the tail. Chords do
+  not cross, so change edges between them would be joined with each other; by the choice there are none. So e and f are
+  the two ends of one arc X.
+- *Shortening.* By (P4) X is a block by itself, and the two arcs next to X are in one block. If X is a label xᵢ, take
+  out xᵢ and xᵢ₊₁; the two arcs next to X become one. If X has the type with a, it lies between two of the n labels.
+  Take out X and the second of them, that is, the one farther from x₃. X begins and ends with vertices of odd number,
+  so in both cases an even number of vertices is taken out. What is left is a normal word for a smaller even k ≥ 8,
+  since n − 1 ≥ 5 labels remain. (It may have fewer colours as labels. This does not matter here: which edges are
+  change edges, which patterns there are and what the rule answers depend only on the front, the split and n.)
+- *The blocks.* The chords other than e, f are a pattern of the shorter word. The only arcs that were joined were in
+  one block. So every block but {X} stays, with the same part in the front, and it contains one of the n labels
+  exactly if it did before.
+- *The answer of the rule.* A partner in the front stays the same edge, and a partner in the tail stays in the tail.
+  If the rule does not speak of T and L, it therefore names the same arc, which is an arc of the front and not X. If
+  it does, note that T is not X, since T begins at x₃ or before. If X is not L either, then T, `T|` and L stay, and
+  the answer is the same.
+- *X = L.* Then the partner of `T|` is the edge at the other end of L. Rules 3 and 4 answer L, and the block is {L}.
+  Rule 11 also answers L, or else x1 after the partner q|t or x0|x1. In this case the block lies in the stretch
+  without the tail, so it is the same in the shorter word.
+
+By repeating this, n ≤ 5 is reached. So the parts in the front are those that occur for n ≤ 5, and whether labels are
+exchanged with them is the same too. The new label set is always one of the sets described above. If the block
+contains T, it contains no other arc of the tail: `T|` is one of the partners, so no other arc of the type with a in
+the tail lies in the same stretch as T. (By program: the possible blocks were computed for n = 1 to 6. They are the
+same for 3, 4, 5 and 6, and every new label set that is conceivable was tested, section 9.)
 
 **How to read a row.** It gives a front, its label sets, the split and the number of the rule. The number after a
 label set is the *level* of this family; the highest level is 21. The last column gives, for every arc the rule may
@@ -365,6 +409,9 @@ the head of the row, which repeats front, label sets with levels, split and rule
    change; `[b<->d]`, exchange b and d; `[b->d->c->b]`, put d for b, c for d and b for c; `[mirror]`, read the front
    backwards; `[mirror, b<->d]`, do both, in any order. The renaming has to be applied to the label set as well.
 
+"+ labels", "labels only" and "(+ labels)" do not say which label sets can arise; they are those described above under
+"Type without a". If a line has only one result and no "for", that result holds for all of them.
+
 An example, from row 82 (`bdc dcb dcb`, split ac | bd, rule 16):
 
     x0 : p|q, y1|y0+q|t : block {t x0} -> bdc dcd bcb : B[d|c] for b; #80 [as is] for c, d, bc, bd, cd, bcd
@@ -373,9 +420,19 @@ The rule asks for the partner of x1|x2. If it is p|q, or if it is y1|y0 and the 
 block of x₀ is {t, x₀}. After its swap the word extends by Lemma B if all labels are b, and otherwise it lies in row
 80, whose front is this one.
 
-*To check a row*, go through the possible partners f of its first question, find the possible blocks by (P4), and
-compare with the lines that name f. Then test each E with the sets of section 4. For each `#n` apply the renaming to
-the new front and to the label sets, compare with the head of row n, and compare the two levels.
+An example with a renaming of three colours, from row 61 (`cba dcb cbc`, split ab | cd, rule 1):
+
+    x2 : q|t : block {p q x2} (+ labels) -> cba cdb cbd : #52 [mirror, b->d->c->b] for b, bc, bd, bcd; #89 [mirror, b->d->c->b] for c; #93 [mirror, b->d->c->b] for d, cd
+
+The new front is c b a c d b c b d. Put d for b, c for d and b for c, all three at once: b d a b c d b d c. Read this
+backwards: c d b d c b a d b, that is `cdb dcb adb`, the front of rows 52, 89 and 93. The label sets are renamed in the
+same way, but not reflected. For row 52 the sets b, bc, bd, bcd become d, bd, cd, bcd; these are the label sets of
+that row. For row 89 c becomes b, and for row 93 d and cd become c and bc.
+
+*To check a row*, first pass over the partners named that are not possible in it. Then go through the possible
+partners f of its first question, find the possible blocks by (P4), and compare with the lines that name f. Then test
+each E with the sets of section 4. For each `#n` apply the renaming to the new front and to the label sets, compare
+with the head of row n, and compare the two levels.
 
 <!-- BEGIN ROWS -->
 | Row | Front y₂y₁y₀ pqt x₀x₁x₂ | Label sets : level | Split | Rule | Result |
@@ -496,9 +553,10 @@ the new front and to the label sets, compare with the head of row n, and compare
 <!-- END ROWS -->
 
 *Proof.* Row by row, as said. All swaps are written out in `results/even_fans/cases.txt`. They were found and are
-checked by program, not by a person. The nine rows that follow are worked out in words. Between them they use every
-kind of rule: one question (rows 1, 21, 85), T and L with Lemma R (row 102), a second question (row 82), a second
-question about T| (row 93), and the rules 14, 15 and 17, which begin at another edge (rows 59, 97, 83). ∎
+checked by program; no person has gone through all of them. The nine rows that follow are worked out in words. Between
+them they use every kind of rule: one question (rows 1, 21, 85), T and L with Lemma R (row 102), a second question
+(row 82), a second question about T| (row 93), and the rules 14, 15 and 17, which begin at another edge (rows 59, 97,
+83). ∎
 
 In the examples "from the left" gives v₁, v₂, v₃ and "from the right" v_k, v_{k−1}, v_{k−2}, in this order. A change
 edge that is not named under a question cannot be the partner, because an odd number of change edges lies between the
@@ -656,17 +714,19 @@ for every k ≥ 3, and for k ≤ 8 it is part of the computation of RSST.
 
 ## 8. How it was found, and what failed
 
-All of this is machine data from search programs that are not in the repository, and no program here checks it. **"Not
-found" is not "does not exist".** A *class* is a front with a label set, up to renaming and reflection. *Order fixed*
-means: rounds are computed first for all classes, and a class may only lead to classes of an earlier round. "Optimal"
-is the word of the solver for the integer programme named.
+All of this is machine data from search programs that are not in the repository, and no program here checks it, but
+for the count of the fronts of the table in section 6. **"Not found" is not "does not exist".** A *class* is a front
+with a label set, up to renaming and reflection. *Order fixed* means: rounds are computed first for all classes, and a
+class may only lead to classes of an earlier round. "Optimal" is the word of the solver for the integer programme
+named.
 
 - *Classes.* The reducer leaves 301 classes. With swaps of one block all of them fall, for k = 12 and 14 in at most 11
   rounds.
 - *Number of fronts, swaps of one block.* With the order fixed the least cost (10 for a front, 1 for a class) is
   reached with 98 fronts and 462 classes, for k = 12 and for k = 14. This is not the least possible number: the table
-  of section 6 has 84 fronts (478 families). It was found with a free order and another cost. Whether fewer than 84
-  are possible is not known.
+  of section 6 prints 90 different fronts, which are 84 up to renaming and reflection (478 families). It was found
+  with a free order and another cost. Whether fewer than 84 are possible is not known. (The numbers 90 and 84 are
+  checked by program, unlike the rest of this section.)
 - *Blocks of both types swapped at once.* With the order fixed the optimum has 81 fronts and 407 classes. With a free
   order a solution with 78 fronts and 396 classes was found; the solver was stopped before it could say whether it is
   the best. Such swaps are not used, so that Lemma 3 of L016 is enough.
@@ -700,7 +760,9 @@ is the word of the solver for the integer programme named.
 rules, families, swaps, tests, patterns, pairs and false changes; and that the files named exist. Every line of
 `results/even_fans/cases.txt` is read. *Everything else is not read:* the proofs of Lemmas 2, A, B, R, of (P4) and of
 Theorem L, the colourings in the examples, and the explanations in section 6. They stand in the program as a copy made
-by hand. **So a false change of the prose is accepted.**
+by hand. **So a false change of the prose is accepted.** The last reader tried this: of 29 false changes, two were
+accepted, "odd" changed to "even" in Lemma B and x_{k−1} to x_{k−2} in the set N of Lemma 2. (Of section 6 outside
+the marks, the numbers of rows in which a named partner is passed over are read.)
 
 Results of 2026-12-25:
 
@@ -713,6 +775,8 @@ Results of 2026-12-25:
   conditions and k = 8, 10.
 - **Theorem L**: the table SETS; the 72 cells for all label sets; and every word that the merge and the edges allow,
   for k = 8, 10, 12: what does not extend has a row.
+- **The rules**: for every row, that the edge of the first question is a change edge, and that of a second question if
+  it is reached; which of the partners named are no change edge, and which are excluded by parity.
 - **Theorem T**: for every row, every word and every pattern of the split the rule is followed as printed. The result
   has to extend by one of Lemmas A, B, R, and also by "extends", or to be in a printed row with a lower level. k = 8,
   10, 12, 14: 2667094 pairs of a word and a pattern. The last column and `results/even_fans/cases.txt` have to be
@@ -738,9 +802,9 @@ Results of 2026-12-25:
   level that is too high would be harmless.
 
 **By hand only:** everything for k beyond the values named, that is, the general proof: Lemmas 2, A, B, R, (P4),
-Theorem L, and that one table serves for every k (section 6; the check without k supports it for tails with up to 6
-labels). What is taken from L016, and (2.1) of RSST. Section 8, and what is said of the outside repository, but for
-its merge, are reports.
+Theorem L, and that one table serves for every k (section 6; the hand proof there leads every tail to one with at most
+5 labels of the type without a, and the check without k covers 1 to 6). What is taken from L016, and (2.1) of RSST.
+Section 8, and what is said of the outside repository, but for its merge, are reports.
 
 ## Record
 
@@ -748,14 +812,25 @@ its merge, are reports.
 - **Errors and faults of earlier versions**, all mended, most of them found by the second reader. None concerned the
   theorem, a lemma or a row. (1) The head called Theorem T a hand proof; it is a proof by cases, found and checked by
   program. (2) The numbers 98 and 81 of section 8 were called optimal without saying "for one fixed order"; the table
-  itself has 84 fronts. (3) For the words with x₄ = x₆ = … = x_{k−4} the number 33 was said of one reducer; it is the
-  least over all found there. (4) It was not said which limits the search with new vertices had. (5) `cases.txt`
-  showed neither the partners nor which label set leads to which row, nor the renaming. (6) It was not said that a
-  rule may name a partner that is no change edge. (7) In row 1 the arc {x₀} was not mentioned.
-- **New in this text:** Lemma 2 is proved by one contraction, with the argument that p and x_{k−1} are not adjacent,
-  so that L010, L012 and L013 are not needed; (P4) had the name P3 before, and L016 uses (P3) for another fact; the
-  renamings and the lines for the cells in `cases.txt`; the examples for rows 21, 82, 93, 59, 97 and 83; the table of
-  all fans.
+  itself has 84 fronts up to renaming and reflection. (3) For the words with x₄ = x₆ = … = x_{k−4} the number 33 was
+  said of one reducer; it is the least over all found there. (4) It was not said which limits the search with new
+  vertices had. (5) `cases.txt` showed neither the partners nor which label set leads to which row, nor the renaming.
+  (6) It was not said that a rule may name a partner that is no change edge. (7) In row 1 the arc {x₀} was not
+  mentioned.
+- **Faults found by the third reader** (the second besides the writer), all in explanations, none in the theorem, a
+  lemma, a row or `cases.txt`. Each was tested before it was mended. (1) *A false sentence:* section 6 said "The edges
+  that a rule asks about are change edges in every row that uses it". In row 92 the second question of rule 11 is
+  about y1|y0, which is no change edge there. It did no harm, because that question is not reached. (2) Section 6 did
+  not say that a named partner may also be excluded by parity; this stopped the reader in row 20. (3) It was written
+  that the table has 84 fronts. It prints 90, and 84 is the number up to renaming and reflection. (4) The reason why
+  one table serves for every k was too short for long tails; it is now a full argument. (5) There was no example of a
+  renaming of three colours, and the label sets behind "(+ labels)" were left to the reader. While (1) was tested one
+  more false statement came up: that the partner that is no change edge is "always" y1|y0, "in row 92 also" y0|p. In
+  row 92 the only one is y0|p.
+- **New in the version before this one:** Lemma 2 is proved by one contraction, with the argument that p and x_{k−1}
+  are not adjacent, so that L010, L012 and L013 are not needed; (P4) had the name P3 before, and L016 uses (P3) for
+  another fact; the renamings and the lines for the cells in `cases.txt`; the examples for rows 21, 82, 93, 59, 97 and
+  83; the table of all fans.
 - **Faults of the programs, found while they were written.** The second program that goes through `cases.txt` first
   looked for the label that Lemma A needs among the old label sets of the row; row 29, where it arises by the swap,
   showed that this was wrong. It now computes all new label sets that can arise. The new wording of the table at the
