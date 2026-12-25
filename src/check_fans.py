@@ -476,14 +476,15 @@ def status_table(x: dict) -> list[str]:
         ["Theorem B", "for every odd k ≥ 3, no word of Theorem U that begins with e₁ = b is in S", "hand proof for all odd k "
          "(section 8)"],
         ["Chain C", "for every odd k ≥ 3, S contains a word of the family Qx or of the family Qd", "hand proof for all odd k "
-         "(section 8); that neither family has a word in S is **not proved**"],
+         "(section 8); that neither family has a word in S is **not proved**, and by L016 no longer needed"],
         ["**567**", "not in a minimal counterexample",
          f"list with **{x['total']}** things to check, word by word {x['by_word']} (section 4)"],
-        ["324", "the same", "proved in L012; here a second list, longer (section 5)"],
-        ["26, 622", "the same, by complete lists above the limit", "**candidates only** (section 5)"],
+        ["324", "the same", "proved in L012, and in words in the later draft L016; here a second list, longer (section 5)"],
+        ["26, 622", "the same, by complete lists above the limit", "**the lists are candidates only** (section 5); 622 is proved "
+         "in words in the later draft L016"],
         ["633", "the same, by a machine check only: every word on the ring extends or falls (section 3)",
          "**no proof for a reader here**; no list is kept"],
-        ["all fans", "reducible for every k", "**not proved** (sections 3 and 8)"]])
+        ["all fans", "reducible for every k", "**not proved** (sections 3 and 8); for all odd k proved in the later draft L016"]])
 
 
 def check_draft(text: str, proofs, found, computed: list[str]) -> None:

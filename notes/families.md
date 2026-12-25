@@ -77,8 +77,9 @@ No other of the 633 contains a fan with k ≥ d − 3 and k ≥ 3 (tested for d 
 Fan(5, 2) is contained in 148 of them, but it passes no test). A second program found Fan(d, d − 3) D-reducible for
 d = 6, …, 17, and Fan(d, d − 4) not D-reducible for d = 6, …, 15. A proof for all d would settle 24, 324, 567, 622
 and 633 together, besides 2, which has a proof already. (24 has a proof by hand in the draft L010, and all five have
-one found by computer, `results/merge_chains.csv`; what is missing is one argument for all d.) **None was found.** What
-was tried:
+one found by computer, `results/merge_chains.csv`; what is missing is one argument for all d.) **None was found** in this
+search. (Later, 2026-12-25: the draft `notes/draft-L016-odd-fans.md` has one for all even d, that is, for an odd number d − 3 of
+fives, with 2, 324 and 622 among them. For all odd d together there is still none here.) What was tried:
 
 - *A merge alone.* For d = 6, …, 13 no merge that passes Lemma C has only constant colourings that extend.
 - *A merge and a uniform list.* The fewest constant colourings that do not extend, among merges with none in C′,

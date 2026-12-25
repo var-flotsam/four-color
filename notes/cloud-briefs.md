@@ -116,6 +116,21 @@ to two families of words that are open. No configuration is settled by it.
 earlier versions of both texts and a third through those in the repository, before the
 latest corrections. Neither is adopted: nothing in them is counted as coverage.
 
+`brief-23` (2026-12-25, no brief was written) adds the draft `notes/draft-L016-odd-fans.md`:
+for every odd k >= 3 a vertex with a path of k fives around it is not in a minimal
+counterexample. It is a hand proof for the whole family, with 2, 324 and 622 among its
+members; 622 was only a candidate before (L013, a list with 106 by "List" and 154 by "Word by
+word"). A proof in words has no list, so it has no value in either column of L012. The draft
+can be read alone: it quotes one statement of RSST, (2.1), and proves the rest, also the
+special cases of Lemma F of L013, Lemma 1 of L012 and rule (S3) of L010 that it needs. The
+open families Qx and Qd of L013 are no longer needed for odd k. For all even k together
+nothing is proved. The statement (for all k) and the reducer are not new: the public repository
+github.com/jepatti/four-color reports a proof checked by Lean, which was not built or read here.
+`src/check_odd_fans.py` follows the finite steps for odd k up to 13 (larger k as an option), and
+`src/test_odd_fans.py` has second ways and damage tests. Two readers have gone through an
+earlier version of the lemmas; the proofs of the special cases, the example and the latest
+corrections have been read by nobody else. It is not adopted: nothing in it is counted as coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort

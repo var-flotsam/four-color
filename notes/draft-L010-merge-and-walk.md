@@ -1128,7 +1128,8 @@ Reader: 16 pairs and paths, 3 for the rule, 1 for the 12 words, 6 for the common
 - Shortest lists found (made only of windows, fans and tail families), each too long: 396: 63 lines; 25: 77; 6:
   81; 324: 82; 202: 85; 236: 88; 134: 89; 71: 136; 70: 137; 109: 140; 72: 153. These numbers come from a search
   program that is not in the repository; the lists are not kept and no checker has read them. (396 has a proof in
-  words by now, Theorem G of L011.)
+  words by now, Theorem G of L011; 324 has a list in the draft [L012](draft-L012-added-edges.md) and a proof in words in the draft
+  [L016](draft-L016-odd-fans.md).)
 - **236** (ring 12), merge {1, 7, 9, 11}, {2, 4, 6}, and **390** (ring 12), merge {1, 5, 7, 9, 11}, {2, 4}: 58
   constant colourings do not extend, but each of them falls to a single Kempe step (`src/check_merge_walk.py`).
   This is the pattern of Theorem C, so an argument in words may exist. For 236 one was sketched, not finished.

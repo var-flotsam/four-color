@@ -621,7 +621,9 @@ found" is not "does not exist"**. Only the first table and what is said of 4 in 
 - **The folding merge for the fans.** The configurations 2, 24, 324, 567, 622 and 633, called fans here, are a vertex h with
   a path of fives around it (this has nothing to do with the families of swaps of that name). No uniform argument was found
   for them here. (L013 has since a merge with added edges for every length of the path, which leaves 2^m words for
-  a path of k fives, m = ⌊(k − 1)/2⌋, and a hand proof that every proper non-crossing merge is safe for all fans, the folding merge included. That those words can always be refuted is not proved there either; for odd k its section 8 refutes half of them.) A natural merge folds the path together: {1, 3}, {4, r}, {5, r − 1}, … The table shows how far Kempe steps on
+  a path of k fives, m = ⌊(k − 1)/2⌋, and a hand proof that every proper non-crossing merge is safe for all fans, the folding merge included. That those words can always be refuted is not proved there either; for odd k its section 8 refutes half of them. The still later draft
+  [L016](draft-L016-odd-fans.md) proves with another reducer that for every odd k no such configuration is in a minimal counterexample, so also 2, 324 and
+  622; for all even k together there is no proof here.) A natural merge folds the path together: {1, 3}, {4, r}, {5, r − 1}, … The table shows how far Kempe steps on
   the ring go with it. "Settled within the list" counts the words left over that can be settled if only words left over are
   allowed on the way; "with helpers" allows every word of the ring; "rounds" is the largest number of rounds a word then
   needs (a word falls in round n if for one split every pattern has a swap to a word that extends or fell before round n).
@@ -644,7 +646,8 @@ found" is not "does not exist"**. Only the first table and what is said of 4 in 
   gives a *short* list was not decided.
 - For 24 the argument in section 4 uses that only two ring vertices have the merged colour. With more fives in the path the
   lists of the middle fives are no longer all in the other three colours, and no replacement was found. For 622 the shortest
-  list found has 44 lines for a merge that leaves 37 words, too long with the rest; for 633 no list was looked for.
+  list found has 44 lines for a merge that leaves 37 words, too long with the rest; for 633 no list was looked for. (L013 has a list for 622 with 106 things to check, word by word 154, a candidate; the
+  later draft [L016](draft-L016-odd-fans.md) proves 622 in words, without a list.)
 - **Configuration 26.** The best merges with added edges found (called *reducers* below) have 5 to 12 words that do not
   extend, but these lie deep: every derivation found passes through many helpers. Tried: all non-crossing merges with added
   edges that pass Lemma C, also with one new vertex in the disc; contracts of RSST's kind; families of swaps that must be
@@ -673,7 +676,8 @@ L010 has proofs of 12, 21, 24, 27, 38, 45, 46, 48, 82, 92, 93, 344, 350 and 383;
 is replaced: for the configurations that occur twice there are now two proofs. For 105 the proof of L011 is in words, with
 22 things to check by its own count, and the list here is a second proof. 349 was a candidate in L010 (64); the argument in
 section 4 brings it below the limit. For 3 L010 has a checked list of 42 lines for another merge, which it calls a candidate
-and did not write up. 4, 6, 7, 25, 324 and 355 have no other proof in L010 or L011.
+and did not write up. 4, 6, 7, 25, 324 and 355 have no other proof in L010 or L011. (324 has a proof in words in the later draft
+[L016](draft-L016-odd-fans.md), with all fans for odd k; it has no list, so neither count applies to it.)
 
 **Later: L014.** The draft [L014](draft-L014-two-fronts-and-tables.md) proves 45, 46, 70, 71, 72, 92, 93, 107 and 108 by one
 argument in words. It also has case tables for some configurations that sections 6 and 7 name as candidates or as too long.

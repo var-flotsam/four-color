@@ -15,6 +15,11 @@ as it stands here and followed it for odd k from 3 to 13 with programs written s
 in it, but found one sentence that reads too wide; see "Record". The corrections made after that have been read by
 nobody else.
 
+**Later: L016.** The draft [L016](draft-L016-odd-fans.md) proves for every odd k ≥ 3 that Fan(k) does not appear in a
+minimal counterexample, so also for 2, 324 and 622. It uses another reducer than Theorem U. Of section 8 it takes the
+Lemmas B1 to B7, (P1), (P2) and Lemma E, with their proofs; **the open families Qx and Qd are no longer needed for odd k**.
+For even k nothing is changed by it. The pointers to L016 here are younger than the readings.
+
 **What it rests on.** The adopted L004 (Lemma C with its parts C1, C3, C4) and the **draft**
 [L012](draft-L012-added-edges.md): its Lemma 1 on added edges, its Rule P, its lemmas on parts and its way to count.
 Through L012 it rests on the drafts L007, L008 and section 1 of L010, and on the statements of Robertson, Sanders,
@@ -35,12 +40,12 @@ F has nothing to do with Fact F of L007.)
 | Theorem U | for every k ≥ 3, S contains one of 2^m explicit words, m = ⌊(k − 1)/2⌋ | hand proof for all k; checked for 3 ≤ k ≤ 12 |
 | Fact (1) | in a word of Theorem U, for two of the splits, any non-empty swap of arcs of the type of p without that of p gives a word that extends | hand proof for all k (section 8) |
 | Theorem B | for every odd k ≥ 3, no word of Theorem U that begins with e₁ = b is in S | hand proof for all odd k (section 8) |
-| Chain C | for every odd k ≥ 3, S contains a word of the family Qx or of the family Qd | hand proof for all odd k (section 8); that neither family has a word in S is **not proved** |
+| Chain C | for every odd k ≥ 3, S contains a word of the family Qx or of the family Qd | hand proof for all odd k (section 8); that neither family has a word in S is **not proved**, and by L016 no longer needed |
 | **567** | not in a minimal counterexample | list with **60** things to check, word by word 96 (section 4) |
-| 324 | the same | proved in L012; here a second list, longer (section 5) |
-| 26, 622 | the same, by complete lists above the limit | **candidates only** (section 5) |
+| 324 | the same | proved in L012, and in words in the later draft L016; here a second list, longer (section 5) |
+| 26, 622 | the same, by complete lists above the limit | **the lists are candidates only** (section 5); 622 is proved in words in the later draft L016 |
 | 633 | the same, by a machine check only: every word on the ring extends or falls (section 3) | **no proof for a reader here**; no list is kept |
-| all fans | reducible for every k | **not proved** (sections 3 and 8) |
+| all fans | reducible for every k | **not proved** (sections 3 and 8); for all odd k proved in the later draft L016 |
 <!-- END STATUS -->
 
 **567 is within the limit of about 60 by the first count only.** The limit was set for this work. Counted word by
@@ -173,7 +178,9 @@ allow exactly 2^m are left over: two for 2 and 24, four for 324 and 567, eight f
 
 ## 3. What is missing for all fans
 
-It would be enough to show, for all m, that the 2^m words of Theorem U are not in S. **This is not proved here.** For
+It would be enough to show, for all m, that the 2^m words of Theorem U are not in S. **This is not proved here.** (For
+odd k the later draft [L016](draft-L016-odd-fans.md) reaches the goal with another reducer, so there nothing is missing any more; for
+even k it is.) For
 odd k section 8 proves it for half of the words, those with e₁ = b, and leads the others to two families, Qx and Qd,
 that are open. For all even k together only fact (1) is proved. (24 and 567, that is k = 4 and 6, have proofs of their
 own, in L012 and in section 4.) What else is known are results of programs, and they do not settle whether some fixed
@@ -321,7 +328,9 @@ checked in every line. The six lemmas P36 to P41 on a run of four fives, which o
   that count leaves out comparing 18 families of swaps with all patterns.
   The later draft [L014](draft-L014-two-fronts-and-tables.md) has a case table for 26 with 53 things to check by a
   kinder count of its own; counted as here it has 94 (word by word 101), so by the rules used here 26 is still open.
-- **622: candidate.** For 622 there is a list with 106 (word by word 154), `results/added_edges/L013-622.txt`.
+- **622: candidate.** For 622 there is a list with 106 (word by word 154), `results/added_edges/L013-622.txt`. As a list it
+  stays a candidate. The later draft [L016](draft-L016-odd-fans.md) proves 622 in words, with all odd k at once; that proof has no
+  list, so it has no number to compare with 106 or 154.
 
 **One more tool: new vertices.** Lemma 1 of L012, with all its assumptions, stays true if one also puts new vertices
 into the empty disc, *fewer than K has*, outside the hulls of the blocks and not on added edges, and draws new edges
@@ -384,7 +393,7 @@ need `numpy` for the rounds of section 3. They use the tools of L012 (`src/added
   `src/check_fans.py` looks for. Of the status table at the head the program computes only the numbers for 567 and the
   range of k; the rest is compared with a copy in the program, so that it cannot be changed unnoticed. Other numbers
   and sentences of the prose are not compared, and a false change there is accepted.
-- **Damage**: `src/test_fans.py` changes the lists, the new lemmas and this text, one place at a time; 6056 changes
+- **Damage**: `src/test_fans.py` changes the lists, the new lemmas and this text, one place at a time; 6093 changes
   are refused, each for a reason expected; 63 more give another right line (a second name for a small family of swaps,
   another right row of Lemma F, or labels in the table of section 8 for which the proof holds as well: b, c, d for Qt,
   and b, c for Y), which is shown separately. Changed rows of Lemma F and changed entries of the table of Theorem U
@@ -404,7 +413,8 @@ RSST.
 
 ## 8. Half of the words for every odd k
 
-**That no fan appears in a minimal counterexample is not proved here either.** What is new: for odd k no word of
+**That no fan appears in a minimal counterexample is not proved here either.** (For odd k it is proved in the later draft
+[L016](draft-L016-odd-fans.md). It takes over Lemmas B1 to B7 and does not need Theorem U, Theorem B, Chain C, Qx or Qd.) What is new: for odd k no word of
 Theorem U with e₁ = b is in S (Theorem B), and if one with e₁ = c is in S, then so is a word of one of two explicit
 families (Chain C). Those two families, Qx and Qd, are open, and for all even k together only Fact (1) is proved (for
 k = 4 and 6 there are the proofs of 24 and 567). Theorem B removes 1 of the 2 words for 2, 2 of 4 for 324 and 4 of 8
@@ -536,13 +546,14 @@ in S. The last sentence follows with Theorem U. ∎
   swap gives a word of Qd. ∎
 
 **What is open.** If for every odd k no word of Qx and no word of Qd is in S, no fan with odd k appears in a minimal
-counterexample. **Neither is proved for all odd k.** For k = 3 there is no word of Qx, and for k ≤ 7 all words of both
+counterexample. **Neither is proved for all odd k.** (Neither is needed any more: the later draft
+[L016](draft-L016-odd-fans.md) proves the conclusion without these families. Whether they meet S for large k stays unproved.) For k = 3 there is no word of Qx, and for k ≤ 7 all words of both
 are settled by the rounds of section 3. The program settles Qx for k = 5, 7, 9 and 11, always in two layers: for ac |
 bd every pattern of the word has a swap that extends, or that one Kempe step settles. Programs that are not in the
 repository report the same for k = 13 and 15, and that all words of Qd fall for k ≤ 11; there the word with all labels
 c needs 4, 6, 5, 7, 7 rounds for k = 3, 5, 7, 9, 11.
 
-**Lemma B7 (Y).** This family is not used here; it was looked at as a helper for Qd, and the proof is by the second
+**Lemma B7 (Y).** This family is not used here (L016 uses it, under the name G1); it was looked at as a helper for Qd, and the proof is by the second
 reader. Arcs: {p, q, t}, {x₀, x₁}, {x₂}, and so on. If {x₀, x₁} is a block: `d c d b a d a τ` → E (c, b, c). Otherwise
 its block contains an ab-arc after x₂, and the block of {x₂} consists of x₂ and perhaps some labels:
 `d c d a b c a τ′` → E (c, d, b). ∎ In a word of Qd, for ac | bd, {t} alone gives `d c b c b d a τ` → E (d, c, b). So
