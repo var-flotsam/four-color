@@ -43,6 +43,9 @@ kinder count says. For 36 there is no proof here, and section 8 says what cannot
 11 (70 / 111), 13 (82 / 134), 14 (47 / 88), 28 (80 / 138), 29 (84 / 126), 31 (35 / 82), 33 (72 / 114), 117 (76 / 140), 325 (57 / 80 and 54 / 113), 326 (53 / 107), 329 (59 / 100),
 and 567 (59 / 93). With 325, 326 and 567 there are 14 of the 31 within 60 by List. By Word by word there are still only 19 (52), 48 (58) and 77 (53). The tables here do not take this into account.
 
+(The later draft [L019](draft-L019-rows-of-fives.md) treats 113, 329 and 344 as members of families with a hub of any
+size, 344 in words and the others by tables that programs have checked. It has no lists, so neither count applies to it.)
+
 ## 1. The method
 
 For each of the 30 configurations, all but 36, a reducer with at most three added edges is given that satisfies Lemma

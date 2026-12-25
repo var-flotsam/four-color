@@ -148,6 +148,17 @@ Where the number grows, one argument would have to treat a growing number of col
 argument was found. For the other families the numbers show no obstacle, but these families were not studied one by
 one. 8, 19 and 100 are wheels of L009, where there is a proof for every length.
 
+(Later, 2026-12-25: the draft `notes/draft-L019-rows-of-fives.md` treats 5, 27, 329, 572 with every longer member at
+once, although the number grows: the words that are left over fall into finitely many kinds that do not depend on the
+length. It does the same for the families of 8 and 344, of 38 and 583, of 24 and 113, and of 405; only the first of
+these has a proof in words, the others have tables that programs have checked. The outside project named there had
+reported the statements before.)
+
+*What the count of families above leaves out* (added 2026-12-25). It asks that both neighbours u, w of the new vertex
+lie in K. A run may also end at a vertex of the ring; such families are not among the 74. If they are counted too,
+there are 144 with at least three members of consecutive hub sizes, and 5, 27, 329, 572 begins with 2.
+`notes/outside-families.md`, section 4, has the numbers; the program that counted them is not in the repository.
+
 **Corrected here.** The report of this search said that the number grows in all 74 families, and concluded that no
 proof with a bounded number of steps is possible with these merges. A second reader found that false: the table above
 was counted again from the stored numbers, and for 8, 19, 100, for 18, 81 and for 14, 51 the second reader computed

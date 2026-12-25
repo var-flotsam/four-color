@@ -25,6 +25,8 @@ have ring size 10.) Proofs of 1, 2, 5 and 8 are adopted, 12 has one in L010, and
 about 60 things to check that was set for this work.
 (The later draft [L014](draft-L014-two-fronts-and-tables.md) has a case table for 26 with 53 things to check by a kinder
 count of its own. Counted as here it has 94 and 101, more than the list here.)
+(The later draft [L019](draft-L019-rows-of-fives.md) treats 24, 27, 38 and 344 as members of families with a hub of any
+size, 344 in words and the others by tables that programs have checked. It has no lists, so neither count applies to it.)
 
 The columns "List" and "Word by word" are two ways to count what a reader has to check in the list, "In words" is the
 count for the argument in section 4. The column "In L010 or L011" has the counts of those drafts; it was copied by hand.

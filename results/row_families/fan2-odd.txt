@@ -1,0 +1,56 @@
+# Fan2, odd hub: s = 6, N = 5 + 2m, r = 6 + 2m
+# Theorem 0 of the draft L019 (notes/draft-L019-rows-of-fives.md), section 8 of which says how this file is read.
+# Checked by src/check_row_families.py and src/test_row_families.py.
+
+[END]
+| vertex | neighbours in cyclic order |
+|---|---|
+| x | y, h, 2, 3, 4 |
+| y | h, x, 4, 5, u |
+| u | h, y, 5, 6, f₁ |
+| h | 1, 2, x, y, u, f₁, …, f₂ₘ |
+
+[CONTRACTION]
+| one vertex | made of | contracted edges | deleted edges |
+|---|---|---|---|
+| M | x, 2, 4 | x–2, x–4 | – |
+| M′ | h, u, 6, f₂ⱼ, s + 2j | h–u, u–6, h–f₂ⱼ, f₂ⱼ–s + 2j | – |
+| gives | {2, 4}, {6, 8, …, r} | 2 ≠ 6 | |
+
+[RING]
+| one of | one of | path between them | on one side | on the other side |
+|---|---|---|---|---|
+| 1 | 3 | h, x | 2 | u |
+| 1 | 4, 5 | h, y | x | u |
+| 2, 3 | 5, 6 | x, y, u | 4 | h |
+| 4 | 6 | y, u | 5 | h |
+
+[ARMS]
+| the ring vertex | path from it to h | on the side of s |
+|---|---|---|
+| 3, 4 | x, h | u |
+| 5 | y, h | u |
+
+[BLOCKS]
+| pair | and | path between them | on one side | on the other side |
+|---|---|---|---|---|
+| 2 | 4 | x | 3 | h |
+
+[FRONTS]
+4 fronts always extend: `bcacba` E bdc, `bcacda` E dbc, `bcbcda` E dbc, `bcdcba` E bdc.
+
+The other 2 fronts, by the set of labels:
+
+- `bcbcba`: Lemma 1 for every set
+- `bcdcda`: H, hub d, abc for ∅, {d}; Lemma 2 for {b}, {bc}, {bd}, {bcd}; Lemma 3 for {c}, {cd}
+
+[LEMMAS]
+1. `bcbcba`, labels b, c, d; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6
+   - 4, not with 2, 6 → `bcbaba` E dcd
+   - 3, not with 5 → `bcdcba` E bdc; with 1: `dcdcba` E bdc
+2. `bcdcda`, labels b, c, d, at least one b; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6
+   - 4, not with 2, 6 → `bcdada` E* bcb
+   - 3, not with 5 → `bcbcda` E dbc; with 1: `dcbcda` E dbc
+3. `bcdcda`, labels c, d, at least one c; ad ∣ bc; arcs 12 · 3 · 4 · 56
+   - 12 and 4, not with L₁ → `cbdbda` L2 (b ↔ c)
+   - 56 → `bcdcad` R bdc; with 3: `bcacad` R bdc
