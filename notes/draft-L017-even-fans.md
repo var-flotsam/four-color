@@ -13,6 +13,15 @@ of the colour sets left to a program. *The other 80 rows have only been checked 
 read by nobody else:** in section 6 the part on long tails, which was written out after an argument of that reader,
 the part on partners that a rule names but that are not possible, and the examples of a renaming and of label sets.
 
+*A second proof exists.* The later draft [L020](draft-L020-even-fans-second-proof.md) proves the same theorem with
+another reducer and other cases: 34 rows with 51 fronts and 255 swaps, and a theorem in words on the ends of the ring.
+**Recommendation: who wants to follow one of the two should read L020,** because it is shorter, by a factor of about
+1.8 to 2.0 in fronts and swaps, and because each of its swaps has one definite result, so that no blocks have to be
+found. This draft stays as a second set of cases. For it speaks that it has been read more: two readers went through
+it and 33 of its rows were followed from the text, while L020 has had one reader, for an earlier version, and nobody
+has followed all of its swaps either. L020 quotes Lemmas A and B from section 4 here; nothing here depends on L020.
+(This paragraph is younger than the readings.)
+
 A *fan* Fan(k), k ≥ 3, is a vertex h, the *hub*, of degree k + 3 with a path v₁, …, v_k of vertices of degree 5
 (*fives*) around it. The configurations 2, 24, 324, 567, 622 and 633 of the list of Robertson, Sanders, Seymour and
 Thomas (RSST) are Fan(3), …, Fan(8). For odd k the draft [L016](draft-L016-odd-fans.md) has a proof.

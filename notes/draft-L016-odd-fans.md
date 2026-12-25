@@ -13,6 +13,11 @@ remark on even k after Lemma 2, the first item of section 8 with its table, and 
 pointers to the later draft [L017](draft-L017-even-fans.md), which treats even k ≥ 8 and uses section 1 and Lemmas 1
 and 3 of this text, are younger still.
 
+*For even k ≥ 8 there are two proofs,* L017 and the still later draft [L020](draft-L020-even-fans-second-proof.md).
+Both rest on section 1 and Lemmas 1 and 3 of this text and need no other draft for their foundations. Recommended is
+L020, because it has about half as many cases (255 swaps for 476) and each swap has one definite result; L017 has been
+read more. For odd k this text is the only proof here for the whole family.
+
 A *fan* Fan(k), k ≥ 3, is a vertex h, the *hub*, of degree k + 3 with a path v₁, …, v_k of vertices of degree 5
 (*fives*) around it. The configurations 2, 24, 324, 567, 622 and 633 of the list of Robertson, Sanders, Seymour and
 Thomas (RSST) are Fan(3), …, Fan(8).

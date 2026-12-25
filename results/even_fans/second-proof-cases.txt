@@ -1,0 +1,319 @@
+ROW 1 | bca cbc acb : d,bd | ab | ask y2|y1
+  p|q -> bca cbd adb : A[d|c]
+  t|x0 -> bca cbc adb : A[d|c]
+  x1|x2 tail -> bca cbc acb : A[c|c]
+  T2 -> aca cbc acb tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  y1|y0 -> bda cbc acb : A[c|d]
+ROW 1 | bca cbd acb : bd,d | ab | ask y2|y1
+  p|q -> bca cbc adb : A[d|c]
+  t|x0 -> bca cbd adb : A[d|c]
+  x1|x2 tail -> bca cbd acb : A[c|c]
+  T2 -> aca cbd acb tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  y1|y0 -> bda cbd acb : A[c|d]
+ROW 1 | bca cbc acb : b | ab | ask y2|y1
+  p|q -> bca cbd adb : A[d|c]
+  t|x0 -> bca cbc adb : A[d|c]
+  x1|x2 -> bcb cac bcb : B[cd|cd]
+  y1|y0 -> bda cbc acb : A[c|d]
+ROW 1 | bca cbd acb : b | ab | ask y2|y1
+  p|q -> bca cbc adb : A[d|c]
+  t|x0 -> bca cbd adb : A[d|c]
+  x1|x2 -> bcb cad bcb : B[c|cd]
+  y1|y0 -> bda cbd acb : A[c|d]
+ROW 2 | bca cdb acd : bd,d | ab | ask T2
+  x0|x1 -> bca cdb adc : A[d|c]
+  T1 tail -> bca cdb acd : A[c|c]
+  y2|y1 -> aca cdb acd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  y0|p -> acb cdb acd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+ROW 2 | bca cdc acd : bd,d | ab | ask T2
+  x0|x1 -> bca cdc adc : Th1.1 left end, s = c
+  T1 tail -> bca cdc acd : A[c|c]
+  y2|y1 -> aca cdc acd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  y0|p -> bca cdc bcd tail * : R[c|cd] right end, hub = b, beta = a, l = d
+ROW 2 | bca cdb acd : b | ab | ask x0|x1
+  q|t -> bca cda bcd : B[c|cd]
+  x2|x3 -> bca cdb adc : A[d|c]
+  y1|y0 -> bcb cda bcd : B[c|cd]
+ROW 3 | bca cbc bcd : bd,d | ab | ask T2
+  q|t x0|x1+q|t -> bda dbc bcd : A[c|d]
+  x0|x1+y2|y1 -> aca cbc acd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  x0|x1+y0|p -> acb cbc acd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  T1 tail -> bca cbc bcd : A[c|c]
+  y2|y1 -> aca cbc bcd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  y0|p -> acb cbc bcd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+ROW 3 | bca cdc bcd : bd,d | ab | ask T2
+  x0|x1+y2|y1 -> aca cdc acd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  x0|x1+y0|p -> acb cdc acd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  T1 tail -> bca cdc bcd : A[c|c]
+  y2|y1 -> aca cdc bcd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  y0|p -> bca cdc acd tail * : R[c|cd] right end, hub = b, beta = a, l = d
+ROW 3 | bca cbc bcd : b | ab | ask y2|y1
+  p|q -> bda dbc bcd : A[c|d]
+  t|x0 -> bcb cac bcd : B[c|cd]
+  x2|x3 -> bcb cac acd : B[c|cd]
+  y1|y0 -> bda cbc bcd : A[c|d]
+ROW 4 | bcb dcd cdb : bc,c | ab | ask y0|p
+  x1|x2 tail -> bdb dcd cdb : Th1.2 right end, s = d
+  T2 -> bcb dcd cda tail * : R[d|c] right end, hub = b, beta = a, l = c
+  y1|y0 -> bca dcd cdb : A[d|c]
+ROW 5 | bcb dcd bdc : bc,c | ab | ask T2
+  x0|x1 -> bcb dcd bdc tail * : R[d|c] right end, hub = b, beta = a, l = c
+  T1+x0|x1 tail+x0|x1 y2|y1+x0|x1 -> bca dcd adc : A[d|c]
+  T1+y2|y1 tail+y2|y1 -> bcb cdc bcd : Th1.2 right end, s = c
+  T1+y0|p tail+y0|p y2|y1+y0|p -> bca dcd bdc : A[d|c]
+  tail+T1 tail+tail y2|y1+T1 y2|y1+tail -> bdb dcd bdc : Th1.2 right end, s = d
+  y0|p -> bcb dcd adc tail * : R[d|c] right end, hub = b, beta = a, l = c
+ROW 6 | bca cbd bad : bd | ab | ask y2|y1
+  p|q -> bca cbc bac : A[d|c]
+  t|x0 -> bca cbd bac : A[bd|c]
+  x2|x3 tail -> bca cbd bad : A[c|c]
+  T2 -> aca cbd bad tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  y1|y0 -> bda cbd bad : A[c|d]
+ROW 6 | bca cdb dab : d,bd | ab | ask y2|y1
+  q|t -> bca cdb cab : A[d|c]
+  x0|x1 tail -> bca cdb dab : A[c|c]
+  T2 -> aca cdb dab tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  y1|y0 -> bda cdb dab : A[c|d]
+ROW 6 | bca cbd bad : b | ab | ask x2|x3
+  q|t -> bca cbc bac : A[d|c]
+  x1|x2 -> bca cbd bac : A[bd|c]
+  y2|y1 -> bcb cad abd : B[c|cd]
+  y0|p -> bca cad abd : B[c|cd]
+ROW 7 | bca cdc acb : d,bd | ab | ask T2
+  x0|x1 -> bca cdc adb : A[d|c]
+  T1 tail -> bca cdc acb : A[c|c]
+  y2|y1 -> aca cdc acb tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  y0|p -> acb cdc acb tail * : R[cd|c] left end, hub = b, beta = a, l = d ; R[c|cd] right end, hub = a, beta = b, l = d
+ROW 8 | bac dcb acb : b | ac | ask t|x0
+  q|t -> bac dcd acb : A[c|cd]
+  x1|x2 -> bac dcb cab : A[d|cd]
+  T1 tail xe|y2 -> bac dcb acd : A[c|cd]
+  y0|p -> bac bcd acb : A[c|d]
+ROW 9 | bca bdc dab : b | ac | ask y2|y1
+  t|x0 -> bca dbc dab : A[cd|c]
+  x1|x2 -> dca bdc dad : A[b|c]
+  T1 tail xe|y2 -> dca bdc dab : A[cd|c]
+  y0|p -> bac bdc dab : A[cd|d]
+ROW 10 | bac dbc bcb : b | ac | ask x0|x1
+  t|x0 -> bac dbc dcb : A[c|cd]
+  x1|x2 -> bac dbc bab : A[d|cd]
+  T1 tail xe|y2 -> bac dbc bcd : A[c|cd]
+  y0|p -> dac dbc bcd : A[c|b]
+ROW 11 | bca bdc acb : b,bd,d | ac | ask y2|y1
+  x1|x2 -> bca dbc acb : #1 bca cbd acb same colours reflected
+  T1 tail xe|y2 -> dca bdc acb : #2 bca cdb acd same colours reflected
+  y0|p -> bac bdc acb : A[c|d]
+ROW 11 | bca bdc acd : d,bd,b | ac | ask y2|y1
+  x1|x2 -> bca dbc acd : #2 bca cdb acd b>d d>b reflected
+  T1 tail xe|y2 -> dca bdc acd : #1 bca cbd acb b>d d>b reflected
+  y0|p -> bac bdc acd : A[c|d]
+ROW 12 | bcd cbc acb : bd,d | ab | ask T1
+  p|q -> bcd cbd adb : A[d|c]
+  t|x0 -> bcd cbc adb : A[d|c]
+  x1|x2 -> bcd cbc aca tail * : R[cd|c] left end, hub = a, beta = b, l = d
+  tail T2 -> bcd cbc acb : A[c|c]
+ROW 12 | bcd cdc acb : d,bd | ab | ask T1
+  t|x0 -> bcd cdc adb : A[d|c]
+  x1|x2 -> bcd cdc aca tail * : R[cd|c] left end, hub = a, beta = b, l = d
+  tail T2 -> bcd cdc acb : A[c|c]
+ROW 12 | bcd cbc acb : b | ab | ask y2|y1
+  p|q -> bcd cbd adb : A[d|c]
+  t|x0 -> bcd cbc adb : A[d|c]
+  x1|x2 -> bcd cac bcb : B[cd|c]
+ROW 13 | bcd cdb cdb : bd,b,d | ad | ask x1|x2
+  p|q y1|y0+y0|p -> bcd cdc bdb : #4 bcb dcd cdb c>d d>c reflected for d,bd ; B[d|c] for b
+  x0|x1 -> bcd cdb cab : A[d|c]
+  x2|x3 tail T2 -> bcd cdb cdc : Th1.4 left end, s = c
+  y1|y0+q|t -> bca cdb cab : A[d|c]
+ROW 14 | bcd cbd cbd : d,bd,b | ab | ask x0|x1
+  q|t -> bcd cbc dbd : #5 bcb dcd bdc b>c c>d d>b reflected for b,bd ; B[b|c] for d
+  x1|x2 -> bcd cbd cad : A[b|c]
+  T1 tail y2|y1 -> bcd cbd cbc : Th1.4 left end, s = c
+ROW 15 | bca bcd adb : bc,c | ac | ask y0|p
+  p|q -> bca dcd adb : A[d|c]
+  t|x0 -> bca dcb adb : Th1.1 left end, s = c
+  x2|x3 tail T2 -> dca bcd adb : A[d|c]
+  y2|y1 -> bac bcd adb : #6 bca cdb dab c>d d>c reflected
+ROW 15 | bca bcd adc : c,bc | ac | ask y0|p
+  p|q -> bca dcd adc : A[d|c]
+  t|x0 -> bca dcb adc : A[d|c]
+  x1|x2 tail T2 -> dca bcd adc : A[d|c]
+  y2|y1 -> bac bcd adc : #6 bca cbd bad b>d c>b d>c reflected
+ROW 16 | bca cbc bcb : d,b,bd | ac | ask x0|x1
+  p|q -> bca cdc dcb : #12 bcd cdc acb same colours reflected for d,bd ; B[c|cd] for b
+  t|x0 -> bca cbc dcb : #12 bcd cbc acb same colours reflected
+  x1|x2 -> bca cbc bab : A[d|c]
+  T1 tail xe|y2 -> bca cbc bcd : #3 bca cbc bcd same colours
+ROW 17 | bcd cbd abd : b,d,bd | ac | ask x0|x1
+  t|x0 -> bcd cbd cbd : #14 bcd cbd cbd same colours
+  x2|x3 tail T2 -> bcd cbd adb : A[d|c]
+  y2|y1 -> bcb cdb abd : Th1.2 right end, s = b
+  y0|p -> bcd cdb abd : A[b|c]
+ROW 18 | bca bcd adb : b | ab | ask y2|y1
+  t|x0 -> bcb acd adb : B[cd|cd]
+  x1|x2 -> bcb acd bdb : B[cd|cd]
+  y1|y0 -> bda bcd adb : #11 bca bdc acb c>d d>c
+ROW 18 | bca bcd adc : b | ab | ask y2|y1
+  t|x0 -> bcb acd adc : B[d|cd]
+  x2|x3 -> bcb acd bdc : B[d|cd]
+  y1|y0 -> bda bcd adc : #11 bca bdc acd c>d d>c
+ROW 19 | bca bdc bcd : bd,d | ab | ask T2
+  p|q x0|x1+t|x0 -> bda bdc bcd : #17 bcd cbd abd b>d d>b reflected
+  x0|x1+y1|y0 -> aca bdc acd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  T1 tail -> bca bdc bcd : Th1.1 right end, s = c
+  y2|y1 -> aca bdc bcd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+ROW 19 | bca bdc bcd : b | ab | ask y2|y1
+  t|x0 -> bcb adc bcd : B[c|cd]
+  x2|x3 -> bcb adc acd : B[c|cd]
+  y1|y0 -> bda bdc bcd : #17 bcd cbd abd b>d d>b reflected
+ROW 20 | bca cbd bdb : b | ab | ask y0|p
+  p|q+t|x0 y1|y0+t|x0 -> aca cbd ada tail b : B[cd|cd]
+  p|q+x1|x2 y1|y0+x1|x2 -> aca cbd bda tail b : B[cd|cd]
+  p|q+y1|y0 -> bca cbc bcb : #16 bca cbc bcb same colours
+  t|x0 -> bca cad bdb : B[cd|cd]
+  x1|x2 -> bca cad adb : B[cd|cd]
+  y1|y0+p|q -> bda dbd bdb : #16 bca cbc bcb c>d d>c
+ROW 21 | bcd cdb adb : b,d,bd | ac | ask t|x0
+  p|q -> bcd cbd adb : A[d|c]
+  x0|x1 -> bcd cdb cdb : #13 bcd cdb cdb same colours
+  T1 tail xe|y2 -> bcd cdb abd : A[b|c]
+  y1|y0 -> bcb cbd adb : #20 bca cbd bdb c>d d>c reflected for b ; Th1.2 right end, s = d for d,bd
+ROW 22 | bca bdc dcb : d,bd | ab | ask T2
+  p|q -> bda bdc dcb : #21 bcd cdb adb same colours reflected
+  T1 tail -> bca bdc dcb : Th1.1 right end, s = c
+  y2|y1 -> aca bdc dcb tail * : R[c|cd] right end, hub = a, beta = b, l = d
+ROW 22 | bca bdc dcb : b | ab | ask y2|y1
+  x1|x2 -> bcb adc dcb : B[c|cd]
+  y1|y0 -> bda bdc dcb : #21 bcd cdb adb same colours reflected
+ROW 23 | bca dbc bcb : b,d,bd | ac | ask y2|y1
+  t|x0+x0|x1 T1+x0|x1 tail+x0|x1 xe|y2+x0|x1 -> bca dbc bab : A[d|c]
+  t|x0+x2|x3 t|x0+tail t|x0+T2 -> dca dbc dcb : #19 bca bdc bcd b>d d>b
+  x1|x2 -> dca dbc bcd : #22 bca bdc dcb b>d d>b
+  T1+q|t tail+q|t xe|y2+q|t -> bca bdc bcd : #19 bca bdc bcd same colours
+  T1+x2|x3 tail+x2|x3 tail+tail xe|y2+x2|x3 xe|y2+tail xe|y2+T2 -> bca bdc dcb : #22 bca bdc dcb same colours
+  y0|p -> bac dbc bcb : #10 bac dbc bcb same colours for b ; Th1.2 left end, s = d for d,bd
+ROW 23 | bca dbc dcd : bd,b,d | ac | ask y2|y1
+  t|x0+x0|x1 T1+x0|x1 tail+x0|x1 xe|y2+x0|x1 -> bca dbc dad : A[b|c]
+  t|x0+x2|x3 t|x0+tail t|x0+T2 -> dca dbc bcd : #22 bca bdc dcb b>d d>b
+  x1|x2 -> dca dbc dcb : #19 bca bdc bcd b>d d>b
+  T1+q|t tail+q|t xe|y2+q|t -> bca bdc dcb : #22 bca bdc dcb same colours
+  T1+x2|x3 tail+x2|x3 tail+tail xe|y2+x2|x3 xe|y2+tail xe|y2+T2 -> bca bdc bcd : #19 bca bdc bcd same colours
+  y0|p -> bac dbc dcd : Th1.2 left end, s = d
+ROW 23 | bca dbc bcd : d,b,bd | ac | ask y0|p
+  q|t -> bca bdc bcd : #19 bca bdc bcd same colours
+  x0|x1+x2|x3 x0|x1+tail x0|x1+T2 x2|x3 tail T2 -> dca dbc bcd : #22 bca bdc dcb b>d d>b
+  x0|x1+y2|y1 -> bac dbc bad : A[bc|cd]
+  y2|y1 -> bac dbc bcd : A[c|cd]
+ROW 23 | bca dbc dcb : d,bd,b | ac | ask y0|p
+  q|t -> bca bdc dcb : #22 bca bdc dcb same colours
+  x0|x1+x2|x3 x0|x1+tail x0|x1+T2 x2|x3 tail T2 -> dca dbc dcb : #19 bca bdc bcd b>d d>b
+  x0|x1+y2|y1 -> bac dbc dab : A[cd|cd]
+  y2|y1 -> bac dbc dcb : A[c|cd]
+ROW 24 | bca cbd bdb : bd,d | ab | ask T1
+  p|q -> bca cbc bcb : #16 bca cbc bcb same colours
+  t|x0 -> bca cbd ada tail * : R[cd|c] left end, hub = a, beta = b, l = d
+  x1|x2 -> bca cbd bda tail * : R[cd|c] left end, hub = a, beta = b, l = d
+  tail T2 -> bca cbd bdb : Th1.2 left end, s = c
+  y1|y0 -> bda cbd bdb : #23 bca dbc bcb c>d d>c
+ROW 24 | bca dbd bdb : d,bd | ab | ask T1
+  p|q -> bca dbc bcb : #23 bca dbc bcb same colours
+  t|x0 -> bca dbd ada tail * : R[cd|c] left end, hub = a, beta = b, l = d
+  x1|x2 -> bca dbd bda tail * : R[cd|c] left end, hub = a, beta = b, l = d
+  tail T2 -> bca dbd bdb : Th1.2 left end, s = c
+  y1|y0 -> bda dbd bdb : #16 bca cbc bcb c>d d>c
+ROW 24 | bca dbd bdb : b | ab | ask y2|y1
+  p|q -> bca dbc bcb : #23 bca dbc bcb same colours
+  t|x0 -> bcb dad bdb : B[cd|c]
+  x1|x2 -> bcb dad adb : B[cd|c]
+  y1|y0 -> bda dbd bdb : #16 bca cbc bcb c>d d>c
+ROW 25 | bcb cdb adc : c,bc | ab | ask T2
+  x0|x1 -> bcb cdb acd : #23 bca dbc dcd b>d d>b reflected
+  T1 tail -> bcb cdb adc : Th1.2 right end, s = d
+  y2|y1 -> acb cdb adc tail * : R[d|cd] right end, hub = a, beta = b, l = c
+  y0|p -> aca cdb adc tail * : R[d|cd] right end, hub = a, beta = b, l = c
+ROW 25 | bcb cdb adc : b | ab | ask x0|x1
+  q|t -> bcb cda bdc : B[d|cd]
+  x2|x3 -> bcb cdb acd : #23 bca dbc dcd b>d d>b reflected
+  y1|y0 -> bca cda bdc : B[d|cd]
+ROW 26 | bcb dbc adb : c,bc,b | ab | ask y1|y0
+  q|t -> bcb cbc adb : #24 bca dbd bdb c>d d>c reflected
+  x0|x1 -> bcb cbd adb : #20 bca cbd bdb c>d d>c reflected for b ; #24 bca cbd bdb c>d d>c reflected for c,bc
+  T1 tail y2|y1 -> bdb dbc adb : #23 bca dbc bcb c>d d>c reflected for b,c,bc ; Th1.2 right end, s = d for d,bd,cd,bcd
+  y0|p -> bca dbc adb : A[d|c]
+ROW 27 | bcb dcb adc : c,b,bc | ab | ask y1|y0
+  x0|x1 -> bcb cdb adc : #25 bcb cdb adc same colours
+  T1 tail y2|y1 -> bdb dcb adc : #23 bca dbc dcd b>d c>b d>c reflected for b,c,bc ; Th1.2 right end, s = d for d,bd,cd,bcd
+  y0|p -> bca dcb adc : A[d|c]
+ROW 28 | bca dbd cbd : bd,b,d | ab | ask x1|x2
+  p|q y1|y0+q|t -> bca dbc dbd : #27 bcb dcb adc b>c c>d d>b reflected
+  x0|x1 -> bca dbd cad : A[b|c]
+  x2|x3 tail T2 -> bca dbd cbc : B[b|d] for c ; Th1.4 left end, s = c for b,d,bc,bd,cd,bcd
+  y1|y0+y0|p -> bcb dbd cad : Th1.4 right end, s = b
+ROW 28 | bca dcd cbd : b,bd,d | ab | ask x1|x2
+  x0|x1 -> bca dcd cad : A[b|c]
+  x2|x3 tail T2 -> bca dcd cbc : Th1.4 left end, s = c
+  y1|y0+y0|p -> bcb dcd cad : Th1.4 right end, s = b
+ROW 29 | bca dcb cdb : d,bd,b | ad | ask x1|x2
+  x0|x1 -> bca dcb cab : A[d|c]
+  x2|x3 tail T2 -> bca dcb cdc : Th1.4 left end, s = c
+  y1|y0 -> bca dbc bdb : #26 bcb dbc adb c>d d>c reflected
+ROW 30 | bca dbd abd : b,d,bd | ac | ask x0|x1
+  t|x0 -> bca dbd cbd : #28 bca dbd cbd same colours
+  x2|x3 tail T2 -> bca dbd adb : A[d|c]
+  y2|y1 -> bca bdb abd : Th1.1 right end, s = b
+ROW 30 | bca dcd abd : bd,b,d | ac | ask x0|x1
+  p|q -> bca dcb abd : A[b|c]
+  t|x0 -> bca dcd cbd : #28 bca dcd cbd same colours
+  x2|x3 tail T2 -> bca dcd adb : A[d|c]
+  y2|y1 -> bca bcb abd : Th1.1 right end, s = b
+ROW 31 | bca bdc adb : b,bc,c | ad | ask y1|y0
+  q|t -> bca cdc adb : A[d|c]
+  x1|x2 -> bca cdb adb : #18 bca bcd adb c>d d>c reflected for b ; Th1.1 left end, s = c for c,bc
+  T1 tail xe|y2 -> cba bdc adb : A[d|b]
+  y0|p -> bcd bdc adb : #29 bca dcb cdb c>d d>c reflected
+ROW 32 | bca bcb acd : d,bd | ab | ask T2
+  p|q -> bda bcb acd : #30 bca dcd abd b>d d>b reflected
+  x0|x1 -> bca bcb adc : #30 bca dbd abd b>d c>b d>c reflected
+  T1 tail -> bca bcb acd : Th1.1 right end, s = c
+  y2|y1 -> aca bcb acd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+ROW 32 | bca bdb acd : bd,d | ab | ask T2
+  p|q -> bda bdb acd : #30 bca dbd abd b>d d>b reflected
+  x0|x1 -> bca bdb adc : #30 bca dcd abd b>d c>b d>c reflected
+  T1 tail -> bca bdb acd : B[b|d] for c ; Th1.1 right end, s = c for bc,cd,bcd
+  y2|y1 -> aca bdb acd tail * : R[c|cd] right end, hub = a, beta = b, l = d
+ROW 32 | bca bcb acd : b | ab | ask y2|y1
+  q|t -> bca bcb adc : #30 bca dbd abd b>d c>b d>c reflected
+  x2|x3 -> bcb aca bcd : B[c|cd]
+  y1|y0 -> bda bcb acd : #30 bca dcd abd b>d d>b reflected
+ROW 32 | bca bdb acd : b | ab | ask y2|y1
+  q|t -> bca bdb adc : #30 bca dcd abd b>d c>b d>c reflected
+  x2|x3 -> bcb ada bcd : B[c|cd]
+  y1|y0 -> bda bdb acd : #30 bca dbd abd b>d d>b reflected
+ROW 33 | bca bcd acb : bd,d | ab | ask y2|y1
+  t|x0 -> bca bcd adb : #15 bca bcd adb same colours
+  x1|x2 tail -> bca bcd acb : Th1.1 right end, s = c
+  T2 -> aca bcd acb tail * : R[c|cd] right end, hub = a, beta = b, l = d
+  y1|y0 -> bda bcd acb : #31 bca bdc adb c>d d>c
+ROW 33 | bca bcd acb : b | ab | ask x1|x2
+  p|q -> bda bcd acb : #31 bca bdc adb c>d d>c
+  x0|x1 -> bca bcd adb : #18 bca bcd adb same colours
+  y2|y1 -> bcb acd bcb : B[c|cd]
+ROW 34 | bca dbd acb : d,b,bd | ac | ask y0|p
+  t|x0+x2|x3 t|x0+tail t|x0+T2 x2|x3 tail T2 -> dca dbd acb : #32 bca bdb acd b>d d>b
+  t|x0+y2|y1 -> bac dbd cab : A[cd|cd]
+  y2|y1+t|x0 -> bca dbd acb tail c : A[ad|ad]
+  y2|y1+x2|x3 y2|y1+tail y2|y1+T2 -> dca bdb acb : #32 bca bdb acd same colours reflected
+ROW 34 | bca dcb acd : b,bd | ac | ask y0|p
+  p|q -> bca bcb acd : #32 bca bcb acd same colours
+  t|x0+x2|x3 t|x0+tail t|x0+T2 x2|x3 tail T2 -> dca dcb acd : #33 bca bcd acb b>d d>b
+  t|x0+y2|y1 -> bac dcb cad : A[bc|cd]
+  y2|y1+p|q -> dca bcb acb : #32 bca bcb acd same colours reflected
+  y2|y1+t|x0 -> bca dab acd tail c : A[ab|ad]
+  y2|y1+x2|x3 y2|y1+tail y2|y1+T2 -> dca bcd acd : #33 bca bcd acb b>d d>b reflected
+ROW 34 | bca dcd acb : b,bd,d | ac | ask y0|p
+  p|q -> bca bcd acb : #33 bca bcd acb same colours
+  t|x0+x2|x3 t|x0+tail t|x0+T2 x2|x3 tail T2 -> dca dcd acb : #32 bca bcb acd b>d d>b
+  t|x0+y2|y1 -> bac dcd cab : A[cd|cd]
+  y2|y1+p|q -> dca bcd acd : #33 bca bcd acb b>d d>b reflected
+  y2|y1+t|x0 -> bca dad acb tail c : A[ad|ad]
+  y2|y1+x2|x3 y2|y1+tail y2|y1+T2 -> dca bcb acb : #32 bca bcb acd same colours reflected

@@ -182,6 +182,26 @@ through an earlier version and another through this one, by hand Theorems 0 and 
 and about half of the tables of Theorems 2 and 3; the corrections after that have been read by nobody
 else. It is not adopted: nothing in it is counted as coverage.
 
+`brief-27` (2026-12-25, no brief was written) adds the draft
+`notes/draft-L020-even-fans-second-proof.md`: a second proof that for every even k >= 8 a vertex
+with a path of k fives around it is not in a minimal counterexample. The statement is that of
+L017 and is not new, see the paragraph on `brief-23`; the reducer and the cases are others. One
+theorem in words says that some ends of the ring are bad whatever the other end is. A hand proof
+with a table shows that the reducer leaves 33 fronts. The main step is again a proof by cases,
+34 rows with 51 fronts and 255 swaps that are the same for every k (L017: 113 fronts and 476
+swaps, so the factor is about 1.8 to 2.0); a search program found them, programs check them
+without a bound on k, and no person has followed all of them. The swaps are in
+`results/even_fans/second-proof-cases.txt`. There is no list, so there is no value in either
+column of L012. The draft uses only section 1 and Lemmas 1 and 3 of L016; its reducer is proved
+by one direct contraction, so L012 and L013 are not needed. The heads of L016 and L017 name it
+and recommend it for reading, because it is shorter and every swap has one definite result; L017
+has been read more. `src/check_even_fans_second.py` checks the cases for all k;
+`src/test_even_fans_second.py` goes through explicit words for k = 8 to 14 (18 as an option)
+with other code and has damage tests. One reader besides the writer has gone through an earlier
+version with 358 swaps; of its 193 families 64 were repeated or not needed and are left out. The
+proof of the reducer, the table of what it leaves and the list of cases with its reasons have
+been read by nobody else. It is not adopted: nothing in it is counted as coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort
