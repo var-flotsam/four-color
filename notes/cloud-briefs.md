@@ -257,6 +257,22 @@ for a gap in the proof of Lemma 7, have been read by nobody but the writer. In t
 4 (proofs in words) and the draft L013 were not gone through again for this. Nothing here is adopted or
 counted as coverage.
 
+It also adds the draft `notes/draft-L022-more-rows-of-fives.md`: families with a hub and a row of fives
+that may lie between any two vertices, each for every size, on L021 and L021b. Theorems 1 to 6 are
+written out in words with 0 to 6 lemmas each (members 8, 12, 19, 38, 77, 92, 93, all of which had a
+proof before). Theorems 7 to 20 are long tables in `results/row_families/` (38 to 195 lemmas, 1601
+together) for 17 members that had no short proof, among them 220, 366, 385, 386, 409, 491 and 492, which
+had only the long lists for a program. Nobody has followed the long tables. The finding is that short
+tables came out only for members that have a short proof already. Two of the families, F12 and F326, and
+the members 13, 333, 363 and 409 were reported earlier by the public repository
+`github.com/jepatti/four-color`. `src/check_more_rows.py` checks the tables without a size and that the
+draft has the same text; `src/test_more_rows.py` tries them on the configurations up to ring 17 (at
+random up to 21) and damages them. One reader went through an earlier form; the change to L021 and
+L021b, the proof of Theorem 1, the lemma on a new vertex and the wording have been read by nobody but
+the writer. Of the 64 statements that were found, 41 are only named, and no program here checks them.
+Tables for further families may follow. In `notes/overview-of-proofs.md` the long tables are the new
+step 12. Nothing here is adopted or counted as coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort

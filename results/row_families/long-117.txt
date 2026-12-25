@@ -1,0 +1,485 @@
+# End piece 6 5 5 · · / 7 7 5: s = 10, N = 5 + 2m, r = 10 + 2m, m ≥ 0
+# Theorem 13 of the draft L022 (notes/draft-L022-more-rows-of-fives.md), section 8 of which says how this file is read.
+# Checked by src/check_more_rows.py and src/test_more_rows.py.  Nobody has followed this table by hand.
+
+[END]
+| vertex | neighbours in cyclic order |
+|---|---|
+| v | h, f₂ₘ, r, 1, z, x |
+| x | h, v, z, w, y |
+| y | h, x, w, 7, 8 |
+| z | v, 1, 2, 3, t, w, x |
+| w | x, z, t, 5, 6, 7, y |
+| t | z, 3, 4, 5, w |
+| h | v, x, y, 8, 9, f₁, …, f₂ₘ |
+
+[REDUCER]
+| the reducer gives | at |
+|---|---|
+| one colour | {7, 10, 12, …, r} |
+| different ends | 4–6, 3–6, 3–7, 2–7 |
+| new vertex joined to | – |
+
+[PATHS]
+| pair | images | path between them | on one side | on the other side |
+|---|---|---|---|---|
+| 2, 10 (m = 0) | different | z, v | x | 1 |
+| 2, 10 (m > 0) | different | z, v, h, f₁ | x, y | 1, f₂ₘ |
+| 2, 7 | different | z, w | t | v |
+| 3, 10 | different | z, x, h, f₁ | y, w | 1, 2 |
+| 3, 6 | different | z, w | t | v |
+| 3, 7 | different | z, w | t | v |
+| 4, 6 | different | t, w | 5 | v |
+| 6, 10 | different | w, x, h, f₁ | y, 7 | z, t |
+| 7, 9 | different | y, h | 8 | v |
+| 8, 10 | different | h, f₁ | 9 | x |
+| 2, s + 2j | different | z, x, h, f₂ⱼ | y, w | v, 1 |
+| 3, s + 2j | different | z, v, h, f₂ⱼ | x, y | 1, 2 |
+| 6, s + 2j | different | w, x, h, f₂ⱼ | y, 7 | v, z |
+| 8, s + 2j | different | h, f₂ⱼ | 9 | v |
+| 9, s + 2j | different | h, f₂ⱼ | f₂ⱼ₋₁ | v |
+| 7, 10 | not adjacent | y, h, f₁ | 8, 9 | x, z |
+| 7, s + 2j | not adjacent | y, h, f₂ⱼ | 8, 9 | v, x |
+
+[FRONTS]
+77 fronts always extend: `bcbabcabca` E dbcadc, `bcbabcabda` E cbcadc, `bcbabcacba` E dcbadc, `bcbabcadba` E cbcadc, `bcbabcadca` E dbcadc, `bcbabdabca` E dbdacd, `bcbabdabda` E cbdacd, `bcbabdacba` E cbdacd, `bcbabdacda` E cbdacd, `bcbabdadba` E cdbacd, `bcbacdabca` E dcdabd, `bcbacdabda` E cdcabd, `bcbacdacba` E dcdabd, `bcbacdadba` E cdcabd, `bcbadcabca` E dcdabc, `bcbadcabda` E cdcabc, `bcbadcacba` E dcdabc, `bcbadcadba` E cdcabc, `bcbcadabca` E dbdacd, `bcbcadabda` E cbdacd, `bcbcadacba` E cbdacd, `bcbcadacda` E cbdacd, `bcbcadadba` E cdbacd, `bcbcbdabca` E dbdacd, `bcbcbdabda` E cbdacd, `bcbcbdacba` E cbdacd, `bcbcbdacda` E cbdacd, `bcbcbdadba` E cdbacd, `bcbdacabca` E dbcadc, `bcbdacabda` E cbcadc, `bcbdacacba` E dcbadc, `bcbdacadba` E cbcadc, `bcbdacadca` E dbcadc, `bcbdbcabca` E dbcadc, `bcbdbcabda` E cbcadc, `bcbdbcacba` E dcbadc, `bcbdbcadba` E cbcadc, `bcbdbcadca` E dbcadc, `bcdabcabca` E dbcadc, `bcdabcabda` E cbcadc, `bcdabcacba` E dcbadc, `bcdabcadba` E cbcadc, `bcdabcadca` E dbcadc, `bcdacbabca` E dbcadb, `bcdacbabda` E cbcadb, `bcdacbacba` E dcbadb, `bcdacbadba` E cbcadb, `bcdacbadca` E dbcadb, `bcdadbabca` E dbdacb, `bcdadbabda` E cbdacb, `bcdadbacba` E cbdacb, `bcdadbacda` E cbdacb, `bcdadbadba` E cdbacb, `bcdadcabca` E dcdabc, `bcdadcabda` E cdcabc, `bcdadcacba` E dcdabc, `bcdadcadba` E cdcabc, `bcdbacabca` E dbcadc, `bcdbacabda` E cbcadc, `bcdbacacba` E dcbadc, `bcdbacadba` E cbcadc, `bcdbacadca` E dbcadc, `bcdbdcabca` E dcdabc, `bcdbdcabda` E cdcabc, `bcdbdcacba` E dcdabc, `bcdbdcadba` E cdcabc, `bcdcababca` E dbcadb, `bcdcababda` E cbcadb, `bcdcabacba` E cbdacb, `bcdcabacda` E cbdacb, `bcdcabadba` E cbcadb, `bcdcabadca` E dbcadb, `bcdcdbabca` E dbdacb, `bcdcdbabda` E cbdacb, `bcdcdbacba` E cbdacb, `bcdcdbacda` E cbdacb, `bcdcdbadba` E cdbacb.
+
+The other 19 fronts, by the set of labels:
+
+- `bcbabcacda`: Lemma 18 for ∅, {b}, {c}, {bc}; E* dcbadc for {d}, {bd}, {cd}, {bcd}
+- `bcbabdadca`: Lemma 104 for ∅, {b}, {d}, {bd}; E* cdbacd for {c}, {bc}, {cd}, {bcd}
+- `bcbacdacda`: Lemma 53 for ∅, {b}, {c}, {bc}; E* dcdabd for {d}, {bd}, {cd}, {bcd}
+- `bcbacdadca`: Lemma 81 for ∅, {b}, {d}, {bd}; E* cdcabd for {c}, {bc}, {cd}, {bcd}
+- `bcbadcacda`: H, hub b, caddbc for ∅, {b}; Lemma 25 for {c}, {bc}; E* dcdabc for {d}, {bd}, {cd}, {bcd}
+- `bcbadcadca`: Lemma 55 for ∅, {b}, {d}, {bd}; E* cdcabc for {c}, {bc}, {cd}, {bcd}
+- `bcbcadadca`: Lemma 70 for ∅, {b}, {d}, {bd}; E* cdbacd for {c}, {bc}, {cd}, {bcd}
+- `bcbcbdadca`: Lemma 105 for ∅, {b}, {d}, {bd}; E* cdbacd for {c}, {bc}, {cd}, {bcd}
+- `bcbdacacda`: H, hub b, caddbc for ∅, {b}; Lemma 32 for {c}, {bc}; E* dcbadc for {d}, {bd}, {cd}, {bcd}
+- `bcbdbcacda`: Lemma 36 for ∅, {b}, {c}, {bc}; E* dcbadc for {d}, {bd}, {cd}, {bcd}
+- `bcdabcacda`: Lemma 95 for ∅, {b}, {c}, {bc}; E* dcbadc for {d}, {bd}, {cd}, {bcd}
+- `bcdacbacda`: Lemma 127 for ∅, {b}, {c}, {bc}; E* dcbadb for {d}, {bd}, {cd}, {bcd}
+- `bcdadbadca`: Lemma 82 for ∅, {b}, {d}, {bd}; E* cdbacb for {c}, {bc}, {cd}, {bcd}
+- `bcdadcacda`: Lemma 71 for ∅, {b}, {c}, {bc}; E* dcdabc for {d}, {bd}, {cd}, {bcd}
+- `bcdadcadca`: Lemma 72 for ∅, {b}, {d}, {bd}; E* cdcabc for {c}, {bc}, {cd}, {bcd}
+- `bcdbacacda`: Lemma 73 for ∅, {b}, {c}, {bc}; E* dcbadc for {d}, {bd}, {cd}, {bcd}
+- `bcdbdcacda`: Lemma 75 for ∅, {b}, {c}, {bc}; E* dcdabc for {d}, {bd}, {cd}, {bcd}
+- `bcdbdcadca`: Lemma 63 for ∅, {b}, {d}, {bd}; E* cdcabc for {c}, {bc}, {cd}, {bcd}
+- `bcdcdbadca`: Lemma 91 for ∅, {b}, {d}, {bd}; E* cdbacb for {c}, {bc}, {cd}, {bcd}
+
+[LEMMAS]
+1. `babcacdbda`, labels b, c, d; ac ∣ bd; arcs r · 1 · 2 · 3 · 456 · 789 · 10
+   - 2, not with r, 10 → `bcbcacdbda` E cdcabd; with 456: `bcbacadbda` E cdcabd
+   - 1, not with 3, 789 → `dabcacdbda` E bdccbd
+2. `babcbcacba`, sets of labels {b}, {d}, {b, c}, {b, d}, {c, d}, {b, c, d}; ab ∣ cd; arcs r123 · 4 · 5 · 6 · 7 · 8 · 9.10
+   - 7, not with r123, 5, 9.10 → `babcbcbcba` E dbdcad
+   - 8, not with 6 → `babcbcadba` E dbccda; with 4: `babdbcadba` E dbccda
+3. `babcbcacda`, labels b, c, d, at least one d; ab ∣ cd; arcs r123 · 4 · 5 · 6 · 7 · 89 · 10
+   - 7, not with r123, 5, 10 → `babcbcbcda` E* dbdcad
+   - 89, not with 6 → `babcbcadca` E dbccda; with 4: `babdbcadca` E dbccda
+4. `babcbdadca`, labels b, d; ab ∣ cd; arcs r123 · 4 · 5 · 6 · 7 · 89 · 10
+   - 7, not with 5, 10 → `babcbdbdca` E dbccad; with r123: `abacbdbdca` R′ dbccad
+   - 89, not with 6 → `babcbdacda` E cbddca; with 4: `babdbdacda` E cbddca
+5. `babcdacbca`, labels b, d; ad ∣ bc; arcs r · 1 · 2 · 34 · 56 · 789 · 10
+   - 2 and 56, not with r, 10 → `bdbcadcbca` E dcdabd
+   - 789, not with 1 → `babcdabcba` E cbddca; with 34: `bacbdabcba` E cbddca
+6. `babcdbdbda`, labels b, c, d; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 56789 · 10
+   - 4, not with r, 10 → `babadbdbda` E cbcdac; with 2: `bcbadbdbda` E cbcdac
+   - 56789, not with 1, 3 → `babcbdbdba` E dbccad
+7. `bacadbdcda`, labels b, c; ad ∣ bc; arcs r · 1 · 2 · 3 · 45 · 6 · 7 · 8 · 9.10
+   - 7, not with r, 9.10 → `bacadbacda` E cbddcb; with 2: `bdcadbacda` E cbdacb; with 45: `bacdabacda` E cbddcb; with 2, 45: `bdcdabacda` E cbdacb
+   - 8, not with 1 → `bacadbdbda` E cbcdab; with 3: `babadbdbda` E cbcdac; with 6: `bacadcdbda` E cbcdab; with 3, 6: `babadcdbda` E cbcdac
+8. `bacbcdcbca`, sets of labels {c}, {d}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs r · 1 · 2 · 345 · 6 · 789 · 10
+   - 2, not with r, 10 → `bdcbcdcbca` E dcdabd; with 6: `bdcbcacbca` E dcdabd
+   - 345, not with 1 → `babcbdcbca` E dbdcad; with 789: `babcbdbcba` E cbddca
+9. `bacbcdcbda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 1 · 2 · 345 · 6 · 78 · 9.10
+   - 2, not with r, 9.10 → `bdcbcdcbda` E* dcdabd; with 6: `bdcbcacbda` E* dcdabd
+   - 345, not with 1 → `babcbdcbda` E* dbdcad; with 78: `babcbdbcda` E cbddca
+10. `bacbdcabda`, labels b, c, d; ad ∣ bc; arcs r · 1 · 2 · 34 · 5 · 6 · 7 · 8 · 9.10
+    - 2 and 5, not with r, 9.10 → `bdcbacabda` E cdcabd; with 7: `bdcbacdbda` E cdcabd
+    - 6, not with 1 → `bacbdbabda` E cbddca; with 34: `babcdbabda` E cbddca; with 8: `bacbdbacda` E cbddca; with 34, 8: `babcdbacda` E cbddca
+11. `bacbdcdbda`, labels b, c, d, at least one d; ab ∣ cd; arcs r12 · 3 · 4 · 567 · 8 · 9 · 10
+    - 4, not with r12, 8, 10 → `bacadcdbda` E cbcdab
+    - 3, not with 567, 9 → `badbdcdbda` L8 (c ↔ d)
+    - 567, not with 3, any label → `bacbcdcbda` L9; with 9: `bacbcdcbca` L8
+12. `bacdcacbca`, sets of labels {b}, {c}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 5 · 6 · 789 · 10
+    - 2 and 4, not with r, 10 → `bdcacacbca` E dcdabd; with 6: `bdcacdcbca` E dcdabd
+    - 1, not with 5, 789 → `cacdcacbca` E bcddba; with 3: `cabdcacbca` E bcddba
+13. `bacdcbadca`, labels b, c, d; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 56 · 78 · 9 · 10
+    - 2, not with r, 78, 10 → `bdcdcbadca` E dbcadb; with 4: `bdcacbadca` E dbcadb
+    - 3, not with 1 → `babdcbadca` E dbccda; with 56: `babdbcadca` E dbccda; with 9: `babdcbadba` E dbccda; with 56, 9: `babdbcadba` E dbccda
+14. `bacdcbcdca`, labels b, c, d; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 567 · 8 · 9 · 10
+    - 2, not with r, 8, 10 → `bdcdcbcdca` E dcbadb; with 4: `bdcacbcdca` E dcbadb
+    - 1, not with 3, 567 → `cacdcbcdca` E bcbdab; with 9: `cacdcbcdba` E dcbbda
+15. `bcabadcbca`, labels b, c, d; ad ∣ bc; arcs r · 12 · 3 · 4 · 56 · 789 · 10
+    - 3, not with r, 10 → `bcdbadcbca` E dcdabc; with 56: `bcdbdacbca` E dcdabc
+    - 12, not with 4, 789 → `cbabadcbca` E bcddbc
+16. `bcadabadca`, labels b, d; ab ∣ cd; arcs r1 · 2 · 3 · 4 · 567 · 89 · 10
+    - 3, not with r1, 10 → `bcbdabadca` E dbcadc; with 567: `bcbdbabdca` E dbcadc
+    - 89, not with 2 → `bcadabacda` E cbddcb; with 4: `bcacabacda` E cbddcb
+17. `bcadadcbca`, labels b, c, d; ad ∣ bc; arcs r · 12 · 3456 · 789 · 10
+    - 3456, not with r, 10 → `bcdadacbca` E dcdabc
+    - 789, not with 12 → `bcadadbcba` E cbddcb
+18. `bcbabcacda`, labels b, c; ab ∣ cd; arcs r1 · 2 · 345 · 6 · 7 · 89 · 10
+    - 7, not with 345, 10 → `bcbabcbcda` E cbddac; with r1: `acbabcbcda` R′ cbddac
+    - 89, not with 6 → `bcbabcadca` E dbcadc; with 2: `bdbabcadca` E dbcadc
+19. `bcbacacdca`, labels b, c, d, at least one c; ac ∣ bd; arcs r · 1 · 2 · 3 · 4567 · 8 · 9.10
+    - 4567, not with r, 2, 9.10 → `bcbcacadca` E* cdcabd
+    - 8, not with 3 → `bcbacacbca` E dcdabd; with 1: `dcbacacbca` E bcdabd
+20. `bcbacadcda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 123 · 4 · 5 · 67 · 8 · 9.10
+    - 67, not with r, 4, 9.10 → `bcbacdacda` E* dcdabd
+    - 8, not with 5 → `bcbacadbda` E cdcabd; with 123: `cbcacadbda` E bdcabd
+21. `bcbacbabda`, labels b, c; ac ∣ bd; arcs r · 1 · 2 · 3 · 45 · 6 · 7 · 89 · 10
+    - 45, not with r, 2, 7, 10 → `bcbcababda` E cbdacd
+    - 6, not with 3 → `bcbacdabda` E cdcabd; with 1: `dcbacdabda` E bcdabd; with 89: `bcbacdadba` E cdcabd; with 1, 89: `dcbacdadba` E cdcabd
+22. `bcbacdcdca`, labels b, c, d, at least one c; ac ∣ bd; arcs r · 1 · 2 · 3 · 45 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 2, 9.10 → `bcbacdadca` E* cdcabd; with 45: `bcbcadadca` E* cdbacd
+    - 8, not with 3, 6 → `bcbacdcbca` E dcdabd; with 1: `dcbacdcbca` E bcdabd
+23. `bcbadacdca`, labels b, c, d, at least one c; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 5 · 67 · 8 · 9.10
+    - 67, not with r, 2, 4, 9.10 → `bcbadcadca` E* cdcabc
+    - 8, not with 5 → `bcbadacbca` E dcdabc; with 1: `dcbadacbca` E bcdabc; with 3: `bcdadacbca` E dcdabc; with 1, 3: `dcdadacbca` E bcdabc
+24. `bcbadadcda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 123 · 4567 · 8 · 9.10
+    - 4567, not with r, 9.10 → `bcbdadacda` E* dcdabc
+    - 8, not with 123 → `bcbadadbda` E cdcabc
+25. `bcbadcacda`, labels b, c, at least one c; ab ∣ cd; arcs r1 · 2 · 34 · 56 · 7 · 89 · 10
+    - 7, not with 10 → `bcbadcbcda` E cbddac; with r1: `acbadcbcda` R′ cbddac; with 34: `bcabdcbcda` E cbddac; with r1, 34: `acabdcbcda` R′ cbddac
+    - 89, not with last label → `bcbadcadca` E* cdcabc; with 2: `bdbadcadca` E* cdcabc; with 56: `bcbacdadca` E* cdcabd; with 2, 56: `bdbacdadca` E* cdcabd
+26. `bcbcacdcda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 1234 · 5 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 5, 9.10 → `bcbcacacda` E* dcdabd
+    - 8, not with 6 → `bcbcacdbda` E cdcabd; with 1234: `cbcbacdbda` E bdcabd
+27. `bcbcadcdca`, labels b, c, d, at least one c; ac ∣ bd; arcs r · 1 · 2 · 3 · 45 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 2, 9.10 → `bcbcadadca` E* cdbacd; with 45: `bcbacdadca` E* cdcabd
+    - 8, not with 3, 6 → `bcbcadcbca` E dcdabd; with 1: `dcbcadcbca` E bcdabd
+28. `bcbcbadbda`, labels b, c; ad ∣ bc; arcs r · 12345 · 67 · 8 · 9.10
+    - 67, not with r, 9.10 → `bcbcbdabda` E cbdacd
+    - 8, not with 12345 → `bcbcbadcda` E cdbacd
+29. `bcbcbdbdca`, labels b, c, d, at least one c; ab ∣ cd; arcs r1 · 2 · 3 · 4 · 5 · 6 · 7 · 89 · 10
+    - 7, not with r1, 3, 10 → `bcbcbdadca` E* cdbacd; with 5: `bcbcadadca` E* cdbacd
+    - 89, not with 4, 6 → `bcbcbdbcda` E cbdacd; with 2: `bdbcbdbcda` E cbdacd
+30. `bcbcdbdbca`, labels b, c, d, at least one c; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 5678 · 9.10
+    - 4, not with r, 9.10 → `bcbadbdbca` E* cbcdac; with 2: `babadbdbca` E* cbcdac
+    - 5678, not with 1, 3 → `bcbcbdbdca` L29
+31. `bcbcdcabda`, sets of labels {b}, {d}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs r · 1234 · 5 · 6 · 7 · 8 · 9.10
+    - 5, not with r, 9.10 → `bcbcacabda` E cdcabd; with 7: `bcbcacdbda` E cdcabd
+    - 6, not with 1234 → `bcbcdbabda` E cbddca; with 8: `bcbcdbacda` E cbddca
+32. `bcbdacacda`, labels b, c, at least one c; ab ∣ cd; arcs r1 · 2 · 3 · 4 · 5 · 6 · 7 · 89 · 10
+    - 5 and 7, not with 10 → `bcbdbcbcda` E cbddac; with r1: `acbdbcbcda` R′ cbddac; with 3: `bcadbcbcda` E cbddac; with r1, 3: `acadbcbcda` R′ cbddac
+    - 89, not with last label → `bcbdacadca` E dbcadc; with 2: `bdbdacadca` E dbcadc; with 4: `bcbcacadca` E* cdcabd; with 6: `bcbdadadca` E* cdcabc; with 2, 4: `bdbcacadca` E* cdcabd; with 2, 6: `bdbdadadca` E* cdcabc; with 4, 6: `bcbcadadca` E* cdbacd; with 2, 4, 6: `bdbcadadca` E* cdbacd
+33. `bcbdacdcda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 123 · 45 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 9.10 → `bcbdacacda` E* dcbadc; with 45: `bcbadcacda` E* dcdabc
+    - 8, not with 123, 6 → `bcbdacdbda` E cdcabc
+34. `bcbdadbdba`, labels b, c, d; ab ∣ cd; arcs r1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9.10
+    - 5, not with r1, 7, 9.10 → `bcbdbdbdba` E cbcdac; with 3: `bcadbdbdba` E cbcdac
+    - 7, not with r1, 3, 5, 9.10 → `bcbdadadba` E cdcabc
+    - 6, not with 4, 8 → `bcbdacbdba` E cbcadc; with 2: `bdbdacbdba` E cbcadc
+35. `bcbdbadbda`, labels b, c; ac ∣ bd; arcs r · 1 · 2 · 345 · 6 · 789 · 10
+    - 6, not with r, 10 → `bcbdbcdbda` E cbcdac; with 2: `babdbcdbda` E cbcdac
+    - 789, not with 345 → `bcbdbabdba` E cbcadc; with 1: `dcbdbabdba` E cbcadc
+36. `bcbdbcacda`, labels b, c; ab ∣ cd; arcs r1 · 2 · 3 · 4 · 5 · 6 · 7 · 89 · 10
+    - 7, not with 5, 10 → `bcbdbcbcda` E cbddac; with r1: `acbdbcbcda` R′ cbddac; with 3: `bcadbcbcda` E cbddac; with r1, 3: `acadbcbcda` R′ cbddac
+    - 6, not with 2, 89 → `bcbdbdacda` E cbddca; with 4: `bcbcbdacda` E cbdacd
+    - 89, not with 4, 6 → `bcbdbcadca` E dbcadc; with 2: `bdbdbcadca` E dbcadc
+37. `bcbdbcdcda`, labels b, c; ad ∣ bc; arcs r · 123 · 4 · 56 · 7 · 8 · 9.10
+    - 7, not with r, 9.10 → `bcbdbcacda` L36; with 4: `bcbabcacda` L18
+    - 8, not with 123, 56 → `bcbdbcdbda` E cbcdac
+38. `bcbdcacbca`, labels b, d; ad ∣ bc; arcs r · 123 · 4 · 5 · 6 · 789 · 10
+    - 4, not with r, 10 → `bcbacacbca` E dcdabd; with 6: `bcbacdcbca` E dcdabd
+    - 123, not with 5, 789 → `cbcdcacbca` E bcddba
+39. `bcbdcdabda`, labels b, c; ad ∣ bc; arcs r · 123 · 4 · 5 · 67 · 8 · 9.10
+    - 4, not with r, 9.10 → `bcbacdabda` E cdcabd; with 67: `bcbacadbda` E cdcabd
+    - 5, not with 123 → `bcbdbdabda` E cbddca; with 8: `bcbdbdacda` E cbddca
+40. `bcdadcdcda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 12 · 345 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 345, 9.10 → `bcdadcacda` E* dcdabc
+    - 8, not with 6 → `bcdadcdbda` E cdcabc; with 12: `cbdadcdbda` E bdcabc
+41. `bcdbabcbca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 34 · 5 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 2, 5, 9.10 → `bcdbababca` E dbcadc
+    - 8, not with 6 → `bcdbabcdca` E dcbadc; with 1: `dcdbabcdca` E bcbadc; with 34: `bcbdabcdca` E dcbadc; with 1, 34: `dcbdabcdca` E bcbadc
+42. `bcdbacdcda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 12 · 3 · 4 · 5 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 3, 9.10 → `bcdbacacda` E* dcbadc; with 5: `bcdbdcacda` E* dcdabc
+    - 8, not with 4, 6 → `bcdbacdbda` E cdcabc; with 12: `cbdbacdbda` E bdcabc
+43. `bcdbadcdca`, labels b, c, d, at least one c; ac ∣ bd; arcs r · 1 · 2 · 34 · 5 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 2, 5, 9.10 → `bcdbadadca` E* cdcabc
+    - 8, not with 6 → `bcdbadcbca` E dcdabc; with 1: `dcdbadcbca` E bcdabc; with 34: `bcbdadcbca` E dcdabc; with 1, 34: `dcbdadcbca` E bcdabc
+44. `bcdbdacdca`, labels b, c, d, at least one c; ac ∣ bd; arcs r · 1 · 2 · 345 · 67 · 8 · 9.10
+    - 67, not with r, 2, 9.10 → `bcdbdcadca` E* cdcabc
+    - 8, not with 345 → `bcdbdacbca` E dcdabc; with 1: `dcdbdacbca` E bcdabc
+45. `bcdbdadcda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 12 · 3 · 4 · 567 · 8 · 9.10
+    - 567, not with r, 3, 9.10 → `bcdbadacda` E* dcdabc
+    - 8, not with 4 → `bcdbdadbda` E cdcabc; with 12: `cbdbdadbda` E bdcabc
+46. `bcdbdcdcda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 12 · 3 · 4 · 5 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 3, 9.10 → `bcdbdcacda` E* dcdabc; with 5: `bcdbacacda` E* dcbadc
+    - 8, not with 4, 6 → `bcdbdcdbda` E cdcabc; with 12: `cbdbdcdbda` E bdcabc
+47. `bcdcdbdbda`, sets of labels {b}, {d}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs r · 12 · 3 · 4 · 5 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 9.10 → `bcdcdbabda` E cbdacb; with 3: `bcacdbabda` E cbddcb; with 5: `bcdcababda` E cbcadb; with 3, 5: `bcacababda` E cbddcb
+    - 8, not with 4, 6 → `bcdcdbdcda` E cdbacb; with 12: `cbdcdbdcda` E bdbacb
+48. `bcdcdcacda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 12 · 3 · 4 · 5 · 6 · 7 · 8 · 9.10
+    - 5, not with r, 3, 7, 9.10 → `bcdcacacda` E* dcbadb
+    - 6, not with 4 → `bcdcdbacda` E cbdacb; with 12: `cbdcdbacda` E bdbacb; with 8: `bcdcdbabda` E cbdacb; with 12, 8: `cbdcdbabda` E* dbdacb
+49. `bacdcdadca`, labels b, c, d, at least one c; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 5 · 678 · 9 · 10
+    - 2, not with r, 678, 10 → `bdcdcdadca` L48 (c ↔ d); with 4: `bdcacdadca` E* cdcabd
+    - 1, not with 3, 5, 9 → `cacdcdadca` L2 (b, c, d → d, b, c)
+    - 3 and 5, not with 1, any label → `babdbdadca` L3 (c ↔ d); with 9: `babdbdadba` L2 (c ↔ d)
+50. `bcabdbcbca`, labels b, d; ad ∣ bc; arcs r · 12 · 3 · 4 · 5 · 6789 · 10
+    - 3 and 5, not with r, 10 → `bcdbabcbca` L41
+    - 6789, not with 12 → `bcabdcbcba` E cbddac; with 4: `bcacdcbcba` E cbddab
+51. `bcadabcdca`, labels b, c, d; ac ∣ bd; arcs r · 1 · 23 · 4 · 5 · 6 · 7 · 8 · 9.10
+    - 23 and 5, not with r, 9.10 → `bacdcbcdca` L14; with 7: `bacdcbadca` L13
+    - 1, not with 6, 8 → `dcadabcdca` L15 (b ↔ d); with 4: `dcababcdca` L17 (b ↔ d)
+52. `bcbacadcda`, labels b, c, at least one c; ab ∣ cd; arcs r1 · 2 · 34 · 5 · 6 · 789 · 10
+    - r1 and 34 and 6, not with 10 → `acabcbdcda` R′ cdbbad
+    - 789, not with last label → `bcbacacdca` L19; with 2: `bdbacacdca` L24 (c ↔ d); with 5: `bcbadacdca` L23; with 2, 5: `bdbadacdca` L20 (c ↔ d)
+53. `bcbacdacda`, labels b, c; ad ∣ bc; arcs r · 123 · 4 · 5 · 67 · 8 · 9.10
+    - 67, not with r, 4, 9.10 → `bcbacadcda` H, hub b, cdaabd for ∅, {b}; L52 for {c}, {bc}
+    - 8, not with 5 → `bcbacdabda` E cdcabd; with 123: `cbcacdabda` E bcdabd
+54. `bcbadacdca`, labels b, d, at least one d; ab ∣ cd; arcs r1 · 2 · 34 · 5 · 6 · 789 · 10
+    - r1 and 34 and 6, not with 10 → `acabdbcdca` R′ dcbbac
+    - 789, not with last label → `bcbadadcda` L24; with 2: `bdbadadcda` L19 (c ↔ d); with 5: `bcbacadcda` L20; with 2, 5: `bdbacadcda` L23 (c ↔ d)
+55. `bcbadcadca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 5 · 67 · 8 · 9.10
+    - 67, not with r, 2, 4, 9.10 → `bcbadacdca` H, hub b, dcaabc for ∅, {b}; L54 for {d}, {bd}
+    - 8, not with 5 → `bcbadcabca` E dcdabc; with 1: `dcbadcabca` E bcdabc; with 3: `bcdadcabca` E dcdabc; with 1, 3: `dcdadcabca` E bcdabc
+56. `bcbadcdcda`, sets of labels {c}, {d}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs r · 123 · 45 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 9.10 → `bcbadcacda` L25 for {c}, {bc}; E* dcdabc for {d}, {bd}, {cd}, {bcd}; with 45: `bcbdacacda` L32 for {c}, {bc}; E* dcbadc for {d}, {bd}, {cd}, {bcd}
+    - 8, not with 123 → `bcbadcdbda` E cbcdac; with 6: `bcbadbdbda` E cbcdac
+57. `bcbcadcdca`, labels b, d, at least one d; ab ∣ cd; arcs r1 · 2 · 3 · 4 · 5 · 6789 · 10
+    - r1 and 3 and 5, not with 10 → `acacbdcdca` R′ dcbbad
+    - 6789, not with 2, last label → `bcbcacdcda` L26; with 4: `bcbdacdcda` L33
+    - 4 and 6789, not with last label → `bcbdacdcda` L33; with 2: `bdbdacdcda` L27 (c ↔ d)
+58. `bcbdcadbda`, labels b, c; ad ∣ bc; arcs r · 123 · 4 · 5 · 67 · 8 · 9.10
+    - 4, not with r, 9.10 → `bcbacadbda` E cdcabd; with 67: `bcbacdabda` E cdcabd
+    - 67, not with r, 9.10 → `bcbdcdabda` L39; with 4: `bcbacdabda` E cdcabd
+    - 5, not with 123, 8 → `bcbdbadbda` L35
+59. `bcdadcdcda`, labels b, c, at least one c; ab ∣ cd; arcs r1 · 23 · 4 · 56789 · 10
+    - r1, not with 10 → `acdadcdcda` R′ cdbbac; with 4: `acdbdcdcda` R′ cdbbac
+    - 23 and 56789, not with last label → `bdcacdcdca` L40 (c ↔ d)
+60. `bcdbacdcda`, labels b, c, at least one c; ab ∣ cd; arcs r1 · 23 · 45 · 6789 · 10
+    - r1 and 45, not with 10 → `acdabcdcda` R′ cdbbac
+    - 6789, not with last label → `bcdbadcdca` L43; with 23: `bdcbadcdca` L42 (c ↔ d)
+61. `bcdbdacdca`, labels b, d, at least one d; ab ∣ cd; arcs r1 · 23 · 4 · 5 · 6 · 789 · 10
+    - r1 and 6, not with 10 → `acdbdbcdca` R′ dcbbac; with 4: `acdadbcdca` R′ dcbbac
+    - 789, not with 23, 5, last label → `bcdbdadcda` L45
+    - 23 and 5 and 789, not with last label → `bdcbcadcda` L44 (c ↔ d)
+62. `bcdbdadcda`, labels b, c, at least one c; ab ∣ cd; arcs r1 · 23 · 4 · 5 · 6 · 789 · 10
+    - r1 and 6, not with 10 → `acdbdbdcda` R′ cdbbac; with 4: `acdadbdcda` R′ cdbbac
+    - 789, not with 23, 5 → `bcdbdacdca` L44 for {c}, {bc}, {cd}, {bcd}; L61 for {d}, {bd}
+    - 23 and 5, not with last label → `bdcbcadcda` L61 (c ↔ d) for {c}, {bc}; L44 (c ↔ d) for {cd}, {bcd}; with 789: `bdcbcacdca` L45 (c ↔ d)
+63. `bcdbdcadca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 345 · 67 · 8 · 9.10
+    - 67, not with r, 2, 9.10 → `bcdbdacdca` H, hub b, dcaabc for ∅, {b}; L61 for {d}, {bd}
+    - 8, not with 345 → `bcdbdcabca` E dcdabc; with 1: `dcdbdcabca` E bcdabc
+64. `bcdbdcdcda`, labels b, c, at least one c; ab ∣ cd; arcs r1 · 23 · 4 · 56789 · 10
+    - r1, not with 10 → `acdbdcdcda` R′ cdbbac; with 4: `acdadcdcda` R′ cdbbac
+    - 23 and 56789, not with last label → `bdcbcdcdca` L46 (c ↔ d)
+65. `bacdcacdca`, labels b, c, d; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10
+    - 2, not with r, 6, 8, 10 → `bdcdcacdca` E dcbadb; with 4: `bdcacacdca` E dcbadb
+    - 2 and 4, not with r, 8, 10 → `bdcacacdca` E dcbadb; with 6: `bdcacdcdca` H, hub b, dcaabd for ∅, {b}; L40 (c ↔ d) for {c}, {bc}, {cd}, {bcd}; L59 (c ↔ d) for {d}, {bd}
+    - 1, not with 3, 7 → `cacdcacdca` E dcbbda; with 5: `cacdbacdca` E dcbbda; with 9: `cacdcacdba` E dcbbda; with 5, 9: `cacdbacdba` E dcbbda
+66. `bacdcdacda`, labels b, c, at least one c; ab ∣ cd; arcs r12 · 3456 · 7 · 89 · 10
+    - 7, not with 10 → `bacdcdbcda` E cbddab; with r12: `abcdcdbcda` R′ cbddab
+    - 89, not with 3456, last label → `bacdcdadca` L49
+67. `bcacabdcda`, labels b, c, d; ab ∣ cd; arcs r1 · 2 · 3 · 4 · 56 · 789 · 10
+    - 3, not with r1, 10 → `bcbcabdcda` E cdbacd; with 56: `bcbcbadcda` E cdbacd
+    - 2, not with 4, 789 → `bdacabdcda` L51 (c ↔ d)
+68. `bcbacdcdca`, labels b, d, at least one d; ab ∣ cd; arcs r1 · 2 · 34 · 56789 · 10
+    - r1 and 34, not with 10 → `acabcdcdca` R′ dcbbad
+    - 56789, not with last label → `bcbadcdcda` L56; with 2: `bdbadcdcda` L22 (c ↔ d)
+69. `bcbadbadca`, labels b, d; ad ∣ bc; arcs r · 123 · 45 · 6 · 78 · 9 · 10
+    - 45, not with r, 78, 10 → `bcbdabadca` E dbcadc
+    - 6, not with 123 → `bcbadcadca` L55 for ∅, {b}, {d}, {bd}; E* cdcabc for {c}, {bc}, {cd}, {bcd}; with 9: `bcbadcadba` E cdcabc
+70. `bcbcadadca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 3 · 45 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 2, 9.10 → `bcbcadcdca` H, hub b, dcaabd for ∅, {b}; L57 for {d}, {bd}; with 45: `bcbacdcdca` H, hub b, dcaabd for ∅, {b}; L68 for {d}, {bd}
+    - 8, not with 3, 6 → `bcbcadabca` E dbdacd; with 1: `dcbcadabca` E bcdabd
+71. `bcdadcacda`, labels b, c; ad ∣ bc; arcs r · 12 · 345 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 345, 9.10 → `bcdadcdcda` H, hub b, cdaabc for ∅, {b}; L59 for {c}, {bc}
+    - 8, not with 6 → `bcdadcabda` E cdcabc; with 12: `cbdadcabda` E bcdabc
+72. `bcdadcadca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 5 · 67 · 8 · 9.10
+    - 2 and 4, not with r, 67, 9.10 → `badcdcadca` H, hub b, daccba for ∅, {b}; L66 (c ↔ d) for {d}, {bd}
+    - 5, not with 1 → `bcdabcadca` E dbcadc; with 3: `bcbabcadca` E dbcadc; with 8: `bcdabcabca` E dbcadc; with 3, 8: `bcbabcabca` E dbcadc
+73. `bcdbacacda`, labels b, c; ad ∣ bc; arcs r · 12 · 3 · 4 · 5 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 3, 9.10 → `bcdbacdcda` H, hub b, cdaabc for ∅, {b}; L60 for {c}, {bc}; with 5: `bcdbdcdcda` H, hub b, cdaabc for ∅, {b}; L64 for {c}, {bc}
+    - 8, not with 4, 6 → `bcdbacabda` E cbcadc; with 12: `cbdbacabda` E bcdabc
+74. `bcdbcacdca`, labels b, d; ab ∣ cd; arcs r1 · 23 · 4 · 5 · 6 · 789 · 10
+    - 4, not with r1, 10 → `bcdacacdca` E dcbadb; with 6: `bcdacbcdca` E dcbadb
+    - 5, not with 23 → `bcdbdacdca` H, hub b, dcaabc for ∅, {b}; L61 for {d}, {bd}; L44 for {c}, {bc}, {cd}, {bcd}; with 789: `bcdbdadcda` H, hub b, cdaabc for ∅, {b}; L45 for {d}, {bd}, {cd}, {bcd}; L62 for {c}, {bc}
+75. `bcdbdcacda`, labels b, c; ad ∣ bc; arcs r · 12 · 3 · 4 · 5 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 3, 9.10 → `bcdbdcdcda` H, hub b, cdaabc for ∅, {b}; L64 for {c}, {bc}; with 5: `bcdbacdcda` H, hub b, cdaabc for ∅, {b}; L60 for {c}, {bc}
+    - 8, not with 4, 6 → `bcdbdcabda` E cdcabc; with 12: `cbdbdcabda` E bcdabc
+76. `babacdcdca`, labels b, d, m ≥ 1; ac ∣ bd; arcs r · 1 · 2 · 3 · 45 · 6 · 7 · 8 · 9.10
+    - 2, not with r, 7, 9.10 → `bcbacdcdca` H, hub b, dcaabd for {b}; L68 for {d}, {bd}; with 45: `bcbcadcdca` H, hub b, dcaabd for {b}; L57 for {d}, {bd}
+    - 1, not with 3, 6 → `dabacdcdca` E bdbcad; with 8: `dabacdcbca` L7 (b, c, d → c, d, b)
+77. `bacacbdcda`, labels b, c; ac ∣ bd; arcs r · 1 · 2345 · 67 · 8 · 9 · 10
+    - 2345, not with r, 8, 10 → `bcacabdcda` L67
+    - 67, not with 1 → `bacacdbcda` E cbddab; with 9: `bacacdbcba` E cbddab
+78. `bcacabdbda`, labels b, c, d; ad ∣ bc; arcs r · 12 · 3 · 4 · 5 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 9.10 → `bcacababda` E cbddcb; with 3: `bcdcababda` E cbcadb; with 5: `bcacdbabda` E cbddcb; with 3, 5: `bcdcdbabda` E cbdacb
+    - 8, not with 12, 4, 6 → `bcacabdcda` L67
+79. `bcacadbdba`, labels b, c, d; ac ∣ bd; arcs r · 1 · 2345 · 6789 · 10
+    - 2345, not with r, 10 → `bacacdbdba` E cbcdab
+    - 6789, not with 1 → `bcacabdbda` L78
+80. `bcadadbdba`, labels b, c, d; ab ∣ cd; arcs r1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9.10
+    - 3, not with r1, 7, 9.10 → `bcbdadbdba` L34; with 5: `bcbdbdbdba` E cbcdac
+    - 5, not with r1, 7, 9.10 → `bcadbdbdba` E cbcdac; with 3: `bcbdbdbdba` E cbcdac
+    - 4, not with 2, 6 → `bcacadbdba` L79; with 8: `bcacadbcba` E cbddcb
+81. `bcbacdadca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 3 · 45 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 2, 9.10 → `bcbacdcdca` H, hub b, dcaabd for ∅, {b}; L68 for {d}, {bd}; with 45: `bcbcadcdca` H, hub b, dcaabd for ∅, {b}; L57 for {d}, {bd}
+    - 8, not with 3, 6 → `bcbacdabca` E dcdabd; with 1: `dcbacdabca` E bcdabd
+82. `bcdadbadca`, labels b, d; ad ∣ bc; arcs r · 12 · 345 · 6 · 78 · 9 · 10
+    - 345, not with r, 78, 10 → `bcadabadca` L16
+    - 6, not with 12 → `bcdadcadca` L72 for ∅, {b}, {d}, {bd}; E* cdcabc for {c}, {bc}, {cd}, {bcd}; with 9: `bcdadcadba` E cdcabc
+83. `bcdbcacbca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 34 · 567 · 8 · 9.10
+    - 567, not with r, 2, 9.10 → `bcdbacabca` E dbcadc
+    - 8, not with 34 → `bcdbcacdca` L74; with 1: `dcdbcacdca` L38 (b ↔ d)
+84. `bcadabdbda`, labels b, c; ac ∣ bd; arcs r · 1 · 23 · 4 · 5 · 6789 · 10
+    - 5, not with r, 10 → `bcadcbdbda` E cbcdab; with 23: `bacdcbdbda` E cbcdab
+    - 6789, not with 1, 4 → `bcadadbdba` L80
+85. `bcadabdcda`, labels b, c; ad ∣ bc; arcs r · 12 · 345 · 6 · 7 · 8 · 9.10
+    - 7, not with r, 9.10 → `bcadabacda` E cbddcb; with 345: `bcdadbacda` E cbdacb
+    - 8, not with 12, 6 → `bcadabdbda` L84
+86. `bcadacdbda`, labels b, c; ad ∣ bc; arcs r · 12 · 345 · 6 · 7 · 8 · 9.10
+    - 345, not with r, 9.10 → `bcdadcdbda` E cdcabc; with 7: `bcdadcabda` E cdcabc
+    - 6, not with 12 → `bcadabdbda` L84; with 8: `bcadabdcda` L85
+87. `bcdadabdca`, labels b, d; ab ∣ cd; arcs r1 · 23 · 4 · 5 · 67 · 89 · 10
+    - 67, not with r1, 4, 10 → `bcdadbadca` L82
+    - 89, not with 5 → `bcdadabcda` E cbdacb; with 23: `bdcadabcda` E cbdacb
+88. `bacdcabcda`, labels b, c; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 5 · 6 · 78 · 9.10
+    - 6, not with r, 2, 9.10 → `bacdcdbcda` E cbddab; with 4: `bacacdbcda` E cbddab
+    - 2 and 4, not with r, 6, 9.10 → `bdcacabcda` L87 (c ↔ d)
+    - 5, not with 1, 78 → `bacdbabcda` E cbddca; with 3: `babdbabcda` E cbddca
+89. `bacdcbacda`, labels b, c; ab ∣ cd; arcs r12 · 345 · 67 · 89 · 10
+    - 67, not with r12, 10 → `bacdcabcda` L88
+    - 89, not with 345 → `bacdcbadca` L13
+90. `bacdcbdcda`, labels b, c; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 56 · 7 · 8 · 9.10
+    - 7, not with r, 2, 4, 9.10 → `bacdcbacda` L89
+    - 2 and 4 and 7, not with r, 9.10 → `bdcacbacda` L82 (c ↔ d)
+    - 1, not with 3, 56, 8 → `cacdcbdcda` E bcbdab
+    - 8, not with 1, 3, 56 → `bacdcbdbda` E cbcdab
+91. `bcdcdbadca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 56 · 7 · 8 · 9.10
+    - 2 and 7, not with r, 9.10 → `badcdbcdca` L90 (c ↔ d); with 4: `badadbcdca` L77 (c ↔ d)
+    - 1, not with 3, 56, 8 → `dcdcdbadca` E bdbacb
+    - 8, not with 1, 3, 56 → `bcdcdbabca` E dbdacb
+92. `bacdcadcda`, labels b, c; ab ∣ cd; arcs r12 · 345 · 6 · 789 · 10
+    - 6, not with r12, 10 → `bacdcbdcda` L90
+    - 789, not with 345 → `bacdcacdca` L65
+93. `bacdbadcda`, labels b, c; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 5 · 67 · 8 · 9.10
+    - 67, not with r, 2, 4, 9.10 → `bacdbdacda` E cbddca
+    - 2 and 4, not with r, 9.10 → `bdcabadcda` E cdbacd; with 67: `bdcabdacda` E cbdacd
+    - 1, not with 3, 5, 8 → `cacdbadcda` L5 (b, c, d → d, b, c)
+    - 5, not with 1, 3, 8 → `bacdcadcda` L92
+94. `bcadbcdcda`, labels b, c; ac ∣ bd; arcs r · 1 · 23 · 45 · 6 · 7 · 8 · 9 · 10
+    - 23 and 6, not with r, 8, 10 → `bacdbadcda` L93
+    - 7, not with 1 → `bcadbcbcda` E cbddac; with 45: `bcabdcbcda` E cbddac; with 9: `bcadbcbcba` E cbddac; with 45, 9: `bcabdcbcba` E cbddac
+95. `bcdabcacda`, labels b, c; ad ∣ bc; arcs r · 12 · 34 · 56 · 7 · 8 · 9.10
+    - 34 and 7, not with r, 9.10 → `bcadbcdcda` L94
+    - 8, not with 12 → `bcdabcabda` E cbcadc; with 56: `bcdacbabda` E cbcadb
+96. `babcdadcda`, labels b, c, m ≥ 1; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10
+    - 4 and 6, not with r, 8, 10 → `babadcdcda` L76 (c ↔ d); with 2: `bcbadcdcda` H, hub b, cdaabc for {b}; L56 for {c}, {bc}
+    - 7, not with 1, 3 → `babcdabcda` E cbddca; with 5: `babcbabcda` E cbddca; with 9: `babcdabcba` E cbddca; with 5, 9: `babcbabcba` E cbddca
+97. `babcdadcda`, no labels; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10
+    - 6 and 8, not with 10 → `babcdcdada` H, hub b, cacdba; with 2: `bcbcdcdada` H, hub b, cacdba; with 4: `babadcdada` H, hub b, cacdbc; with 2, 4: `bcbadcdada` H, hub b, cacdbc
+    - 9, not with 1, 3 → `babcdadcba` H, hub d, cabdca; with 5: `babcbadcba` H, hub d, cabdca; with 7: `babcdabcba` E cbddca; with 5, 7: `babcbabcba` E cbddca
+98. `bacbdadbda`, labels b, c; ad ∣ bc; arcs r · 1 · 2 · 34 · 567 · 8 · 9.10
+    - 2, not with r, 9.10 → `bdcbdadbda` L83 (c ↔ d); with 567: `bdcbadabda` E cbdacd
+    - 1, not with 34, 8 → `cacbdadbda` L97 (b ↔ c) for ∅; L96 (b ↔ c) for {b}, {c}, {bc}
+99. `bacdcabcba`, sets of labels {b}, {c}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 5 · 6 · 789 · 10
+    - 6, not with r, 2, 10 → `bacdcdbcba` E cbddab; with 4: `bacacdbcba` E cbddab
+    - 789, not with 3, 5 → `bacdcacbca` L12; with 1: `cacdcacbca` E bcddba
+100. `bacdcabcba`, labels d; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 5 · 6 · 789 · 10
+     - 6, not with 2 → `bacdcdbcba` E cbddab; with 4: `bacacdbcba` E cbddab; with r, 10: `bdcacabcba` W, H, hub d, cbaadb; with r, 4, 10: `bdcdcabcba` W, H, hub d, cbaadb
+     - 5, not with 1, 789 → `bacdbabcba` E cbddca; with 3: `babdbabcba` E cbddca
+101. `babcbadbda`, labels b, c; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 5 · 6 · 789 · 10
+     - 2, not with r, 4, 6, 10 → `bcbcbadbda` L28
+     - 4 and 6, not with r, 10 → `bababcdbda` E cbcdac; with 2: `bcbabcdbda` E cbcdac
+     - 1, not with 3, 789 → `dabcbadbda` L100 (b, c, d → c, d, b) for ∅, {c}; L99 (b, c, d → c, d, b) for {b}, {d}, {bc}, {bd}, {cd}, {bcd}; with 5: `dabcdadbda` E bdccba
+102. `babcbadcda`, labels b, c; ad ∣ bc; arcs r · 1 · 2 · 345 · 67 · 8 · 9.10
+     - 67, not with r, 9.10 → `babcbdacda` E cbddca; with 2: `bdbcbdacda` E cbdacd
+     - 8, not with 1, 345 → `babcbadbda` L101
+103. `bababcdcda`, labels b, c; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10
+     - 4 and 6, not with r, 8, 10 → `babcbadcda` L102; with 2: `bcbcbadcda` E cdbacd
+     - 7, not with 1, 3 → `bababcbcda` E cbddac; with 5: `babadcbcda` E cbddac; with 9: `bababcbcba` E cbddac; with 5, 9: `babadcbcba` E cbddac
+104. `bcbabdadca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 56 · 7 · 8 · 9.10
+     - 2 and 4, not with r, 7, 9.10 → `babcbdadca` L4
+     - 2 and 7, not with r, 4, 9.10 → `bababdcdca` L103 (c ↔ d)
+     - 1, not with 3, 56 → `dcbabdadca` E bdbacd; with 8: `dcbabdabca` L82 (b ↔ d)
+     - 56, not with 1, 8 → `bcbadbadca` L69; with 3: `bcdadbadca` L82
+105. `bcbcbdadca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 56 · 7 · 8 · 9.10
+     - 2, not with r, 4, 7, 9.10 → `babcbdadca` L4
+     - 2 and 4 and 7, not with r, 9.10 → `bababdcdca` L103 (c ↔ d)
+     - 1, not with 3, 56 → `dcbcbdadca` E bdbacd; with 8: `dcbcbdabca` L91 (b ↔ d)
+     - 8, not with 3, 56 → `bcbcbdabca` E dbdacd; with 1: `dcbcbdabca` L91 (b ↔ d)
+106. `babcbdcdca`, labels b, d; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 56 · 7 · 8 · 9.10
+     - 2 and 7, not with r, 9.10 → `bcbcbdadca` L105; with 4: `bcbabdadca` L104
+     - 1, not with 3, 56 → `dabcbdcdca` E bdbcad; with 8: `dabcbdcbca` L90 (b, c, d → c, d, b)
+     - 8, not with 3, 56 → `babcbdcbca` E dbdcad; with 1: `dabcbdcbca` L90 (b, c, d → c, d, b)
+107. `babcbacdca`, labels b, d; ad ∣ bc; arcs r · 1 · 2 · 345 · 6 · 7 · 8 · 9 · 10
+     - 6, not with r, 8, 10 → `babcbdcdca` L106; with 2: `bdbcbdcdca` L37 (c ↔ d)
+     - 7, not with 1, 345 → `babcbabdca` E dbccda; with 9: `babcbabdba` E dbccda
+108. `bacdcadbda`, labels b, c; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 5 · 67 · 8 · 9.10
+     - 2 and 4, not with r, 9.10 → `bdcacadbda` E cdcabd; with 67: `bdcacdabda` E cdcabd
+     - 1, not with 5, 8 → `cacdcadbda` L107 (b, c, d → d, b, c); with 3: `cabdcadbda` L93 (b ↔ c)
+109. `bcbcdbdbda`, sets of labels {b}, {d}, {b, c}, {b, d}, {c, d}, {b, c, d}; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 56789 · 10
+     - 2, not with r, 10 → `babcdbdbda` L6; with 4: `babadbdbda` E cbcdac
+     - 4, not with r, 10 → `bcbadbdbda` E cbcdac; with 2: `babadbdbda` E cbcdac
+     - 3, not with 1, 56789 → `bcdcdbdbda` L47
+110. `bcbcdbdbda`, labels c; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 56789 · 10
+     - 10, not with 4 → `babadbdbda` W, E cbcdac; with 2: `bcbadbdbda` W, E cbcdac
+     - 56789, not with 1, 3 → `bcbcbdbdba` H, hub c, dbaacd
+111. `bcbcdcdbda`, sets of labels {b}, {d}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs r · 1234 · 5 · 6 · 7 · 8 · 9.10
+     - 5, not with r, 9.10 → `bcbcacdbda` E cdcabd; with 7: `bcbcacabda` E cdcabd
+     - 7, not with r, 9.10 → `bcbcdcabda` L31; with 5: `bcbcacabda` E cdcabd
+     - 6, not with 1234, 8 → `bcbcdbdbda` L109 for {b}, {d}, {bc}, {bd}, {cd}, {bcd}; L110 for {c}
+112. `bcdcdcdbda`, labels b, c, d, at least one d; ac ∣ bd; arcs r · 1 · 2 · 3 · 4 · 5 · 6 · 789 · 10
+     - 2, not with r, 6, 10 → `badcdcdbda` E* dbccab; with 4: `badadcdbda` E* dbccab
+     - 4, not with r, 2, 10 → `bcdadcdbda` E cdcabc; with 6: `bcdadadbda` E cdcabc
+     - 3, not with 1, 5, 789 → `bcbcdcdbda` L111
+113. `bcdbdbdbda`, labels b, c, d, at least one d; ad ∣ bc; arcs r · 12 · 3 · 4 · 5 · 6 · 7 · 8 · 9.10
+     - 3, not with r, 5, 7, 9.10 → `bcabdbdbda` E cbcdac
+     - 5 and 7, not with r, 3, 9.10 → `bcdbababda` E cbcadc
+     - 4, not with 12, 8 → `bcdcdbdbda` L47; with 6: `bcdcdcdbda` L112
+114. `bacbcbcbca`, labels b, c, d, at least one c; ad ∣ bc; arcs r · 1 · 2 · 3456789 · 10
+     - 2, not with r, 10 → `bdcbcbcbca` L113 (c ↔ d)
+     - 3456789, not with 1 → `babcbcbcba` E dbdcad
+115. `bcbdcbdbda`, labels b, c, at least one c; ab ∣ cd; arcs r1 · 2 · 3 · 45 · 6 · 7 · 8 · 9 · 10
+     - 3, not with 6, 8, 10 → `bcadcbdbda` E cbcdab; with r1: `acadcbdbda` R′ cbcdab
+     - 6, not with r1, 3, 8, 10 → `bcbdcadbda` L58
+     - 45, not with 2, 7, last label → `bcbcdbdbda` L110 for {c}; L109 for {bc}, {cd}, {bcd}; with 9: `bcbcdbdbca` L30
+116. `bcbdcbdbda`, labels b; ab ∣ cd; arcs r1 · 2 · 3 · 45 · 6 · 7 · 8 · 9 · 10
+     - 3, not with 6, 8 → `bcadcbdbda` E cbcdab; with r1, 10: `bcbdcadada` W, H, hub b, cacdba
+     - 6, not with 3, 10 → `bcbdcadbda` L58; with 8: `bcbdcadada` H, hub b, cacdba
+     - 45, not with 2, 7, 9 → `bcbcdbdbda` L110 for ∅; L109 for {b}
+117. `bcbacbdbda`, labels b, c; ad ∣ bc; arcs r · 123 · 4 · 56 · 7 · 8 · 9.10
+     - 4, not with r, 7, 9.10 → `bcbdcbdbda` L116 for ∅, {b}; L115 for {c}, {bc}
+     - 7, not with r, 4, 9.10 → `bcbacbabda` L21
+     - 56, not with 123, 8 → `bcbabcdbda` E cbcdac
+118. `bcabcbdbda`, labels b, c; ab ∣ cd; arcs r1 · 2 · 34 · 5 · 6 · 7 · 8 · 9 · 10
+     - 34, not with r1, 8, 10 → `bcbacbdbda` L117; with 6: `bcbacadbda` E cdcabd
+     - 2, not with 5, 7 → `bdabcbdbda` L50 (c ↔ d) for ∅, {b}, {c}, {bc}; E* dbccad for {d}, {bd}, {cd}, {bcd}; with 9: `bdabcbdbca` E dbccad
+119. `bacbcbdbda`, labels b, c; ac ∣ bd; arcs r · 1 · 23 · 4 · 5 · 6789 · 10
+     - 23, not with r, 5, 10 → `bcabcbdbda` L118
+     - 4, not with 1 → `bacdcbdbda` E cbcdab; with 6789: `bacdcdbdba` E cbcdab
+120. `bacbdbdbda`, labels b; ab ∣ cd; arcs r12 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10
+     - 4, not with 6, 8 → `bacadbdbda` E cbcdab; with r12, 10: `bacbdadada` W, H, hub b, cacdba
+     - 6, not with 4, 10 → `bacbdadbda` L98; with 8: `bacbdadada` H, hub b, cacdba
+     - 5, not with 3, 7, 9 → `bacbcbdbda` L119
+121. `bacbdbdbda`, labels b, c, at least one c; ab ∣ cd; arcs r12 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10
+     - 4, not with 6, 8, 10 → `bacadbdbda` E cbcdab; with r12: `abcadbdbda` R′ cbcdab
+     - 6, not with r12, 4, 8, 10 → `bacbdadbda` L98
+     - 5, not with 3, 7, 9, any label → `bacbcbdbda` L119
+     - 5 and 7 and 9, not with 3, last label → `bacbcbcbca` L114
+122. `bacbdcdbda`, labels b, c; ad ∣ bc; arcs r · 1 · 2 · 34 · 5 · 6 · 7 · 8 · 9.10
+     - 7, not with r, 2, 5, 9.10 → `bacbdcabda` L10
+     - 2 and 5, not with r, 9.10 → `bdcbacdbda` E cdcabd; with 7: `bdcbacabda` E cdcabd
+     - 6, not with 1, 8 → `bacbdbdbda` L120 for ∅, {b}; L121 for {c}, {bc}; with 34: `babcdbdbda` L6
+123. `bacbacdbda`, labels b, c, d; ad ∣ bc; arcs r · 1 · 2 · 34 · 5 · 6 · 7 · 8 · 9.10
+     - 2, not with r, 5, 9.10 → `bdcbacdbda` E cdcabd; with 7: `bdcbacabda` E cdcabd
+     - 5, not with r, 2, 9.10 → `bacbdcdbda` L122 for ∅, {b}, {c}, {bc}; L11 for {d}, {bd}, {cd}, {bcd}; with 7: `bacbdcabda` L10
+     - 34, not with 1, 6, 8 → `babcacdbda` L1
+124. `bacdacdbda`, labels b, c; ac ∣ bd; arcs r · 1 · 23 · 4 · 56 · 789 · 10
+     - 23, not with r, 56, 10 → `bcadacdbda` L86
+     - 56, not with r, 23, 10 → `bacdcadbda` L108
+     - 4, not with 1, 789 → `bacbacdbda` L123
+125. `bacdabdcda`, labels b, c; ad ∣ bc; arcs r · 1 · 2 · 3 · 45 · 6 · 7 · 8 · 9.10
+     - 45, not with r, 9.10 → `bacadbdcda` L7; with 2: `bdcadbdcda` E cdbacb; with 7: `bacadbacda` E cbddcb; with 2, 7: `bdcadbacda` E cbdacb
+     - 6 and 8, not with 1, 3 → `bacdacdbda` L124
+126. `bcadcbdcda`, labels b, c; ac ∣ bd; arcs r · 1 · 23 · 4 · 5 · 67 · 8 · 9 · 10
+     - 5, not with r, 8, 10 → `bcadabdcda` L85; with 23: `bacdabdcda` L125
+     - 67, not with 1, 4 → `bcadcdbcda` E cbddab; with 9: `bcadcdbcba` E cbddab
+127. `bcdacbacda`, labels b, c; ad ∣ bc; arcs r · 12 · 34 · 56 · 7 · 8 · 9.10
+     - 34 and 7, not with r, 9.10 → `bcadcbdcda` L126
+     - 8, not with 12 → `bcdacbabda` E cbcadb; with 56: `bcdabcabda` E cbcadc

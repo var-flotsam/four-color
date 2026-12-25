@@ -1,0 +1,48 @@
+# End piece 6 6 6 6: s = 8, N = 4 + 2m, r = 8 + 2m, m ≥ 1
+# Theorem 1 of the draft L022 (notes/draft-L022-more-rows-of-fives.md), section 8 of which says how this file is read.
+# Checked by src/check_more_rows.py and src/test_more_rows.py.
+
+[END]
+| vertex | neighbours in cyclic order |
+|---|---|
+| v | h, f₂ₘ, r, 1, 2, x |
+| x | h, v, 2, 3, 4, y |
+| y | h, x, 4, 5, 6, u |
+| u | h, y, 6, 7, 8, f₁ |
+| h | v, x, y, u, f₁, …, f₂ₘ |
+
+[REDUCER]
+| the reducer gives | at |
+|---|---|
+| one colour | {2, 4, 6, 8, 10, …, r} |
+| different ends | – |
+| new vertex joined to | – |
+
+[PATHS]
+| pair | images | path between them | on one side | on the other side |
+|---|---|---|---|---|
+| 1, 8 | different | v, h, f₁ | x | f₂ₘ |
+| 3, 6 | different | x, y | 4 | v |
+| 5, 8 | different | y, u | 6 | v |
+| 1, s + 2j (j < m) | different | v, h, f₂ⱼ | x | f₂ⱼ₊₁ |
+| 2, s + 2j | different | v, h, f₂ⱼ | x | 1 |
+| 2, 4 | not adjacent | x | 3 | v |
+| 2, 6 | not adjacent | x, y | 3 | v |
+| 2, 8 | not adjacent | v, h, f₁ | x, y | 1, f₂ₘ |
+| 4, 6 | not adjacent | y | 5 | v |
+| 4, 8 | not adjacent | y, u | 5 | v |
+| 6, 8 | not adjacent | u | 7 | v |
+| 2, s + 2j (j < m) | not adjacent | v, h, f₂ⱼ | x, y | 1, f₂ⱼ₊₁ |
+| 2, s + 2j (j = m) | not adjacent | v | x | 1 |
+| 4, s + 2j | not adjacent | x, h, f₂ⱼ | y, u | v, 2 |
+| 6, s + 2j | not adjacent | y, h, f₂ⱼ | u, f₂ⱼ₋₁ | v, x |
+
+[SETS]
+| block | set J |
+|---|---|
+| {2, 4, 6, 8, 10, …, r} | x, u, h, f₂ⱼ |
+
+[FRONTS]
+14 fronts always extend: `babababa` E cdcd, `bababaca` E cdcb, `babacaba` E cdbd, `babacaca` E cdbd, `babacada` E dcbc, `bacababa` E cbcd, `bacabaca` E cbcb, `bacabada` E cbcb, `bacacaba` E cdbd, `bacacaca` E cbdb, `bacacada` E cbdb, `bacadaba` E cbcd, `bacadaca` E cbcb, `bacadada` E cbcb.
+
+[LEMMAS]

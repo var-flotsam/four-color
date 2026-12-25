@@ -1,0 +1,56 @@
+# End piece 6 5 5 6 6 6: s = 10, N = 6 + 2m, r = 10 + 2m, m ≥ 0
+# Theorem 1 of the draft L022 (notes/draft-L022-more-rows-of-fives.md), section 8 of which says how this file is read.
+# Checked by src/check_more_rows.py and src/test_more_rows.py.
+
+[END]
+| vertex | neighbours in cyclic order |
+|---|---|
+| v | h, f₂ₘ, r, 1, 2, x |
+| x | h, v, 2, 3, y |
+| y | h, x, 3, 4, z |
+| z | h, y, 4, 5, 6, w |
+| w | h, z, 6, 7, 8, u |
+| u | h, w, 8, 9, 10, f₁ |
+| h | v, x, y, z, w, u, f₁, …, f₂ₘ |
+
+[REDUCER]
+| the reducer gives | at |
+|---|---|
+| one colour | {2, 4, 6, 8, 10, 12, …, r} |
+| different ends | – |
+| new vertex joined to | – |
+
+[PATHS]
+| pair | images | path between them | on one side | on the other side |
+|---|---|---|---|---|
+| 1, 10 (m > 0) | different | v, h, f₁ | x | f₂ₘ |
+| 1, 8 | different | v, h, w | x | u |
+| 5, 8 | different | z, w | 6 | v |
+| 7, 10 | different | w, u | 8 | v |
+| 1, s + 2j (j < m) | different | v, h, f₂ⱼ | x | f₂ⱼ₊₁ |
+| 2, 10 (m = 0) | not adjacent | v | x | 1 |
+| 2, 10 (m > 0) | not adjacent | v, h, f₁ | x, y | 1, f₂ₘ |
+| 2, 4 | not adjacent | x, y | 3 | v |
+| 2, 6 | not adjacent | v, h, z | x, y | w, u |
+| 2, 8 | not adjacent | v, h, w | x, y | u, 1 |
+| 4, 10 | not adjacent | y, h, u | z, w | v, x |
+| 4, 6 | not adjacent | z | 5 | v |
+| 4, 8 | not adjacent | z, w | 5 | v |
+| 6, 10 | not adjacent | w, u | 7 | v |
+| 6, 8 | not adjacent | w | 7 | v |
+| 8, 10 | not adjacent | u | 9 | v |
+| 2, s + 2j (j < m) | not adjacent | v, h, f₂ⱼ | x, y | 1, f₂ⱼ₊₁ |
+| 2, s + 2j (j = m) | not adjacent | v | x | 1 |
+| 4, s + 2j | not adjacent | y, h, f₂ⱼ | z, w | v, x |
+| 6, s + 2j | not adjacent | z, h, f₂ⱼ | w, u | v, x |
+| 8, s + 2j | not adjacent | w, h, f₂ⱼ | u, f₂ⱼ₋₁ | v, x |
+
+[SETS]
+| block | set J |
+|---|---|
+| {2, 4, 6, 8, 10, 12, …, r} | v, z, u, h, f₂ⱼ |
+
+[FRONTS]
+41 fronts always extend: `bababababa` E cdcdcd, `babababaca` E cdcdcb, `bababacaba` E cdcdbd, `bababacaca` E cdcdbd, `bababacada` E dcdcbc, `babacababa` E cdcbcd, `babacabaca` E cdcbcb, `babacabada` E cdcbcb, `babacacaba` E cdcdbd, `babacacaca` E cdcbdb, `babacacada` E cdcbdb, `babacadaba` E cdcbcd, `babacadaca` E cdcbcb, `babacadada` E cdcbcb, `bacabababa` E cdbdcd, `bacababaca` E cbdcdb, `bacababada` E cbdcdb, `bacabacaba` E cbdcbd, `bacabacaca` E cbdcbd, `bacabacada` E cbdcdb, `bacabadaba` E cbdcbd, `bacabadaca` E cbdcbd, `bacabadada` E cdbdcb, `bacacababa` E cbdbcd, `bacacabaca` E cbdbcb, `bacacabada` E cbdbcb, `bacacacaba` E cdbdbd, `bacacacaca` E cbdbdb, `bacacacada` E cbdbdb, `bacacadaba` E cbdbcd, `bacacadaca` E cbdbcb, `bacacadada` E cbdbcb, `bacadababa` E cbdbcd, `bacadabaca` E cbdbcb, `bacadabada` E cbdbcb, `bacadacaba` E cbdcbd, `bacadacaca` E cbdbdb, `bacadacada` E cbdbdb, `bacadadaba` E cbdbcd, `bacadadaca` E cbdbcb, `bacadadada` E cbdbcb.
+
+[LEMMAS]

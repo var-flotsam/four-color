@@ -128,7 +128,9 @@ def damage_tables(truth) -> None:
              ("L014", "COUNTS", ("Configuration", "Things to check", "List (L012)", "Word by word (L012)")),
              ("L015", "TABLE", ("Configuration", "List", "Word by word", "By two sides: List / Word by word (kinder)")),
              ("L018", "SHORTER", ("Configuration", "Ring", "List", "Word by word")),
-             ("L018", "ONE", ("Configuration", "Ring", "List", "Word by word")), ("L019", "MEMBERS", ("Configuration", "Here")))
+             ("L018", "ONE", ("Configuration", "Ring", "List", "Word by word")), ("L019", "MEMBERS", ("Configuration", "Here")),
+             ("L022", "COUNTS WORDS", ("Theorem", "Members among the 633", "Lemmas")),
+             ("L022", "COUNTS LONG", ("Theorem", "Members among the 633", "Lemmas")))
     for name, mark, columns in reads:
         path = mo.draft_path(name)
         text = DISK(path)
@@ -160,6 +162,7 @@ def damage_heads(truth) -> None:
              ("Which (List / Word by word)",), ()),
             (mo.draft_path("L019"), "| Theorem | Family, hub N: not in a minimal counterexample | Members among the 633 | Lemmas | Kind of proof |",
              ("Theorem", "Members among the 633"), ("in words", "table")),
+            (mo.draft_path("L022"), mo.L022_HEAD, ("Theorem", "Members among the 633", "Lemmas"), ("in words", "table")),
             ("lemmas/README.md", "| Lemma | Status | Covers |", ("Covers",), ("checked", "formalized"))):
         lines = DISK(path).split("\n")
         need(first in lines, "test", path, "has no table", first)

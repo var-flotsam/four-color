@@ -1,0 +1,74 @@
+# End piece 6 6 5 6 6: s = 9, N = 5 + 2m, r = 9 + 2m, m ≥ 0
+# Theorem 6 of the draft L022 (notes/draft-L022-more-rows-of-fives.md), section 8 of which says how this file is read.
+# Checked by src/check_more_rows.py and src/test_more_rows.py.
+
+[END]
+| vertex | neighbours in cyclic order |
+|---|---|
+| v | h, f₂ₘ, r, 1, 2, x |
+| x | h, v, 2, 3, 4, y |
+| y | h, x, 4, 5, z |
+| z | h, y, 5, 6, 7, u |
+| u | h, z, 7, 8, 9, f₁ |
+| h | v, x, y, z, u, f₁, …, f₂ₘ |
+
+[REDUCER]
+| the reducer gives | at |
+|---|---|
+| one colour | {2, 4, 7, 9, 11, …, r} |
+| different ends | – |
+| new vertex joined to | – |
+
+[PATHS]
+| pair | images | path between them | on one side | on the other side |
+|---|---|---|---|---|
+| 1, 7 | different | v, h, z | x | u |
+| 1, 9 (m > 0) | different | v, h, f₁ | x | f₂ₘ |
+| 2, 9 | different | v, h, u | x | 1 |
+| 1, s + 2j (j < m) | different | v, h, f₂ⱼ | x | f₂ⱼ₊₁ |
+| 2, s + 2j | different | v, h, f₂ⱼ | x | 1 |
+| 2, 4 | not adjacent | x | 3 | v |
+| 2, 7 | not adjacent | v, h, z | x, y | u, 1 |
+| 2, 9 (m = 0) | not adjacent | v | x | 1 |
+| 2, 9 (m > 0) | not adjacent | v, h, f₁ | x, y | 1, f₂ₘ |
+| 4, 7 | not adjacent | y, z | 5 | v |
+| 4, 9 | not adjacent | x, h, u | y, z | v, 2 |
+| 7, 9 | not adjacent | u | 8 | v |
+| 2, s + 2j (j < m) | not adjacent | v, h, f₂ⱼ | x, y | 1, f₂ⱼ₊₁ |
+| 2, s + 2j (j = m) | not adjacent | v | x | 1 |
+| 4, s + 2j | not adjacent | x, h, f₂ⱼ | y, z | v, 2 |
+| 7, s + 2j | not adjacent | z, h, f₂ⱼ | u, f₂ⱼ₋₁ | v, x |
+
+[SETS]
+| block | set J |
+|---|---|
+| {2, 4, 7, 9, 11, …, r} | x, u, h, f₂ⱼ |
+
+[FRONTS]
+24 fronts always extend: `bababcaca` E cdcdb, `bababcada` E cdcdb, `babacbaba` E dcbdc, `babacbaca` E cdbdb, `babacbada` E cdbdb, `babacdaba` E dcdbc, `babacdada` E dcdbc, `bacabcaba` E dbcdc, `bacabcaca` E cbcdb, `bacabcada` E cbcdb, `bacabdaba` E cbdcd, `bacabdaca` E cbdcb, `bacabdada` E cbdcb, `bacacbaca` E cdbdb, `bacacbada` E cdbdb, `bacacdaba` E cbdbd, `bacacdaca` E cbdbd, `bacacdada` E dbdbc, `bacadbaba` E cdbcd, `bacadbaca` E cdbcb, `bacadbada` E cdbcb, `bacadcaba` E cbcbd, `bacadcaca` E cbcbd, `bacadcada` E dbcbc.
+
+The other 3 fronts, by the set of labels:
+
+- `bababcaba`: Lemma 2 for ∅, {b}; E* cdcdc for {c}, {bc}, {cd}, {bcd}; Lemma 1 for {d}, {bd}
+- `babacdaca`: Lemma 3 for ∅, {b}, {c}, {bc}; E* dcdbd for {d}, {bd}, {cd}, {bcd}
+- `bacacbaba`: Lemma 6 for ∅, {b}, {d}, {bd}; E* cdbdc for {c}, {bc}, {cd}, {bcd}
+
+[LEMMAS]
+1. `bababcaba`, labels b, d, at least one d; ab ∣ cd; arcs r12345 · 6 · 789
+   - r12345, not with 789 → `ababacaba` R′ dcdbc
+   - 6, not with last label → `bababdaba` E* dcdcd
+2. `bababcaba`, labels b; ad ∣ bc; arcs r · 1 · 2 · 3 · 4 · 56 · 7 · 8 · 9
+   - 4, not with r, 2, 7, 9 → `babdbcaba` H, hub b, dcadc
+   - 56, not with 3 → `babacbaba` E dcbdc; with 1: `cabacbaba` E bcbdc; with 8: `babacbaca` E cdbdb; with 1, 8: `cabacbaca` E dcbdb
+3. `babacdaca`, labels b, c; ac ∣ bd; arcs r · 1 · 2 · 3 · 45 · 6 · 789
+   - 45, not with r, 2, 789 → `babcadaca` E cdbcb
+   - 6, not with 3 → `babacbaca` E cdbdb; with 1: `dabacbaca` E cdbdb
+4. `bcbcababa`, labels b; ac ∣ bd; arcs r · 1 · 2 · 3 · 45 · 6 · 7 · 8 · 9
+   - 2, not with r, 7, 9 → `babcababa` E cdbcd; with 45: `babacbaba` E dcbdc
+   - 1, not with 3, 6 → `dcbcababa` E bdbcd; with 8: `dcbcabada` E bdbdc
+5. `bcacababa`, labels b; ab ∣ cd; arcs r1 · 2 · 3 · 4 · 56789
+   - 56789, not with 3 → `bcbcababa` W, L4
+   - 4, not with 2 → `bcadababa` E dbcdc
+6. `bacacbaba`, labels b, d; ac ∣ bd; arcs r · 1 · 2345 · 6 · 7 · 8 · 9
+   - 2345, not with r, 7, 9 → `bcacababa` L5 for ∅, {b}; E* dbdcd for {d}, {bd}
+   - 6, not with 1 → `bacacdaba` E cbdbd; with 8: `bacacdada` E dbdbc
