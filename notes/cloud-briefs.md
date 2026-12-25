@@ -105,8 +105,12 @@ has a hand proof in tables for 30 of the 31 configurations of ring size 10, all 
 check (14, 19, 30, 31, 45, 46, 48, 77, 113, 329, 344), by "Word by word" three (19, 48, 77);
 the others are candidates. For 36 it shows that no merge with added edges that is safe by
 Lemma C leads to a proof with these rules. `src/check_case_steps.py` and
-`src/test_case_steps.py` check the steps. Two readers have gone through earlier versions, and it
-is not adopted: nothing in it is counted as coverage.
+`src/test_case_steps.py` check the steps. The same brief adds section 8 to
+`notes/draft-L013-fans.md`: for a vertex with a path of k fives around it, k odd, half of the
+words of Theorem U there are not in S (Theorem B), and the other half leads to two families of
+words that are open. No configuration is settled by it. `src/fans_theorem_b.py` follows the
+proofs up to k = 13. Two readers have gone through earlier versions of both texts, and neither
+is adopted: nothing in them is counted as coverage.
 
 ## Which kind of session
 

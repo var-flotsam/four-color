@@ -7,6 +7,9 @@ Usage:  python -m src.test_fans        (one to two minutes; exit code 0 only if 
    carried out by the check and by a second program for Lemma C written here; they have to agree on each.
 3. The words of Theorem U and the fans are computed in a second way, and the rounds for k = 3, 4, 5 and for runs of 1 to
    5 fives.
+4. Section 8: every entry of the table of the families and every claim "→ E" is changed and the proofs are followed again
+   for k = 3, 5, 7; proofs with a wrong family, split or alphabet are refused; the patterns and the words that extend are
+   computed in a second way.
 """
 from __future__ import annotations
 
@@ -16,11 +19,13 @@ import sys
 from itertools import combinations
 
 from . import check_fans as fans
+from . import fans_theorem_b as eight
 from .added_edges import allowed_words, standard
 from .added_edges_draft import marked, rounds
 from .check_added_edges import FOLDER, check_proof, disc_of, read_parts
 from .merge_walk import Rejected, constant_words, need
 from .rsst_format import parse
+from .test_case_steps import second_patterns
 from .test_added_edges import HARMLESS, SEEN, damage_configuration, damage_parts, refused, rounds_by_patterns
 
 SHORT = range(3, 8)                                 # k for the damaged tables
@@ -201,12 +206,95 @@ def damage_draft(text: str, proofs, found, said, rng) -> None:
                 "for 26 has 78 (word by word 92)", "are left: 56 for 567", "49 for 324", "has 77 (word by word 91)",
                 "second 80 (word by word 107)", "list with 106 (word by word 154)", "checked for 3 ≤ k ≤ 12",
                 "54 words are allowed", "34 extend", "with 5 colourings", "20 words left over", "*Merge* {1, 3, 5} and {7, 10}",
-                "need 4 rounds for k = 3", "3 to 4 for k = 6", "fives 5, 16, 50", "12683", "are 688 cases", "`src/test_fans.py`"):
+                "need 4 rounds for k = 3", "3 to 4 for k = 6", "fives 5, 16, 50", "12683", "are 688 cases", "all 625 patterns", "for the 5130 words", "13, 5444 swaps", "in 273687 pairs",
+                "9 and 11, 90 words", "in 1 case, and in 7, 49", "`src/test_fans.py`"):
         need(m := re.search(re.escape(old).replace(r"\ ", r"\s+"), text), "test", f"the draft does not have {old!r}")
         at = re.search(r"\d", m[0])
         new = m[0].replace("test_", "tset_") if at is None else \
             m[0][:at.start()] + str((int(at[0]) + 1) % 10) + m[0][at.end():]
         bad(text.replace(m[0], new), old)
+
+
+# --------------------------------------------------------------------------
+# section 8
+# --------------------------------------------------------------------------
+
+REASONS = {"format", "family", "claim", "swap", "circle"}
+
+
+def damage_section_eight(text: str) -> None:
+    ks = [k for k in SHORT if k % 2]
+    run = lambda new: eight.follow_proofs(new, ks)
+    run(text)
+    a, b = text.index("<!-- BEGIN FAMILIES -->"), text.index("<!-- END FAMILIES -->")
+    lines = text[a:b].split("\n")
+    changes = []
+    for j, ln in enumerate(lines):
+        if j < 3 or not ln.strip():
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", ln)[1:-1]]
+        make = lambda i, new: "| " + " | ".join(cells[:i] + [new] + cells[i + 1:]) + " |"
+        new = [(None, "row deleted")]
+        for m in re.finditer("[abcd]", cells[1]):
+            new += [(make(1, cells[1][:m.start()] + y + cells[1][m.end():]), "front") for y in "abcd" if y != m[0]]
+        name, open_one = cells[0], "open" in cells[5]
+        new.append((make(2, "b, c, d" if cells[2] == "b, c" else "b, c"), "labels"))
+        new += [(make(3, y), "split") for y in ("ab \\| cd", "ac \\| bd", "ad \\| bc") if y != cells[3] and not open_one]
+        for y in ("D4", "Qd", ""):
+            if y != cells[4]:
+                new.append((make(4, y), "uses"))
+        new.append((make(5, "**open**" if not open_one else "not in S (Lemma B1)"), "result"))
+        for line, what in new:
+            t = text[:a] + "\n".join(lines[:j] + ([] if line is None else [line]) + lines[j + 1:]) + text[b:]
+            changes.append((t, f"section 8, {what}: {name}: {line}"))
+    for m in re.finditer(r"`([abcd](?: [abcd]){6}) τ′?`\s→\sE\s\(([abcd]),\s([abcd]),\s([abcd])\)", text):
+        for g in (2, 3, 4):
+            y = "abcd"["abcd".index(m[g]) - 1]
+            changes.append((text[:m.start(g)] + y + text[m.end(g):], f"section 8, claim: {m[0]!r}, {g - 1}"))
+        for i in range(m.start(1), m.end(1), 2):
+            y = "abcd"["abcd".index(text[i]) - 1]
+            changes.append((text[:i] + y + text[i + 1:], f"section 8, claim: {m[0]!r}, letter {(i - m.start(1)) // 2 + 1}"))
+        changes.append((text[:m.start()] + text[m.end():], f"section 8, claim: {m[0]!r} deleted"))
+    for t, what in changes:
+        # Step 3 holds with labels d as well, and Lemma B7 for fewer labels: the proof that was followed shows it
+        refused(lambda: run(t), REASONS, what, lambda: what.startswith(("section 8, labels: Qt", "section 8, labels: Y")))
+
+    # a proof on a family, a split or labels that are not its own
+    table = eight.families(text)
+
+    def wrong(proof: str, family: str, split: str, labels: str) -> None:
+        for tail in ("ba", "ca", "da", "bada", "caba"):
+            if set(tail) <= set(labels + "a"):
+                for p in eight.patterns(table[family].front + tail, split):
+                    eight.PROOFS[proof](p, eight.Log(table))
+    for args in (("V2", "V2", "ad | bc", "bc"), ("Wb", "Wc", "ac | bd", "bc"), ("X0", "X0", "ad | bc", "bcd"),
+                 ("Z", "Z", "ab | cd", "bcd"), ("V1", "V1", "ab | cd", "bcd"), ("Q", "Q", "ac | bd", "bcd"),
+                 ("X1", "X1", "ac | bd", "bcd")):
+        refused(lambda: wrong(*args), REASONS, f"section 8, other family: {args}")
+    fact = lambda w: eight.check_fact([w], len(w) - 4)
+    for w in ("dcdcbcaba", "dcacada"):
+        refused(lambda: fact(w), {"facts"}, f"section 8, Fact (1): {w}")
+
+
+def second_way_for_eight(text: str) -> None:
+    """The patterns by non-crossing divisions of the arcs, and extensions by the sets of colours along the path."""
+    rename = {s: str.maketrans(s[:2] + s[-2:], "abcd") for s in eight.SPLITS}
+    words = pairs = 0
+    for k in (3, 5, 7, 9):
+        for f in eight.families(text).values():
+            for w in f.words(k):
+                words += 1
+                for split in eight.SPLITS:
+                    one = {frozenset(p.block.values()) for p in eight.patterns(w, split)}
+                    two = {frozenset(frozenset(i for i, y in enumerate(p, 1) if y == b) for b in set(p))
+                           for p in second_patterns(w.translate(rename[split]))}
+                    need(one == two, "test", f"patterns of {w} for {split}")
+                    for p in eight.patterns(w, split):
+                        pairs += 1
+                        for y in {min(b) for b in p.block.values() if 1 not in b}:
+                            u = p.swap(y)
+                            need(eight.extends(u) == extends_along(u, k), "test", u)
+    print(f"section 8: {words} words with {pairs} patterns, and all swaps of one block, by a second way", flush=True)
 
 
 # --------------------------------------------------------------------------
@@ -260,7 +348,7 @@ def main() -> int:
         parts, proofs = fans.parts_text(), fans.read_files()
         lemmas = read_parts(parts)
         found = fans.check_files(cfgs, proofs, lemmas, text)
-        said = fans.section_three(text)
+        said = fans.section_three(text) + eight.section_eight(text)
         fans.check_draft(text, proofs, found, said)
         section("lemmas on parts", lambda: damage_parts(parts, rng, parts[:parts.index("shape S16")].count("\n")))
         for f, p in proofs.items():
@@ -269,7 +357,9 @@ def main() -> int:
                 lambda c, q, known: check_proof(c, q, known, fans.FILES[f])))
         section("Lemma F", lambda: damage_lemma_f(text))
         section("draft", lambda: damage_draft(text, proofs, found, said, rng))
+        section("section 8", lambda: damage_section_eight(text))
         second_ways(cfgs, text)
+        second_way_for_eight(text)
         line = f"{sum(SEEN.values())} changes are refused, each for a reason expected; {sum(HARMLESS.values())} more give"
         for said in (line, f"every changed row for {SHORT[0]} ≤ k ≤ {SHORT[-1]}"):
             need(said in " ".join(text.split()), "test", f"the draft does not say: {said}")

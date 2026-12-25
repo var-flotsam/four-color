@@ -1,14 +1,15 @@
-"""Check the draft L013: the vertex with a path of fives around it (a fan), Lemma F, Theorem U and the lists.
+"""Check the draft L013: the vertex with a path of fives around it (a fan), Lemma F, Theorem U, Theorem B and the lists.
 
 Usage:
   python -m src.check_fans             everything (well under a minute)
-  python -m src.check_fans print       the table of the lists and the numbers of section 3, as computed
+  python -m src.check_fans print       the table of the lists and the numbers of sections 3 and 8, as computed
 
 The exit code is 0 only if all is right. Do not run with python -O. What no program checks stands in the draft, section 7.
 
 The rows of Lemma F and the table of Theorem U are read from the draft and carried out for every k from 3 to 12. The
 lists are the files L013-*.txt in results/added_edges/. Their format is described in src/check_added_edges.py, whose
-check of a list is used here. The lemmas on parts are those of parts.txt, followed by those of L013-parts.txt.
+check of a list is used here. Section 8 (Lemma E, Fact (1), Theorem B, Chain C) is checked by src/fans_theorem_b.py, for k up
+to 13. The lemmas on parts are those of parts.txt, followed by those of L013-parts.txt.
 """
 from __future__ import annotations
 
@@ -22,6 +23,7 @@ from .added_edges import (Disc, allowed_words, blocks_of, change_edges, pairings
 from .added_edges_draft import FANS, compare, folding_merge, marked, rounds, table
 from .check_added_edges import (FOLDER, LIMIT, ROOT, check_drawable, check_proof, disc_of, read_parts, read_proof,
                                 same_list)
+from .fans_theorem_b import section_eight
 from .merge_walk import Rejected, named_completion, need, path_shows
 from .rsst_format import Config, parse
 from .stage3_small_identities import partition_is_safe
@@ -323,18 +325,9 @@ def section_three(text: str) -> list[str]:
 
 
 def check_facts(text: str) -> None:
-    """Section 3, (1) and (2), and the belief in the record that was wrong; odd k up to 11."""
+    """Section 3, fact (2) for odd k up to 11, and the belief in the record that was wrong. Fact (1) is in section 8."""
     for k in (3, 5, 7, 9, 11):
         disc = disc_of(fan(k))
-        for w in reducer(text, k)[2]:
-            for split, kind in (("ab | cd", "cd"), ("ac | bd", "bd")):
-                change = change_edges(w, split)
-                arcs = [{(x - 1) % (k + 4) + 1 for x in range(a + 1, (b if b > a else b + k + 4) + 1)}
-                        for a, b in zip(change, change[1:] + change[:1])]
-                arcs = [b for b in arcs if w[min(b) - 1] in kind and 1 not in b]
-                for n in range(1, len(arcs) + 1):
-                    for some in combinations(arcs, n):
-                        need(disc.extends(swap(w, split, set().union(*some))), "facts", f"(1), k = {k}, {w}")
         for ls in product("bcd", repeat=(k + 1) // 2):
             w = "dca" + "".join(x + "a" for x in ls)
             need(disc.extends(w) == (set(ls[1:]) == {"b"} and ls[0] != "c"), "facts", f"(2), k = {k}, {w}")
@@ -444,13 +437,19 @@ def status_table(x: dict) -> list[str]:
          "is safe", f"hand proof for all k; every row {checked}"],
         ["Theorem U", "for every k ≥ 3, S contains one of 2^m explicit words, m = ⌊(k − 1)/2⌋",
          f"hand proof for all k; {checked}"],
+        ["Fact (1)", "in a word of Theorem U, for two of the splits, any non-empty swap of arcs of the type of p without that of p gives "
+         "a word that extends", "hand proof for all k (section 8)"],
+        ["Theorem B", "for every odd k ≥ 3, no word of Theorem U that begins with e₁ = b is in S", "hand proof for all odd k "
+         "(section 8)"],
+        ["Chain C", "for every odd k ≥ 3, S contains a word of the family Qx or of the family Qd", "hand proof for all odd k "
+         "(section 8); that neither family has a word in S is **not proved**"],
         ["**567**", "not in a minimal counterexample",
          f"list with **{x['total']}** things to check, word by word {x['by_word']} (section 4)"],
         ["324", "the same", "proved in L012; here a second list, longer (section 5)"],
         ["26, 622", "the same, by complete lists above the limit", "**candidates only** (section 5)"],
         ["633", "the same, by a machine check only: every word on the ring extends or falls (section 3)",
          "**no proof for a reader here**; no list is kept"],
-        ["all fans", "reducible for every k", "**not proved** (section 3)"]])
+        ["all fans", "reducible for every k", "**not proved** (sections 3 and 8)"]])
 
 
 def check_draft(text: str, proofs, found, computed: list[str]) -> None:
@@ -506,9 +505,11 @@ def main(args: list[str]) -> int:
             print(f"Theorem U, k = {k}: {words} words, {len(left)} do not extend, as said; steps (i) to (iv) followed")
         print(f"{time.time() - t:.1f} s", flush=True)
         check_facts(text)
-        print("section 3: facts (1) and (2) for odd k up to 11")
+        print("section 3: fact (2) for odd k up to 11")
         said = section_three(text)
         print(f"section 3: rounds for k up to 8, runs of up to {RUNS[-1]} fives; {time.time() - t:.1f} s", flush=True)
+        said += section_eight(text)
+        print(f"section 8: {'; '.join(said[3:])}; {time.time() - t:.1f} s", flush=True)
         lemmas, proofs = read_parts(parts_text()), read_files()
         found = check_files(cfgs, proofs, lemmas, text)
         for f, x in found.items():

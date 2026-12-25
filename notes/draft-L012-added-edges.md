@@ -621,8 +621,7 @@ found" is not "does not exist"**. Only the first table and what is said of 4 in 
 - **The folding merge for the fans.** The configurations 2, 24, 324, 567, 622 and 633, called fans here, are a vertex h with
   a path of fives around it (this has nothing to do with the families of swaps of that name). No uniform argument was found
   for them here. (L013 has since a merge with added edges for every length of the path, which leaves 2^m words for
-  a path of k fives, m = ⌊(k − 1)/2⌋, and a hand proof that every proper non-crossing merge is safe for all fans, the folding merge included. That those words can
-  always be refuted is not proved there either.) A natural merge folds the path together: {1, 3}, {4, r}, {5, r − 1}, … The table shows how far Kempe steps on
+  a path of k fives, m = ⌊(k − 1)/2⌋, and a hand proof that every proper non-crossing merge is safe for all fans, the folding merge included. That those words can always be refuted is not proved there either; for odd k its section 8 refutes half of them.) A natural merge folds the path together: {1, 3}, {4, r}, {5, r − 1}, … The table shows how far Kempe steps on
   the ring go with it. "Settled within the list" counts the words left over that can be settled if only words left over are
   allowed on the way; "with helpers" allows every word of the ring; "rounds" is the largest number of rounds a word then
   needs (a word falls in round n if for one split every pattern has a swap to a word that extends or fell before round n).

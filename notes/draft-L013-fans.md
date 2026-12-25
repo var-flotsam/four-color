@@ -8,15 +8,18 @@ two of the lists; they are corrected. The second read the text from which this f
 separately, and refuted no proof, list or count, but found one false sentence and asked for ten more corrections. The
 third read this file, again with programs written separately. This reader too refuted no lemma, proof, list or count,
 but found one false sentence, one that claimed too much and four smaller faults; see "Record" at the end. The
-corrections made after that have been read by nobody else.
+corrections made after that have been read by nobody else. Section 8 came later. Two other readers went through the
+text from which it was made, the second by hand for all odd k and with a program written separately. They refuted no
+lemma; the second found a hole in the proof of (P1) and gave the proof that stands here. The present form of section 8
+has been read by nobody else.
 
 **What it rests on.** The adopted L004 (Lemma C with its parts C1, C3, C4) and the **draft**
 [L012](draft-L012-added-edges.md): its Lemma 1 on added edges, its Rule P, its lemmas on parts and its way to count.
 Through L012 it rests on the drafts L007, L008 and section 1 of L010, and on the statements of Robertson, Sanders,
 Seymour and Thomas (RSST) that they quote. The words merge, drawable, added edge, word, S, part, helper are used as in
 L012. So is the letter K: it stands for the configuration that is looked at, together with T, the minimal counterexample
-in which it appears; in sections 1 to 3 K is the fan Fan(k) defined next. A *reducer* is a merge together with its added
-edges (there may be none).
+in which it appears; in sections 1 to 3 and 8 K is the fan Fan(k) defined next. A *reducer* is a merge together with
+its added edges (there may be none).
 
 A *fan* Fan(k), k ≥ 3, is a vertex h, the *hub*, of degree k + 3 with a path v₁, …, v_k of fives around it. The
 configurations 2, 24, 324, 567, 622 and 633 of RSST are Fan(3), …, Fan(8). (This has nothing to do with the families
@@ -28,11 +31,14 @@ F has nothing to do with Fact F of L007.)
 |---|---|---|
 | Lemma F | for every k ≥ 3 all ring vertices of Fan(k) have different images, and every proper non-crossing merge is safe | hand proof for all k; every row checked for 3 ≤ k ≤ 12 |
 | Theorem U | for every k ≥ 3, S contains one of 2^m explicit words, m = ⌊(k − 1)/2⌋ | hand proof for all k; checked for 3 ≤ k ≤ 12 |
+| Fact (1) | in a word of Theorem U, for two of the splits, any non-empty swap of arcs of the type of p without that of p gives a word that extends | hand proof for all k (section 8) |
+| Theorem B | for every odd k ≥ 3, no word of Theorem U that begins with e₁ = b is in S | hand proof for all odd k (section 8) |
+| Chain C | for every odd k ≥ 3, S contains a word of the family Qx or of the family Qd | hand proof for all odd k (section 8); that neither family has a word in S is **not proved** |
 | **567** | not in a minimal counterexample | list with **60** things to check, word by word 96 (section 4) |
 | 324 | the same | proved in L012; here a second list, longer (section 5) |
 | 26, 622 | the same, by complete lists above the limit | **candidates only** (section 5) |
 | 633 | the same, by a machine check only: every word on the ring extends or falls (section 3) | **no proof for a reader here**; no list is kept |
-| all fans | reducible for every k | **not proved** (section 3) |
+| all fans | reducible for every k | **not proved** (sections 3 and 8) |
 <!-- END STATUS -->
 
 **567 is within the limit of about 60 by the first count only.** The limit was set for this work. Counted word by
@@ -165,22 +171,27 @@ allow exactly 2^m are left over: two for 2 and 24, four for 324 and 567, eight f
 
 ## 3. What is missing for all fans
 
-It would be enough to show, for all m, that the 2^m words of Theorem U are not in S. **This is not proved here.** What
-is known are results of programs, and they do not settle whether some fixed number of rounds is enough for all k.
+It would be enough to show, for all m, that the 2^m words of Theorem U are not in S. **This is not proved here.** For
+odd k section 8 proves it for half of the words, those with e₁ = b, and leads the others to two families, Qx and Qd,
+that are open. For even k only fact (1) is proved. What else is known are results of programs, and they do not settle
+whether some fixed number of rounds is enough for all k.
 
 *Rounds.* For 3 ≤ k ≤ 8 every word on the ring extends or falls by repeated Kempe steps (rounds as in L012, section
 7), so S is empty. The words of Theorem U need 4 rounds for k = 3, 2 to 3 for k = 4, 3 to 6 for k = 5, 3 to 4 for k =
-6, 3 to 6 for k = 7 and 3 to 6 for k = 8. For k = 9, 10, 11 programs that are not in the repository report the same,
-with 3 to 6, 3 to 6 and 3 to 8 rounds; the 8 belongs to the word in which every e is c.
+6, 3 to 6 for k = 7 and 3 to 6 for k = 8. A step may here swap blocks of both types at once, as (S3) of L010 allows;
+with blocks of one type only some words need more. For k = 9, 10, 11 programs that are not in the repository report
+the same, with 3 to 6, 3 to 6 and 3 to 8 rounds; the 8 belongs to the word in which every e is c.
 
-*Two facts*, checked for odd k ≤ 11 only and used nowhere:
+*Two facts:*
 
 - (1) In a word of Theorem U, for the split ab | cd, swapping any non-empty set of arcs of type cd that does not
   contain the arc of p gives a word that extends; the same for ac | bd and the arcs of type bd. So if the word is in
-  S, then in the pattern that rule (S3) of L010 gives all arcs of type cd (of type bd) form one block. By planarity
-  every arc of the other type is then a block: they can be swapped one by one, in any combination.
+  S, then in a pattern as in rule (S3) of L010 all arcs of type cd (of type bd) form one block, and every arc of the
+  other type is a block: they can be swapped one by one, in any combination. This is proved for all k in section 8 and
+  used there.
 - (2) Swapping t alone in ab | cd gives p q t = d c a and labels l₀ = c, l₁, …, l_m between a's. Such a word, with
-  labels from b, c, d, extends exactly if l₁ = … = l_m = b and l₀ ≠ c.
+  labels from b, c, d, extends exactly if l₁ = … = l_m = b and l₀ ≠ c. This is checked for odd k ≤ 11 only and used
+  nowhere.
 
 *Induction* on the length by deleting two ring vertices "a e": one attempt by hand did not go through, because a
 pattern of the longer word need not come from one of the shorter word. This is no proof that induction is impossible.
@@ -340,9 +351,9 @@ are searches with random starts: **"not found" is not "does not exist"**, and no
 
 ## 7. Programs
 
-`python -m src.check_fans` and `python -m src.test_fans` (a few seconds, and less than two minutes). They need `numpy`
-for the rounds of section 3. They use the tools of L012 (`src/added_edges.py`, `src/check_added_edges.py`). Results of
-2026-12-25:
+`python -m src.check_fans` and `python -m src.test_fans` (less than half a minute, and less than two minutes). They
+need `numpy` for the rounds of section 3. They use the tools of L012 (`src/added_edges.py`,
+`src/check_added_edges.py`). Results of 2026-12-25:
 
 - **Fans**: that Fan(3), …, Fan(8) are the six configurations of the data file.
 - **Lemma F**: the rows of the two tables are read from this text and carried out, with their mirror images, for 3 ≤ k
@@ -351,7 +362,14 @@ for the rounds of section 3. They use the tools of L012 (`src/added_edges.py`, `
 - **Theorem U**: the table is read from this text; for 3 ≤ k ≤ 12 the merge is drawable and safe, and the words left
   over, found by trying all colours for every word allowed, are the words said. The states of (i) to (iv) are
   compared, at every step of every word, with the colours that vᵢ can really have.
-- **Section 3**: the rounds for k ≤ 8, the two facts for odd k ≤ 11, and the runs of up to 8 fives.
+- **Section 3**: the rounds for k ≤ 8, fact (2) for odd k ≤ 11, and the runs of up to 8 fives.
+- **Section 8** (`src/fans_theorem_b.py`): (P1) and (P2) for all 625 patterns with at most 14 arcs; Lemma E for the
+  5130 words that have one of its conditions, k = 3, 5, 7, 9; Fact (1) for 3 ≤ k ≤ 13, 5444 swaps; the proofs of
+  Theorem B, Chain C and Lemma B7, followed for odd k from 3 to 13 in 273687 pairs of a word and a pattern; Qx for k =
+  5, 7, 9 and 11, 90 words, in two layers. The families and the claims "→ E" are read from this text. "Followed"
+  means: the case of the text is found, the swap named there is taken, it has to consist of blocks of one type without
+  p, and its result has to be what the text says, with these colours for v₁, v₂, v₃ and no others, or a word of the
+  family named.
 - **The six lists**: everything that is checked for the lists of L012, see its section 9; that the lists from Theorem
   U have its reducer and its words; and that no smaller number of colourings is enough: there are as many words that
   extend, no two of them by one colouring.
@@ -359,19 +377,182 @@ for the rounds of section 3. They use the tools of L012 (`src/added_edges.py`, `
   `src/check_fans.py` looks for. Of the status table at the head the program computes only the numbers for 567 and the
   range of k; the rest is compared with a copy in the program, so that it cannot be changed unnoticed. Other numbers
   and sentences of the prose are not compared, and a false change there is accepted.
-- **Damage**: `src/test_fans.py` changes the lists, the new lemmas and this text, one place at a time; 5399 changes
-  are refused, each for a reason expected; 61 more give another right line (a second name for a small family of swaps,
-  or another right row of Lemma F), which is shown separately. Changed rows of Lemma F and changed entries of the
-  table of Theorem U are carried out for 3 ≤ k ≤ 7 only.
+- **Damage**: `src/test_fans.py` changes the lists, the new lemmas and this text, one place at a time; 6055 changes
+  are refused, each for a reason expected; 63 more give another right line (a second name for a small family of swaps,
+  another right row of Lemma F, or labels in the table of section 8 for which the proof holds as well: b, c, d for Qt,
+  and b, c for Y), which is shown separately. Changed rows of Lemma F and changed entries of the table of Theorem U
+  are carried out for 3 ≤ k ≤ 7 only, changed families and claims of section 8 for k = 3, 5, 7.
 - **Second ways**, also in `src/test_fans.py`: a second program for Lemma C carries out the rows of Lemma F as printed
   for 3 ≤ k ≤ 12, and every changed row for 3 ≤ k ≤ 7; the words of Theorem U are computed in a second way for 3 ≤ k ≤
   12; the rounds only for k = 3, 4, 5 and for runs of 1 to 5 fives. For k = 6, 7, 8 and runs of 6 to 8 fives the
   rounds are computed here in one way only; the third reader reports the same numbers from a program that is not in
-  the repository.
+  the repository. For section 8, k ≤ 9: the patterns from non-crossing divisions of the arcs, and for all swaps of one
+  block whether the word extends.
 
-**By hand only** (no program checks them): Lemma F and Theorem U for k > 12, that is, the general proofs; the lemma on
-new vertices; the conclusion drawn from fact (1); all of section 6 and the reports in section 3 that are said to come
-from programs that are not in the repository; and what is taken from L004, L007, L008, L010, L012 and RSST.
+**By hand only** (no program checks them): Lemma F and Theorem U for k > 12, and section 8 for k > 13 (Lemma E for k >
+9), that is, the general proofs; the lemma on new vertices; all of section 6 and the reports in sections 3 and 8 that
+are said to come from programs that are not in the repository; and what is taken from L004, L007, L008, L010, L012 and
+RSST.
+
+## 8. Half of the words for every odd k
+
+**That no fan appears in a minimal counterexample is not proved here either.** What is new: for odd k no word of
+Theorem U with e₁ = b is in S (Theorem B), and if one with e₁ = c is in S, then so is a word of one of two explicit
+families (Chain C). Those two families, Qx and Qd, are open, and for even k only Fact (1) is proved. Theorem B removes
+1 of the 2 words for 2, 2 of 4 for 324 and 4 of 8 for 622. It settles no configuration, so there is no count by the
+rules of L012. All of it rests on Lemma F, Theorem U and rule (S3) of L010.
+
+*Patterns.* Split and pattern as in L010, section 1. An *arc* is a longest stretch of ring vertices with colours of
+one pair of the split; its *type* is that pair. Blocks are unions of arcs of one type. All swaps below are of one
+block or of two blocks of one type, never of a block with p. In each proof a word w of S is taken and **one** pattern
+as in (S3), all of whose swaps are in S.
+
+- **(P1)** *The two arcs next to an arc A are in one block exactly if A is a block by itself.* Proof. Let e and f be
+  the change edges at the ends of A. If the pattern pairs e with f, this pair separates A from all other arcs; and no
+  pair has exactly one of its edges between the two arcs next to A, so these are in one block. If it pairs e with g ≠
+  f, this pair separates the two arcs next to A. The arc next to g on the side of A is not A, because g ≠ f, and it is
+  in the block of A, because a pair that separates the two would cross the pair e, g. ∎
+- **(P2)** *If a block contains the arcs A and A′, every block of the other type lies on one side of them*, that is,
+  in one of the two stretches between them. Proof. Let O and O′ be arcs of the other type in different stretches. No
+  pair separates A from A′, so every pair has both or none of its edges in the stretch with O. Between A and O the
+  number of change edges is odd, so one of them is paired with one between O and A′. This pair separates O from O′. ∎
+
+**Lemma E.** Let k be odd, and let w be a word with p, q, t ≠ a and x₃ = x₅ = … = x_k = a. Give the hub the colour a,
+and let Σ be the set of colours that v₃ has in the proper colourings of h, v₁, v₂, v₃ (for k = 3 without regard to p).
+The word extends if |Σ| ≥ 2, or if Σ has a colour other than p, or if Σ = {s} and one of the labels x₄, x₆, …, x_{k−1}
+is s.
+
+*Proof.* v₄ and v₅ see a and x₄, v₆ and v₇ see a and x₆, and so on, as in (ii) of Theorem U. By (iii) two states stay
+two, and one of them is not p. If a label is equal to the only state, there are two afterwards. A state s ≠ p stays to
+the end, if it does not become two. ∎
+
+A word of this form is written as its *front* p q t x₀ x₁ x₂ x₃ and its *tail* τ = x₄ a x₆ a … a, which is empty for k
+= 3; τ′ is a tail with other labels. "→ E (y₁, y₂, y₃)" means: with hub a the only colours for v₁, v₂, v₃ are these,
+and with Σ = {y₃} the word extends by Lemma E, because y₃ ≠ p unless something else is said.
+
+**Fact (1).** *Let w be a word of Theorem U, k ≥ 3 odd or even. For ab | cd, swapping any non-empty set of cd-arcs
+that does not contain the arc of p gives a word that extends; so does, for ac | bd, any such set of bd-arcs.*
+
+*Proof, k odd.* No x_i with odd i is changed. The state after v₁ is the colour other than a, t, x₀. For ab | cd the
+arcs are {p, q}, {x₀} and the labels c. If x₀ is swapped, the state is c; a label c that is left gives two states, and
+without one the state c ≠ d = p stays. If not, the state is d, and some swapped label is d. For ac | bd the arcs are
+{p}, {t} and the labels b. If t is swapped, the state is b; a label b that is left gives two states, and without one b
+≠ p stays. If not, the state is d, and some swapped label is d.
+
+*k even*, w = d c b d b a e₁ a … e_m a. With hub a the state after v₂ is x₀, as in (i) of Theorem U. For ab | cd the
+arcs are {p, q}, {x₀} and the labels c, and the proof is the same, with the states c and d. For ac | bd the arcs are
+{p}, {t, x₀, x₁} and the labels b. If {t, x₀, x₁} is swapped, the word begins with d c d b d; then v₁ = c and v₂ = b,
+and it goes on as before with the state b. If not, the state is d, and some swapped label is d. ∎
+
+So if w is in S and all swaps of a pattern are in S, all cd-arcs (bd-arcs) are in the block of p, and by (P2) every
+arc of the other type is a block by itself.
+
+**Theorem B.** *Let k ≥ 3 be odd and let Fan(k) appear in a minimal counterexample. Then no word* d c b c a b a τ
+*with labels b and c is in S. So S contains a word* d c b c a c a τ.
+
+The proof goes through seven families. For the others see Chain C.
+
+<!-- BEGIN FAMILIES -->
+| Family | p q t x₀ x₁ x₂ x₃ | Labels | Split | Uses | Result |
+|---|---|---|---|---|---|
+| D4 | d c b d b d a | b, c, d | ab \| cd |  | not in S (Lemma B1) |
+| Z | d c b d c d a | b, c, d | ad \| bc | D4 | not in S (Lemma B2) |
+| V2 | d c d b d b a | b, c, d, at least one d | ad \| bc |  | not in S (Lemma B3) |
+| V1 | d c d b c b a | b, c | ab \| cd | V2 | not in S (Lemma B4) |
+| X1 | d c b d c b a | b, c | ac \| bd | V1, Z | not in S (Lemma B5) |
+| X0 | d c b a c b a | b, c | ad \| bc | X1 | not in S (Lemma B6) |
+| Wb | d c b c a b a | b, c | ac \| bd | X0 | not in S (Theorem B) |
+| Wc | d c b c a c a | b, c | ab \| cd | Q | leads to Q (Step 1) |
+| Q | d c b c b c a | b, c | ac \| bd | Qt, Qx | leads to Qt or Qx (Step 2) |
+| Qt | d c d c b c a | b, c | ab \| cd | Qd | leads to Qd (Step 3) |
+| Qx | d c b c d c a | b, c, d, at least one d |  |  | **open** |
+| Qd | d c d c b d a | b, c, d |  |  | **open** |
+| Y | d c d a b d a | b, c, d | ab \| cd |  | not in S (Lemma B7) |
+<!-- END FAMILIES -->
+
+**Lemma B1 (D4).** Arcs: {p, q}, {t}, {x₀}, {x₁}, {x₂}, then the tail with x₃. If {x₁} is a block, swap it:
+`d c b d a d a τ` → E (c, b, c). If its block contains {t}, then {x₀} is a block by (P2): `d c b c b d a τ` → E (d, c,
+b). Otherwise its block contains an ab-arc after x₂, and by (P2) the block of {x₂} consists of x₂ and perhaps some
+labels: `d c b d b c a τ′` → E (c, d, b). ∎
+
+**Lemma B2 (Z).** Arcs: the arc that ends with p, {q, t}, {x₀}, {x₁}, then the ad-arc that begins with x₂ and so on.
+(If no label is b or c, this is the arc of p; that changes nothing.) If {x₀} is a block: `d c b a c d a τ` → E (d, b,
+c). Otherwise {q, t} and {x₁} are in different blocks by (P1). The block of {x₁} consists of x₁ and perhaps some
+labels; its swap gives a word of D4. ∎
+
+**Lemma B3 (V2).** Arcs: the arc that ends with p, {q}, {t}, {x₀}, {x₁}, {x₂}, the ad-arc that begins with x₃ (it is
+the arc of p if all labels are d). If {x₁} is a block: `d c d b a b a τ` → E (c, d, c). If its block contains {t},
+then {x₀} is a block: `d c d c d b a τ` → E (b, c, d), and a label is d. Otherwise it contains an ad-arc after x₂,
+perhaps that of p, and the block of {x₂} consists of x₂ and perhaps some labels: `d c d b d c a τ′` → E (c, b, d), and
+a label is d, since b and c are swapped only. ∎
+
+**Lemma B4 (V1).** If all labels are b, the word extends with hub b: v₁ = a, v₂ = d, and then c, d, …, c, with v_k = c
+≠ p. Otherwise let x_{2j+2} be the first label c. Arcs: {p, q, t}, {x₀}, {x₁}, R = {x₂, …, x_{2j+1}}, {x_{2j+2}}, and
+so on. If {x₀} is a block: `d c d a c b a τ` → E (b, d, c). Otherwise its block B has another ab-arc, and all of these
+come after x₁.
+
+- *(α) R is not in B.* By (P1) {x₁} is not a block, and by (P2) its block consists of x₁ and at least one label c. Its
+  swap gives a word of V2.
+- *(β) B contains R and one more arc.* By (P1) {x₁} is a block, and by (P2) the block of {x_{2j+2}} consists of labels
+  c. Swapping both gives a word of V2.
+- *(γ) B consists of x₀ and R.* After its swap p q t x₀ x₁ = d c d a c, x₂, …, x_{2j+1} = a, b, …, a, b, and x_{2j+2}
+  = c. With hub a: v₁ = b, v₂ = d, then v₃, …, v_{2j+1} are c, d, …, c, and v_{2j+2} = d, v_{2j+3} = b. From there the
+  labels are b or c between a's, and the state b ≠ p gives an extension as in Lemma E. ∎
+
+**Lemma B5 (X1).** Arcs: {p}, {q}, {t, x₀}, {x₁}, {x₂}, the ac-arc that begins with x₃, and so on. If {x₁} is a block:
+`d c b d a b a τ` → E (c, d, c). If its block contains {q}, then {t, x₀} is a block, and its swap gives a word of V1.
+Otherwise the block of {x₂} consists of x₂ and perhaps some labels, and its swap gives a word of Z. ∎
+
+**Lemma B6 (X0).** Arcs: {x_k, p}, {q, t}, {x₀}, {x₁, x₂}, and then single vertices. If the block of {q, t} does not
+contain {x₁, x₂}, it consists of q, t and perhaps some labels: `d b c a c b a τ′` → E (b, d, c). Otherwise {x₀} is a
+block, and its swap gives a word of X1. ∎
+
+*Proof of Theorem B.* For ac | bd the arc {x₀, x₁} is a block by Fact (1). Its swap gives a word of X0, which is not
+in S. The last sentence follows with Theorem U. ∎
+
+**Chain C.** *Let k ≥ 3 be odd and let a word of Theorem U be in S. Then a word of Qx or a word of Qd is in S.*
+
+- **Step 1 (Wc).** By Theorem B the word is in Wc. For ab | cd the arc {x₁} is a block by Fact (1), and its swap gives
+  a word of Q.
+- **Step 2 (Q).** Arcs: {p}, {q}, {t}, {x₀}, {x₁}, R = {x₂, …} up to the first label b, or to x_k if there is none. If
+  {x₀} is a block: `d c b a b c a τ` → E (c, d, b). If its block B contains {q}, then {t} is a block, and its swap
+  gives a word of Qt. Otherwise there are three cases as in Lemma B4. (α) R is not in B: the block of {x₁} consists of
+  x₁ and at least one label b, and its swap gives a word of Qx. (β) B contains R and one more arc: {x₁} is a block,
+  and its swap with that of the first label b gives a word of Qx. (γ) B consists of x₀ and R = {x₂, …, x_{2j+1}}:
+  after its swap x₀ = a, x₁ = b, and x₂, …, x_{2j+1} = a, c, …, a, c. With hub a take v₁ = d, v₂ = c, v₃ = b; then v₃,
+  …, v_{2j+1} are b, d, …, b. If 2j + 1 = k, then v_k = b ≠ p. Otherwise v_{2j+2} = d and v_{2j+3} = c ≠ p, and the
+  rest is as in Lemma E.
+- **Step 3 (Qt).** Arcs: {p, q, t, x₀}, {x₁}, {x₂}, and so on. If {x₁} is a block: `d c d c a c a τ` → E (b, d, b).
+  Otherwise its block contains an ab-arc after x₂, and the block of {x₂} consists of x₂ and perhaps some labels; its
+  swap gives a word of Qd. ∎
+
+**What is open.** If for every odd k no word of Qx and no word of Qd is in S, no fan with odd k appears in a minimal
+counterexample. **Neither is proved for all odd k.** For k = 3 there is no word of Qx, and for k ≤ 7 all words of both
+are settled by the rounds of section 3. The program settles Qx for k = 5, 7, 9 and 11, always in two layers: for ac |
+bd every pattern of the word has a swap that extends, or that one Kempe step settles. Programs that are not in the
+repository report the same for k = 13 and 15, and that all words of Qd fall for k ≤ 11; there the word with all labels
+c needs 4, 6, 5, 7, 7 rounds for k = 3, 5, 7, 9, 11.
+
+**Lemma B7 (Y).** This family is not used here; it was looked at as a helper for Qd, and the proof is by the second
+reader. Arcs: {p, q, t}, {x₀, x₁}, {x₂}, and so on. If {x₀, x₁} is a block: `d c d b a d a τ` → E (c, b, c). Otherwise
+its block contains an ab-arc after x₂, and the block of {x₂} consists of x₂ and perhaps some labels:
+`d c d a b c a τ′` → E (c, d, b). ∎ In a word of Qd, for ac | bd, {t} alone gives `d c b c b d a τ` → E (d, c, b). So
+{t} is no block in a pattern all of whose swaps are in S. Neither closes Qd.
+
+*Tried without success* (programs that are not in the repository; no evidence that something does not exist).
+
+- Induction by merging the ring vertices with label b is **invalid**: patterns of the smaller ring are not planar for
+  the larger one. Deleting two ring vertices "a e" was not pursued.
+- Reducers with up to 4 or 5 new vertices at the front, for fronts of length 2 and 3, were not found. A first version
+  reported some, but it had merged adjacent vertices.
+- Weights and other quantities that should fall with every step: each fails for some words.
+- For the words that begin with i ≥ 2 labels c and then have b, the first two steps go through for k ≤ 11, but one
+  branch needs more rounds for larger i.
+- For Qd and ac | bd it was claimed that the block of {t} always gives an extension when it does not contain p. That
+  is false for k = 3 already in 1 case, and in 7, 49, 351, 2577 cases for k = 5, 7, 9, 11. That split alone, with the
+  helpers above, does not refute Qd from k = 7 on.
+- For even k nothing uniform was found. There neither half of the words stays at a constant number of rounds up to k =
+  10, unlike e₁ = b for odd k, where 5 rounds are enough up to k = 11.
 
 ## Record
 
@@ -413,3 +594,13 @@ from programs that are not in the repository; and what is taken from L004, L007,
   words"; their number 2^m grows with k. The reader also reports 46 changes made on copies, of which
   `src/check_fans.py` accepted 36. Most of them made prose false that is not compared, among them "not proved" changed
   to "proved" in the table at the head; that table now stands between marks and is compared.
+- **Section 8 was added later**, from a text that two readers had gone through. The second reader's seven corrections
+  were each tested before they were taken in; none was rejected, one was shortened. (1) The proof of (P1) was given
+  for arcs of one type only and cited a duality for the other. Taken in is the reader's shorter proof, with the
+  patterns of L010; the longer one, with another definition of a pattern, is left out. The reason for (P2) is new
+  here. (2) In Step 2, case (γ), Lemma E was named for a word with x₃ = c, to which it does not apply; the colours are
+  now written out. (3) The first sentence on the form of the words was not true of all words used. (4) In Lemmas B2
+  and B3 an arc can be that of p. (5) References to working files. (6) A heading said "proved" above rows that are
+  open. (7) Two hand proofs by the reader: Lemma B7, and the swap of {t} in Qd. Fact (1) was used nowhere before and
+  had only been checked for odd k ≤ 11. An earlier version of the text claimed something false on the block of {t};
+  see the end of section 8.
