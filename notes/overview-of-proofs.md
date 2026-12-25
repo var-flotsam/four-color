@@ -1,0 +1,210 @@
+# Overview: what the drafts settle, and what could be adopted
+
+**Status:** a collection, not a proof. It is made by `python -m src.make_overview` from the tables of the drafts L007 to L020, and nothing
+here has been proved or checked again. **Nothing here is counted as coverage.** Coverage is decided in `lemmas/` and is now 7 of 633:
+configurations 1, 2, 5, 8, 19, 77, 99. **Whether anything is adopted, and in which order, is the collaborator's decision.** Section 6 is a
+proposal and nothing more.
+
+A row for each of the 633 configurations, with every draft, count and source, is in `results/overview.csv`. Section 7 says how the page is
+made and what in it is typed by hand.
+
+**Credit.** That all 633 are reducible is known (Robertson, Sanders, Seymour and Thomas, RSST, 1997). Fan families were reported earlier,
+for every size and as checked by the Lean kernel, by the public repository `github.com/jepatti/four-color` (commit c7883e4 of 2026-12-24,
+MIT licence); its page names Jeff Patti, with an AI assistant, as authors. The statements of L016, L017, L019 and L020 are there, and the
+reducers of L016 and L017 and of Theorems 0 to 3 of L019 as well. Its proofs were not built or judged here. See the drafts.
+
+## 1. The kinds of evidence
+
+- **A, adopted.** A lemma in `lemmas/`. Only this is coverage.
+- **B, a proof in words** in a draft: an argument that a person can follow without a long list (some use a few lines of lemmas on parts,
+  or one window of swaps). Often it is one theorem for a whole family of any size.
+- **C, words and a short list** (L010): a rule in words settles most colourings, a list of 9 to 38 lines the rest.
+- **D, a short list:** at most 60 things to check by the column "List" of L012. The stricter column "Word by word" counts every ring
+  colouring that a line settles. Two numbers a / b are always List / Word by word, the smallest known of each; they can belong to
+  different lists.
+- **E, a family by cases:** one theorem for every size, whose cases or tables were found by a program and are checked by programs (L017,
+  L020, L019 but for Theorem 1; Theorem 0 of L019 is a small exercise). Apart from Theorem 0, no person has followed all of one.
+- **F, only a candidate:** a complete list in the form of L012, but more than 60 by List, and nothing of the kinds A to E.
+- **G, only a certificate for a program:** nothing but the long list of Kempe steps of L007 (`results/merge_chains.csv`, all 633) or L008
+  (`results/part_lemmas.csv`, `results/part_lemmas_shorter.csv`). Its lines are counted by other rules.
+
+A family proof has no list, so it has no value in either column. A number in [ ] is a draft's own count of things to check, by its own
+rule; these must not be compared with List or Word by word, and hardly with each other. **The kinds overlap and are of different worth.
+They must not be added up, and no sum of them is coverage.**
+
+## 2. Counts by ring size
+
+Each column is counted for itself: a configuration with a proof in words and a short list is in B and in D. F and G are what is left. "D,
+word by word" is the part of D that is within the limit by the stricter column too.
+
+| Ring size | Configurations | A adopted | B words | C words, short list | D List | D, word by word | E family by cases | F only a candidate | G only for a program |
+|---|---|---|---|---|---|---|---|---|---|
+| 6 | 1 | 1 | – | – | – | – | 1 | – | – |
+| 7 | 1 | 1 | 1 | – | – | – | – | – | – |
+| 8 | 5 | 2 | 2 | 1 | 3 | 3 | 2 | – | – |
+| 9 | 8 | – | 1 | 3 | 6 | 3 | 2 | 1 | – |
+| 10 | 31 | 2 | 5 | 4 | 14 | 3 | 2 | 16 | 1 |
+| 11 | 81 | – | 9 | 1 | 12 | – | 3 | 63 | 2 |
+| 12 | 175 | 1 | 3 | 1 | 1 | – | 1 | 2 | 167 |
+| 13 | 194 | – | 3 | – | – | – | – | – | 191 |
+| 14 | 137 | – | – | – | – | – | – | – | 137 |
+| all | 633 | 7 | 24 | 10 | 36 | 9 | 11 | 82 | 498 |
+
+## 3. Every configuration with more than a candidate
+
+All up to ring size 11 (the others are in section 4), and the few above. "Best" is the first of the letters A to E that applies. That is
+the order of this page, from words to tables, and no verdict. Bold: at most 60.
+
+| Configuration | Ring | Best | Adopted, or in words | Words and a list; by cases | List | Word by word |
+|---|---|---|---|---|---|---|
+| 1 | 6 | A | L002 | L019 Theorem 0 |  |  |
+| 2 | 7 | A | L003; L016 Theorem O |  |  |  |
+| 3 | 8 | D |  |  | **20** (L012) | **39** (L012) |
+| 4 | 8 | D |  |  | **25** (L012) | **35** (L012) |
+| 5 | 8 | A | L005 | L019 Theorem 4 |  |  |
+| 8 | 8 | A | L005; L009; L019 Theorem 1 |  |  |  |
+| 24 | 8 | B | L012 section 4 [22] | L010 section 6 [50]; L019 Theorem 3 | **20** (L012) | **39** (L012) |
+| 6 | 9 | D |  |  | **51** (L012) | 79 (L012) |
+| 7 | 9 | D |  |  | **59** (L012) | 87 (L012) |
+| 12 | 9 | C |  | L010 Theorem A [27] |  |  |
+| 25 | 9 | D |  |  | **33** (L012) | **55** (L012) |
+| 27 | 9 | C |  | L010 section 6 [52]; L019 Theorem 5 | **32** (L012) | 61 (L012) |
+| 38 | 9 | C |  | L010 Theorem B [33]; L019 Theorem 2 | **23** (L012) | **42** (L012) |
+| 324 | 9 | B | L016 Theorem O |  | **38** (L012) | **54** (L012) |
+| 14 | 10 | D |  |  | **47** (L018) | 88 (L018) |
+| 19 | 10 | A | L006; L009 |  | **16** (L015) | **52** (L015) |
+| 30 | 10 | D |  |  | **54** (L015) | 107 (L015) |
+| 31 | 10 | D |  |  | **35** (L018) | 82 (L018) |
+| 45 | 10 | B | L012 section 4 [22]; L014 Theorem T [29] | L010 Theorem C [50] | **21** (L012) | 68 (L012) |
+| 46 | 10 | B | L014 Theorem T [30] | L010 Theorem C [43] | **36** (L012) | 74 (L012) |
+| 48 | 10 | B | L012 section 4 [25] | L010 section 6 [49] | **24** (L012) | **58** (L012) |
+| 77 | 10 | A | L006 |  | **16** (L015) | **53** (L015) |
+| 113 | 10 | D |  | L019 Theorem 3 | **47** (L015) | 89 (L015) |
+| 325 | 10 | D |  |  | **54** (L018) | 80 (L018) |
+| 326 | 10 | D |  |  | **53** (L018) | 107 (L018) |
+| 329 | 10 | D |  | L019 Theorem 4 | **59** (L018) | 100 (L018) |
+| 344 | 10 | B | L019 Theorem 1 | L010 Theorem D [55] | **34** (L015) | 74 (L015) |
+| 567 | 10 | D |  |  | **59** (L018) | 93 (L018) |
+| 21 | 11 | B | L010 Theorem A [17] |  | **32** (L018) | 98 (L018) |
+| 70 | 11 | B | L014 Theorem T [40] |  | 62 (L018) | 148 (L018) |
+| 71 | 11 | B | L014 Theorem T [40] |  | **59** (L018) | 145 (L018) |
+| 72 | 11 | B | L014 Theorem T [39] |  | **50** (L018) | 114 (L018) |
+| 82 | 11 | B | L010 Theorem B [28] |  | **39** (L018) | 104 (L018) |
+| 105 | 11 | B | L011 Theorem E [22] |  | **33** (L012) | 133 (L012) |
+| 134 | 11 | D |  |  | **47** (L018) | 139 (L018) |
+| 202 | 11 | D |  |  | **55** (L018) | 121 (L018) |
+| 349 | 11 | B | L012 section 4 [26] |  | **34** (L018) | 99 (L018) |
+| 350 | 11 | B | L012 section 4 [26] | L010 section 7 [58] | **34** (L018) | 99 (L018) |
+| 355 | 11 | D |  |  | **45** (L018) | 111 (L018) |
+| 368 | 11 | D |  |  | **60** (L018) | 154 (L018) |
+| 405 | 11 | E |  | L019 Theorem 6 | 104 (L018) | 224 (L018) |
+| 572 | 11 | E |  | L019 Theorem 5 | 71 (L018) | 139 (L018) |
+| 583 | 11 | D |  | L019 Theorem 2 | **49** (L018) | 141 (L018) |
+| 622 | 11 | B | L016 Theorem O |  | 100 (L018) | 154 (L013) |
+| 92 | 12 | B | L010 Theorem C [30]; L014 Theorem T [31] |  |  |  |
+| 93 | 12 | B | L010 Theorem C [30]; L014 Theorem T [31] |  |  |  |
+| 99 | 12 | A | L006 |  |  |  |
+| 100 | 12 | B | L009 |  |  |  |
+| 383 | 12 | C |  | L010 Theorem D [59] | **38** (L012) | 181 (L012) |
+| 633 | 12 | E |  | L017 Theorem V; L020 Theorem V |  |  |
+| 107 | 13 | B | L011 Theorem F [46]; L014 Theorem T [41] |  |  |  |
+| 108 | 13 | B | L011 Theorem F [46]; L014 Theorem T [41] |  |  |  |
+| 396 | 13 | B | L011 Theorem G [32] |  |  |  |
+
+## 4. What is missing
+
+- **Ring size at most 9:** all 15 but 26 have something of the kinds A to E. For 26 there is a candidate with 67 / 78. (L014 has a table
+  for it with 53 by its own, kinder count, but 94 by List.)
+- **No list in the form of L012 at all, up to ring size 11:** 36, 116, 334. L015 (section 8, for 36) and L018 (section 7, for 116 and 334)
+  say what their means cannot do there. That does not say that no readable proof exists.
+- **Only a candidate, ring size 10** (L015, L018): 9 (102 / 140), 10 (111 / 150), 11 (70 / 111), 13 (82 / 134), 28 (80 / 138), 29 (84 /
+  126), 32 (266 / 279), 33 (72 / 114), 34 (119 / 171), 35 (141 / 200), 37 (129 / 155), 111 (129 / 161), 112 (217 / 273), 117 (76 / 140),
+  327 (140 / 187), 328 (210 / 254).
+- **Only a candidate, ring size 11** (L018): 78 (65 / 131), 115 (80 / 164), 130 (76 / 138), 242 (92 / 180), 333 (72 / 164), 363 (84 /
+  174), 569 (91 / 177). *Counts copied:* 15 (366 / 449), 16 (178 / 314), 17 (120 / 238), 18 (173 / 270), 39 (193 / 249), 40 (839 / 909),
+  41 (125 / 217), 42 (199 / 325), 43 (196 / 299), 44 (187 / 311), 47 (512 / 606), 49 (408 / 451), 50 (429 / 472), 51 (198 / 265), 52 (151
+  / 240), 53 (321 / 414), 54 (571 / 620), 55 (195 / 281), 56 (262 / 382), 57 (175 / 268), 58 (675 / 732), 59 (496 / 540), 60 (265 / 388),
+  61 (252 / 315), 114 (193 / 315), 118 (234 / 292), 119 (184 / 323), 120 (240 / 310), 121 (177 / 248), 122 (223 / 320), 123 (400 / 457),
+  124 (454 / 599), 125 (200 / 288), 126 (720 / 795), 135 (343 / 433), 136 (158 / 219), 330 (362 / 440), 331 (173 / 259), 332 (272 / 399),
+  335 (229 / 315), 336 (128 / 219), 337 (184 / 280), 338 (388 / 510), 339 (177 / 260), 340 (267 / 357), 341 (191 / 268), 342 (201 / 310),
+  402 (184 / 275), 403 (253 / 352), 404 (1044 / 1190), 424 (107 / 199), 425 (169 / 221), 427 (226 / 319), 568 (111 / 155), 570 (287 /
+  379), 571 (299 / 362).
+- **Only a candidate, ring size 12** (L012): 236 (64 / 208), 390 (78 / 215).
+- *Counts copied* means: the list is not in the repository, only its two counts are, so it cannot be read or checked from here (one reader
+  of L018 had it). That is so for 57 configurations of ring size 11, the ones above and 405, for which section 3 gives the copied counts.
+- **Ring sizes 12 to 14** are nearly untouched: 495 of 506 configurations have only a long list, of at least 210 lines, and at ring size
+  14 all have. For 465 of the 498 in column G the list itself is not in the repository, only its row in the table. (That each is reducible
+  is confirmed apart from this by our own checker, `results/stage1.csv`.)
+- **Resting on one kind only:** 70, 92, 93, 100, 107, 108, 396, 622 have a proof in words but neither a short list nor an adopted lemma;
+  405, 572, 633 have only a family by cases (and for some a candidate).
+
+## 5. What rests on what, and who has read what
+
+L004 is the only adopted lemma that the drafts use as a foundation. "All behind" is computed from the drafts named. (2.1): a minimal
+counterexample is an internally 6-connected triangulation; (3.3): a configuration that appears has a projection. Both are statements of
+RSST, as L004 quotes them. **No draft opened the paper**, so one comparison of these statements and of the definitions with it serves all.
+Readers are counted besides the writer; the column is shortened by hand from the paragraphs "Reading".
+
+| Draft | Names | All drafts behind | RSST | Remark | Readers, and what is unread |
+|---|---|---|---|---|---|
+| L007 | L004 | none | (2.1) (3.3) |  | Two for the first version, one for the new parts, others for the certificates. Later additions (ring size 14, numbers) are not reviewed. |
+| L008 | L007 | L007 | (2.1) (3.3) |  | Three, then once more, then a further one for the repairs. Four insertions were left unread; by L012 its second reader has read them since. |
+| L009 | L004 | none | (2.1) (3.3) | definitions of RSST from memory | One. The definitions of RSST, given from memory, have to be compared with the paper. |
+| L010 | L004, L007 | L007 | (2.1) (3.3) | definitions of RSST from memory | One for an earlier version, a second for the whole text. The proofs for odd d after Theorems A and B are newer; the wording of the corrections is unread. Section 9 is by the second reader. |
+| L010, by its section 9 | L004, L009 | L009 | (2.1) (3.3) |  | see above |
+| L011 | L004, L007, L010 | L007, L010 | (2.1) (3.3) | section 1 of L010 only | One for an earlier version, a second for the whole text. The wording of the corrections is unread. |
+| L012 | L004, L007, L008, L010 | L007, L008, L010 | (2.1) (3.3) | Lemma 1 (added edges) is new there | Three: two for earlier versions, the third for the file. Last changes of wording unread. |
+| L013 | L004, L012, L007, L008, L010 | L007, L008, L010, L012 | (2.1) (3.3) |  | Three; for section 8 two others and then a third. Corrections after that unread. |
+| L014, Theorem T | L004, L010, L007 | L007, L010 | (2.1) (3.3) | section 1 of L010 only | Three; the second did Theorem T for 70 and 71 and the table of 26 by pencil; the mended counts are unread. |
+| L014, tables | L004, L010, L012, L007 | L007, L008, L010, L012 | (2.1) (3.3) |  | see above |
+| L015 | L004, L012, L010, L007, L008 | L007, L008, L010, L012 | (2.1) (3.3) |  | Three, with programs of their own. Later corrections unread. |
+| L016 | none | none | (2.1) |  | Two for the source of sections 4 to 6 and 8, a third for the whole text. Unread since: the reason under (∗) for no parallel edges, a remark on even k, names in section 3. |
+| L017 | L016 | L016 | (2.1) | section 1, Lemmas 1 and 3 of L016 | Two, for earlier versions. 33 of 113 rows were followed from the text, 80 by programs only. Newer and unread: long tails and impossible partners in section 6. |
+| L018 | L004, L012, L015, L010, L007, L008 | L007, L008, L010, L012, L015 | (2.1) (3.3) |  | Two for the derivations, one for the file. Later corrections unread. |
+| L019 | L004, L016 | L016 | (2.1) (3.3) | section 3 of L016; C0, C1, C2 of L004 | Two. Theorems 0 and 1 all by hand by the second. By hand by nobody: Lemmas 13 to 27 of Theorem 2, 15 to 23 of Theorem 3, the tables of Theorems 4, 5 and 6. |
+| L020 | L016 | L016 | (2.1) | section 1, Lemmas 1 and 3 of L016 | One, for an earlier version. Newer and unread: Lemma 2 (direct proof), L and R, the list of cases. The 255 swaps by programs, not followed as a whole by a person. |
+
+## 6. A proposal for the order of adoption
+
+**The decision is the collaborator's.** The rule of the proposal: first what is in words, short, and rests on least; tables that no person
+has gone through last. "New" are the configurations that neither an adopted lemma nor a step before has. "Needs" are the drafts that no
+step before has, which would have to be read and adopted first.
+
+| Step | What | New | Needs | Length | Why here |
+|---|---|---|---|---|---|
+| 1 | **L016, Theorem O**: all odd fans | 324, 622 | none | 14 lemmas; 33 thousand characters | rests on least: one statement of RSST and no other text; two readers for its source, a third for all |
+| 2 | **L009**: wheels of sixes and pairs of fives | 100 | none | one Kempe step; 20 thousand characters | no draft behind it, and the shortest text; one reader; its Facts 1 and 2 serve step 4 |
+| 3 | **L019, Theorem 1**: HexTail, even hub | 344 | none | 5 lemmas with 11 lines; 28 thousand characters | very short once section 3 of L016 is read; the second reader of L019 did all of it by hand |
+| 4 | **L010 in words**: Theorems A, B, C without lists | 21, 82, 92, 93 | none | 17 to 30 things to check, by its own count | with section 9 and L009 in place of L007 |
+| 5 | **L010 with short lists** | 12, 24, 27, 38, 45, 46, 48, 350, 383 | none | 27 to 59 things to check, by its own count | the same foundations; the lists are tables |
+| 6 | **L014, Theorem T**: a seven with a triangle behind it | 70, 71, 72, 107, 108 | L007 | 29 to 41 things to check, by its own count | one argument for nine configurations; for 45 and 46 shorter than step 5 |
+| 7 | **L011, Theorems E, F, G** | 105, 396 | none | 22 to 46 things to check, by its own count | F is needed only if Theorem T is not taken |
+| 8 | **L012**: section 4 in words, and lists within 60 word by word | 3, 4, 25, 349 | L008 | 22 to 26 things to check, by its own count | the first step that needs parts (L008) and added edges |
+| 9 | **Lists within 60 by List only**: L012, L015, L018 | 6, 7, 14, 30, 31, 113, 134, 202, 325, 326, 329, 355, 368, 567, 583 | none | up to 60 by List, more word by word | whether List is enough has to be decided first |
+| 10 | **L020**, and **L019, Theorems 2 to 5** | 572, 633 | none | L020: 34 rows with 255 swaps; L019: 119 lemmas with 252 lines | they rest on little (L016, L004), but no person has gone through all the cases; L020 rather than L017: half the swaps, but read less |
+| 11 | **L019, Theorem 6** | 405 | none | 171 lemmas with 366 lines | very long for one configuration |
+
+**Are L016 and Theorem 1 of L019 the strongest?** L016: yes, by what it rests on (neither L004 nor (3.3); only L017 and L020 do without
+them too, and they rest on it) and by its readers; it is not the shortest. Theorem 1 of L019: only after L016. Its Lemma K is Lemma 3 of
+L016, so an error there would hit both, and it brings only 344, because 8 is adopted. **L009 is as strong as Theorem 1:** it needs no
+draft and is shorter than both, but it has had one reader, gives some definitions of RSST from memory, and brings only 100. So these three
+come first, L016 before Theorem 1; L009 can stand anywhere among them.
+
+- *Before any step:* compare (2.1), (3.3) and the definitions with the paper of RSST, once for all. And let someone read the passages that
+  are unread since the last corrections (section 5).
+- *A choice at step 6.* L014 and L011 name L007 as their foundation. Section 9 of L010 replaces L007 for L010 only. That it does so for
+  L011 and L014 too is claimed by neither; their programs do test the wider divisions that it needs. Writing that out would save L007 up
+  to step 7.
+- *A choice at step 9.* By the strict column all the new lists here are above 60. If only that column counts, step 9 brings nothing.
+- *L013 and L017* are in no step: L013's best list for 567 is longer than that of L018, and L017 proves the theorem of L020 with more
+  cases (it has been read more).
+
+## 7. How this page is made
+
+`src/make_overview.py` reads the tables of the drafts, the csv files in `results/` and the index in `lemmas/README.md`; `python -m
+src.make_overview check` fails if this page or `results/overview.csv` is out of date, and `python -m src.test_overview` damages tables and
+compares the counts with the files of the lists. Typed by hand, in `results/overview_by_hand.csv`: the members of L009, L016, L017 and
+L020, and the table of section 5 but for what is computed in it. Each has a quotation that has to stand in the section of the draft that
+is named, and what it names has to occur in the quotation; that the remarks say the same is seen by reading only. The prose of this page
+stands in the program: its numbers are mostly computed, its judgements are not. The proofs of the drafts are checked by their own
+programs, not by this one.
