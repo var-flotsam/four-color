@@ -1,0 +1,163 @@
+# Candidate of the draft L013 for configuration 622. The format is described in src/check_added_edges.py.
+configuration 622
+ring 11
+merge {1, 3, 5, 10} {6, 9}
+added edges none
+neighbours
+12: 2 3 13 14 15 16 17 18 19 1
+13: 3 4 5 14 12
+14: 13 5 6 15 12
+15: 14 6 7 16 12
+16: 15 7 8 17 12
+17: 16 8 9 18 12
+18: 17 9 10 19 12
+19: 18 10 11 1 12
+paths
+| 1, 3 merged (C4) | 1, 12, 3 | ring 2; 13 |
+| 1, 5 merged (C4) | 1, 12, 13, 5 | ring 3; 14 |
+| 1, 10 merged (C4) | 1, 19, 10 | 12; ring 11 |
+| 3, 5 merged (C4) | 3, 13, 5 | ring 4; 12 |
+| 3, 10 merged (C4) | 3, 12, 18, 10 | 13; 19 |
+| 5, 10 merged (C4) | 5, 14, 12, 18, 10 | 15, 16; 13, 19 |
+| 6, 9 merged (C4) | 6, 14, 12, 17, 9 | 15, 16; 13, 18 |
+| 1, 6 different (C3) | 1, 12, 14, 6 | 13; 15 |
+| 1, 9 different (C3) | 1, 12, 17, 9 | 13; 18 |
+| 3, 6 different (C3) | 3, 12, 14, 6 | 13; 15 |
+| 3, 9 different (C3) | 3, 12, 17, 9 | 13; 18 |
+| 5, 9 different (C3) | 5, 13, 12, 17, 9 | 14; 18 |
+| 6, 10 different (C3) | 6, 14, 12, 18, 10 | 15; 13 |
+words
+cbdabadb  allows ad abd ad acd ac bc cd cd bc ac acd
+   adadabdcbad adadabdcbac adadabcdbad adadabcdbac abacabcdbac abacabcdbad abacabdcbac abacabdcbad adacabdcbad adacabdcbac
+   adacabcdbad adacabcdbac
+cdbabdbd  allows ab abd ab abc ac cd cd ac ac ac abc
+   ababacdacab ababacdacac adacacdacac adacacdacab abacacdacab abacacdacac adabacdacab adabacdacac
+cdbdbabd  allows ab abd ab abc ac ac ac cd cd ac abc
+   ababacadcab ababacadcac adacacadcac adacacadcab abacacadcab abacacadcac adabacadcab adabacadcac
+cdbdabdb  allows ad abd ab abc ac ac bc cd ac ac acd
+   ababacbdcac abacacbdcac abacacbdcad adacacbdcad adacacbdcac adabacbdcac
+cdbadbdb  allows ad abd ab abc ac cd bc ac ac ac acd
+   ababacbacac ababacbacad adabacbacad adabacbacac
+cdbdbadb  allows ad abd ab abc ac ac ac cd bc ac acd
+   ababacadcad adacacadcad abacacadcad adabacadcad
+left over
+   abababacbab abababacbac abababacbad abababcabab abababcabac abababcabad abababcdbab abababcdbac abababcdbad
+   ababacabcab ababacabcac ababacabcad ababacbacab ababacdacad ababacdbcac abacabacbab abacabacbac abacabacbad
+   abacabadbab abacabadbac abacabadbad abacabcabab abacabcabac abacabcabad abacabcdbab abacabdabab abacabdabac
+   abacabdabad abacabdcbab abacacbacab abacacbdcab abacacdacad abacacdbcad abacadacdab abacadacdac abacadacdad
+   abacadbadab abacadbcdad abacadcadac
+list
+part 13 14, colours 12 = c, 15 = d, 16 = b, 17 = a, 18 = d, 19 = b, ring 3 4 5 6 15 12 shows acabdc: P1
+ 1. abacabadbad
+ 2. abacabacbac
+ 3. abacabacbad
+ 4. abacabadbac
+ 5. abacadacdac  as adacabacbac
+part 14 15, colours 12 = c, 13 = d, 16 = b, 17 = a, 18 = d, 19 = b, ring 7 16 12 13 5 6 shows cbcdab: P1
+ 6. abababcdcac (helper)
+ 7. abababcdbac
+ 8. abababcdbad
+ 9. abacacdbcad  as adababcdbac
+part 13 14 15 16, colours 12 = c, 17 = a, 18 = d, 19 = b, ring 3 4 5 6 7 8 17 12 shows ababacac: P37
+10. abababacbac
+11. abababacbad
+part 14 15 16 17, colours 12 = d, 13 = c, 18 = b, 19 = c, ring 18 9 8 7 6 5 13 12 shows bdbcbacd: P41
+12. abababcbdab (helper)
+13. abababcbdad (helper)
+part 16 17, colours 12 = c, 13 = d, 14 = b, 15 = d, 18 = b, 19 = d, ring 18 9 8 7 15 12 shows bcbadc: P1
+14. ababacabcab
+15. ababacabcac
+part 16 17, colours 12 = d, 13 = b, 14 = a, 15 = c, 18 = a, 19 = b, ring 15 7 8 9 18 12 shows cdcbad: P1
+16. abcacbdcbcd (helper)
+17. ababacdacad  as cacacbdcbcd
+part 14 15, colours 12 = c, 13 = d, 16 = b, 17 = d, 18 = b, 19 = d, ring 7 16 12 13 5 6 shows cbcdab: P1
+18. abababcacab (helper)
+19. abababcacac (helper)
+part 16 17 18 19, colours 12 = c, 13 = d, 14 = b, 15 = a, ring 1 11 10 9 8 7 15 12 shows adadacac: P37
+20. ababcdcadad (helper)
+part 13 14 15 16, colours 12 = c, 17 = b, 18 = a, 19 = d, ring 3 4 5 6 7 8 17 12 shows acabadbc: P41
+21. abacabadcbc (helper)
+part 14 15 16 17, colours 12 = c, 13 = d, 18 = d, 19 = b, ring 13 5 6 7 8 9 18 12 shows dcdadbdc: P36
+22. ababcdadbac (helper)
+part 16 17 18 19, colours 12 = d, 13 = a, 14 = c, 15 = a, ring 1 11 10 9 8 7 15 12 shows adabacad: P36
+23. abcbdbcabad (helper)
+part 16 17, colours 12 = c, 13 = d, 14 = b, 15 = a, 18 = b, 19 = d, ring 18 9 8 7 15 12 shows bcbdac: P1
+24. ababacdbcac
+part 15 16, colours 12 = c, 13 = b, 14 = d, 17 = b, 18 = d, 19 = b, ring 14 6 7 8 17 12 shows dcdabc: P1
+25. abacacdacad
+part 18 19, colours 12 = d, 13 = b, 14 = a, 15 = b, 16 = a, 17 = c, ring 17 9 10 11 1 12 shows cdcbad: P1
+26. abcacdcbdcb (helper)
+part 14 15, colours 12 = c, 13 = d, 16 = b, 17 = d, 18 = a, 19 = d, ring 7 16 12 13 5 6 shows cbcdab: P1
+27. abababcabcb (helper)
+part 14 15, colours 12 = c, 13 = d, 16 = b, 17 = d, 18 = a, 19 = b, ring 7 16 12 13 5 6 shows cbcdab: P1
+28. abababcabdc (helper)
+part 14 15, colours 12 = c, 13 = d, 16 = b, 17 = a, 18 = b, 19 = d, ring 7 16 12 13 5 6 shows cbcdab: P1
+29. abababcdcab (helper)
+30. ababcdcadbd  split ab | cd, k = 3, fan (helper)
+     11                       ababcdcadbc  E cdabdbad
+     8 9 10                   ababcdcbcad  E cdabdadb
+     10                       ababcdcadad  entry 20
+31. ababcbdabac  split ad | bc, k = 4, fan (helper)
+     4 5 6                    abacbcdabac  entry 21 (as abacabadcbc, read 3 2 1 11 10 9 8 7 6 5 4)
+     4 5 6 7 8 9              abacbcadcac  E cdadbabd
+     4 5 6 7 8 9 10 11        abacbcadcdb  entry 30 (as ababdcdacbc, read 3 2 1 11 10 9 8 7 6 5 4)
+     3                        abdbcbdabac  entry 23 (as abcbdbcabad)
+32. abababcabad  split ad | bc, k = 4, fan
+     5                        ababdbcabad  entry 31 (as ababcbdabac)
+     5 6 7 8                  ababdcbdbad  E dcbacacb
+     2 3 4                    acdcabcabad  entry 26 (as dcadabacbac, read 3 2 1 11 10 9 8 7 6 5 4)
+     4                        abacabcabad  entry 1 (as abadabacbac, read 3 2 1 11 10 9 8 7 6 5 4)
+33. abababcadab  split ab | cd, k = 2, window (helper)
+     7                        abababdadab  entry 18 (as abababcacab)
+     8                        abababcbdab  entry 12
+34. abababacbab  split ac | bd, k = 5, tail family
+     5                        ababcbacbab  entry 27 (as abababcabcb, read 3 2 1 11 10 9 8 7 6 5 4)
+     2 4 9 11                 adadabacdad  entry 33 (as adadadcabad, read 3 2 1 11 10 9 8 7 6 5 4)
+     2 4 11                   adadabacbad  E bcdcdadc
+     2 4                      adadabacbab  E bcdcdacd
+     4                        abadabacbab  entry 32 (as abababcabad, read 3 2 1 11 10 9 8 7 6 5 4)
+35. abababcabac  split ad | bc, k = 5, tail family
+     10                       abababcabdc  entry 28
+     2 4 6 7 9                acacacbacac  entry 34 (as acacacabcac, read 3 2 1 11 10 9 8 7 6 5 4)
+     4 6 7 9                  abacacbacac  E cbdadbdb
+     6 7 9                    ababacbacac  E cdbadbdb
+     9                        abababcacac  entry 19
+36. abababcdbab  split ac | bd, k = 5, tail family
+     7                        abababadbab  entry 34 (as abababacbab)
+     2 4 6 11                 adadadcdbad  entry 12 (as abababcbdab)
+     2 4 6                    adadadcdbab  entry 13 (as abababcbdad)
+     4 6                      abadadcdbab  entry 6 (as abababdcdad, read 3 2 1 11 10 9 8 7 6 5 4)
+     6                        ababadcdbab  entry 29 (as abababdcdab, read 3 2 1 11 10 9 8 7 6 5 4)
+37. abcacdbcdcb  split ac | bd, k = 4, fan (helper)
+     3 4 5                    abacadbcdcb  E cdbadabd
+     3 4 5 6 7 8              abacabdadcb  entry 22 (as ababcdadbac, read 3 2 1 11 10 9 8 7 6 5 4)
+     3 4 5 6 7 8 9 10         abacabdabab  entry 11 (as abababadbac, read 3 2 1 11 10 9 8 7 6 5 4)
+     2                        adcacdbcdcb  entry 16 (as abcacbdcbcd)
+38. ababacabcad  split ad | bc, k = 4, tail family
+     4                        abacacabcad  E cbdbdadb
+     1 3 7 10 11              dbdbacdbcda  E acdbcdbc
+     1 3 10 11                dbdbacabcda  E acbdcdbc
+     3                        abdbacabcad  entry 37 (as dbadacbacab, read 3 2 1 11 10 9 8 7 6 5 4)
+by symmetry
+abababcabab is entry 34 (as abababacbab, read 3 2 1 11 10 9 8 7 6 5 4)
+ababacbacab is entry 14 (as ababacabcab, read 3 2 1 11 10 9 8 7 6 5 4)
+abacabacbab is entry 35 (as abababcabac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacabadbab is entry 32 (as abababdabac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacabcabab is entry 10 (as abababacbac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacabcabac is entry 2 (as abacabacbac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacabcabad is entry 1 (as abadabacbac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacabcdbab is entry 8 (as abababdcbac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacabdabab is entry 11 (as abababadbac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacabdabac is entry 4 (as abacabadbac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacabdabad is entry 3 (as abadabadbac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacabdcbab is entry 7 (as abababcdbac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacacbacab is entry 15 (as ababacabcac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacacbdcab is entry 24 (as ababacdbcac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacadacdab is entry 17 (as ababadcadac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacadacdad is entry 25 (as abadadcadac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacadbadab is entry 38 (as ababadabdac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacadbcdad is entry 9 (as abadadcbdac, read 3 2 1 11 10 9 8 7 6 5 4)
+abacadcadac is entry 5 (as abacadacdac, read 3 2 1 11 10 9 8 7 6 5 4)
+count
+13 pairs, 6 colourings, 1 (no word is missing), 72 lines, 14 lines of P1, P36, P37, P38, P39, P40, P41: 106
+word by word: 154

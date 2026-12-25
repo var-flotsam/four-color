@@ -147,7 +147,7 @@ def right_kind(ok, entries) -> bool:
     return name in check_merge_walk.kinds(word, split.replace(" ", ""), [x[0] for x in e.swaps])
 
 
-def damage_configuration(c, text: str, lemmas, rng) -> None:
+def damage_configuration(c, text: str, lemmas, rng, check=check_proof) -> None:
     lines = text.rstrip("\n").split("\n")
     p = read_proof(text)
     disc = disc_of(c)
@@ -155,7 +155,7 @@ def damage_configuration(c, text: str, lemmas, rng) -> None:
 
     def bad(i, new, reasons, what, right=None):
         t = lines[:i] + ([] if new is None else [new]) + lines[i + 1:]
-        refused(lambda: check_proof(c, read_proof("\n".join(t)), lemmas), reasons, f"{what}: {c.index}: {lines[i]!r} {new!r}",
+        refused(lambda: check(c, read_proof("\n".join(t)), lemmas), reasons, f"{what}: {c.index}: {lines[i]!r} {new!r}",
                 right)
 
     bad(0, "configuration 1", {"format"}, "head")
@@ -269,12 +269,13 @@ def damage_configuration(c, text: str, lemmas, rng) -> None:
         refused(lambda: check_paths(c, p.merge, p.edges, rows, []), {"path", "count"}, "paths: order")
 
 
-def damage_parts(text: str, rng) -> None:
+def damage_parts(text: str, rng, start: int = 0) -> None:
+    """Only the lines from number `start` on are damaged."""
     lines = text.rstrip("\n").split("\n")
     lemmas = read_parts(text)
     disc = None
     for i, ln in enumerate(lines):
-        if not ln or ln.startswith("#"):
+        if i < start or not ln or ln.startswith("#"):
             continue
 
         def bad(new, reasons, what, right=None):

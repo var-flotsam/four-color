@@ -602,8 +602,11 @@ These lists are complete and checked line by line in the same way as those above
 check. By the standard set for this work they are candidates, not results. The numbers are the two counts.
 
 - **26** (78, word by word 92), ring 9. By the first count this is the only configuration of ring size at most 9 for which no
-  proof within the limit is known here.
-- **567** (69, word by word 104), ring 10. It has one five more in its path than 324.
+  proof within the limit is known here. The draft [L013](draft-L013-fans.md) has a list with 77 (word by word 91), also only
+  a candidate.
+- **567** (69, word by word 104), ring 10. It has one five more in its path than 324. The draft
+  [L013](draft-L013-fans.md) has a shorter list for the same merge, with 60 (word by word 96). By the first count that is within
+  the limit, word by word it is not.
 - **134** (66, word by word 150), ring 11. It came up in the search described at the end of section 4.
 - **236** (64, word by word 208) and **390** (78, word by word 215), ring 12. L010 (section 8) left them with 58 constant
   colourings that do not extend; here the merge {1, 5, 7, 9, 11} with the added edge 2–4 leaves 17.
@@ -615,7 +618,9 @@ found" is not "does not exist"**. Only the first table and what is said of 4 in 
 
 - **The folding merge for the fans.** The configurations 2, 24, 324, 567, 622 and 633, called fans here, are a vertex h with
   a path of fives around it (this has nothing to do with the families of swaps of that name). No uniform argument was found
-  for them. A natural merge folds the path together: {1, 3}, {4, r}, {5, r − 1}, … The table shows how far Kempe steps on
+  for them here. (L013 has since a merge with added edges for every length of the path, which leaves few words, and a hand
+  proof that every proper non-crossing merge is safe for all fans, the folding merge included. That those words can
+  always be refuted is not proved there either.) A natural merge folds the path together: {1, 3}, {4, r}, {5, r − 1}, … The table shows how far Kempe steps on
   the ring go with it. "Settled within the list" counts the words left over that can be settled if only words left over are
   allowed on the way; "with helpers" allows every word of the ring; "rounds" is the largest number of rounds a word then
   needs (a word falls in round n if for one split every pattern has a swap to a word that extends or fell before round n).
@@ -656,6 +661,7 @@ found" is not "does not exist"**. Only the first table and what is said of 4 in 
   more words to check. For 3 the program was too slow and was stopped; for 25 and 324 it was not finished.
 - **Configuration 12** with a lemma on parts: 29 things to check, against 27 in L010, which stays the better proof.
 - One could also add new vertices in the disc, fewer than K has, with an argument like that of Lemma 1. This is not used.
+  L013, section 5, has the proof.
 
 ## 8. Relation to L010 and L011
 

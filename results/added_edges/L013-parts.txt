@@ -1,0 +1,17 @@
+# One more shape and six lemmas on it, for configuration 622 of the draft L013. The numbers go on from parts.txt, which has
+# to be read first. The format is described in src/check_added_edges.py.
+shape S16, ring 8, A: 1 2 3 B 8; B: A 3 4 C 8; C: B 4 5 D 8; D: C 5 6 7 8
+P36. abacadab  part A B, colours C = d, D = c, ring 1 2 3 4 C 8 shows abacdb: P1
+P37. ababacac  split ac | bd, k = 2, window
+     2                        adabacac  P36 (as acabadac, read 7 6 5 4 3 2 1 8)
+     3                        abcbacac  E dadb
+P38. abacabdb  part A B, colours C = d, D = c, ring 1 2 3 4 C 8 shows abacdb: P1
+P39. abacacdb  split ad | bc, k = 4, tail family
+     7                        abacacab  P37 (as acacabab, read 7 6 5 4 3 2 1 8)
+     2 4 6                    acababdb  E dcdc
+     4 6                      abababdb  E dcdc
+     6                        abacabdb  P38
+P40. abacbdcb  part A B, colours C = d, D = a, ring 1 2 3 4 C 8 shows abacdb: P1
+P41. abacadcb  split ab | cd, k = 2, window
+     4                        abadadcb  P39 (as abacacdb)
+     5                        abacbdcb  P40

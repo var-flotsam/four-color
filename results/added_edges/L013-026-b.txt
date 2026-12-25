@@ -1,0 +1,119 @@
+# Candidate of the draft L013 for configuration 26, with added edges. The format is described in src/check_added_edges.py.
+configuration 26
+ring 9
+merge {3, 5} {6, 8}
+added edges 1-6, 2-6
+neighbours
+10: 2 3 11 12 13 14 1
+11: 3 4 5 12 10
+12: 11 5 6 13 10
+13: 12 6 7 8 14 10
+14: 13 8 9 1 10
+paths
+| 3, 5 merged (C4) | 3, 11, 5 | ring 4; 10 |
+| 6, 8 merged (C4) | 6, 13, 8 | ring 7; 10 |
+| 1, 6 different (C3) | 1, 10, 12, 6 | 11; 13 |
+| 1, 8 different (C1) | common neighbour 14 | |
+| 2, 6 different (C3) | 2, 10, 12, 6 | 11; 13 |
+| 2, 8 different (C3) | 2, 10, 13, 8 | 11; 14 |
+| 3, 6 different (C3) | 3, 10, 12, 6 | 11; 13 |
+| 3, 8 different (C3) | 3, 10, 13, 8 | 11; 14 |
+| 5, 8 different (C3) | 5, 12, 13, 8 | ring 6; 10 |
+words
+cdbab  allows ad abd ab abc ac cd bcd cd acd
+   ababacbcd ababacdcd adacacdcd abacacbcd adacacbcd abacacdcd adabacdcd abacadbdc adabacbcd abacadcdc
+   dbabacdca dbabacbca dbacacdca dbacacbca
+dabac  allows ab abc bc bcd cd cd bcd bd abd
+   bacbcdbda bacbcdcda abcbcdbdb abcbcdcdb bacdcdbda abcdcdbdb abcdcdcdb
+dabab  allows ac abc bc bcd cd cd bcd cd acd
+   cbcbcdcda cacdcdcda cbcdcdcda cacbcdcda abcbcdcdc abcdcdcdc
+dbacb  allows ac abc ac acd cd bd abd ad acd
+   cacacdada cacacdbda abcacdadc abcacdbdc
+left over
+   ababacacb abacadadc abcacdbdb abcacdcdc abcbcdadb
+list
+part 11 12, colours 10 = d, 13 = b, 14 = c, ring 4 3 10 13 6 5 shows dcdbac: P1
+ 1. abcdcacad (helper)
+part 11 12, colours 10 = d, 13 = b, 14 = c, ring 13 6 5 4 3 10 shows bdbacd: P1
+ 2. abcabdcdb (helper)
+part 10 11 12, colours 13 = c, 14 = d, ring 14 1 2 3 4 5 6 13 shows dabcacdc: P5
+ 3. abcacdbab (helper)
+part 10 11 12, colours 13 = c, 14 = d, ring 2 1 14 13 6 5 4 3 shows badcacbc: P5
+ 4. abcbcadab (helper)
+ 5. abcacbdab  split ac | bd, k = 3, tail family (helper)
+     1                        cbcacbdab  E abdcd
+     6 7 9                    abcacdbad  E dbacb
+     9                        abcacbdad  E dbacb
+ 6. abcdcbdab  split ac | bd, k = 4, tail family (helper)
+     1                        cbcdcbdab  E abdcd
+     4 6 7 9                  abcbcdbad  E dabcb
+     6 7 9                    abcdcdbad  E dabcb
+     9                        abcdcbdad  E dbacb
+ 7. abcacbadb  split ad | bc, k = 3, window (helper)
+     7 8                      abcacbdab  entry 5
+     9                        abcacbadc  E dbacb
+     2 3 4 5 6 7 8 9          acbdbcdac  entry 6 (as abcdcbdab)
+ 8. abacabadb  split ac | bd, k = 3, window (helper)
+     3 4 5                    abcacbadb  entry 7
+     6                        abacadadb  E dbcbc
+     7                        abacabcdb  E dbcac
+ 9. abcdcbcad  split ab | cd, k = 3, window (helper)
+     3 4 5                    abdcdbcad  E cbadb
+     6                        abcdcacad  entry 1
+     7                        abcdcbdad  E dbacb
+10. abacabadc  split ad | bc, k = 4, fan (helper)
+     2 3 4 5 6 7 8 9          acdbdcdab  entry 9 (as abcdcbcad)
+     4 5 6 7 8 9              ababdcdab  E dcabc
+     6 7 8 9                  abacacdab  E cbdbd
+     9                        abacabadb  entry 8
+11. abacadadc  split ac | bd, k = 3, window
+     3 4 5                    abcacdadc  E dbacb
+     6                        abacabadc  entry 10
+     7                        abacadcdc  E cdbab
+12. abcbcdcab  split ac | bd, k = 4, fan (helper)
+     3                        ababcdcab  E cdabd
+     3 4 5                    abadadcab  E dbcbc
+     3 4 5 6 7 8              abadabacb  entry 8 (as abacabadb)
+     2                        adcbcdcab  entry 9 (as abcdcbcad)
+13. abcbcacab  split ad | bc, k = 3, fan (helper)
+     6                        abcbcdcab  entry 12
+     6 7 8                    abcbcdbdb  E dabac
+     2 3 4 5                  acbcbacab  E dacbc
+14. ababacacb  split ac | bd, k = 3, tail family
+     1                        cbabacacb  entry 13 (as abcbcacab)
+     4 9                      abadacacd  entry 11 (as abacadadc)
+     9                        ababacacd  E cdbdb
+15. abcacdbdb  split ad | bc, k = 4, tail family
+     8                        abcacdbab  entry 3
+     2 3 5 7                  acbabdcdb  E dcabc
+     5 7                      abcabdcdb  entry 2
+     7                        abcacdcdb  E dbabc
+16. ababcacab  split ac | bd, k = 3, fan (helper)
+     4                        abadcacab  E cbdbd
+     4 5 6 7 8 9              abadacacd  entry 11 (as abacadadc)
+     3                        abcbcacab  entry 13
+17. abcbdcdab  split ab | cd, k = 2, window (helper)
+     3                        abdbdcdab  entry 12 (as abcbcdcab)
+     4                        abcadcdab  E dbabc
+18. abcbdcdcb  split ac | bd, k = 4, tail family (helper)
+     9                        abcbdcdcd  E dabab
+     3 6 8                    ababdadab  entry 16 (as ababcacab)
+     6 8                      abcbdadab  E dacbc
+     8                        abcbdcdab  entry 17
+19. abcadcdcb  split ab | cd, k = 2, window (helper)
+     3                        abdadcdcb  E cbabd
+     4                        abcbdcdcb  entry 18
+20. abcadcdcd  split ac | bd, k = 4, tail family (helper)
+     9                        abcadcdcb  entry 19
+     3 4 6 8                  abacdadad  E dbcbc
+     6 8                      abcadadad  E dbcbc
+     8                        abcadcdad  E dbabc
+21. abcacdcdc  split ab | cd, k = 2, window
+     3                        abdacdcdc  entry 20 (as abcadcdcd)
+     4                        abcbcdcdc  E dabab
+22. abcbcdadb  split ad | bc, k = 2, window
+     2 3 4 5                  acbcbdadb  E dacbc
+     6 7 8                    abcbcadab  entry 4
+count
+9 pairs, 4 colourings, 1 (no word is missing), 60 lines, 6 lines of P1, P5: 80
+word by word: 107

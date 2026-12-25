@@ -50,6 +50,9 @@ results/added_edges/configuration-NNN.txt, in the numbering of data/rsst/unavoid
     count
     11 pairs, 6 colourings, 1 (no word is missing), 30 lines, 3 lines of P1: 51
     word by word: 79
+
+The files L013-*.txt in the same folder have the same format. They belong to the draft L013 and are checked by
+src/check_fans.py, not here; L013-parts.txt goes on from parts.txt.
 """
 from __future__ import annotations
 
@@ -433,8 +436,9 @@ def check_words(disc: Disc, words: list[str], lines, left) -> tuple[int, int]:
     return len(done), colourings
 
 
-def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma]) -> dict:
-    """Everything in a file. Returns the numbers for the table."""
+def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool | None = None) -> dict:
+    """Everything in a file. Returns the numbers for the table. candidate: is it said to have more than LIMIT things to
+    check? If this is not given, the lists CANDIDATES of L012 decide."""
     r, s = c.r, p.sections
     need(p.ring == r >= 6, "ring", str(p.index))
     lists = read_lists(s["neighbours"])
@@ -489,7 +493,7 @@ def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma]) -> dict:
     said = [f"{pairs} pairs, {colourings} colouring{'s' * (colourings > 1)}, 1 (no word is missing), {lines} lines"
             + f", {of_parts} lines of {names}" * bool(used) + f": {total}", f"word by word: {by_word}"]
     need(s["count"] == said, "count", f"{p.index}: computed {said}")
-    need((total > LIMIT) == (p.index in CANDIDATES), "count", f"{p.index}: result or candidate")
+    need((total > LIMIT) == (p.index in CANDIDATES if candidate is None else candidate), "count", f"{p.index}: result or candidate")
     return {"ring": r, "words": len(words), "left": len(left), "total": total, "by_word": by_word, "tests_b": tests_b,
             "pairs": pairs, "kinds": [e.kind for e in p.entries if e.split], "used": used}
 
