@@ -1,0 +1,62 @@
+configuration 21
+ring 11
+merge {2, 4, 6, 8, 10}
+added edges none
+neighbours
+12: 14 15 16 17 18 13
+13: 2 14 12 18 1
+14: 2 3 4 15 12 13
+15: 4 5 6 16 12 14
+16: 6 7 8 17 12 15
+17: 8 9 10 18 12 16
+18: 13 12 17 10 11 1
+paths
+| 2, 4 merged (C4) | 2, 14, 4 | ring 3; 12 |
+| 2, 6 merged (C4) | 2, 14, 15, 6 | ring 4; 12 |
+| 2, 8 merged (C4) | 2, 13, 12, 16, 8 | 14, 15; 17, 18 |
+| 2, 10 merged (C4) | 2, 13, 18, 10 | 12; ring 1 |
+| 4, 6 merged (C4) | 4, 15, 6 | ring 5; 12 |
+| 4, 8 merged (C4) | 4, 15, 16, 8 | ring 6; 12 |
+| 4, 10 merged (C4) | 4, 14, 12, 17, 10 | 15, 16; 13, 18 |
+| 6, 8 merged (C4) | 6, 16, 8 | ring 7; 12 |
+| 6, 10 merged (C4) | 6, 16, 17, 10 | ring 8; 12 |
+| 8, 10 merged (C4) | 8, 17, 10 | ring 9; 12 |
+words
+abcbcbc  allows ad ad abd ad acd ad abd ad acd ad abd
+   adadadadadb adadadadcdb adadadbdadb adadadbdcdb adadcdadadb adadcdadcdb adadcdbdadb adadcdbdcdb adbdadadadb adbdadadcdb
+   adbdadbdadb adbdadbdcdb adbdcdadadb adbdcdadcdb adbdcdbdadb adbdcdbdcdb
+abcbcdc  allows ad ad abd ad acd ad abd ab abc ab abd
+   dadadadabab dadadababab dadacadabab dadacababab dabadadabab dabadababab dabacadabab dabacababab
+abcbdbc  allows ad ad abd ad acd ac abc ac acd ad abd
+   dadadacadab dadadacacab dadacacadab dadacacacab dabadacadab dabadacacab dabacacadab dabacacacab
+abcdcbc  allows ad ad abd ab abc ab abd ad acd ad abd
+   dadabadadab dadabadacab dadababadab dadababacab dababadadab dababadacab dabababadab dabababacab
+abcdbdc  allows ad ad abd ab abc ac acd ac abc ab abd
+   dadabadabab dadacacabab dadabacabab dadabacacab dababadabab dababacabab dababacacab dabacacabab
+abcdcdc  allows ad ad abd ab abc ab abd ab abc ab abd
+   dadabababab dababababab
+abcbdbd  allows ac ad abd ad acd ac abc ac acd ac abc
+   cadacacacab cadacacadab cadacabacab cadacabadab cadadacacab cadadacadab cadadabacab cadadabadab
+abcbdcd  allows ac ad abd ad acd ac abc ab abd ab abc
+   cadacacabab cadacababab cadadacabab cadadababab
+abcbcbd  allows ac ad abd ad acd ad abd ad acd ac abc
+   cadacadacab cadacadadab cadadadacab cadadadadab
+abcdbcd  allows ac ad abd ab abc ac acd ad abd ab abc
+   cadacadabab cabacadabab cadabacadab cadabacabab cadabadadab cadabadabab
+abcdcbd  allows ac ad abd ab abc ab abd ad acd ac abc
+   cababadacab cadabadacab cadababacab cadababadab
+left over
+   abababcbdbd ababcbdbabc abcbcbcbdbd abcbdbababd abcbdbdbdbd
+list
+part 12 18, colours 13 = b, 14 = a, 15 = b, 16 = a, 17 = b, ring 14 15 16 17 10 11 1 13 shows ababcadb: P3
+ 1. abababcbdbd  as dcdcdcbcaca
+ 2. ababcbdbabc  as dcdcacbcdca
+part 17 18, colours 12 = b, 13 = c, 14 = a, 15 = d, 16 = a, ring 9 8 16 12 13 1 11 10 shows ababcdab: P2 (as ababadcb, read 3 2 1 8 7 6 5 4)
+ 3. abcbcbcbdbd  as dbcbcbcbaba
+part 12 18, colours 13 = b, 14 = a, 15 = b, 16 = a, 17 = b, ring 16 15 14 13 1 11 10 17 shows ababcadb: P3
+ 4. abcbdbababd  as cdbdadcdcda
+part 12 18, colours 13 = b, 14 = a, 15 = b, 16 = a, 17 = b, ring 16 15 14 13 1 11 10 17 shows ababacdb: P2
+ 5. abcbdbdbdbd  as adbdcdcdcdc
+count
+10 pairs, 11 colourings, 1 (no word is missing), 4 lines, 6 lines of P2, P3: 32
+word by word: 98

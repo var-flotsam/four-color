@@ -600,6 +600,11 @@ count is larger than the number in L010. What L010 has rests on less: no added e
 
 ## 6. Candidates (not results)
 
+**Later: L018.** The draft [L018](draft-L018-ring-11-and-shorter.md) has shorter lists by both counts (List / Word by word, as here) for 134
+(47 / 139), which is therefore no longer only a candidate, for 567 (59 / 93), and for 26 (67 / 78), which stays a candidate. It also has shorter ones for
+349 and 350 (34 / 99 each; by List, Word by word the same) and 355 (45 / 111). It proves by hand that on a ring of 11 vertices no merge with added
+edges can stay within 60 word by word (its Lemma 2).
+
 These lists are complete and checked line by line in the same way as those above, but they have more than about 60 things to
 check. By the standard set for this work they are candidates, not results. The numbers are the two counts.
 

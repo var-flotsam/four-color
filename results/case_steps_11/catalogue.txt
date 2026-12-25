@@ -1,0 +1,580 @@
+side V1 in configuration 3: h = 9, side 10 14 11, arc 1 2 3 4 5
+also in 3: h = 9, side 12 15 13, arc 5 6 7 8 1
+also in 6: h = 10, side 11 15 12, arc 1 2 3 4 5
+also in 11: h = 11, side 12 16 13, arc 1 2 3 4 5
+also in 16: h = 12, side 13 17 14, arc 1 2 3 4 5
+also in 25: h = 10, side 14 16 15, arc 6 7 8 9 1
+also in 29: h = 11, side 15 17 16, arc 7 8 9 10 1
+also in 30: h = 11, side 12 16 13, arc 1 2 3 4 5
+also in 31: h = 11, side 15 18 16, arc 7 8 9 10 1
+also in 42: h = 12, side 13 17 14, arc 1 2 3 4 5
+also in 43: h = 12, side 13 17 14, arc 1 2 3 4 5
+also in 44: h = 12, side 16 19 17, arc 8 9 10 11 1
+also in 45: h = 11, side 12 17 13, arc 1 2 3 4 5
+also in 46: h = 11, side 12 17 13, arc 1 2 3 4 5
+also in 114: h = 12, side 16 19 17, arc 8 9 10 11 1
+also in 115: h = 12, side 16 19 17, arc 8 9 10 11 1
+also in 134: h = 12, side 13 18 14, arc 1 2 3 4 5
+also in 326: h = 11, side 16 18 17, arc 7 8 9 10 1
+also in 332: h = 12, side 17 19 18, arc 8 9 10 11 1
+also in 333: h = 12, side 17 20 18, arc 8 9 10 11 1
+also in 355: h = 12, side 17 21 18, arc 8 9 10 11 1
+also in 569: h = 12, side 18 20 19, arc 8 9 10 11 1
+row ababa
+   a no
+   b no
+   c no
+row ababc
+   a no
+   b with cda
+   c with dca
+   d with cda
+row abaca
+   a with cdb
+   b no
+   c no
+   d with cdb
+row abacb
+   a no
+   b with cda
+   c no
+   d with cda
+row abacd
+   a with cdb
+   b with cda
+   c by part 10 11, colours 9 = c, 14 = d, ring 4 5 9 1 2 14 shows cdcabd: P1 (as abacdb)
+   d with cda
+row abcab
+   a no
+   b no
+   c no
+   d no
+row abcac
+   a with cdb
+   b no
+   c no
+   d with cdb
+row abcad
+   a with cdb
+   b no
+   c no
+   d with cdb
+row abcba
+   a with cad
+   b with cad
+   c no
+   d by part 10 14, colours 9 = d, 11 = c, ring 3 4 11 9 1 2 shows cbcdab: P1 (as abacdb)
+row abcbc
+   a with cad
+   b with cad
+   c no
+   d with cda
+row abcbd
+   a with dac
+   b with cda
+   c no
+   d with cda
+row abcda
+   a with cab
+   b with dac
+   c with dab
+   d with cab
+row abcdb
+   a with dac
+   b with dac
+   c no
+   d no
+row abcdc
+   a with cab
+   b by part 10 14, colours 9 = b, 11 = a, ring 3 4 11 9 1 2 shows cdabab: P1 (as babcda, read 4 5 6 1 2 3)
+   c with dab
+   d with cab
+
+side V2 in configuration 6: h = 10, side 14 16 13, arc 1 9 8 7 6 5
+also in 9: h = 11, side 13 16 12, arc 6 5 4 3 2 1
+also in 9: h = 11, side 14 17 15, arc 6 7 8 9 10 1
+also in 10: h = 11, side 13 16 12, arc 6 5 4 3 2 1
+also in 10: h = 11, side 15 17 14, arc 1 10 9 8 7 6
+also in 15: h = 12, side 14 17 13, arc 6 5 4 3 2 1
+also in 28: h = 11, side 16 17 15, arc 1 10 9 8 7 6
+also in 40: h = 12, side 17 18 16, arc 1 11 10 9 8 7
+also in 41: h = 12, side 14 17 13, arc 6 5 4 3 2 1
+also in 70: h = 12, side 16 20 17, arc 7 8 9 10 11 1
+also in 71: h = 12, side 17 20 16, arc 1 11 10 9 8 7
+also in 72: h = 12, side 14 18 13, arc 6 5 4 3 2 1
+also in 331: h = 12, side 18 19 17, arc 1 11 10 9 8 7
+row ababab
+   a no
+   b no
+   c no
+row ababac
+   a with cdb
+   b no
+   c with dcb
+   d with cdb
+row ababca
+   a with cdb
+   b no
+   c no
+   d with cdb
+row ababcb
+   a no
+   b with cda
+   c no
+   d with cda
+row ababcd
+   a with cdb
+   b with cda
+   c by part 13 16, colours 10 = c, 14 = d, ring 7 8 14 10 5 6 shows badcdc: P1 (as cdcbad, read 4 5 6 1 2 3)
+   d with cda
+row abacab
+   a with cbd
+   b with cbd
+   c no
+   d by part 13 16, colours 10 = d, 14 = c, ring 7 8 14 10 5 6 shows cacdba: P1 (as abacdb)
+row abacac
+   a with cbd
+   b with cbd
+   c no
+   d with cdb
+row abacad
+   a with cdb
+   b with dbc
+   c no
+   d with cdb
+row abacba
+   a no
+   b no
+   c no
+   d no
+row abacbc
+   a no
+   b with cda
+   c no
+   d with cda
+row abacbd
+   a no
+   b with cda
+   c no
+   d with cda
+row abacda
+   a with dbc
+   b with dbc
+   c no
+   d no
+row abacdb
+   a with dbc
+   b with cba
+   c with dba
+   d with cba
+row abacdc
+   a no
+   b with cba
+   c with dba
+   d with cba
+row abcaba
+   a no
+   b no
+   c no
+   d no
+row abcabc
+   a no
+   b no
+   c no
+   d no
+row abcabd
+   a no
+   b by part 13 16, colours 10 = b, 14 = d, ring 7 8 14 10 5 6 shows acdbdb: P1 (as bdbacd, read 4 5 6 1 2 3)
+   c no
+   d no
+row abcaca
+   a no
+   b no
+   c no
+   d no
+row abcacb
+   a no
+   b with dba
+   c with dba
+   d by part 13 14 16, colours 10 = d, ring 9 1 10 5 6 7 8 shows badbcac: P9 (as abcacbd, read 2 1 7 6 5 4 3)
+row abcacd
+   a no
+   b with dba
+   c with dba
+   d no
+row abcada
+   a with dbc
+   b with dbc
+   c no
+   d no
+row abcadb
+   a with dbc
+   b with dba
+   c with dba
+   d by part 13 14 16, colours 10 = d, ring 9 1 10 5 6 7 8 shows badbdac: P9 (as abcacbd)
+row abcadc
+   a no
+   b with dba
+   c with dba
+   d no
+row abcbab
+   a no
+   b no
+   c no
+   d no
+row abcbac
+   a no
+   b no
+   c no
+   d no
+row abcbad
+   a by part 13 16, colours 10 = a, 14 = d, ring 7 8 14 10 5 6 shows bcdada: P1 (as adabcd, read 4 5 6 1 2 3)
+   b no
+   c no
+   d no
+row abcbca
+   a with dab
+   b no
+   c with dab
+   d by part 13 14 16, colours 10 = d, ring 9 1 10 5 6 7 8 shows badacbc: P10 (as abcbcad, read 2 1 7 6 5 4 3)
+row abcbcb
+   a no
+   b no
+   c no
+   d no
+row abcbcd
+   a with dab
+   b no
+   c with dab
+   d no
+row abcbda
+   a with dab
+   b with dac
+   c with dab
+   d by part 13 14 16, colours 10 = d, ring 9 1 10 5 6 7 8 shows badadbc: P10 (as abcbcad)
+row abcbdb
+   a with dac
+   b with dac
+   c no
+   d no
+row abcbdc
+   a with dab
+   b no
+   c with dab
+   d no
+row abcdab
+   a with dbc
+   b with dbc
+   c no
+   d no
+row abcdac
+   a no
+   b no
+   c no
+   d no
+row abcdad
+   a with dbc
+   b with dbc
+   c no
+   d no
+row abcdba
+   a with dac
+   b with dac
+   c no
+   d no
+row abcdbc
+   a no
+   b no
+   c no
+   d no
+row abcdbd
+   a with dac
+   b with dac
+   c no
+   d no
+row abcdca
+   a with dab
+   b by part 13 16, colours 10 = b, 14 = d, ring 7 8 14 10 5 6 shows dcdbac: P1 (as abacdb)
+   c with dab
+   d no
+row abcdcb
+   a by part 13 16, colours 10 = a, 14 = d, ring 7 8 14 10 5 6 shows dcdabc: P1 (as abacdb)
+   b with dba
+   c with dba
+   d no
+row abcdcd
+   a with dab
+   b with dba
+   c with dab
+   d no
+
+side V3 in configuration 25: h = 10, side 11 12 13, arc 1 2 3 4 5 6
+also in 28: h = 11, side 12 13 14, arc 1 2 3 4 5 6
+also in 39: h = 12, side 13 14 15, arc 1 2 3 4 5 6
+also in 325: h = 11, side 12 13 14, arc 1 2 3 4 5 6
+also in 325: h = 11, side 15 16 17, arc 6 7 8 9 10 1
+also in 330: h = 12, side 13 14 15, arc 1 2 3 4 5 6
+also in 349: h = 12, side 13 14 15, arc 1 2 3 4 5 6
+also in 350: h = 12, side 13 14 15, arc 1 2 3 4 5 6
+also in 568: h = 12, side 13 14 15, arc 1 2 3 4 5 6
+row ababab
+   a with cdc
+   b with cdc
+   c no
+row ababac
+   a with dcd
+   b with dcd
+   c no
+   d no
+row ababca
+   a with dcd
+   b with dcd
+   c no
+   d no
+row ababcb
+   a with dcd
+   b with cda
+   c by part 12 13, colours 10 = c, 11 = d, ring 5 6 10 11 3 4 shows cbcdab: P1 (as abacdb)
+   d no
+row ababcd
+   a no
+   b with cda
+   c no
+   d no
+row abacab
+   a with cbd
+   b by part 11 12, colours 10 = b, 13 = d, ring 4 13 10 1 2 3 shows cdbaba: P1 (as abacdb, read 4 5 6 1 2 3)
+   c with dbd
+   d no
+row abacac
+   a with cbd
+   b by part 11 12, colours 10 = b, 13 = d, ring 4 13 10 1 2 3 shows cdbaba: P1 (as abacdb, read 4 5 6 1 2 3)
+   c with dbd
+   d no
+row abacad
+   a with cdb
+   b by part 11 12 13, colours 10 = b, ring 1 2 3 4 5 6 10 shows abacadb: P6
+   c no
+   d no
+row abacba
+   a with cbd
+   b by part 11 12, colours 10 = b, 13 = d, ring 4 13 10 1 2 3 shows cdbaba: P1 (as abacdb, read 4 5 6 1 2 3)
+   c with dbd
+   d no
+row abacbc
+   a with cbd
+   b with cda
+   c with dba
+   d with cba
+row abacbd
+   a by part 12 13, colours 10 = a, 11 = c, ring 5 6 10 11 3 4 shows bdacac: P1 (as cacbda, read 4 5 6 1 2 3)
+   b with cda
+   c with dba
+   d with cba
+row abacda
+   a with cdb
+   b no
+   c no
+   d no
+row abacdb
+   a by part 12 13, colours 10 = a, 11 = c, ring 5 6 10 11 3 4 shows dbacac: P1 (as cacdba, read 4 5 6 1 2 3)
+   b with cda
+   c with dba
+   d with cba
+row abacdc
+   a with cdb
+   b with cda
+   c with dba
+   d with cba
+row abcaba
+   a with dbc
+   b by part 12 13, colours 10 = b, 11 = d, ring 5 6 10 11 3 4 shows babdca: P1 (as abacdb)
+   c with dbd
+   d no
+row abcabc
+   a with dbd
+   b no
+   c with dbd
+   d no
+row abcabd
+   a with dbc
+   b no
+   c no
+   d no
+row abcaca
+   a with dbd
+   b no
+   c with dbd
+   d no
+row abcacb
+   a with dbd
+   b no
+   c with dbd
+   d no
+row abcacd
+   a no
+   b no
+   c no
+   d no
+row abcada
+   a with dbc
+   b no
+   c no
+   d no
+row abcadb
+   a with dbc
+   b no
+   c no
+   d no
+row abcadc
+   a no
+   b no
+   c no
+   d no
+row abcbab
+   a by part 12 13, colours 10 = a, 11 = d, ring 5 6 10 11 3 4 shows abadcb: P1 (as abacdb)
+   b with dac
+   c with dad
+   d no
+row abcbac
+   a no
+   b with dad
+   c with dad
+   d no
+row abcbad
+   a no
+   b with dac
+   c no
+   d no
+row abcbca
+   a no
+   b with dad
+   c with dad
+   d no
+row abcbcb
+   a no
+   b with dad
+   c with dad
+   d no
+row abcbcd
+   a no
+   b no
+   c no
+   d no
+row abcbda
+   a no
+   b with dac
+   c no
+   d no
+row abcbdb
+   a no
+   b with dac
+   c no
+   d by part 11 12 13, colours 10 = d, ring 1 2 3 4 5 6 10 shows abcbdbd: P6 (as bdbcbad, read 6 5 4 3 2 1 7)
+row abcbdc
+   a no
+   b no
+   c no
+   d no
+row abcdab
+   a with dbc
+   b with dac
+   c by part 12 13, colours 10 = c, 11 = d, ring 5 6 10 11 3 4 shows abcdcd: P1 (as dcdabc, read 4 5 6 1 2 3)
+   d by part 11 12, colours 10 = d, 13 = c, ring 4 13 10 1 2 3 shows dcdabc: P1 (as abacdb)
+row abcdac
+   a no
+   b no
+   c with dab
+   d no
+row abcdad
+   a with dbc
+   b with dac
+   c with dab
+   d by part 11 12, colours 10 = d, 13 = c, ring 4 13 10 1 2 3 shows dcdabc: P1 (as abacdb)
+row abcdba
+   a with dbc
+   b with dac
+   c by part 12 13, colours 10 = c, 11 = d, ring 5 6 10 11 3 4 shows bacdcd: P1 (as dcdbac, read 4 5 6 1 2 3)
+   d by part 11 12, colours 10 = d, 13 = c, ring 4 13 10 1 2 3 shows dcdabc: P1 (as abacdb)
+row abcdbc
+   a no
+   b no
+   c with dba
+   d no
+row abcdbd
+   a with dbc
+   b with dac
+   c with dba
+   d by part 11 12, colours 10 = d, 13 = c, ring 4 13 10 1 2 3 shows dcdabc: P1 (as abacdb)
+row abcdca
+   a no
+   b no
+   c with dab
+   d no
+row abcdcb
+   a no
+   b no
+   c with dba
+   d no
+row abcdcd
+   a no
+   b no
+   c with dab
+   d no
+
+side V4 in configuration 46: h = 11, side 16 19 15 18 14, arc 1 10 9 8 7 6 5, equal letters at places 1 3 5 7
+also in 70: h = 12, side 15 19 14 18 13, arc 7 6 5 4 3 2 1
+also in 71: h = 12, side 15 19 14 18 13, arc 7 6 5 4 3 2 1
+also in 350: h = 12, side 18 20 17 19 16, arc 1 11 10 9 8 7 6
+row abababa
+   a with cdbcd
+   b with cdacd
+   c by part 15 18, colours 11 = c, 14 = d, 16 = d, 19 = c, ring 6 7 19 16 11 14 shows bacdcd: P1 (as dcdbac, read 4 5 6 1 2 3)
+row ababaca
+   a no
+   b with cdabd
+   c with dcabd
+   d no
+row abacaba
+   a with cdbcd
+   b with cbacd
+   c with dbacd
+   d with cbadc
+row abacaca
+   a with dbcdb
+   b with cdabd
+   c with dbadb
+   d with cbadb
+row abacada
+   a with cbdcb
+   b with cdabc
+   c with dbacb
+   d with cbacb
+
+side V5 in configuration 45: h = 11, side 14 18 15 19 16, arc 5 6 7 8 9 10 1, equal letters at places 1 3 5 7
+also in 72: h = 12, side 15 19 16 20 17, arc 6 7 8 9 10 11 1
+also in 349: h = 12, side 16 19 17 20 18, arc 6 7 8 9 10 11 1
+row abababa
+   a with cdbcd
+   b with cdacd
+   c by part 15 18, colours 11 = c, 14 = d, 16 = d, 19 = c, ring 7 8 19 16 11 14 shows abcdcd: P1 (as dcdabc, read 4 5 6 1 2 3)
+row ababaca
+   a with cdbcd
+   b with cdacd
+   c with dcadb
+   d with cdacb
+row abacaba
+   a no
+   b with cbadc
+   c no
+   d with cbadc
+row abacaca
+   a with dbcdb
+   b with cdabd
+   c with dbadb
+   d with cbadb
+row abacada
+   a with dbcdb
+   b with cbadc
+   c with dbadb
+   d with cbadb

@@ -349,10 +349,11 @@ def side_of(c: Config, text: str) -> set[int]:
     return out
 
 
-def check_paths(c: Config, merge, edges, rows, ends_b) -> int:
+def check_paths(c: Config, merge, edges, rows, ends_b, shown_before=()) -> int:
     """Every row by itself, with only the vertices named; then that nothing is missing: the safety of the merge and the
-    conditions (a) and (b) of Lemma 1. Returns the number of tests for (b)."""
-    different, together, by_c3 = set(), set(), []
+    conditions (a) and (b) of Lemma 1. Returns the number of tests for (b). shown_before: pairs already shown different by
+    C3, which a later row may use (only src/ring11_sides.py gives any)."""
+    different, together, by_c3 = set(), set(), [set(p) for p in shown_before]
     for row in rows:
         cells = [x.strip() for x in row.strip().strip("|").split("|")]
         need(len(cells) == 3 and (m := re.fullmatch(r"(\d+), (\d+) (merged \(C4\)|different \(C([13])\))", cells[0])),
@@ -436,9 +437,9 @@ def check_words(disc: Disc, words: list[str], lines, left) -> tuple[int, int]:
     return len(done), colourings
 
 
-def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool | None = None) -> dict:
+def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool | None = None, paths=check_paths) -> dict:
     """Everything in a file. Returns the numbers for the table. candidate: is it said to have more than LIMIT things to
-    check? If this is not given, the lists CANDIDATES of L012 decide."""
+    check? If this is not given, the lists CANDIDATES of L012 decide. paths: the check of the section "paths"."""
     r, s = c.r, p.sections
     need(p.ring == r >= 6, "ring", str(p.index))
     lists = read_lists(s["neighbours"])
@@ -449,7 +450,7 @@ def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool |
     disc = Disc(r, lists)
     disc.check()
     check_drawable(r, p.merge, p.edges)
-    tests_b = check_paths(c, p.merge, p.edges, s["paths"], s.get("condition (b)", []))
+    tests_b = paths(c, p.merge, p.edges, s["paths"], s.get("condition (b)", []))
     need(("condition (b)" in s) == (tests_b > 0), "condition (b)", "the section")
 
     words = sorted(allowed_words(r, p.merge, p.edges))
@@ -495,7 +496,7 @@ def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool |
     need(s["count"] == said, "count", f"{p.index}: computed {said}")
     need((total > LIMIT) == (p.index in CANDIDATES if candidate is None else candidate), "count", f"{p.index}: result or candidate")
     return {"ring": r, "words": len(words), "left": len(left), "total": total, "by_word": by_word, "tests_b": tests_b,
-            "pairs": pairs, "kinds": [e.kind for e in p.entries if e.split], "used": used}
+            "pairs": pairs, "kinds": [e.kind for e in p.entries if e.split], "used": used, "settled": set(earlier.values())}
 
 
 def check_all(cfgs, proofs, lemmas) -> dict[int, dict]:

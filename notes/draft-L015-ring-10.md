@@ -39,6 +39,10 @@ to check.
 As in L012, a derivation with more than 60 by the column List is called a **candidate** and not a result, whatever the
 kinder count says. For 36 there is no proof here, and section 8 says what cannot give one.
 
+**Later: L018.** The draft [L018](draft-L018-ring-11-and-shorter.md) has shorter derivations by List for twelve of these configurations (List / Word by word):
+11 (70 / 111), 13 (82 / 134), 14 (47 / 88), 28 (80 / 138), 29 (84 / 126), 31 (35 / 82), 33 (72 / 114), 117 (76 / 140), 325 (57 / 80 and 54 / 113), 326 (53 / 107), 329 (59 / 100),
+and 567 (59 / 93). With 325, 326 and 567 there are 14 of the 31 within 60 by List. The tables here do not take this into account.
+
 ## 1. The method
 
 For each of the 30 configurations, all but 36, a reducer with at most three added edges is given that satisfies Lemma

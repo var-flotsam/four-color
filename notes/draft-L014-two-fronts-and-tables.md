@@ -18,6 +18,10 @@ and forced, the Walk Lemma (a), (b); window. Sections 3 and 4 use besides Lemma 
 adopted L004 and the **draft** L007, and on the statements (2.1) and (3.3) of Robertson, Sanders, Seymour and Thomas (RSST),
 *The Four-Colour Theorem*, J. Combin. Theory Ser. B 70 (1997), as those drafts quote them. The paper was not opened.
 
+**Later: L018.** The draft [L018](draft-L018-ring-11-and-shorter.md) has shorter derivations by both columns of L012 (List / Word by word) for 11,
+13, 14, 26, 29, 31, 33, 115, 325 and 326. 14, 31, 325 and 326 are within 60 by List there; 26 (67 / 78) is not. For 71 and 72, proved here in words, it has lists with
+59 / 145 and 50 / 114. The sentences here on "the shortest" and on what stays a candidate do not take this into account.
+
 *Words.* A *hub* is a vertex of K without a neighbour on the ring. A *six* is a vertex of degree 6, a *five* one of degree 5,
 a *seven* one of degree 7. D(p) is the block of the pattern that contains the position p. Words that differ only by the
 names of the colours count as one. In the tables a colour is often said to stand "at" a position or a vertex.

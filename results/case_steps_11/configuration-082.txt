@@ -1,0 +1,80 @@
+configuration 82
+ring 11
+merge {2, 4, 6, 8, 10}
+added edges none
+neighbours
+12: 15 16 17 18 13 14
+13: 12 18 19 1 14
+14: 2 15 12 13 1
+15: 2 3 4 16 12 14
+16: 4 5 6 17 12 15
+17: 6 7 8 18 12 16
+18: 8 9 10 19 13 12 17
+19: 10 11 1 13 18
+paths
+| 2, 4 merged (C4) | 2, 15, 4 | ring 3; 12 |
+| 2, 6 merged (C4) | 2, 15, 16, 6 | ring 4; 12 |
+| 2, 8 merged (C4) | 2, 14, 12, 17, 8 | 15, 16; 13, 18 |
+| 2, 10 merged (C4) | 2, 14, 12, 18, 10 | 15, 16; 13, 19 |
+| 4, 6 merged (C4) | 4, 16, 6 | ring 5; 12 |
+| 4, 8 merged (C4) | 4, 16, 17, 8 | ring 6; 12 |
+| 4, 10 merged (C4) | 4, 15, 12, 18, 10 | 16, 17; 13, 14 |
+| 6, 8 merged (C4) | 6, 17, 8 | ring 7; 12 |
+| 6, 10 merged (C4) | 6, 17, 18, 10 | ring 8; 12 |
+| 8, 10 merged (C4) | 8, 18, 10 | ring 9; 12 |
+words
+abcdcdcd  allows a ab abc ab abd ab abc ab abd ab abc
+   abababababc ababababdbc abababcbabc abababcbdbc ababdbababc ababdbabdbc ababdbcbabc ababdbcbdbc abcbabababc abcbababdbc
+   abcbabcbabc abcbabcbdbc abcbdbababc abcbdbabdbc abcbdbcbabc abcbdbcbdbc
+abcbcbdc  allows ad ad acd ad abd ad acd ac abc ab abd
+   dadadadabab dadadacacab dadadacabab dadabadabab dadabadacab dadabacabab dadabacacab dacadadacab dacadadabab dacadacacab
+   dacadacabab dacabadacab dacabadabab dacabacacab dacabacabab
+abcbdcdc  allows ad ad acd ac abc ab abd ab abc ab abd
+   dadacadabab dadabababab dadababacab dadacababab dacacadacab dacacadabab dacacabacab dacacababab dacababacab dacabababab
+abcbdbdc  allows ad ad acd ac abc ac acd ac abc ab abd
+   dadacacacab dadacacabab dacacacacab dacacacabab
+abcdbcdc  allows ad ab abc ac acd ad abd ab abc ab abd
+   dabadadabab dabadababab dacadabacab dacadababab dabacadabab dabacababab
+abcdcdca  allows d ab abc ab abd ab abc ab abd bd bcd
+   dbabdbabdbc dbcbdbabdbc dbabdbcbdbc dbcbdbababc dbabababdbc dbababcbdbc dbcbababdbc dbcbabababc
+abcdcbdc  allows ad ab abc ab abd ad acd ac abc ab abd
+   dabadacabab dababadabab dababadacab dababacabab dababacacab
+left over
+   abababcbabd abababcbcbc ababcbababc ababcbcbabc ababcbcbabd ababcbdbabc abcbabababd abcbcbababc abcbcbababd abcbcbcbabc
+   abcbcbcbcbc abcbcbcbdbc abcbcbdbabc abcbdbababd abcbdbcbabd abcbdbdbabd abcbdbdbcbc
+list
+part 13 19, colours 12 = c, 14 = d, 15 = b, 16 = d, 17 = b, 18 = d, ring 10 11 1 14 12 18 shows abcdcd: P1 (as dcdabc, read 4 5 6 1 2 3)
+ 1. abababcbabd  as cacacadacab
+ 2. ababcbababc  as cacabacacab
+ 3. ababcbdbabc  as cacabadacab
+ 4. abcbabababd  as cadacacacab
+ 5. abcbdbababd  as cadabacacab
+ 6. abcbdbcbabd  as cadabadacab
+part 13 14 19, colours 12 = a, 15 = b, 16 = d, 17 = b, 18 = c, ring 2 15 12 18 10 11 1 shows abacadb: P6
+ 7. abcbdbdbcbc  as badacacadad
+part 13 14 19, colours 12 = a, 15 = b, 16 = c, 17 = d, 18 = c, ring 2 15 12 18 10 11 1 shows abacadb: P6
+ 8. abcbcbababc  as badadababad
+part 13 14 19, colours 12 = a, 15 = b, 16 = c, 17 = d, 18 = c, ring 2 15 12 18 10 11 1 shows abacacb: P5 (as cacabab, read 6 5 4 3 2 1 7)
+ 9. abcbcbababd  as badadababac
+part 13 14, colours 12 = d, 15 = c, 16 = b, 17 = c, 18 = a, 19 = b, ring 18 19 1 2 15 12 shows abcdcd: P1 (as dcdabc, read 4 5 6 1 2 3)
+10. abcbcbcbabc  as cdadadadcda
+11. abcbcbcbdbc  as cdadadadbda
+12. abcbcbdbabc  as cdadadbdcda
+13. abcbdbdbabd  as cdbdadadcda
+part 13 14 19, colours 12 = a, 15 = b, 16 = c, 17 = b, 18 = c, ring 2 15 12 18 10 11 1 shows abacadb: P6
+14. abcbcbcbcbc  as badadadadad
+15. abababcbcbc  split ab | cd, k = 3, window
+     9                        abababcbdbc  E abcdcdcd
+     10                       abababcbcac  E bcdcdadb
+     11                       abababcbcbd  E bdcdcdac
+16. ababcbcbabd  split ad | bc, k = 3, window
+     9                        ababcbcbdbd  E bdcdadac
+     10                       ababcbcbacd  E bcdcdadb
+     2 3 4 5 6 7 8 9 10       acdcbcbcdcd  entry 7 (as abcbdbdbcbc)
+17. ababcbcbabc  split ab | cd, k = 3, tail family
+     5 6 7 8 9 10 11          ababdadabad  E abcdcbdc
+     7 11                     ababcbdbabd  E abdcdcdc
+     11                       ababcbcbabd  entry 16
+count
+10 pairs, 7 colourings, 1 (no word is missing), 15 lines, 6 lines of P1, P5, P6: 39
+word by word: 104

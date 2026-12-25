@@ -1,0 +1,65 @@
+configuration 46
+ring 10
+merge {1, 5, 7, 9}
+added edges 2-4
+neighbours
+11: 13 5 14 15 16 1 12
+12: 2 17 13 11 1
+13: 5 11 12 17 4
+14: 6 18 15 11 5
+15: 16 11 14 18 19
+16: 10 1 11 15 19 9
+17: 12 2 3 4 13
+18: 6 7 19 15 14
+19: 16 15 18 7 8 9
+paths
+| 1, 5 merged (C4) | 1, 11, 5 | 12; 14 |
+| 1, 7 merged (C4) | 1, 16, 19, 7 | 11; ring 9 |
+| 1, 9 merged (C4) | 1, 16, 9 | 11; ring 10 |
+| 5, 7 merged (C4) | 5, 14, 18, 7 | ring 6; 11 |
+| 5, 9 merged (C4) | 5, 11, 16, 9 | 14; 12 |
+| 7, 9 merged (C4) | 7, 19, 9 | ring 8; 11 |
+| 2, 4 different (C1) | common neighbour 17 | |
+| 2, 5 different (C3) | 2, 12, 11, 5 | 13; 14 |
+| 2, 7 different (C3) | 2, 12, 11, 14, 18, 7 | 13, 17; 15, 16 |
+| 2, 9 different (C3) | 2, 12, 11, 16, 9 | 13; ring 1 |
+condition (b)
+2-4 and {1, 5, 7, 9}: 2
+sides
+cut 11
+side 12 13 17, arc 1 2 3 4 5
+row abaca
+   d with cbd
+row abcda
+   b with dca
+   c with dba
+side 14 15 16 18 19, arc 5 6 7 8 9 10 1
+row abababa
+   b with caddc
+   c by part 14 15, colours 11 = c, 16 = d, 18 = d, 19 = c, ring 19 16 11 5 6 18 shows cdcabd: P1 (as abacdb)
+row ababaca
+   b with caddc
+   c with dabcd
+   d with cabdc
+row abacaba
+   b with cacdb
+   c with dadcb
+   d with cacdb
+row abacaca
+   b with caddb
+   c with dabcd
+row abacada
+   b with cacdb
+   c with dabcd
+   d with cacdb
+left over
+   abacabacac abacacabab
+list
+part 11 12 13 17, colours 14 = a, 15 = b, 16 = a, 18 = d, 19 = c, ring 14 15 16 1 2 3 4 5 shows ababcbdb: P19
+ 1. abacabacac  as bcbdbcbdbd
+part 11 12 13 17, colours 14 = a, 15 = b, 16 = a, 18 = c, 19 = d, ring 14 15 16 1 2 3 4 5 shows ababcbdb: P19
+ 2. abacacabab  as bcbdbdbcbc
+count
+10 pairs, 16 cells, 1 (no word is missing), 2 lines, 9 lines of P1, P18, P19: 38
+word by word: 74
+word by word, colourings and cells in place of words: 38

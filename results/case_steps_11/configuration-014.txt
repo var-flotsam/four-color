@@ -1,0 +1,79 @@
+configuration 14
+ring 10
+merge {3, 5, 7, 9}
+added edges 1-9
+neighbours
+11: 13 14 15 16 1 12
+12: 2 3 13 11 1
+13: 3 4 5 14 11 12
+14: 5 6 7 15 11 13
+15: 7 8 9 16 11 14
+16: 9 10 1 11 15
+paths
+| 3, 5 merged (C4) | 3, 13, 5 | ring 4; 11 |
+| 3, 7 merged (C4) | 3, 13, 14, 7 | ring 5; 11 |
+| 3, 9 merged (C4) | 3, 12, 11, 15, 9 | 13, 14; 16, ring 1 |
+| 5, 7 merged (C4) | 5, 14, 7 | ring 6; 11 |
+| 5, 9 merged (C4) | 5, 14, 15, 9 | ring 7; 11 |
+| 7, 9 merged (C4) | 7, 15, 9 | ring 8; 11 |
+| 1, 3 different (C1) | common neighbour 12 | |
+| 1, 5 different (C3) | 1, 11, 13, 5 | 12; 14 |
+| 1, 7 different (C3) | 1, 11, 14, 7 | 12; 15 |
+| 1, 9 different (C1) | common neighbour 16 | |
+words
+abcbcb  allows cd acd ad abd ad acd ad abd ad acd
+   dcadadadac dcadadabac dcadacadac dcadacabac cadadcdada cadadcdbda cadadadada cadadadbda dcabadadac cadbdcdada
+   cadbdcdbda dcabacadac cadbdadada cadbdadbda
+abcbdb  allows cd acd ad abd ad acd ac abc ac acd
+   dcadadacac dcadacacac cdadacacad cdadadacad
+abcbdc  allows d acd ad abd ad acd ac abc ab abd
+   dcadadacab dcadadabab dcadacacab dcadacabab dcabadacab dcabadabab dcabacacab dcabacabab
+abcdcb  allows cd acd ad abd ab abc ab abd ad acd
+   dcadabadac dcadababac cdadabadad cdadababad dcababadac cdababadad cdabababad
+abcdbc  allows d acd ad abd ab abc ac acd ad abd
+   dcadacadab dcadabadab dcadabacab dcabacadab dcababadab dcababacab
+abcdbd  allows c acd ad abd ab abc ac acd ac abc
+   cdadacacab cdadacadab cdadabacab cdadabadab cdabacacab
+abcbcd  allows c acd ad abd ad acd ad abd ab abc
+   cdadacabab cdadadadab cdadadabab
+abcdcd  allows c acd ad abd ab abc ab abd ab abc
+   cdadababab cdabababab
+left over
+   abcacacacd abcacdcbcb abcacdcdcd abcbcbcacd abcbcdcacb
+list
+part 11 15, colours 12 = c, 13 = d, 14 = b, 16 = b, ring 7 8 9 16 1 12 13 14 shows ababacdb: P2
+ 1. abacacabad (helper)
+part 13 14, colours 11 = b, 12 = a, 15 = a, 16 = d, ring 6 7 15 11 12 3 4 5 shows ababacdb: P2
+ 2. ababcdcbac  as cdcdbabdcb (helper)
+ 3. abacacacad  split ab | cd, k = 4, tail family (helper)
+     4 5 6 7 8 9 10           abadbdbdbc  E bdcacd
+     6 8 10                   abacadadac  entry 1 (as acadadacab, read 1 10 9 8 7 6 5 4 3 2)
+     8 10                     abacacadac  E cdbdbd
+     10                       abacacacac  E cdbdbd
+ 4. abcacacacd  split ac | bd, k = 2, window
+     2                        adcacacacd  E cbdbdb
+     3 4 5 6 7 8 9            abacacacad  entry 3
+ 5. ababcdcabc  split ab | cd, k = 2, window (helper)
+     5 6 7                    ababdcdabc  E bdcacd
+     8 9                      ababcdcbac  entry 2
+ 6. ababcdcacb  split ad | bc, k = 4, tail family (helper)
+     2 3 4 5 6 7 8 9 10       acdcbabdbc  E cbadad
+     4 5 7 9 10               abacbdbabc  E bcdacd
+     7 9 10                   ababcdbabc  E bcdacd
+     9 10                     ababcdcabc  entry 5
+ 7. abcacdcbcb  split ac | bd, k = 4, window
+     8                        abcacdcdcb  E cdbabd
+     9                        abcacdcbab  entry 6 (as ababcdcacb, read 1 10 9 8 7 6 5 4 3 2)
+     10                       abcacdcbcd  E cdbadb
+     2 3 4 5 6 7 8 9 10       adacabadad  E dcbcbc
+ 8. abcacdcdcd  split ac | bd, k = 4, tail family
+     2 3 4 5 6 7 8 9 10       adacababab  E bcdcdc
+     6 8 10                   abcacbcbcb  E cdbdad
+     8 10                     abcacdcbcb  entry 7
+     10                       abcacdcdcb  E cdbabd
+by symmetry
+abcbcbcacd is entry 8 (as adcacbcbcb, read 1 10 9 8 7 6 5 4 3 2)
+abcbcdcacb is entry 7 (as abcacdcbcb, read 1 10 9 8 7 6 5 4 3 2)
+count
+10 pairs, 8 colourings, 1 (no word is missing), 24 lines, 4 lines of P2: 47
+word by word: 88

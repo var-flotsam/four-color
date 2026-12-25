@@ -1,0 +1,119 @@
+configuration 572
+ring 11
+merge {1, 3, 5, 8, 10}
+added edges none
+neighbours
+12: 2 3 13 14 15 16 17 18 1
+13: 3 4 5 14 12
+14: 13 5 6 15 12
+15: 14 6 7 16 12
+16: 15 7 8 17 12
+17: 16 8 19 18 12
+18: 17 19 10 11 1 12
+19: 17 8 9 10 18
+paths
+| 5, 11 different (C3) | 5, 13, 12, 18, 11 | 14; ring 1 |
+| 1, 3 merged (C4) | 1, 12, 3 | ring 2; 13 |
+| 1, 5 merged (C4) | 1, 12, 13, 5 | ring 3; 14 |
+| 1, 8 merged (C4) | 1, 12, 16, 8 | 13; 17 |
+| 1, 10 merged (C4) | 1, 18, 10 | 12; ring 11 |
+| 3, 5 merged (C4) | 3, 13, 5 | ring 4; 12 |
+| 3, 8 merged (C4) | 3, 12, 16, 8 | 13; 17 |
+| 3, 10 merged (C4) | 3, 12, 18, 10 | 13; ring 1 |
+| 5, 8 merged (C4) | 5, 13, 12, 16, 8 | 14, 15; 17, 18 |
+| 5, 10 merged (C4) | 5, 14, 12, 18, 10 | 15, 16; 13, ring 11 |
+| 8, 10 merged (C4) | 8, 19, 10 | ring 9; 12 |
+words
+abcdbcba  allows cd bcd cd acd ad ab ac d bcd cd acd
+   dcdcdacdcdc dcdcdacdcda dcdcdbcdcda dcdcdbcdbdc dcdcdbcdbda dcdcdacdbdc dcdcdacdbda dcdcdbadcdc dcdcdbadcda dcdcdbadbdc
+   dcdcdbadbda dbdadbadbda dbdadbadbdc dbdcdbcdcdc dbdcdbcdcda dbdadbadcda dbdadbadcdc dbdadbcdbda dbdadbcdbdc dbdcdbadcdc
+   dbdcdbadcda dbdadbcdcda dbdadbcdcdc dcdadacdcdc dcdadacdcda dcdadacdbdc dcdadacdbda dbdadacdbda dbdadacdbdc dbdadacdcda
+   dbdadacdcdc dcdadbcdcdc dcdadbcdcda dcdadbcdbdc dcdadbcdbda dcdadbadcdc dbdcdacdbdc dbdcdacdbda dbdcdacdcdc dbdcdacdcda
+   dcdadbadbdc dcdadbadbda
+abcdcbca  allows bd bcd cd acd ad ab ab d bcd bd abd
+   dcdcdabdcda dcdcdbadbdb dcdcdabdbda dcdcdabdbdb dbdadbadbdb dbdadbadcdb dbdcdbadbdb dbdcdbadcdb dbdcdabdbda dbdcdabdcdb
+   dbdcdabdcda dcdadbadbdb
+left over
+   abababcabab abababcabac abababcabad abababcacab abababcacac abababcacad abababcadab abababcadac abababcadad ababacbacac
+   ababacbadad ababacdadab abacabcacab abacabdadab abacacbabad abacacbacab abacacbacac abacacbacad abacacbadad abacacdabab
+   abacacdacab abacacdacac abacacdacad abacacdadab abacadbacac abacadbadad abacadcacab
+list
+part 14 15 16, colours 12 = d, 13 = a, 17 = b, 18 = a, 19 = c, ring 13 5 6 7 8 17 12 shows abcbdbd: P3 (as bdbcbad, read 6 5 4 3 2 1 7)
+ 1. abababacacb  as bcbcbcbdbdc (helper)
+ 2. abababacdab  as bcbcbcbdabc (helper)
+part 12 13 14 15 16 17, colours 18 = b, 19 = d, ring 1 2 3 4 5 6 7 8 19 18 shows abababcadb: P54
+ 3. abababcacad
+ 4. abababcacac
+part 16 17, colours 12 = b, 13 = d, 14 = c, 15 = a, 18 = d, 19 = c, ring 15 7 8 19 18 12 shows abacdb: P1
+ 5. ababacdadab  as acacadbabac
+part 15 16, colours 12 = c, 13 = b, 14 = d, 17 = b, 18 = d, 19 = c, ring 8 17 12 14 6 7 shows abcdcd: P1 (as dcdabc, read 4 5 6 1 2 3)
+ 6. abacacdadab
+ 7. ababacbadad  as adadacdabab
+ 8. abacacbabad  as adacacdadab
+ 9. abacacbadad  as adacacdabab
+10. abacacdabab
+11. abacadcacab  as abadacdadab
+part 14 15, colours 12 = d, 13 = a, 16 = c, 17 = b, 18 = a, 19 = d, ring 13 5 6 7 16 12 shows abcdcd: P1 (as dcdabc, read 4 5 6 1 2 3)
+12. abababcdbab  as bcbcbcdacbc (helper)
+part 14 15, colours 12 = d, 13 = a, 16 = c, 17 = a, 18 = c, 19 = d, ring 13 5 6 7 16 12 shows abcdcd: P1 (as dcdabc, read 4 5 6 1 2 3)
+13. abababcabac  as bcbcbcdbcbd
+14. abababcabad  as bcbcbcdbcba
+15. abacacdacab  as babcbcdbcba
+16. abababcadac  as bcbcbcdbabd
+17. abababcadad  as bcbcbcdbaba
+part 15 16 17, colours 12 = b, 13 = d, 14 = a, 18 = d, 19 = a, ring 14 6 7 8 19 18 12 shows abacadb: P3
+18. ababacbacac  as cacacbacbcb
+19. abacacbacab  as cacbcbacbca
+20. abacacbacac  as cacbcbacbcb
+21. abacacdacad  as cdcbcbacbca
+22. abacacdacac  as cdcbcbacbcb
+part 16 17, colours 12 = b, 13 = c, 14 = d, 15 = a, 18 = d, 19 = c, ring 15 7 8 19 18 12 shows abacdb: P1
+23. abacabcacab  as acabacbabac
+24. abacabdadab  as acadacbabac
+part 13 14, colours 12 = d, 15 = c, 16 = b, 17 = a, 18 = c, 19 = b, ring 3 4 5 6 15 12 shows abcdcd: P1 (as dcdabc, read 4 5 6 1 2 3)
+25. abcabdcbdcd  as bcabcdacdad (helper)
+part 17 19, colours 12 = c, 13 = d, 14 = b, 15 = a, 16 = d, 18 = a, ring 9 10 18 12 16 8 shows abacdb: P1
+26. abcacbdacab  as bdabadcbabd (helper)
+27. abababcacab  split ac | bd, k = 4, tail family
+     7 8 9 10                 abababacacb  entry 1
+     2 4 11                   adadabcacad  entry 5 (as ababacdadab)
+     2 11                     adababcacad  entry 6 (as abacacdadab)
+     11                       abababcacad  entry 3
+28. abababcabab  split ad | bc, k = 5, tail family
+     8                        abababcdbab  entry 12
+     2 4 9 11                 acacabcacac  E bdcadcdb
+     2 9 11                   acababcacac  E bcdadcdb
+     9 11                     abababcacac  entry 4
+     9                        abababcacab  entry 27
+29. abababcadab  split ac | bd, k = 5, tail family
+     7 8                      abababacdab  entry 2
+     2 4 9 11                 adadabcabad  E cbdabdbc
+     2 9 11                   adababcabad  entry 15 (as abacacdacab)
+     9 11                     abababcabad  entry 14
+     9                        abababcabab  entry 28
+30. abacacbacad  split ac | bd, k = 3, window
+     7                        abacacdacad  entry 21
+     8 9 10                   abacacbcacd  E cbdadabd
+     11                       abacacbacab  entry 19
+31. abcacdbcacd  split ac | bd, k = 3, fan (helper)
+     6 7                      abcacbdcacd  E dbacbabd
+     6 7 8 9 10 11            abcacbdacab  entry 26
+     3 4 5                    abacadbcacd  E cdbadabd
+32. abcacdbcdcd  split ad | bc, k = 4, tail family (helper)
+     9                        abcacdbcacd  entry 31
+     2 3 5 10                 acbabdbcdbd  E dcacabca
+     2 3 10                   acbacdbcdbd  entry 25 (as abcabdcbdcd)
+     10                       abcacdbcdbd  E dbacabca
+33. abacadbadad  split ac | bd, k = 4, tail family
+     2 3 4 5 6 7 8 9 10 11    adcacbdcbcb  entry 32 (as abcacdbcdcd)
+     6 7 9 11                 abacabdabab  E dbcacbcd
+     9 11                     abacadbabab  E cdbadbdc
+     11                       abacadbadab  E cdbadbdc
+34. abacadbacac  split ab | cd, k = 4, tail family
+     7 8                      abacadabcac  E dbcbcabd
+     4 9 11                   abadadbadad  entry 20 (as abacacbacac)
+     9 11                     abacadbadad  entry 33
+     9                        abacadbadac  E cdbadbdc
+count
+11 pairs, 2 colourings, 1 (no word is missing), 42 lines, 15 lines of P1, P2, P3, P50, P51, P52, P53, P54: 71
+word by word: 139

@@ -22,6 +22,10 @@ for odd k**. For even k ≥ 8, so also for 633, the later draft [L017](draft-L01
 with another reducer; its main step is a proof by 113 cases that a program has checked. For k = 4 and 6 the lists
 for 24 (L012) and 567 (section 4) stay the proofs. The pointers to L016 and L017 here are younger than the readings.
 
+**Later: L018.** The draft [L018](draft-L018-ring-11-and-shorter.md) has shorter derivations for 567 (59 by List, 93 word by word) and for 26 (67
+and 78); so the numbers 60 / 96 and 77 / 91 here are no longer the smallest. 26 stays a candidate. For 622 it has a list with 100 / 156, longer
+word by word than the one here, and refers to L016 for the proof.
+
 **What it rests on.** The adopted L004 (Lemma C with its parts C1, C3, C4) and the **draft**
 [L012](draft-L012-added-edges.md): its Lemma 1 on added edges, its Rule P, its lemmas on parts and its way to count.
 Through L012 it rests on the drafts L007, L008 and section 1 of L010, and on the statements of Robertson, Sanders,

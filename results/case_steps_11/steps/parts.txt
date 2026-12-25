@@ -1,0 +1,86 @@
+shape S1, ring 6, A: 1 2 3 B 6; B: A 3 4 5 6
+P1. acadbc
+     if 4 !~ 6: swap D(4)
+        E bd: acacbc, adacbc
+     otherwise: swap D(5)
+        E db: acadac
+shape S2, ring 7, A: 1 2 3 B 7; B: A 3 4 C 7; C: B 4 5 6 7
+P2. bcbcdcd  part B C, colours A = a, ring A 3 4 5 6 7 shows abcdcd: P1 (as dcdabc, read 4 5 6 1 2 3)
+P3. abacadb
+     always: swap D(4) u D(5)
+        E dca: abadbcb
+        P2: babdbda (as dbdbaba, read 6 5 4 3 2 1 7)
+shape S3, ring 10, A: 1 2 3 B 10; B: A 3 4 C 10; C: B 4 5 D 10; D: C 5 6 E 10; E: D 6 7 F 10; F: E 7 8 9 10
+P4. cbcbacabcb  part C D E, colours A = d, B = a, F = d, ring B 4 5 6 7 F 10 shows abacadb: P3
+P5. ababcadbab
+     always: swap D(5) u D(6)
+        E cdacad: ababdbcbab
+        P4: babadbdaba (as ababcacbab)
+P6. acacdabdac
+     if 6 ~ 9: swap D(8)
+        P5: acacdabcac (as ababcadbab)
+     if 1 !~ 6: swap D(6)
+        E bdbadb: acacdbadac
+        E dabadb: acbcdbadac
+     otherwise: swap D(9)
+        E bdabda: acacdabdbc
+shape S4, ring 8, A: 1 2 3 4 B 8; B: A 4 5 6 7 8
+P7. acacadbc
+     if 5 ~ 7: swap D(6)
+        E bd: acacacbc
+     if 1 !~ 5: swap D(5)
+        E da: acacbdbc, acbcbdbc
+     otherwise: swap D(7)
+        E db: acacadac
+shape S5, ring 9, A: 1 2 3 4 B 9; B: A 4 5 6 C 9; C: B 6 7 8 9
+P8. ababacacb  part A B, colours C = d, ring 1 2 3 4 5 6 C 9 shows ababacdb: P7
+P9. ababacadb
+     always: swap D(6) u D(7)
+        E dca: ababadbcb
+        P8: bababdbda (as ababacacb)
+shape S6, ring 6, A: 1 2 B C 6; B: A 2 3 4 C; C: A B 4 5 6
+P10. acadbd
+     if 2 !~ 6: swap D(2)
+        E cba: adacbd, adadbd
+     otherwise: swap D(1)
+        E abc: bcadbd
+shape S7, ring 7, A: 1 2 3 B C 7; B: A 3 4 D C; C: A B D 6 7; D: B 4 5 6 C
+P11. acbabad
+     always: swap D(1) u D(2)
+        E cdac: bdababd
+        E acbd: bdbabac
+P12. abcadad
+     if 4 !~ 6: swap D(1) u D(3)
+        E cbad: badacbd
+        E cabc: badbdad
+        P11: badacac (as abcacad, read 2 1 7 6 5 4 3)
+     otherwise: swap D(5)
+        P11: abcacad
+P13. acacbdc
+     if 4 !~ 6: swap D(1) u D(4) u D(5)
+        E dabc: bcbdadc
+        P12: bdadadc (as dbcdada, read 2 1 7 6 5 4 3)
+     otherwise: swap D(5)
+        E bdab: acacadc
+shape S8, ring 9, A: 1 2 3 4 B C 9; B: A 4 5 6 D C; C: A B D 8 9; D: B 6 7 8 C
+P14. acacdbcbc
+     if 4 ~ 7: swap D(6)
+        E dbad: acacdacbc
+     if 6 ~ 8: swap D(7)
+        E badc: acacdbdbc
+     if 1 !~ 8: swap D(8)
+        E dabd: acacdbcac
+     otherwise: swap D(9)
+        E bacd: acacdbcbd
+P15. ababcdbcb
+     always: swap D(5) u D(7)
+        E dacb: ababdcadb
+        P14: babadcaca (as ababcdbdb)
+P16. acacadcbc
+     if 3 ~ 5: swap D(4)
+        E bcda: acadadcbc
+     if 1 !~ 5: swap D(5)
+        E badb: acacbdcac
+        P15: acacbdcbc (as ababcdbcb)
+     otherwise: swap D(2)
+        E bcda: adadadcbc
