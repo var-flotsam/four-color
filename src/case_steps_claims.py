@@ -1,8 +1,9 @@
 """For src/check_case_steps.py: largest consistent sets, the claims in words of section 6 of the draft L015, and the
-statement on configuration 36 in section 8. Failures raise Rejected.
+statement on configuration 36 in section 8; besides, which lemmas stand in L012 as well, and which symmetries respect the reducer. Failures raise Rejected.
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
 from functools import lru_cache
 from itertools import combinations, product
@@ -139,6 +140,15 @@ def check_chain(lemma) -> tuple[int, set[str]]:
     return n, bad
 
 
+def triangle_words(c: Config, words) -> tuple[int, int, int]:
+    """How many of the words have p1 = p5 != p3 on the arc of the triangle, p1 = p5 = p3, and p1 != p5."""
+    arcs = {min(arc, arc[::-1]) for _, arc in sides_like(c, TRIANGLE)}
+    need(len(arcs) == 1, "triangle", f"arcs {arcs}")
+    p1, _, p3, _, p5 = arcs.pop()
+    out = Counter(2 if w[p1 - 1] != w[p5 - 1] else int(w[p1 - 1] == w[p3 - 1]) for w in words)
+    return out[0], out[1], out[2]
+
+
 def check_sides(cfgs, lemmas, proofs) -> str:
     TRIANGLE.check()
     CHAIN_OF_FIVES.check()
@@ -153,6 +163,43 @@ def check_sides(cfgs, lemmas, proofs) -> str:
     left = {w for ln in proofs[CHAIN, True].sections["left over"] for w in ln.split()}
     need(bad == left and len(bad) == 4, "chain", f"not settled are {sorted(bad)}")
     return f"section 6: {n} arcs of the triangle, {m} cases of the chain, the four words of {CHAIN}"
+
+
+# --------------------------------------------------------------------------
+# sections 2 and 4
+# --------------------------------------------------------------------------
+
+def same_lemmas(lemmas, others) -> list[tuple[str, str]]:
+    """The pairs of a lemma here and one of `others` (name -> disc, word) that say the same: the shapes can be read onto each
+    other so that one word goes to the other, up to the names of the colours."""
+    out = []
+    for x in lemmas.values():
+        for name, (disc, word) in others.items():
+            if disc.q == x.disc.q and len(disc.lists) == len(x.disc.lists) and any(
+                    standard("".join(word[i - 1] for i in t)) == x.word for t in readings(x.disc, disc.lists, set(disc.lists))):
+                out.append((x.name, name))
+    return out
+
+
+def respects(p, t: tuple) -> bool:
+    """Does the symmetry t (position i goes to t[i-1]) carry the blocks of the merge to blocks, and every added edge to an
+    edge between the same two blocks as some added edge?"""
+    block = lambda x: next((frozenset(b) for b in p.merge if x in b), frozenset({x}))
+    image = lambda b: frozenset(t[x - 1] for x in b)
+    ends = {frozenset((block(x), block(y))) for x, y in p.edges}
+    return {image(b) for b in p.merge} == set(map(frozenset, p.merge)) \
+        and {frozenset((image(block(x)), image(block(y)))) for x, y in p.edges} == ends
+
+
+def readings_used(p) -> tuple[int, int, int, int]:
+    """How many references to a part or step inside the steps, and how many lines "by symmetry", are read by a symmetry; and
+    of each how many by one that does not respect the reducer."""
+    turn = lambda text: tuple(int(x) for x in re.search(r", read ([\d ]+)\)", text)[1].split())
+    inside = [turn(w) for e in p.items for c in e.cases for name, words in c.lines if not name.startswith("E ")
+              for w in words if ", read " in w]
+    single = [turn(ln) for ln in p.sections.get("by symmetry", [])]
+    bad = lambda some: sum(not respects(p, t) for t in some)
+    return len(inside), bad(inside), len(single), bad(single)
 
 
 # --------------------------------------------------------------------------

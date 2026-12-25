@@ -282,6 +282,40 @@ def check_rounds(text: str) -> str:
     return "The words of Theorem U need " + ", ".join(out[:-1]) + " and " + out[-1] + "."
 
 
+def one_type(w: str) -> list[list[set]]:
+    """For every split and every pattern the words that come from w by swapping blocks of one type only."""
+    out = []
+    for split in ("ab | cd", "ac | bd", "ad | bc"):
+        out.append([])
+        for pattern in pairings(len(change_edges(w, split))):
+            blocks = blocks_of(w, split, pattern)
+            types = [[b for b in blocks if (w[min(b) - 1] in split[:2]) == low] for low in (True, False)]
+            out[-1].append({standard(swap(w, split, frozenset().union(*some))) for bs in types
+                            for n in range(1, len(bs) + 1) for some in combinations(bs, n)})
+    return out
+
+
+def check_one_type(text: str) -> str:
+    """The same rounds if a step swaps blocks of one type only, for k = 3, 4, 5: which words of Theorem U need more."""
+    out = []
+    for k in (3, 4, 5):
+        c, disc = fan(k), disc_of(fan(k))
+        words = [standard(w) for w in allowed_words(k + 4, (), ())]
+        when = {w: 0 for w in words if disc.extends(w)}
+        left, n = {w: one_type(w) for w in words if w not in when}, 0
+        while left:
+            n += 1
+            now = [w for w, splits in left.items() if any(all(any(v in when for v in some) for some in pats) for pats in splits)]
+            need(now, "rounds", f"k = {k}: {len(left)} words never fall by swaps of one type")
+            for w in now:
+                when[w] = n
+                del left[w]
+        mixed = rounds(c)
+        out.append([(mixed[w], when[w]) for w in map(standard, reducer(text, k)[2]) if mixed[w] != when[w]])
+    need(out == [[], [(3, 4)], [(3, 4)]], "rounds", f"swaps of one type: {out}")
+    return "for k = 3 no word of Theorem U needs more, for k = 4 and for k = 5 one needs 4 rounds and not 3"
+
+
 @lru_cache(maxsize=None)
 def rounds_of_run(n: int) -> dict:
     return rounds(run_of_fives(n))
@@ -320,7 +354,7 @@ def check_runs(text: str) -> tuple[list[int], int]:
 def section_three(text: str) -> list[str]:
     """What the draft has to say on rounds and runs."""
     never, cases_shown = check_runs(text)
-    return [check_rounds(text), f"for runs of 1, …, {RUNS[-1]} fives {', '.join(map(str, never))}.",
+    return [check_rounds(text), check_one_type(text), f"for runs of 1, …, {RUNS[-1]} fives {', '.join(map(str, never))}.",
             f"For {KS[0]} ≤ k ≤ {RUNS[-1]} these are {cases_shown} cases"]
 
 
@@ -509,7 +543,7 @@ def main(args: list[str]) -> int:
         said = section_three(text)
         print(f"section 3: rounds for k up to 8, runs of up to {RUNS[-1]} fives; {time.time() - t:.1f} s", flush=True)
         said += section_eight(text)
-        print(f"section 8: {'; '.join(said[3:])}; {time.time() - t:.1f} s", flush=True)
+        print(f"section 8: {'; '.join(said[4:])}; {time.time() - t:.1f} s", flush=True)
         lemmas, proofs = read_parts(parts_text()), read_files()
         found = check_files(cfgs, proofs, lemmas, text)
         for f, x in found.items():

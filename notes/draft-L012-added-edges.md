@@ -655,11 +655,12 @@ found" is not "does not exist"**. Only the first table and what is said of 4 in 
   See the end of section 4: the half about the fives is one argument, but in the searches the other half held without
   exception only rarely. For 28 and 325 (ring 10), where only two kinds of labels are exceptional, the lists found have 67
   and more swaps.
-- **30, 31, 326, 333 and 569** came up in this search; the lists found give counts of 75 to 88, too many. For 16, 42, 44, 69,
-  92, 93, 114, 115, 332, 408 and 574 with these reducers the lists found have 96 to 586 swaps, and for 11, 29, 43 and 442
-  none was found. (92 and 93 have proofs in words in L010.)
-  (Later, for ring size 10: the draft [L015](draft-L015-ring-10.md) has case steps for 11, 28, 29, 30, 31, 325 and 326. By
-  the first count here 30 and 31 are within 60, with 54 and 43; word by word none is.)
+- **30, 31, 326, 333 and 569** came up in this search; the lists found give counts of 75 to 88, too many. For 16, 42, 44,
+  69, 92, 93, 114, 115, 332, 408 and 574 with these reducers the lists found have 96 to 586 swaps, and for 11, 29, 43 and
+  442 none was found. (92 and 93 have proofs in words in L010.) (Later, for ring size 10: the draft
+  [L015](draft-L015-ring-10.md) has case steps for 11, 28, 29, 30, 31, 325 and 326. By the two counts here they have, in
+  this order, 81 / 121, 90 / 149, 95 / 140, 54 / 107, 43 / 90, 75 / 86 and 69 / 129, so 30 and 31 are within 60 by the first
+  count, and none is word by word.)
 - **Contracts instead of merges with added edges.** All contracts tried were special cases of the drawings of section 1, with
   more words to check. For 3 the program was too slow and was stopped; for 25 and 324 it was not finished.
 - **Configuration 12** with a lemma on parts: 29 things to check, against 27 in L010, which stays the better proof.

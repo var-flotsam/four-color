@@ -99,18 +99,22 @@ an earlier version called results), all in `results/case_tables/`. The seven tab
 L010 and L012, three readers have gone through it, the last before the latest corrections, and
 it is not adopted: nothing in it is counted as coverage.
 
-`brief-22` (2026-12-25, no brief was written) adds the draft `notes/draft-L015-ring-10.md`. It
-has a hand proof in tables for 30 of the 31 configurations of ring size 10, all but 36, in
-`results/case_steps/`. By the column "List" of L012 eleven of them have at most 60 things to
-check (14, 19, 30, 31, 45, 46, 48, 77, 113, 329, 344), by "Word by word" three (19, 48, 77);
-the others are candidates. For 36 it shows that no merge with added edges that is safe by
-Lemma C leads to a proof with these rules. `src/check_case_steps.py` and
-`src/test_case_steps.py` check the steps. The same brief adds section 8 to
-`notes/draft-L013-fans.md`: for a vertex with a path of k fives around it, k odd, half of the
-words of Theorem U there are not in S (Theorem B), and the other half leads to two families of
-words that are open. No configuration is settled by it. `src/fans_theorem_b.py` follows the
-proofs up to k = 13. Two readers have gone through earlier versions of both texts, and neither
-is adopted: nothing in them is counted as coverage.
+`brief-22` (2026-12-25, no brief was written) adds the draft `notes/draft-L015-ring-10.md`.
+It has a hand proof in tables for 30 of the 31 configurations of ring size 10, all but 36,
+in `results/case_steps/`. By the column "List" of L012 eleven of them have at most 60 things
+to check (14, 19, 30, 31, 45, 46, 48, 77, 113, 329, 344), by "Word by word" three (19, 48,
+77); the other 19 are candidates there (567 has a list in L013 with 60 by "List" and 96 by
+"Word by word"). For 36 there is no proof. The draft says what cannot give one with these
+rules: merges on the ring of 36 with added edges, if the safety of the merge and the
+conditions (a) and (b) of Lemma 1 of L012 are shown by the tests C1, C3 and C4 of Lemma C or
+because vertices are neighbours on the ring. Other proofs of 36 are not excluded.
+`src/check_case_steps.py` and `src/test_case_steps.py` check the steps. The same brief adds
+section 8 to `notes/draft-L013-fans.md`: for a vertex with a path of k fives around it, k
+odd, half of the words of Theorem U there are not in S (Theorem B), and the other half leads
+to two families of words that are open. No configuration is settled by it.
+`src/fans_theorem_b.py` follows the proofs up to k = 13. Two readers have gone through
+earlier versions of both texts and a third through those in the repository, before the
+latest corrections. Neither is adopted: nothing in them is counted as coverage.
 
 ## Which kind of session
 

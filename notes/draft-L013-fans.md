@@ -10,8 +10,10 @@ third read this file, again with programs written separately. This reader too re
 but found one false sentence, one that claimed too much and four smaller faults; see "Record" at the end. The
 corrections made after that have been read by nobody else. Section 8 came later. Two other readers went through the
 text from which it was made, the second by hand for all odd k and with a program written separately. They refuted no
-lemma; the second found a hole in the proof of (P1) and gave the proof that stands here. The present form of section 8
-has been read by nobody else.
+lemma; the second found a hole in the proof of (P1) and gave the proof that stands here. A third reader read section 8
+as it stands here and followed it for odd k from 3 to 13 with programs written separately. This reader refuted nothing
+in it, but found one sentence that reads too wide; see "Record". The corrections made after that have been read by
+nobody else.
 
 **What it rests on.** The adopted L004 (Lemma C with its parts C1, C3, C4) and the **draft**
 [L012](draft-L012-added-edges.md): its Lemma 1 on added edges, its Rule P, its lemmas on parts and its way to count.
@@ -173,14 +175,18 @@ allow exactly 2^m are left over: two for 2 and 24, four for 324 and 567, eight f
 
 It would be enough to show, for all m, that the 2^m words of Theorem U are not in S. **This is not proved here.** For
 odd k section 8 proves it for half of the words, those with e₁ = b, and leads the others to two families, Qx and Qd,
-that are open. For even k only fact (1) is proved. What else is known are results of programs, and they do not settle
-whether some fixed number of rounds is enough for all k.
+that are open. For all even k together only fact (1) is proved. (24 and 567, that is k = 4 and 6, have proofs of their
+own, in L012 and in section 4.) What else is known are results of programs, and they do not settle whether some fixed
+number of rounds is enough for all k.
 
 *Rounds.* For 3 ≤ k ≤ 8 every word on the ring extends or falls by repeated Kempe steps (rounds as in L012, section
 7), so S is empty. The words of Theorem U need 4 rounds for k = 3, 2 to 3 for k = 4, 3 to 6 for k = 5, 3 to 4 for k =
 6, 3 to 6 for k = 7 and 3 to 6 for k = 8. A step may here swap blocks of both types at once, as (S3) of L010 allows;
-with blocks of one type only some words need more. For k = 9, 10, 11 programs that are not in the repository report
-the same, with 3 to 6, 3 to 6 and 3 to 8 rounds; the 8 belongs to the word in which every e is c.
+with blocks of one type only every word still falls for k = 3, 4 and 5, but some words need more rounds: for k = 3 no
+word of Theorem U needs more, for k = 4 and for k = 5 one needs 4 rounds and not 3. Programs that are not in the
+repository find the same for k = 6 and 7, where some words of Theorem U need more as well (for k = 7 up to 8 rounds
+and not 6); for k = 8 this was not computed. With swaps as in (S3), for k = 9, 10, 11 programs that are not in the
+repository report the same, with 3 to 6, 3 to 6 and 3 to 8 rounds; the 8 belongs to the word in which every e is c.
 
 *Two facts:*
 
@@ -362,7 +368,8 @@ need `numpy` for the rounds of section 3. They use the tools of L012 (`src/added
 - **Theorem U**: the table is read from this text; for 3 ≤ k ≤ 12 the merge is drawable and safe, and the words left
   over, found by trying all colours for every word allowed, are the words said. The states of (i) to (iv) are
   compared, at every step of every word, with the colours that vᵢ can really have.
-- **Section 3**: the rounds for k ≤ 8, fact (2) for odd k ≤ 11, and the runs of up to 8 fives.
+- **Section 3**: the rounds for k ≤ 8, those with swaps of one type for k ≤ 5, fact (2) for odd k ≤ 11, and the runs
+  of up to 8 fives.
 - **Section 8** (`src/fans_theorem_b.py`): (P1) and (P2) for all 625 patterns with at most 14 arcs; Lemma E for the
   5130 words that have one of its conditions, k = 3, 5, 7, 9; Fact (1) for 3 ≤ k ≤ 13, 5444 swaps; the proofs of
   Theorem B, Chain C and Lemma B7, followed for odd k from 3 to 13 in 273687 pairs of a word and a pattern; Qx for k =
@@ -377,14 +384,15 @@ need `numpy` for the rounds of section 3. They use the tools of L012 (`src/added
   `src/check_fans.py` looks for. Of the status table at the head the program computes only the numbers for 567 and the
   range of k; the rest is compared with a copy in the program, so that it cannot be changed unnoticed. Other numbers
   and sentences of the prose are not compared, and a false change there is accepted.
-- **Damage**: `src/test_fans.py` changes the lists, the new lemmas and this text, one place at a time; 6055 changes
+- **Damage**: `src/test_fans.py` changes the lists, the new lemmas and this text, one place at a time; 6056 changes
   are refused, each for a reason expected; 63 more give another right line (a second name for a small family of swaps,
   another right row of Lemma F, or labels in the table of section 8 for which the proof holds as well: b, c, d for Qt,
   and b, c for Y), which is shown separately. Changed rows of Lemma F and changed entries of the table of Theorem U
   are carried out for 3 ≤ k ≤ 7 only, changed families and claims of section 8 for k = 3, 5, 7.
 - **Second ways**, also in `src/test_fans.py`: a second program for Lemma C carries out the rows of Lemma F as printed
   for 3 ≤ k ≤ 12, and every changed row for 3 ≤ k ≤ 7; the words of Theorem U are computed in a second way for 3 ≤ k ≤
-  12; the rounds only for k = 3, 4, 5 and for runs of 1 to 5 fives. For k = 6, 7, 8 and runs of 6 to 8 fives the
+  12; the rounds only for k = 3, 4, 5 and for runs of 1 to 5 fives; for k = 3 and 5 the
+  swaps of one type, but not the rounds with them. For k = 6, 7, 8 and runs of 6 to 8 fives the
   rounds are computed here in one way only; the third reader reports the same numbers from a program that is not in
   the repository. For section 8, k ≤ 9: the patterns from non-crossing divisions of the arcs, and for all swaps of one
   block whether the word extends.
@@ -398,9 +406,10 @@ RSST.
 
 **That no fan appears in a minimal counterexample is not proved here either.** What is new: for odd k no word of
 Theorem U with e₁ = b is in S (Theorem B), and if one with e₁ = c is in S, then so is a word of one of two explicit
-families (Chain C). Those two families, Qx and Qd, are open, and for even k only Fact (1) is proved. Theorem B removes
-1 of the 2 words for 2, 2 of 4 for 324 and 4 of 8 for 622. It settles no configuration, so there is no count by the
-rules of L012. All of it rests on Lemma F, Theorem U and rule (S3) of L010.
+families (Chain C). Those two families, Qx and Qd, are open, and for all even k together only Fact (1) is proved (for
+k = 4 and 6 there are the proofs of 24 and 567). Theorem B removes 1 of the 2 words for 2, 2 of 4 for 324 and 4 of 8
+for 622. It settles no configuration, so there is no count by the rules of L012. All of it rests on Lemma F, Theorem U
+and rule (S3) of L010.
 
 *Patterns.* Split and pattern as in L010, section 1. An *arc* is a longest stretch of ring vertices with colours of
 one pair of the split; its *type* is that pair. Blocks are unions of arcs of one type. All swaps below are of one
@@ -604,3 +613,8 @@ its block contains an ab-arc after x₂, and the block of {x₂} consists of x�
   open. (7) Two hand proofs by the reader: Lemma B7, and the swap of {t} in Qd. Fact (1) was used nowhere before and
   had only been checked for odd k ≤ 11. An earlier version of the text claimed something false on the block of {t};
   see the end of section 8.
+- **Third reader of section 8**, on the file in the repository. Refuted no lemma and no proof. Both findings were
+  tested again before the text was changed, and both were right. (1) "For even k only Fact (1) is proved" stood in
+  sections 3 and 8. It is meant for all even k together; for k = 4 and 6 there are proofs of 24 and 567. (2) The
+  sentence in section 3 that some words need more rounds with swaps of one type was checked by no program in the
+  repository, and did not say so. It is computed now for k ≤ 5, and the text says what comes from other programs.

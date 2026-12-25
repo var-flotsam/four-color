@@ -612,9 +612,12 @@ found" says what a search did not find within its limits; it never says that not
 - **Candidates:** 9, 10, 11, 13, 29, 33, 329, 567 (ring 10) and 115 (ring 11). Their tables are complete and checked like the others, but
   they have more than 60 things to check by the main count. An attempt to save one case in 29 by other lines for the same steps
   found nothing; it was made when 29 had 61 by the earlier count, and no shorter tables for 11 and 33 were looked for after the count was mended.
-  *Later:* the draft [L015](draft-L015-ring-10.md) has shorter derivations for all eight of ring size 10, with other merges or added edges. By
-  List and Word by word of L012 they are 81 / 121 for 11, 88 / 142 for 13, 95 / 140 for 29, 85 / 126 for 33, 60 / 103 for 329 and
-  63 / 100 for 567. So 329 is within 60 by List, and the others stay candidates; word by word none is within 60.
+  *Later:* the draft [L015](draft-L015-ring-10.md) has derivations for all eight of ring size 10, with other merges or added edges. Both
+  columns of L012 are smaller for them than for the tables here. By List and Word by word they are 102 / 140 for 9, 111 / 150 for 10,
+  81 / 121 for 11, 88 / 142 for 13, 95 / 140 for 29, 85 / 126 for 33, 60 / 103 for 329 and 63 / 100 for 567. So of these 329 is within
+  60 by List, and none is Word by word. For 567 the list of [L013](draft-L013-fans.md) has 60 / 96, so it is within 60 by List as
+  well. The other six stay candidates. (L015 also has a kinder count, close to the main count here but not the same. By it 9 and 10
+  have 80 and 84, more than the 71 and 80 here by the main count.)
 - *Search for the case tables.* Pairs of a safe merge and a set of added edges (up to three for ring size 10, two for 11, fewer
   above; at most 60000 pairs, drawn at random where there are more) were tried, first with a list of windows, fans and tail families
   (L010), then with case tables. A list was found for 22 of the 24 configurations without a hub of ring size 10, for 32 of the 60 of
@@ -653,8 +656,9 @@ found" says what a search did not find within its limits; it never says that not
   way the tables here have 94 and 86, 101 and 114, so they are longer. 26 counts as a result here only by the main count.
 - **11, 28, 29, 30, 31, 325, 326**: L012 (section 7) found no list for 11 and 29 and only long ones for the others. That stays true for
   its means and its counting. For the seven results here, and for 11 and 33, older certificates of the *machine-checked only* kind stand in
-  `results/merge_chains/`. *Later:* L015 has derivations for all of these and for 14 and 113. By List 14, 30, 31 and 113 are within
-  60 there; 325 and 326 are not.
+  `results/merge_chains/`. *Later:* L015 has derivations for all of these and for 14 and 113. By List and Word by
+  word they are 53 / 94 for 14, 54 / 107 for 30, 43 / 90 for 31, 47 / 89 for 113, 75 / 86 for 325, 69 / 129 for 326, 81 / 121 for 11,
+  90 / 149 for 28 and 95 / 140 for 29. So 14, 30, 31 and 113 are within 60 there by List, and none is Word by word.
 
 ## 7. Programs
 
@@ -732,3 +736,6 @@ searches.
 - **Errors made before.** The first count of the words that rest on W gave 3 instead of 6 for the first kind, because one of two ways to name c
   and d was overwritten.
 - **Limits.** The tables are those found, not shown to be shortest.
+- **Later, on the two passages that point to L015** (sections 5 and 6). They said "the others stay candidates", which took in 567, though
+  L013 has a list for it with 60 / 96; they called the derivations of L015 shorter without saying by which count; and they left out some
+  numbers, all those Word by word in section 6. This is mended. No program compares these passages.

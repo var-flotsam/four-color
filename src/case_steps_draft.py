@@ -1,13 +1,18 @@
 """What the draft L015 prints, computed from the files. For src/check_case_steps.py. Failures raise Rejected."""
 from __future__ import annotations
 
+import csv
 import re
 from itertools import combinations
 from pathlib import Path
 
+from . import case_steps_claims as claims
+from .added_edges import Disc
 from .added_edges_draft import braces, compare, marked, table
 from .check_case_steps import FIRST, FOLDER, SECOND, file_name
+from .check_added_edges import read_lists
 from .merge_walk import need
+from .rsst_format import parse
 
 ROOT = Path(__file__).resolve().parent.parent
 NOTES = ROOT / "notes"
@@ -106,12 +111,18 @@ def numbers(lemmas, proofs, found) -> list[str]:
     a, b = together(lemmas, [one[i] for i in short]), together(lemmas, [one[i] for i in kind])
     fits = [i for i in SECOND if two[i]["list"] <= LIMIT]
     need(not any(n["word by word"] <= LIMIT for n in two.values()), "draft", "two sides, word by word")
+    other = [i for i in SECOND if (proofs[i, True].merge, proofs[i, True].edges) != (proofs[i, False].merge, proofs[i, False].edges)]
+    need(other == [325], "draft", f"second proofs with another reducer: {other}")
+    need(not proofs[325, True].edges, "draft", "325: added edges")
+    left = [two[i]["left"] for i in SECOND]
     support = [f"{i}{' (two sides)' * second} the pair{'s' * (len(n['extra']) > 1)} {listed(n['extra'])}"
                for (i, second), n in sorted(found.items()) if n["extra"]]
     lines, results = (sum(getattr(x, y) for x in lemmas.values()) for y in ("lines", "results"))
     return [
         f"- **By two sides** {listed(fits)} have at most 60 by List ({listed(two[i]['list'] for i in fits)}). Word by word none has:",
         f"  {listed(SECOND)} have {listed(two[i]['word by word'] for i in SECOND)}.",
+        f"  They use the reducer in the table, only 325 has another one, {braces(proofs[325, True].merge)} without added edges. For {listed(SECOND)}",
+        f"  the two tables leave {listed(left)} words over.",
         f"- **New by List:** {listed(first)} have here their first proof with at most 60 in L012 to L015. {listed(known)} had one",
         f"  before, and {listed(ADOPTED)} are adopted.",
         f"- **Longer here** than before, by both columns: {', '.join(against(i) for i in longer)}.",
@@ -182,8 +193,64 @@ def printed(index: int, second: bool = False) -> list[str]:
 
 def candidates(found) -> list[str]:
     more = [i for i in FIRST if found[i, False]["list"] > LIMIT]
+    kind = {i: found[i, False]["kinder"] for i in more}
+    low, near = [i for i in more if kind[i] <= LIMIT], [i for i in more if LIMIT < kind[i] < 65]
+    rest = min(n for i, n in kind.items() if i not in low + near)
     return [f"{len(more)} configurations have a derivation with more than 60 things to check by List, given as List / Word by word:",
-            ", ".join(f"{i} ({both(found[i, False])})" for i in more) + "."]
+            ", ".join(f"{i} ({both(found[i, False])})" for i in more) + ".",
+            f"By the kinder count, which decides nothing, {listed(low)} of them have at most 60, and {listed(near)}",
+            f"have {listed(kind[i] for i in near)}; all others have {rest} or more."]
+
+
+def in_l012() -> dict[str, tuple]:
+    """The lemmas on parts printed in L012: name -> shape, word."""
+    out, disc = {}, None
+    for ln in marked((NOTES / "draft-L012-added-edges.md").read_text(encoding="utf-8"), "PARTS"):
+        if m := re.fullmatch(r"shape S\d+, ring (\d+), (.*)", ln):
+            disc = Disc(int(m[1]), read_lists(m[2].split("; ")))
+        elif m := re.match(r"(P\d+)\. ([abcd]+)", ln):
+            out[m[1]] = disc, m[2]
+    need(len(out) == 35, "draft", f"L012 has {len(out)} lemmas")
+    return out
+
+
+def same_text(lemmas) -> list[str]:
+    pairs = claims.same_lemmas(lemmas, in_l012())
+    need(len(set(map(min, pairs))) == len({b for _, b in pairs}) == len(pairs), "draft", "the same lemma twice")
+    return [f"{len(pairs)} of the {len(lemmas)} say the same as a lemma of L012, for the same shape and the same word:",
+            ", ".join(f"{a} = {b}" for a, b in pairs) + "."]
+
+
+def readings_text(proofs) -> list[str]:
+    n = {key: claims.readings_used(p) for key, p in sorted(proofs.items())}
+    name = lambda key: f"{'the second proof of ' * key[1]}{key[0]}"
+    total = [sum(x[j] for x in n.values()) for j in range(4)]
+    need(total[2] == total[3], "draft", "a line by symmetry that respects the reducer")
+    return [f"Inside the steps {total[0]} references to a part or a step are read by a symmetry of K. For {total[1]} of them it does not respect",
+            f"the reducer: {', '.join(f'{x[1]} in {name(key)}' for key, x in n.items() if x[1])}.",
+            f"There are {total[2]} lines \"by symmetry\", one each in {listed(name(key) for key, x in n.items() if x[2])}, and none respects it."]
+
+
+def triangle_text(cfgs, found) -> list[str]:
+    n = {key: claims.triangle_words(cfgs[key[0] - 1], x["allowed"]) for key, x in found.items() if key[0] in claims.TRIANGLES}
+    always = [i for i in claims.TRIANGLES if n[i, False][1:] == (0, 0)]
+    need(all(n.get((i, True), n[i, False]) == n[i, False] for i in claims.TRIANGLES), "draft", "triangle: the second proofs")
+    need(always == [29, 30, 31, 45, 326] and n[46, False][2] == 0 and n[11, False][:2] == (0, 0), "draft", f"triangle: {n}")
+    return [f"In {listed(always)} every word that the reducer allows is of this form. In 46 it is not: p₁ and p₅ are merged, but",
+            f"p₃ has colour a as well in {n[46, False][1]} of the {sum(n[46, False])} words. In 11 none is: p₁ and p₅ have different colours in all {n[11, False][2]} words."]
+
+
+def old_text() -> list[str]:
+    """The numbers of lines of the lists of L007, with those that justify the reducer."""
+    with open(ROOT / "results" / "merge_chains.csv", encoding="utf-8", newline="") as f:
+        n = {int(x["index"]): int(x["total_with_justification"]) for x in csv.DictReader(f)
+             if x["proof"] == "merge-chains" and int(x["index"]) in ALL}
+    need(set(n) == set(ALL), "draft", "merge_chains.csv")
+    short = [i for i in ALL if n[i] <= LIMIT]
+    middle = [i for i in ALL if LIMIT < n[i] <= 100]
+    rest = [n[i] for i in ALL if n[i] > 100]
+    return [f"By L007's own count of lines, with those that justify the reducer, {listed(short)} have {listed(n[i] for i in short)} and so at",
+            f"most 60, {listed(middle)} have {listed(n[i] for i in middle)}, and the other {len(rest)} configurations have {min(rest)} to {max(rest)}."]
 
 
 def reach_text(x: dict) -> list[str]:
@@ -222,7 +289,8 @@ def everything(lemmas, proofs, found, sizes, of_36) -> dict[str, list[str]]:
     out = {"HEAD": head(found), "TABLE": main_table(proofs, found, sizes), "NUMBERS": numbers(lemmas, proofs, found),
            "LIBRARY": library(lemmas, text), "LEMMAS": lemma_proofs(lemmas, found, text),
            **{f"FILE {i}": printed(i) for i in PRINTED}, f"SIDES {PRINTED_SIDES}": printed(PRINTED_SIDES, True),
-           "CANDIDATES": candidates(found), "SIZES": sizes_text(sizes)}
+           "CANDIDATES": candidates(found), "SIZES": sizes_text(sizes), "SAME": same_text(lemmas), "OLD": old_text(),
+           "READINGS": readings_text(proofs), "TRIANGLE": triangle_text(parse(), found)}
     if of_36:
         out["REACH"] = reach_text(of_36)
     return out

@@ -1,6 +1,6 @@
 """Damage tests and second ways of computing, for src/check_case_steps.py and its helpers. The draft is L015.
 
-Usage:  python -m src.test_case_steps         (less than three minutes; exit code 0 only if all is right)
+Usage:  python -m src.test_case_steps         (about three minutes; exit code 0 only if all is right)
 
 1. The second way comes first. It reads the files with its own reader and uses nothing of the checker: patterns are
    non-crossing divisions of the arcs, symmetries and shapes are found by trying maps, extensions by trying colours. It
@@ -10,7 +10,7 @@ Usage:  python -m src.test_case_steps         (less than three minutes; exit cod
    refused, the second way has to accept the new file as well; it is then counted as harmless. A sample of the refused
    ones is given to the second way, which has to refuse them too.
 3. The printed parts of the draft are damaged, and the claims of sections 6 and 8 are changed.
-4. For configuration 36: the tests C1, C3 and C4 of Lemma C for all pairs, from triangles; the numbers of section 8, by all
+4. Which lemmas stand in L012 and which symmetries respect the reducer, in a second way. For configuration 36: the tests C1, C3 and C4 of Lemma C for all pairs, from triangles; the numbers of section 8, by all
    sets of added edges instead of the largest ones; and the statement in italics in the proof of the Remark, for all parts.
 """
 from __future__ import annotations
@@ -734,7 +734,7 @@ def damage_draft(wanted: dict, run, text: str, rng) -> None:
             join = lambda new: text[:a] + "\n".join(block[:j] + new + block[j + 1:]) + text[b:]
             refused(lambda: check(join([])), {"draft"}, f"draft, {name}: line deleted: {ln}")
             cells = list(re.finditer(r"\w+", ln))
-            some = cells if name in ("TABLE", "NUMBERS", "HEAD", "REACH", "SIZES", "CANDIDATES") else rng.sample(cells, min(2, len(cells)))
+            some = cells if name in ("TABLE", "NUMBERS", "HEAD", "REACH", "SIZES", "CANDIDATES", "SAME", "OLD", "READINGS", "TRIANGLE") else rng.sample(cells, min(2, len(cells)))
             for m in some:
                 refused(lambda: check(join([put(ln, m, "7" if m[0] != "7" else "8")])), {"draft"}, f"draft, {name}: {m[0]} in {ln}")
     # through the whole check once for each mark, and names of files
@@ -868,6 +868,26 @@ def second_reach(t: SecondTests, words) -> tuple[int, int, int]:
     return merges, sets, fewest
 
 
+def second_sentences(cfgs, lemmas, proofs, found) -> tuple[int, int]:
+    """The same lemmas of L012, by trying all maps of the ring; and for every symmetry of K: it respects the reducer exactly if
+    it carries the words that the reducer allows to such words."""
+    same, others = [], draft.in_l012()
+    for x in lemmas.values():
+        q = x.disc.q
+        rings = [tuple((s * i + k) % q + 1 for i in range(q)) for s in (1, -1) for k in range(q)]
+        same += [(x.name, name) for name, (disc, word) in others.items() if disc.q == q and any(
+            form("".join(word[i - 1] for i in t)) == form(x.word) and carries(x.disc.lists, disc.lists, t) for t in rings)]
+    need(same == claims.same_lemmas(lemmas, others), "test", f"the same lemmas: {same}")
+    n = 0
+    for (i, second), p in proofs.items():
+        c = cfgs[i - 1]
+        words = set(found[i, second]["allowed"])
+        for t in Disc(c.r, {v: list(c.adj[v]) for v in range(c.r + 1, c.n + 1)}).turns():
+            n += 1
+            need(claims.respects(p, t) == ({form("".join(w[y - 1] for y in t)) for w in words} == words), "test", f"{i}: {t}")
+    return len(same), n
+
+
 def walk_around(lists: dict, part: set) -> list | None:
     """The neighbours outside `part` in the order around it, if they form one closed walk with triangles between."""
     step, count = {}, 0
@@ -969,6 +989,8 @@ def main() -> int:
             wanted, lambda new: draft.check_draft(lemmas, proofs, found, sizes, of_36, new), text, rng))
         section("claims", lambda: damage_claims(cfgs, lemmas, proofs, found, rng))
 
+        n, m = second_sentences(cfgs, lemmas, proofs, found)
+        print(f"sections 2 and 4 in a second way: {n} lemmas of L012, {m} symmetries", flush=True)
         for i in sorted(FIRST + (36,)):
             c = cfgs[i - 1]
             one, two = claims.Tests(c), SecondTests(c.r, {v: list(c.adj[v]) for v in range(c.r + 1, c.n + 1)})

@@ -206,7 +206,7 @@ def damage_draft(text: str, proofs, found, said, rng) -> None:
                 "for 26 has 78 (word by word 92)", "are left: 56 for 567", "49 for 324", "has 77 (word by word 91)",
                 "second 80 (word by word 107)", "list with 106 (word by word 154)", "checked for 3 ≤ k ≤ 12",
                 "54 words are allowed", "34 extend", "with 5 colourings", "20 words left over", "*Merge* {1, 3, 5} and {7, 10}",
-                "need 4 rounds for k = 3", "3 to 4 for k = 6", "fives 5, 16, 50", "12683", "are 688 cases", "all 625 patterns", "for the 5130 words", "13, 5444 swaps", "in 273687 pairs",
+                "need 4 rounds for k = 3", "3 to 4 for k = 6", "for k = 5 one needs 4 rounds and not 3", "fives 5, 16, 50", "12683", "are 688 cases", "all 625 patterns", "for the 5130 words", "13, 5444 swaps", "in 273687 pairs",
                 "9 and 11, 90 words", "in 1 case, and in 7, 49", "`src/test_fans.py`"):
         need(m := re.search(re.escape(old).replace(r"\ ", r"\s+"), text), "test", f"the draft does not have {old!r}")
         at = re.search(r"\d", m[0])
@@ -328,6 +328,10 @@ def second_ways(cfgs, text: str) -> None:
     some = [fans.fan(k) for k in (3, 4, 5)] + [fans.run_of_fives(n) for n in range(1, 6)]
     for c in some:
         need(rounds(c) == rounds_by_patterns(disc_of(c)), "test", f"rounds for a ring of {c.r}")
+    for k in (3, 5):                                # the swaps of one type, also by the tools of section 8
+        for w in map(standard, allowed_words(k + 4, (), ())):
+            need([{frozenset(map(standard, eight.swaps_of(p))) for p in eight.patterns(w, s)} for s in eight.SPLITS] ==
+                 [set(map(frozenset, x)) for x in fans.one_type(w)], "test", f"swaps of one type: {w}")
     for k in (3, 4, 5):                             # around a word that extends, some run shows a word that is settled
         merge, edges, said = fans.reducer(text, k)
         for w in set(allowed_words(k + 4, merge, edges)) - set(map(standard, said)):

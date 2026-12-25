@@ -3,11 +3,13 @@
 **Status:** draft (hand proofs and tables; the finite steps are checked by computer, see section 9; not adopted; not
 formalized). Nothing here is counted as coverage: that is decided in `lemmas/`.
 
-*Reading.* Two readers, one after the other, with programs written separately. Neither refuted a proof, a lemma or a
-line of a derivation. The first found wrong statements about the counts and about earlier drafts. The second read the
-mended text and asked for twelve corrections; among them were one false sentence in the proof of the Remark in section
-8, and a statement on configuration 36 that claimed too much. See "Record" at the end. The corrections made after
-that, and this file in its present form, have been read by nobody else.
+*Reading.* Three readers, one after the other, with programs written separately. None refuted a proof, a lemma or a
+line of a derivation. The first found wrong statements about the counts and about earlier drafts.
+The second read the mended text and asked for twelve corrections; among them were one false sentence in the proof of
+the Remark in section 8, and a statement on configuration 36 that claimed too much. The third read this file and the
+files of the derivations, and found several false sentences in the prose, on symmetries, on the lemmas of L012, on the
+lists of L007 and on the triangle of three fives. See "Record" at the end. The corrections made after that have been
+read by nobody else.
 
 **What it rests on.** The **draft** [L012](draft-L012-added-edges.md): Lemma 1 on added edges with its conditions (a)
 and (b), Rule P, section 2 on symmetries, and its two ways to count. Section 1 of the **draft**
@@ -39,9 +41,9 @@ kinder count says. For 36 there is no proof here, and section 8 says what cannot
 
 ## 1. The method
 
-For each configuration a reducer with at most three added edges is given that satisfies Lemma 1 of L012. So if K
-appears in a minimal counterexample, S contains a word that is constant on the blocks of the merge and has different
-colours at the ends of every added edge. The proof shows that no such word is in S, by these rules:
+For each of the 30 configurations, all but 36, a reducer with at most three added edges is given that satisfies Lemma
+1 of L012. So if K appears in a minimal counterexample, S contains a word that is constant on the blocks of the merge
+and has different colours at the ends of every added edge. The proof shows that no such word is in S, by these rules:
 
 - **(S1)** A word that extends to a 4-colouring of K is not in S.
 - **(S3)** Let w be in S, and let a split of the four colours into two pairs be given. Then w has a pattern for this
@@ -101,16 +103,22 @@ in this way.
 - **step n**: a case step with its words. Under each case stand all results that occur for its words and all patterns:
   "E" with a colouring of K that fits, or the part, step or lemma that has the result. "(as v)" gives the standard
   form of the result; "(as v, read i₁ i₂ …)" means that the letters at the positions i₁, i₂, … form v, and that this
-  reading is a symmetry. Results that do not occur are not listed, but the conditions are still tested in the order of
-  the cases. In this text a case and its results can stand on one line, with "->" between them, and the neighbours of
-  several vertices, with ";"; in the files each has a line.
-- **symmetry**: a symmetry of K that carries blocks of the merge to blocks, and each added edge to an edge between the
-  same two blocks as some added edge (a vertex that is not merged is a block by itself). So allowed words go to
-  allowed words. The added edge need not go to an added edge: in 11 the edge 1–7 goes to 5–9, and {1, 9} and {5, 7}
-  are blocks. A word left over that is in no part and no step is settled if one of the symmetries carries it to a word
-  that is in one.
-- **by symmetry**: the same for a single word, with the part or step named; there the symmetry need not respect the
-  reducer. It is used once each in 326, in its second proof, and in 567.
+  reading is a symmetry of K, in a lemma or a part one of the shape. Any such symmetry will do, as section 1 says; it
+  need not respect the reducer. Results that do not occur are not listed, but the conditions are still tested in the
+  order of the cases. In this text a case and its results can stand on one line, with "->" between them, and the
+  neighbours of several vertices, with ";"; in the files each has a line.
+- **symmetry** (the section with this name): symmetries of K that also *respect the reducer*. Such a symmetry carries
+  blocks of the merge to blocks, and each added edge to an edge between the same two blocks as some added edge (a
+  vertex that is not merged is a block by itself). So allowed words go to allowed words. The added edge need not go to
+  an added edge: in 11 the edge 1–7 goes to 5–9, and {1, 9} and {5, 7} are blocks. A word left over that is in no part
+  and no step is settled if one of the symmetries of this section carries it to a word that is in one.
+- **by symmetry**: the same for a single word, with the part or step named, and by any symmetry of K.
+
+<!-- BEGIN READINGS -->
+Inside the steps 150 references to a part or a step are read by a symmetry of K. For 37 of them it does not respect
+the reducer: 21 in 112, 6 in 326, 8 in the second proof of 326, 2 in 567.
+There are 3 lines "by symmetry", one each in 326, the second proof of 326 and 567, and none respects it.
+<!-- END READINGS -->
 
 **What is counted.** *The reference counts are the two columns of L012, read for case steps as in L014.* A *result* is
 a pair (word of a step, new word), up to the names of the colours.
@@ -120,10 +128,11 @@ a pair (word of a step, new word), up to the names of the colours.
   lemmas used, directly or not.
 - **Word by word**: the same, but one for each word that extends in place of one for each colouring, and one for each
   word settled by a part in place of one for each part.
-- **Kinder count**: as List, but in place of the results one for each line under a case, here and in the lemmas. A
-  line stands for several patterns, often for several words, and may name several results. It is close to the main
-  count of L014, which however counts one for each symmetry and not one for each word that it settles. It is printed
-  only besides the other two and decides nothing.
+- **Kinder count**: as List, but in place of the results one for each line under a case, here and in the lemmas. Where
+  a file prints this count, the parts are among its "lines": 27 lines in 329 are 9 parts and 18 lines under cases. A
+  line under a case stands for several patterns, often for several words, and may name several results. It is close to
+  the main count of L014, which however counts one for each symmetry and not one for each word that it settles. It is
+  printed only besides the other two and decides nothing.
 
 *Two sides.* L012 has no rule for the tables. Here a *cell*, a colour of h in a row, counts one under List: it is one
 colouring or one part with its colours. Under Word by word every word that the tables settle counts one. None of the
@@ -175,6 +184,8 @@ in words, counted by other rules. Bold: at most 60.
 <!-- BEGIN NUMBERS -->
 - **By two sides** 31, 45 and 46 have at most 60 by List (49, 29 and 41). Word by word none has:
   30, 31, 45, 46, 325 and 326 have 121, 88, 69, 77, 108 and 128.
+  They use the reducer in the table, only 325 has another one, {1, 6}, {2, 5}, {7, 10} without added edges. For 30, 31, 45, 46, 325 and 326
+  the two tables leave 4, 2, 0, 2, 4 and 8 words over.
 - **New by List:** 14, 30, 31, 113 and 329 have here their first proof with at most 60 in L012 to L015. 45, 46, 48 and 344 had one
   before, and 19 and 77 are adopted.
 - **Longer here** than before, by both columns: 45 (22 / 69 against 21 / 68), 46 (39 / 77 against 36 / 74), 567 (63 / 100 against 60 / 96).
@@ -186,18 +197,34 @@ in words, counted by other rules. Bold: at most 60.
 <!-- END NUMBERS -->
 
 *Old long proofs.* The table does not say that nothing else is known. For each of the 633 configurations there is a
-long list of Kempe steps that a program accepts (L007). Those lists are far longer than the limit for the
-configurations here.
+long list of Kempe steps that a program accepts (L007).
+
+<!-- BEGIN OLD -->
+By L007's own count of lines, with those that justify the reducer, 19 and 77 have 51 and 52 and so at
+most 60, 48 and 344 have 82 and 100, and the other 27 configurations have 128 to 890.
+<!-- END OLD -->
+
+These numbers are not those of the table: L007 has one line for each word that extends and one for each swap.
 
 *13 is a matter of the rule by the kinder count.* Six of its words are settled by one symmetry and each counts. With
-one for the symmetry instead, as in L014, 13 would have 58. By List it would have 83, and is a candidate either way.
+one for the symmetry instead, as in L014, 13 would have 58. It would have 83 by List and 137 Word by word, and is a
+candidate either way.
 
 ## 4. The library of lemmas on parts
 
-The lemma Q*n* says: the word given is not in S(L) for any part L of that shape in a minimal counterexample. (The
-names Q*n* keep them apart from the lemmas P*n* of L012, which are others, also where the shape is the same.) Vertices
+The lemma Q*n* says: the word given is not in S(L) for any part L of that shape in a minimal counterexample. Vertices
 of a shape are A, B, …, the positions of its ring 1, 2, … The proofs stand in `results/case_steps/parts.txt`. In
 brackets: the lines of the proof, its results, and the lemmas that it uses.
+
+The names Q*n* and P*n*, those of L012, belong to two lists that overlap.
+
+<!-- BEGIN SAME -->
+11 of the 34 say the same as a lemma of L012, for the same shape and the same word:
+Q1 = P1, Q4 = P9, Q5 = P10, Q6 = P3, Q7 = P4, Q8 = P5, Q9 = P6, Q11 = P11, Q12 = P12, Q33 = P22, Q34 = P23.
+<!-- END SAME -->
+
+The proofs here are written as case steps, and the word may stand there with other names for the colours. The other
+lemmas do not stand in L012, though some of their shapes do.
 
 <!-- BEGIN LIBRARY -->
 ```
@@ -235,7 +262,8 @@ shape 15, ring 9, A: 1 2 3 B 9; B: A 3 4 C 9; C: B 4 5 D 9; D: C 5 6 E 9; E: D 6
 ```
 <!-- END LIBRARY -->
 
-The proofs of those that sections 5 and 6 use:
+The proofs of those that the derivations printed in sections 5 and 6 use. (The second proofs of 30 and 46, which are
+not printed here, use Q10, and Q11 and Q12, as well; these stand in `results/case_steps/parts.txt`.)
 
 <!-- BEGIN LEMMAS -->
 ```
@@ -501,13 +529,21 @@ lemmas none
 
 ## 6. Second proofs by two sides
 
-For six configurations there is a second proof with two short tables, one for each side of a vertex h, and a few words
-left over. The rows of a side can be used again where the same side occurs in another configuration.
+For six configurations there is a second proof with two short tables, one for each side of a vertex h, and case steps
+for a few words left over; for 45 none is left. The rows of a side can be used again where the same side occurs in
+another configuration.
 
 **The triangle of three fives.** In 11, 29, 30, 31, 45, 46 and 326 one side consists of three fives adjacent to each
 other. (L012 noted it for 45 and 31.) Let its arc be p₁, …, p₅, where h sees p₁ and p₅, one five sees p₁, p₂, one sees
-p₂, p₃, p₄ and one p₄, p₅. *Let p₁ and p₅ have colour a and p₃ another one* (the added edge p₁–p₃ and the merge {p₁,
-p₅} give this).
+p₂, p₃, p₄ and one p₄, p₅. *Let p₁ and p₅ have colour a and p₃ another one.*
+
+<!-- BEGIN TRIANGLE -->
+In 29, 30, 31, 45 and 326 every word that the reducer allows is of this form. In 46 it is not: p₁ and p₅ are merged, but
+p₃ has colour a as well in 27 of the 54 words. In 11 none is: p₁ and p₅ have different colours in all 54 words.
+<!-- END TRIANGLE -->
+
+So the two statements that follow hold for all words of these five, for those of 46 with p₃ ≠ a, and say nothing on
+11.
 
 (i) *If p₂ and p₄ have different colours, the side is continued with each of h = b, c, d.* Proof. Then p₂, p₃, p₄ have
 the three colours other than a. Give a to the five that sees them. Of the other two, the first avoids a, the colour s
@@ -520,7 +556,9 @@ refuted with h = z.* Proof. For h = x the five that sees p₂, p₃, p₄ gets a
 to the five that sees p₄, p₅; it sees x, a and z. The other two, two adjacent fives, then show on their ring a word
 that Q1 excludes. ∎
 
-So the side can fail only in case (ii) with h = y. The cells of this kind in the tables are instances.
+So, if p₁ and p₅ have colour a and p₃ another one, the side can fail only in case (ii) with h = y. The cells of such
+arcs in the tables are instances. The second proof of 46 has also the arc abaca, with p₃ = a; its row is computed by
+itself.
 
 **The chain of three fives.** In 325 both sides are chains of three fives that see 1, 2, 3 | 3, 4 | 4, 5, 6 and 6, 7,
 8 | 8, 9 | 9, 10, 1. (L012, section 4, has the same chain in 349 and 350.) With the merge {1, 6}, {2, 5}, {7, 10} let
@@ -602,10 +640,12 @@ lemmas Q1
 <!-- BEGIN CANDIDATES -->
 19 configurations have a derivation with more than 60 things to check by List, given as List / Word by word:
 9 (102 / 140), 10 (111 / 150), 11 (81 / 121), 13 (88 / 142), 28 (90 / 149), 29 (95 / 140), 32 (266 / 279), 33 (85 / 126), 34 (119 / 171), 35 (141 / 200), 37 (129 / 155), 111 (129 / 161), 112 (217 / 273), 117 (94 / 157), 325 (75 / 86), 326 (69 / 129), 327 (140 / 187), 328 (210 / 254), 567 (63 / 100).
+By the kinder count, which decides nothing, 11, 29, 33, 325, 326 and 567 of them have at most 60, and 13, 28 and 117
+have 63, 64 and 62; all others have 80 or more.
 <!-- END CANDIDATES -->
 
 Their derivations are complete and checked in the same way. They are tables that a reader could go through, but too
-long by the standard set for this work. Two of them, 13 and 117, are close to 60 by the kinder count only.
+long by the standard set for this work.
 
 ## 8. Configuration 36, and what was tried and failed
 
@@ -672,7 +712,8 @@ repository. No other program has checked it, and it is no evidence that somethin
 - *Reducers.* For each configuration all safe non-crossing merges with at most three added edges and at most 20 pairs
   were combined with up to three new vertices in the empty faces, 22,664,854 reducers in all. Lemma 1 of L012 does not
   speak of new vertices, so reducers with new vertices give no proof here. The shortest derivation found had none,
-  except for 36, where the search estimated 223 things to check with one new vertex. That is no proof.
+  except for 36, where the search estimated 223 things to check with one new vertex. That is no proof, and the number
+  is by the older, kinder count named below; its List and Word by word were not computed.
 - *Ranking.* The 1500 reducers that looked best got a short search for a derivation, 200 a longer one, 24 and then 8
   long ones. For the best 5 steps were joined to steps for several words. The time limit was about 5 minutes for each
   configuration, and up to 25 minutes more for 9, 10, 28, 29, 33 and 117.
@@ -682,12 +723,13 @@ repository. No other program has checked it, and it is no evidence that somethin
 - *Far from the limit* are 32, 34, 35, 37, 111, 112, 327 and 328, besides 36. For 37 and 111 the set M is empty and
   excludes nothing; why nothing short was found there is not known. For the others the reducers have to avoid M. M is
   not empty for 11, 29 and 117 either, so this alone does not make a proof long.
-- *28 by two sides*: the shortest derivation found had an estimated 81 things to check.
+- *28 by two sides*: the shortest derivation found had an estimated 81 things to check, by the same older, kinder
+  count. List and Word by word were not computed.
 
 ## 9. Programs
 
 `python -m src.check_case_steps` and `python -m src.test_case_steps` need `numpy` for the largest consistent sets. The
-first takes a few seconds, the second less than three minutes. From the repository they use the data file, the discs,
+first takes a few seconds, the second about three minutes. From the repository they use the data file, the discs,
 symmetries and patterns of L012 (`src/added_edges.py`), its tests of paths and of (a) and (b)
 (`src/check_added_edges.py`, `src/merge_walk.py`), and the largest consistent set (`src/reducibility.py`). The claims
 of sections 6 and 8 are in `src/case_steps_claims.py`, the comparison with this text in `src/case_steps_draft.py`.
@@ -701,20 +743,23 @@ of sections 6 and 8 are in `src/case_steps_claims.py`, the comparison with this 
 - **Without the steps**: no word settled and no word that a reducer allows is in the largest consistent set of its
   ring; the same for the lemmas.
 - **Section 5**: the two rules for the words that extend, for all words of 329 and 31.
-- **Section 6**: which configurations have a triangle as a side; (i) and (ii), and the statements on the chain, for
-  all colours of the arcs; the four words of 325.
+- **Sections 2 to 4**: which references are read by a symmetry that does not respect the reducer; the numbers of L007;
+  which lemmas stand in L012 as well.
+- **Section 6**: which configurations have a triangle as a side, and in how many of their words p₁, p₃ and p₅ have the
+  colours assumed; (i) and (ii), and the statements on the chain, for all colours of the arcs; the four words of 325.
 - **Section 8**: the numbers for 36, and the sizes of M.
 - **This text**: what stands between the marks `BEGIN` and `END` is compared with the files or with what is computed;
   also the column "Earlier", with the tables of L012, L013 and L014. **No program reads the rest of the prose**, so a
-  false change there is not noticed.
+  false change there is not noticed. The numbers of changes below are compared by the damage test only.
 - **Damage**: `src/test_case_steps.py` changes the files and this text, one place at a time.
 <!-- BEGIN DAMAGE -->
-  20647 changes are refused, each for a reason expected; 530 more change nothing that matters, and the second way accepts
+  20944 changes are refused, each for a reason expected; 530 more change nothing that matters, and the second way accepts
   them as well.
 <!-- END DAMAGE -->
 - **Second ways**, in the same file and without the tools above: patterns from non-crossing divisions of the arcs
   instead of pairs of change edges; with them every step of every file, all results and all counts; Lemma C for all
-  pairs of all 31 configurations, and the numbers for 36; the italic statement in the proof of the Remark, for 36.
+  pairs of all 31 configurations, and the numbers for 36; which lemmas stand in L012, and which symmetries of K respect
+  the reducer; the italic statement in the proof of the Remark, for 36.
 
 **By hand only** (no program checks them): Lemma 1 and the argument on two sides; the reasons in sections 5 and 6 (the
 statements are computed); the Remark; what the statement on 36 excludes; and what is taken from L004, L007, L008,
@@ -759,5 +804,23 @@ sides.
 - **When this text was put into the repository** the derivations became files, the lemmas P1 to P34 of the version
   that was read became Q1 to Q34, the count lines were written anew with List first, and the checker was written anew.
   All counts but those of 32 came out as the second reader had them. The rules in section 5 for the words that extend
-  come from the second reader. By the older use of the word, 11, 29, 33, 325, 326 and 567 were results; by List they
-  are candidates.
+  come from the second reader. By the older use of the word, 11, 29, 33, 325, 326 and 567 were results; by List,
+  and Word by word as well, they are candidates.
+- **Third reader**, of this file and all files of the derivations. Refuted no derivation, lemma, table or count. Each
+  finding was tested again before the text was changed; all were right. *False sentences:* (1) Section 4 said that the
+  lemmas Q*n* are others than the P*n* of L012, also where the shape is the same. 11 of the 34 are the same. (2)
+  Section 3 called the lists of L007 "far longer than the limit for the configurations here". For 19 and 77 they are
+  within it by the count of L007, and for 48 not far above. (3) Section 6 said that the merge and the added edge p₁–p₃
+  give the colours assumed for the triangle in all seven configurations. In 46 the added edge is another one and p₃
+  can have colour a, and in 11 p₁ and p₅ are not merged and always differ. (4) Section 2 defined the symmetries in
+  "(as v, read …)" as those that respect the reducer, and said that only the three lines "by symmetry" need not. 37
+  references inside steps do not either. No proof is touched, since any symmetry of K will do. *Too much or too little
+  said:* (5) The proofs of Q10, Q11 and Q12 were missing among "those that sections 5 and 6 use". (6) The estimates
+  223 and 81 of the search named no count. (7) The kinder count did not say that its lines contain the parts. (8) 28,
+  with 64, was left out of those close to 60 by the kinder count, and the six that are within it were not named there.
+  (9) Section 1 promised a reducer for each configuration, also for 36. (10) Section 6 did not say that nothing is
+  left over in 45, and the table in section 3 not that the second proof of 325 has another reducer. (11)
+  `notes/cloud-briefs.md` claimed for 36 more than section 8 does, and the pointers in L012 and L014 gave some counts
+  by List only. What is said now on (1) to (4), (8) and (10) is computed and compared. The reader also made 46 changes
+  on copies of this file, of L013 and of the derivations: all 19 in the derivations were refused, false changes in the
+  prose outside the marks were not.
