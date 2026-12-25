@@ -13,6 +13,9 @@ Both readers tested the tables, as they were at the time, with programs of their
 reader did not repeat section 10. The changes of wording made after the second report are in the record at the end; no
 reader has seen them.
 
+*A shorter arrangement* of Theorem 1 alone, in the form of a lemma and on one foundation with Theorem O of L016, is the
+proposal [proposed-lemma-odd-fans.md](proposed-lemma-odd-fans.md) (not adopted).
+
 A *hub* is a vertex h of any degree N. All configurations here have a hub, a fixed *end piece* next to it, and around the
 rest of the hub a *row* of vertices of degree 5 (*fives*) that gets longer with N. Numbers like 8 and 344 are those of the
 list of 633 configurations of Robertson, Sanders, Seymour and Thomas (RSST).

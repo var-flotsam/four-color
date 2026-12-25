@@ -13,6 +13,9 @@ remark on even k after Lemma 2, the first item of section 8 with its table, and 
 pointers to the later draft [L017](draft-L017-even-fans.md), which treats even k ≥ 8 and uses section 1 and Lemmas 1
 and 3 of this text, are younger still.
 
+*A shorter arrangement* of Theorem O alone, in the form of a lemma and without the history, is the proposal
+[proposed-lemma-odd-fans.md](proposed-lemma-odd-fans.md) (not adopted). The 14 families have the names F1 to F14 there.
+
 *For even k ≥ 8 there are two proofs,* L017 and the still later draft [L020](draft-L020-even-fans-second-proof.md).
 Both rest on section 1 and Lemmas 1 and 3 of this text and need no other draft for their foundations. Recommended is
 L020, because it has fewer cases (264 lines for 476, which name 384 partners for 578) and each swap has one definite

@@ -203,6 +203,20 @@ lemmas, Theorem 1 and 15 of the 34 rows by hand, and refuted nothing that the th
 reason in the list, a wrong count and a false claim about the program were mended, and that has been
 read by nobody else. It is not adopted: nothing in it is counted as coverage.
 
+`brief-28` (2026-12-25, no brief was written) adds `notes/proposed-lemma-odd-fans.md`, a text in the
+form of the files in `lemmas/` that the collaborator could move there. It has Theorem O of L016 (a hub
+with an odd number k >= 3 of fives; 2, 324, 622) and Theorem 1 of L019 (HexTail with an even hub; 8,
+344), with one foundation for both, the case k = 3 in full, and without the history of the search.
+The statements and the reducers are not new, see the paragraphs on `brief-23` and `brief-26`. The proof
+is that of the drafts in another arrangement, with fewer cases in two lemmas; its section "Record" lists what
+differs. `src/check_proposed_lemmas.py` reads the lemmas and tables from the text and follows them on
+the matrices of the RSST file for the five configurations, for all sizes up to 17 ring vertices, and
+with a second proof for every size; `src/test_proposed_lemmas.py` has second ways and damage tests.
+Nobody but the writer has read this arrangement. **It is a proposal: nothing in it is adopted or
+counted as coverage.** Its first lines say what adopting it would take. The page
+`notes/overview-of-proofs.md` names it at steps 1 and 3 of its proposal for an order, and a credit
+to Franklin there is mended.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort
