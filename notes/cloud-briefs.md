@@ -276,6 +276,23 @@ nobody but the writer. Of the 64 statements that were found, 41 are only named, 
 Tables for further families may follow. In `notes/overview-of-proofs.md` the long tables are the new
 step 12. Nothing here is adopted or counted as coverage.
 
+`brief-31` (2026-12-25, no brief was written) adds `notes/proposed-lemma-short-walks.md`, a second
+text in the form of the files in `lemmas/`. It has Lemmas 1 to 6 of L021 and proofs of the 21
+configurations that L010, L011 and Theorem T of L014 settle, and rests on RSST's (2.1) alone. It has
+three parts: the foundation with configuration 21 in full and Theorem T (ten configurations; this
+part stands alone), Theorems E and G of L011 (105, 396), and nine configurations with a rule and a
+list each. None of the 21 is covered now. If it were adopted, coverage would be 17 with Part I, 28
+with all three, and 30 with the proposal of `brief-28` as well. The theorems are those of the drafts
+and no novelty is claimed; the credit is in its section "Record", which also lists what differs: one
+lemma settles most pairs of the merges, Theorems A and B of L010 give way to a rule and a list for
+each of 12, 21, 38 and 82, and some lists are new. `src/check_proposed_walks.py` reads the tables
+and lists from the text and follows them for the 21 on the matrices of the RSST file, and for all
+rows of units up to 13 ring vertices (tried once up to 15); `src/test_proposed_walks.py` has second
+ways and damage tests. The general proofs, and the prose, are read by no program, and nobody but the
+writer has read this text. **It is a proposal: nothing in it is adopted or counted as coverage.**
+Its last section says what adopting it would take; the steps there were not tried. The page
+`notes/overview-of-proofs.md` names it at its proposal for an order.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort
