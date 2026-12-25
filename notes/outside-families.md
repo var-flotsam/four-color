@@ -2,9 +2,16 @@
 
 **Status:** draft. This note reports what another project states and what was tested of it here. It proves nothing about
 any configuration, and nothing here is counted as coverage: that is decided in `lemmas/`. "Not found" never means "does
-not exist". Nobody else has read this note. It was written before the draft [L019](draft-L019-rows-of-fives.md) and
-brought up to date with it on 2026-12-25; sections 1 to 3 are as they were, but for
-the last paragraph of section 3.
+not exist". It was written before the draft [L019](draft-L019-rows-of-fives.md) and brought up to date with it on
+2026-12-25; sections 1 to 3 are as they were, but for the last paragraph of section 3 and the words in section 2 on what was
+computed twice.
+
+*Reading.* One reader besides the writer has tested parts of this note and found no error in them: the numbers "reported
+there" in the table of section 2, against the pages; the allowed words, the words left over and their fronts for HexTail and
+for Heptagon with odd N, with a program of the reader's own; that the table of section 1 has 49 different configurations; and
+that the list in section 4 has 20. The reader did not repeat the rest: in the table of section 2 our rounds, the column "with
+helpers" and the rows of Fan3, HexFan and Heptagon with even N; the 113 merges; the 144 and 72 families; and that 24 of the
+49 members had no proof before.
 
 **Source and credit.** The public repository `github.com/jepatti/four-color` (J. Patti), commit c7883e4 of 2026-12-24,
 MIT licence; its readme, `REFERENCES.md`, the pages `docs/families.html`, `fan-n2.html`, `fan-n3.html`, `heptagon.html`,
@@ -46,7 +53,9 @@ Chojnacki 1942 for n = 7, Chojnacki 1942 for n = 8, 9; for every n it is Conject
 
 By programs written for this purpose, which are not in the repository. Two things were compared: the numbers for HexFan
 with N = 10 agree with those on the page there (22,144 ring colourings, 288, 202, 86, 6 rounds, on the whole ring), and
-the steps behind the column "with helpers" were run through a second program. The other numbers were computed once.
+the steps behind the column "with helpers" were run through a second program. Later a reader's program found the same
+allowed words, words left over and fronts left over for HexTail (both parities) and for Heptagon with odd N, at all sizes in
+the table. The other numbers were computed once.
 
 1. **Members.** Each family was built for hubs up to 13 and compared with the 633 as plane graphs with degrees, mirror
    images identified. The members are those of the table, for all 17 families. Together they are 49 configurations.

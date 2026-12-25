@@ -5,12 +5,13 @@ for every size: a search program found the tables, programs check them, and **no
 Theorems 2 to 6 as a whole.** Not adopted; not formalized. Nothing here is counted as coverage: that is decided in
 `lemmas/`.
 
-*Reading.* One reader besides the writer went through an earlier version and refuted nothing. By hand this reader read the
-Row Lemma, the crossing test, the old proof that the merges are safe, and Theorem 1; the tables were tested with programs
-written separately, which read the printed text. **What is newer has been read by nobody else:** sections 2 and 3 (the
-ring vertices are different; the merges by one contraction, in place of the drafts L012 and L010), the tables that belong
-to them, and the changes made after that reader's report. The five lemmas of Theorem 1 were gone through once more with a
-pencil when this text was written.
+*Reading.* Two readers besides the writer went through this draft, the first through an earlier version, the second through
+the present one, and neither refuted anything. The second read by hand: Lemmas P, D, N, M and K, the Row Lemma and the
+crossing test, for every m; all of Theorems 0 and 1; Lemmas 1 to 12 of Theorem 2 and Lemmas 1 to 14 of Theorem 3. **Read
+by hand by nobody:** Lemmas 13 to 27 of Theorem 2, Lemmas 15 to 23 of Theorem 3, and the tables of Theorems 4, 5 and 6.
+Both readers tested the tables, as they were at the time, with programs of their own that read the printed text. The second
+reader did not repeat section 10. The changes of wording made after the second report are in the record at the end; no
+reader has seen them.
 
 A *hub* is a vertex h of any degree N. All configurations here have a hub, a fixed *end piece* next to it, and around the
 rest of the hub a *row* of vertices of degree 5 (*fives*) that gets longer with N. Numbers like 8 and 344 are those of the
@@ -68,8 +69,9 @@ what is known about Fan2.
 **The row.** Let m ≥ 0. The ring is the circuit 1, 2, …, r with r = s + 2m, where the number s is fixed for the family.
 The ring vertices 1, …, s are the *front*. The row consists of the fives f₁, f₂, …, f₂ₘ. The five fᵢ is joined to h, to
 the ring vertices s + i − 1 and s + i, and to its neighbours in the row; f₂ₘ is joined to 1 as well. The last vertex of
-the end piece before the row is called **u**. It is joined to h, to s and to f₁. **If m = 0, there is no row, r = s, and
-"f₁" in the lists of neighbours means the ring vertex 1.** In every family 1 and 2 are neighbours of h.
+the end piece before the row is called **u**. It is joined to h, to s and to f₁. **If m = 0, there is no row and r = s.
+Then "f₁" in the list of neighbours of u means the ring vertex 1, and "f₁, …, f₂ₘ" in the list of h means nothing** (h has
+the vertex 1 in its list already). In every family 1 and 2 are neighbours of h.
 
 K is the set of h, the end piece and the row. Here are the two members of Theorem 1 among the 633. Its end piece is x, y,
 z, w, u, its s is 8, and N = 6 + 2m. Every edge is drawn but those at h that the figure names.
@@ -147,8 +149,9 @@ a neighbour that the lists name.
 In all words below the vertices s, s + 2, s + 4, …, r have the colour **a**. The colours of s + 1, s + 3, …, r − 1 are the
 **labels**. They are b, c or d, and there are m of them. So a word is a front followed by label, a, label, a, …. "Labels
 c, d" means that only these letters occur; not both need occur, and there may be none. ∅, {c}, {cd} are *sets of labels*:
-no label at all; only c occurs; c and d both occur. **p is the colour of the ring vertex 1.** It is never a, as 1 is a
-neighbour of r.
+no label at all; only c occurs; c and d both occur. The addition "m ≥ 1" in the first line of a lemma means that there is
+at least one label: "labels c, d, m ≥ 1" are the sets {c}, {d}, {cd}, and "all labels d, m ≥ 1" is the set {d}. **p is the
+colour of the ring vertex 1.** It is never a, as 1 is a neighbour of r.
 
 ## 2. The surroundings in T
 
@@ -307,6 +310,11 @@ that is named), and besides, with p the first letter of the *new* front:
 "L5" means that the new word belongs to Lemma 5 of the same family, "(b ↔ c)" after this renaming. "L17 for ∅, {d}": these
 are the sets of labels of the *new* word, before the renaming. "First label c" names the letter L of case R.
 
+A result that begins with **W** (for "whole") comes from a swap of the arc of s when this arc is all of s, …, r. The swap
+exchanges a with another colour at all these vertices. To have a at s, s + 2, …, r again, the same two colours are then
+exchanged in the whole word. The front that is printed is the one after this renaming, and what follows W is read as
+above. Section 5 has an example.
+
 ## 5. Lines, and why some line always applies
 
 **Arcs of a word.** Front arcs are written by their vertices: "123 · 4 · 5" is the arc of 1, 2, 3, then those of 4 and of
@@ -320,8 +328,17 @@ The labels of the other type are arcs by themselves. L₁ is the first of them.
 swap it.* For "X and X′" take the blocks of both arcs. The block may contain other arcs of the front; all possible sets of
 these are listed: "with 7:". If X is not of the row type, the block may also contain any labels of the other type. They
 are exchanged too, so the set of labels can change, and the results listed take this into account. If X or another arc of
-the block is the arc of s, the swap gives a swapped beginning, case R. If this arc is the whole row, a is renamed back
-after the swap, and the result is marked W.
+the block is the arc of s, the swap gives a swapped beginning, case R. But if the word has no label of the other type, the
+arc of s is all of s, …, r. Then a is renamed back after the swap, and the result is marked W.
+
+*Example for W.* Heptagon with an odd hub, Lemma 11: front `bcbababa`, labels c, split ac ∣ bd. The line "8, not with 2, 4,
+6" swaps a and c at 8 and at everything behind it. The front becomes `bcbababc`. Exchanging a and c in the whole word gives
+`babcbcba`, and behind 8 the word is as it was, with labels c.
+
+*When "with 1" is no choice.* If the word has no label of the other type and the vertex 1 has the row type, then the arc of 1
+and that of s are one arc, though the first line of the lemma lists them apart. A swap of the arc of s then always takes the
+arc of 1 with it, and every result of the line begins with "with 1". This happens in four lemmas only, 104, 109, 160 and 161
+of Theorem 6. There 11 = s, and the words have no labels.
 
 So every line, *when it applies*, gives a word that is not in S.
 
@@ -846,7 +863,7 @@ brackets:
 | [ARMS] | a vertex of the front and one behind s have different images | Lemma D |
 | [BLOCKS] | two vertices of a block are not adjacent in T | Lemma N |
 | [FRONTS] | all fronts that the reducer allows, with the reason why each extends or the lemma it belongs to | section 5 |
-| [LEMMAS] | the lemmas, with "front, labels; split; arcs" in the first line and one line for each swap | sections 4 and 5 |
+| [LEMMAS] | the lemmas, with "front, labels; split; arcs" in the first line and one line for each swap | sections 1 (labels), 4 and 5 |
 
 The tables of sections 6 to 8 are copies of these parts; what is not copied is in the files only.
 
@@ -943,9 +960,23 @@ crossing test replaces the distinction of cases.
 - *Errors on the way.* The first program for the tables did not know the swapped beginning, lines with a condition on the
   labels, or words with one label (case H), and stopped three times; each was then added to the method. An early crossing
   test refused three good lemmas, because it assumed labels of the other type where there are none.
-- *First reading.* The report asked for twelve corrections, none of them in a proof. Among them: the conditions listed at
+- *First reading,* of an earlier version. Read by hand were the Row Lemma, the crossing test, the old proof that the merges are
+  safe, and Theorem 1. The report asked for twelve corrections, none of them in a proof. Among them: the conditions listed at
   the end of section 4 had been missing, "nothing else is needed" had been said instead; members outside the 633 have to
   be configurations (section 1); the credit for Fan2 was too short; "new" was said without "against our drafts"; the
   restrictions of the searches in section 10 were not named.
+- *Second reading* (2026-12-25, of the whole draft; the paragraph "Reading" at the top says which parts by hand). Nothing was
+  refuted, and no proof, table or count had to be changed. Five points of wording were wrong or missing. Each was tested
+  before it was mended, and each was justified. (1) Four lemmas of Theorem 6 have results that all begin with "with 1", and
+  the text did not say why (now section 5); a run over all 298 lemmas found this in no other. (2) For m = 0 "f₁" was said to
+  mean the vertex 1 "in the lists of neighbours". That is wrong for the list of h, where 1 would stand twice (section 1).
+  (3) W was explained in section 5 only and not where the other signs are, and there "the whole row" was said, although the
+  row as defined does not contain the arc of s (sections 4 and 5). (4) "m ≥ 1" in the first line of seven lemmas of Theorem 6
+  was not explained (section 1). (5) Three remarks in `src/check_row_families.py` still had the numbers 1, 2 and 3 for Lemmas
+  D, N and M.
+- *What the second reader's false copies showed.* Of 33 changes of tables, files or figures the program refused 31. The other
+  two are true statements: Lemma 1 of Theorem 1 holds with labels b, c, d as well, and in the table RING of Theorem 6 the
+  vertex 10 can stand for u₁ in the row for 6 and 11. Five false changes of the prose were accepted, among them a wrong
+  colour in the proof of Lemma 1 and "N ≥ 6" in Theorem 6. So the prose rests on readers alone, as section 9 says.
 - *While the programs of this draft were written:* the generator of the table RING first took paths that exist for m = 0
   only (from 1 to u). The test of the sides refused them.

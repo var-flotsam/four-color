@@ -276,7 +276,7 @@ def place(x, s, j):
 
 
 def check_ring(d: dict, m: int) -> int:
-    """all ring vertices have different images: Lemma 1"""
+    """all ring vertices have different images: Lemma D"""
     adj, r = build(d, m)
     s, n = d["s"], 0
     known = {frozenset(p) for p in itertools.combinations(range(1, r + 1), 2) if common(adj, *p)}      # C1
@@ -343,7 +343,7 @@ def blocks_of(d: dict, m: int) -> tuple[list, list]:
 
 
 def check_blocks(d: dict, m: int) -> int:
-    """two vertices of a block of the merge are not adjacent in T: Lemma 2.  All ring vertices are different by Lemma 1."""
+    """two vertices of a block of the merge are not adjacent in T: Lemma N.  All ring vertices are different by Lemma D."""
     adj, r = build(d, m)
     s, known, n = d["s"], set(), 0
 
@@ -373,7 +373,7 @@ def check_blocks(d: dict, m: int) -> int:
 
 
 def check_contraction(d: dict, m: int) -> None:
-    """Lemma 3: which edges are contracted and deleted, and what the word then has"""
+    """Lemma M: which edges are contracted and deleted, and what the word then has"""
     adj, r = build(d, m)
     s, who = d["s"], f"{d['key']}, m = {m}"
     link = lambda e: frozenset(e)
