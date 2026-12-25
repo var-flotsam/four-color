@@ -3,10 +3,12 @@
 **Status:** draft (Lemmas 7 to 12 are hand proofs; the finite conditions are checked by program, see section 6; not
 adopted; not formalized). Nothing here is counted as coverage: that is decided in `lemmas/`.
 
-**Reading.** One reader besides the writer went through the proofs line by line and checked the lists with at most 60
-things to check with programs of their own. No lemma, no finite condition and no line of a list was refuted. The
-reader asked for eight corrections, one of them for a gap in the proof of Lemma 7; they are in the record at the end,
-and have been read by nobody but the writer.
+**Reading.** Two readers besides the writer, one after the other, went through the proofs line by line and checked the
+lists with at most 60 things to check with programs of their own. No lemma, no finite condition and no line of a list
+was refuted. The first asked for eight corrections, one of them for a gap in the proof of Lemma 7. The second read the
+present proofs, that correction included, and followed three lists by pencil, those of 25, 113 and 325 (57 by List). He
+asked for five more corrections. All are in the record at the end; the last five have been read by nobody but the
+writer.
 
 **What it rests on.** The draft [L021](draft-L021-one-foundation.md), whose lemmas are numbered 1 to 6 and are
 continued here, and through it one statement of Robertson, Sanders, Seymour and Thomas (RSST), their (2.1), there
@@ -104,8 +106,16 @@ with them, one to each ring vertex and one inside K, and at most r are new. So t
 vertex of H the colour of the vertex that it has become part of. As all edges of H are still there, this is a
 4-colouring of H, and the word that it shows has the two properties. ∎
 
-This is Lemma 1 of L012 with the same conditions; (iv) is (a) and (b) there. L012 has an example that the second half
-of (iv) is needed for this construction. New is only the proof.
+*The form with images.* Of (i), (ii) and (iv) the proof uses only what they say about images: two images of one block
+are never different and adjacent; images of different blocks are different; and in (iv) the images that "differ" are
+different. So the lemma holds if just this is known, in whatever way. That there are at most r added edges is then no
+condition either: an added edge between neighbours on the ring can be left out, since their images are adjacent in H,
+and so can a second copy of an edge; and at most r − 3 chords between ring vertices that are not neighbours can be drawn
+in a circle without a crossing.
+
+In this form it is Lemma 1 of L012, with (a) and (b) there for (iv). Lemma 7 as stated above asks for more, namely for
+reasons by C1, C3 and C4, because these are what the lists give. L012 has an example that the second half of (iv) is
+needed for this construction. New is only the proof.
 
 **A second way, without a drawing.** For nearly all lists a contraction inside T is enough, as in Lemma 4 of L021. The
 added edges are then edges of T that are left over. This is the idea of Lemma 2 of the draft
@@ -149,7 +159,7 @@ sets 15 and 16, and the ring vertex 5 with the set {10, 14}. Three trees are con
 
 **For which reducers is this enough?** The table has every reducer (merge with added edges) of a list with at most 60
 by List, with the smallest sets J. No pair is asked for that the printed table of paths does not have. The unmerged
-carriers are 5 in 6, 9 in 27, 6 in 30, 2 in 46, 113 and 326, 8 in 71, 1 in 383, and 6 in 583.
+carriers are 5 in 6, 9 in 27, 6 in 30, 2 in 46, 8 in 71, 2 in 113, 2 in 326, 1 in 383, 6 in 583.
 
 <!-- BEGIN SETS -->
 | Configuration | Merge; added edges | Lists (draft, List) | Sets J of Lemma 8 |
@@ -406,7 +416,11 @@ appear in a minimal counterexample.*
   the i_k-th entry of the ring. The lists show this completely. That L has only one walk around it, that its ring is
   the ring of T, and so on, need not be shown: *all that is asked of a part is that a shape is placed there.*
 - **place k**: a part of K with its own shape, in the drafts only described by the vertices and the ring. **Q*n*
-  turned by t₁ t₂ …**: (T). **R gives …**: (R); the words named have to be all words above.
+  turned by t₁ t₂ …**: (T), for the symmetry σ of S₀ that takes the position i of the ring of K to tᵢ. If Q*n* is
+  about the placing μ′, the line is about σ∘μ′: each name in the ring and each vertex of the place is replaced by its
+  image under σ. (The tᵢ determine σ: the triangle at the ring edge from i to i+1 gives the image of its third corner,
+  and from there the lists give the rest, as K is connected.) **R gives …**: (R); the words named have to be all words
+  above.
 - **P*n* on i₁ i₂ …: v** (only in the file of 28): (P), where the shape of P*n* is placed on the whole place, so that
   no vertex is left to be coloured; its position k goes to i_k. The letters of v at i₁, i₂, … form the word of P*n*.
 - **cut, side, row; h =**: Lemma 11 (b).
@@ -431,7 +445,7 @@ have a pointer to this text each.
 |---|---|---|
 | L012 | top: "**What it rests on.** The adopted L004" | L021 and this text; for the terms section 1 of L010; for 48 in words also the List Lemma of L010, which is proved there and uses nothing else |
 | L012 | section 1, the paragraph before (∗), "Every planar graph without loops that has fewer vertices than T", and its proof | the setting of L021, section 1 |
-| L012 | section 1, the proof of Lemma 1: "By L007, Lemma 2, there is a planar drawing", up to "By (∗) it has a 4-colouring" | Lemma 7. The conditions (a), (b) are the same, so all files stay |
+| L012 | section 1, the proof of Lemma 1: "By L007, Lemma 2, there is a planar drawing", up to "By (∗) it has a 4-colouring" | Lemma 7 in the form with images, the paragraph behind its proof. The conditions (a), (b) are the same there, so all files stay |
 | L012 | section 2: the reason in "**Symmetry.**", "with one walk around it in the sense of L008", and the source in "**Rule P** (L008, Theorem 2)" | section 2 here, Lemma 9, Lemma 10 (P) and its corollary. The statement of Rule P stays |
 | L012 | section 5, last sentence: "What L010 has rests on less: no added edges and no L008." | "What L010 has rests on less: no added edges and no lemmas on parts." |
 | L012 | section 9: "that L008 may be used for parts and symmetries as section 2 says; Lemma C and what is taken from L004, L007, L008, L010 and RSST" | what is taken from L021, this text, and the List Lemma of L010 |
@@ -472,6 +486,10 @@ have a pointer to this text each.
 - **Section 8 of L015 and section 7 of L018 keep their bases.** They say what cannot work with certain tests, namely
   those of L004. Lemma 3 of L021 admits more ring vertices for the counts than L004, so it is another test, and these
   sections do not speak about it. The Remark in section 8 of L015 has its own proof there.
+- **"Proper", "non-crossing" and "safe" keep the meaning that they have in section 1 of L010.** Lemma 1 of L012 uses
+  these words. The sets J of L021 are a further condition of (S2) only, and no part of "safe". If they were made a part
+  of it, Lemma 1 of L012 would say nothing about 324 (38 by List) and about 325 with {1, 3, 9}, {4, 6, 8} (57 by List,
+  and the case table of L014), for which there are no sets J (section 1). Section 5 of L021 says the same.
 - *Sections 3 and 4 of L012 stay word for word,* and section 5 but for its last sentence. Of other drafts section 4
   uses only the List Lemma of L010, for 48. *Theorem T of L014* is not touched by this text: it needs L021 and the
   Walk Lemma of L010.
@@ -527,21 +545,28 @@ proofs.*
 the record that names L004, L007, L008, (3.3) or Lemma 1 of L012, or (∗) of L012, is in one of the two tables. What
 should stand there instead is not checked, and a passage that uses an old base without its name can be missing.
 
-*Parts `credit` and `text`* compare the tables SETS and CREDIT, the numbers of this section and the names of files
-with what was computed.
+*Parts `credit` and `text`* compare with what was computed: the tables SETS and CREDIT; the names of files; the number
+of configurations in the credit; in section 1 the unmerged carriers and the count of the other list for 325; and of this
+section the numbers of files, rows, tests, allowed words, parts and symmetries in the part `lists`, and the five of the
+part `real`. **Other numbers in the prose are compared with nothing.**
 
-`python -m src.test_foundation_lists` (6455 tests, under a minute) makes one change at a time: in rows of paths, added
-edges, colours, letters, rings, names of lemmas, cases, swaps, sets J, shapes, quotations, tables and numbers. Of the
-changes in a list, a set J or a shape all are refused but 12, and these 12 changes are true: 10 rows that serve only
-the count of another path, which the program finds again, and two tests with unmerged ends where the other end will do
-as well. Nine quotations can be left out, as their paragraphs name no old base or have another quotation. It also asks
-that sets with two walks around them are refused, and that the part of configuration 5 whose ring names a vertex twice
-is accepted.
+`python -m src.test_foundation_lists` (9114 tests, under a minute) makes one change at a time: in rows of paths, added
+edges, colours, letters, rings, names of lemmas, cases, swaps, Rule R, turned places, lines by symmetry, tables of
+sides, sets J, shapes, quotations, tables and numbers. Of the changes in a list, a set J or a shape all are refused but
+12, and these 12 changes are true: 10 rows that serve only the count of another path, which the program finds again, and
+two tests with unmerged ends where the other end will do as well. Nine quotations can be left out, as their paragraphs
+name no old base or have another quotation. It also asks that sets with two walks around them are refused, and that the
+part of configuration 5 whose ring names a vertex twice is accepted. *Some conditions are tested by themselves,* since
+no change of a file shows them: that in C4 a ring vertex differs from both ends; that two ring vertices count as two
+only with a common neighbour; that a fact at one place is not used at another; that a reading is a symmetry.
+
+*What this check does not see:* the parts "left over" of the files (`src/check_added_edges.py` and its sisters compare
+them), and a false letter in a cell of a table of sides that no allowed word needs.
 
 *By hand only:* the general statements of Lemmas 7 to 12, the two paragraphs on 324 and 325, the direction of the
 lists in *Symmetries in L014*, the table at the top, and the last columns of the tables in section 5. No program reads
-the prose, apart from the tables of section 1 and of the prior work, the quotations in section 5 and some numbers of
-this section.
+the prose, apart from the tables of section 1 and of the prior work, the quotations in section 5 and the numbers named
+under `text`. A false change in a statement, in a proof or in another number is accepted.
 
 *Not treated.* The arguments in words of L012 (section 4) and the claims in words of L015 (section 6) were not checked
 again; they use the same rules. The List column was taken as it stands. L013 with its extra vertices in the hole
@@ -604,6 +629,19 @@ judged. That the others are in none of the 17 families of the note says nothing 
   different parts" counted a part again for each order of its ring. (7) The list for 567 of L013 was left out without
   a word. (8) Small points: the two colours of C in Lemma 11 (b), the case q = 3 of shapes, and terms of the files
   that section 4 did not explain.
+- *Second reader, 2026-12-25.* Nothing was refuted. By pencil: Lemmas 7 to 12 with their corollary and *Symmetries in
+  L014*, and every line of three lists. By programs of his own: the 57 reducers, the 621 rows, that the 3682 allowed
+  words lie outside the largest consistent set, the same for the 188 lemmas on parts, and the table SETS. Not
+  repeated: the single lines of the other 54 lists, lists above 60, and the case tables of L014. *Five corrections*
+  were asked for; each was tested, each was right, and all were made. (1) Section 5 of L021 asked for the sets J where
+  L010 says what "safe" is, and Lemma 1 of L012, which is kept, uses this word: with both changes its condition would
+  fail for 324 and for a reducer of 325. (2) Lemma 7 was called Lemma 1 of L012 "with the same conditions". Lemma 1
+  asks for facts on images only, and has no bound on the number of added edges. (3) Nine weakened copies of the
+  checker passed all tests: one vertex in place of two on a side of a long path (C3 and C4); a ring vertex that
+  differs from one end only; two ring vertices without a common neighbour; a missing word in Rule R; a fact from
+  another place, twice; a reading that is no symmetry; an edge between two sides. No result changes by any of them.
+  Each of the nine copies fails the tests now. (4) Section 6 said in one place that its numbers are compared and in
+  another that some are. (5) Section 4 did not say what "turned by" means.
 - *Taken into the repository, 2026-12-25.* Lemmas, proofs and tables of section 1 are as the reader and the
   corrections left them; new are the pointers, the credit, and the names of the programs. The last sentence of a
   paragraph at the head of L014, that nothing changes for its sections 3 and 4, was replaced by its pointer; so it is

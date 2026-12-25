@@ -10,10 +10,12 @@ are made here in another way, or taken from src/test_row_families.py.
              a lemma.  For every word of every lemma and EVERY pattern of its split some line applies, and every line that applies leads to
              a word that extends (all colours are tried on the whole configuration) or to a word of an earlier lemma.  For larger rings
              the same with words chosen at random, all patterns.
-  2 rows     The Row Lemma: words that E, E*, H, R or R' says to extend are tried on the configuration; and Lemma A for the wheels.
+  2 rows     The Row Lemma: words that E, E*, H, R or R' says to extend are tried on the configuration; and the lists of Theorem 1 for the wheels.
   3 merges   The free completions pass `validate`, the merges `partition_is_safe` (Lemma C of L004), and blocks, added edges and the new
              vertex are drawn one after the other into the regions of the disc.
-  4 damage   False changes of the files, of the lemmas and of the draft are refused.
+  4 numbers  The crossing test with every number of labels of the other type from 1 to n + 5, for a lemma with n lines (the draft says why
+             n + 3 is enough).
+  5 damage   False changes of the files, of the lemmas and of the draft are refused.
 """
 from __future__ import annotations
 
@@ -256,7 +258,7 @@ def whole_file(key, text, members) -> None:
         C.check_configuration(d, m)
         C.check_reducer(d, m)
     C.check_without_size(d)
-    need(C.canonical(C.build(d, members[0])[0]) == members[1], "members")
+    need(d["m0"] <= members[0] and C.canonical(C.build(d, members[0])[0]) == members[1], "members")
 
 
 def damage_files(fams, rng, say) -> None:
@@ -273,6 +275,10 @@ def damage_files(fams, rng, say) -> None:
                 new = rng.choice([x for x in "abcd" if x != m[0]])
                 n += 1
                 need(refused(whole_file, key, text[:m.start()] + new + text[m.end():], members), "damage", "a colour", key, text[m.start() - 30:m.end() + 10])
+        first, second = [i for i, x in enumerate(text) if x == "\n"][:2]
+        for i in [i for i in range(second) if text[i].isdigit() and (i < first or text[first:i].endswith(("Theorem ", "Theorem 1", "Theorem 2")))]:
+            n += 1                                                          # a digit of the end piece, s, N, r, m or the number of the theorem
+            need(refused(whole_file, key, text[:i] + str((int(text[i]) + 1) % 10) + text[i + 1:], members), "damage", "the head", key, text[:second], i)
         body = text.index("[REDUCER]")
         rows = [m for m in re.finditer(r"^\| (?!vertex|pair|the reducer|block|---).*\|$", text[:text.index("[FRONTS]")], re.M)]
         for m in rows if many else rng.sample(rows, 6):                     # one entry of a cell left out
@@ -307,10 +313,17 @@ def damage_draft(fams, tallies, rng, say) -> None:
     for name in re.findall(r"<!-- BEGIN (.+?) -->", text):
         part = C.marked(text, name)
         spots = [m.start() for m in re.finditer(r"[a-d0-9h-z|/\\]", part)]
-        if name == "STATEMENTS":                                            # compared are the rows with a theorem of this draft, not all columns
-            spots = [m.start(1) for m in re.finditer(r"^\|.*\| (\d+) \| \d+ \| Theorem", part, re.M)] + [m.start(1) for m in re.finditer(r"^\| (\d)", part, re.M)]
+        if name in ("STATEMENTS", "THEOREMS"):      # of a row without a file here only the number and the last two columns are compared
+            spots, start = [], 0
+            for ln in part.split("\n"):
+                bars = [i for i, x in enumerate(ln) if x == "|"]
+                if re.match(r"\| \**\d", ln):
+                    for c in range(4) if name == "THEOREMS" else range(9) if "| Theorem" in ln else (0, 7, 8):
+                        spots.append([start + i for i in range(bars[c], bars[c + 1]) if ln[i].isdigit()])
+                start += len(ln) + 1
+            spots = [i for x in spots for i in x] if name == "THEOREMS" else [i for x in spots for i in rng.sample(x, min(1, len(x)))]
         at = text.index(f"<!-- BEGIN {name} -->\n") + len(f"<!-- BEGIN {name} -->\n")
-        for i in rng.sample(spots, min(SPOTS, len(spots))):
+        for i in rng.sample(spots, len(spots) if name in ("STATEMENTS", "THEOREMS") else min(SPOTS, len(spots))):
             new = "7" if part[i] != "7" else "8"
             n += 1
             need(refused(C.check_draft, text[:at + i] + new + text[at + i + 1:], fams, tallies, found), "damage", "draft", name, part[max(0, i - 20):i + 20])
@@ -351,6 +364,14 @@ def main(args: list[str]) -> int:
                 r = d["s"] + 2 * m
                 need(draw(r, C.blocks_of(d, m), d["edges"], [r if x == "r" else x for x in d["new"]]), "drawing", k, m)
         need(not draw(10, [[3, 5, 7]], [[3, 10]], [1, 2, 7, 10]) and not draw(8, [[1, 5], [3, 7]], [], []), "test of the drawing")
+        n = 0
+        for k, d in fams.items():
+            for L in d["lemmas"]:
+                if any(x in C.SPLITS[L["split"]][1] for O in L["labels"] for x in O):
+                    for M in range(1, len(L["lines"]) + 6):
+                        n += 1
+                        C.crosses(L, M, k)
+        say(f"crossing test: right for {n} pairs of a lemma and a number of labels of the other type")
         say("merges: safe by Lemma C of L004 for m0 to m0 + 2; drawn into the disc for m0 to m0 + 7")
         damage_lemmas(fams, rng, say)
         damage_files(fams, rng, say)

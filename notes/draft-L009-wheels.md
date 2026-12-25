@@ -20,8 +20,18 @@ written out in L004; they are given below from memory and have to be compared wi
 **Relation to the literature.** According to summaries of secondary sources (no paper was opened), Birkhoff
 proved in 1913 that a vertex all of whose neighbours have degree 5, and a vertex of even degree all of whose
 neighbours have degree 6, cannot occur in a minimal counterexample. For even degree these are two special cases
-of the statement below. No novelty is claimed for them; whether the general statement is known was not searched
-further.
+of the statement below.
+
+**The whole statement was reported outside.** The public repository `github.com/jepatti/four-color` (commit c7883e4
+of 2026-12-24, MIT licence; its page names Jeff Patti, with an AI assistant, as authors) has it for every size,
+reported as checked by the Lean kernel: `Wheels.reducible_pair` in `lean/Extras/Wheels` for at least one pair, and
+`Wheels.reducible_six` for an even number of sixes. It credits the first to Franklin (1922), who proved the case of
+one pair for an even hub and said that the odd case could easily be shown, and the second to Birkhoff (1913); it knows
+of no earlier proof of the odd case for every order of the units at once. For one pair it also has a proof by hand
+with the idea used here: two colours are left at each rim vertex, a circuit can be coloured from such lists unless it
+is odd and all lists are equal, and one Kempe step settles that case. Nothing of it was built or judged here, and the
+papers were not opened. **No novelty is claimed for L009.** See section 5 of
+[outside-families.md](outside-families.md).
 
 ## Statement
 
@@ -516,6 +526,9 @@ lemma rests on the written proof alone.
 
 ## Record
 
+- *Added on 2026-12-25,* after a reader of the draft L022 had found it: the credit to the outside repository under
+  "Relation to the literature". Before, the text named only Birkhoff and said that it was not searched whether the
+  general statement is known. Statement and proof are unchanged.
 - An earlier version of the proof (a report that is not in the repository) cited draft L007 for odd d: Lemma 1,
   Lemma 5 and Theorem 1. They are replaced by Facts 1, 3 and 4. Theorem 1, on all colourings, splits and
   patterns, turned out not to be needed. The proof of Fact 2 follows that of Lemma 2 of the draft, and the

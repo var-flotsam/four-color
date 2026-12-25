@@ -8,12 +8,15 @@ The exit code is 0 only if all is right.  What no program checks stands in the d
 Read are the files results/row_families/*.txt named in FILES below (every line), and from the draft what stands between the marks BEGIN
 and END; the rest of its prose is not read, and a false change there is accepted.  What is done for each file:
   [END]                the end piece with a row of 2m fives is a configuration ((K1) to (K5) of L021), and which of the 633 it is;
-  [REDUCER], [PATHS]   the conditions of Lemma 7 of L021b (drawing in the hole), and for a new vertex those of Lemma B of the draft;
+  [REDUCER], [PATHS]   the conditions of Lemma 7 of L021b (drawing in the hole), and for a new vertex those of Lemma N of the draft;
   [SETS]               only for the theorems in words: the sets J of Lemma 4 of L021 or Lemma 8 of L021b;
+  head                 the end piece, s, N and the smallest m are those of the tables, and the number of the theorem is right;
   [FRONTS], [LEMMAS]   WITHOUT A SIZE: every swap of every lemma with every set of labels and of other arcs, and the crossing test.
                        The results are computed again and must be the printed ones, letter by letter.
 The proofs in words are written out from the same tables by this program (`in_words`) and compared with the draft, and so are the figures.
-From src/check_row_families.py come small tools for text and plane graphs, from src/foundation.py the test of (K1) to (K5).
+The table of the theorems at the top and the table of all statements in section 10 are compared as far as section 9 says.
+From src/check_row_families.py come small tools for text and plane graphs, from src/foundation.py the test of (K1) to (K5), from
+src/check_foundation.py the reader of notes/outside-families.md.
 src/test_more_rows.py does the same on the configurations themselves, in another way.
 """
 from __future__ import annotations
@@ -25,6 +28,7 @@ import textwrap
 import time
 
 from src import foundation
+from src.check_foundation import NOTE, read_table
 from src.check_row_families import (LABELS, SETS, SPLITS, Rejected, arc_name, arcs_of, canonical, cells, common, compare, connected, in_order,
                                     marked, names, need, show_labels, show_sets, sides)
 from src.rsst_format import parse as rsst
@@ -113,9 +117,18 @@ def read_file(key: str, text: str) -> dict:
     need(list(red) == ["one colour", "different ends", "new vertex joined to"], "reducer", key)
     edges = [] if red["different ends"] == "–" else [tuple(map(int, e.split("–"))) for e in red["different ends"].split(", ")]
     new = [] if red["new vertex joined to"] == "–" else names(red["new vertex joined to"])
+    need(f"\n# Theorem {FILES[key][1]} of the draft L022 (" in parts[0], "number of the theorem", key)
+    need(m[1] == "End piece " + end_piece(end, hub[:-3], int(m[5])), "end piece in the head", key, m[1], "is", end_piece(end, hub[:-3], int(m[5])))
     return dict(key=key, title=m[1], s=s, N0=int(m[3]), m0=int(m[5]), end=end, hub=hub[:-3], U=hub[-4], V=hub[0], sec=sec,
                 merge=read_blocks(red["one colour"], s), edges=edges, new=new, paths=cells(sec["PATHS"]),
                 sets=cells(sec["SETS"]) if "SETS" in sec else [], lemmas=read_lemmas(sec["LEMMAS"]))
+
+
+def end_piece(end: dict, hub: list, m0: int) -> str:
+    """the degrees round the hub, a dot for a ring vertex, and behind the stroke those of the other vertices"""
+    # for m = 0 the entries f₁ and f₂ₘ stand for U and V, for m > 0 for two fives: one neighbour each in both cases
+    behind = [v for v in end if v not in hub]
+    return " ".join(str(len(end[v])) if v in end else "·" for v in hub) + (" / " + " ".join(str(len(end[v])) for v in behind) if behind else "")
 
 
 def read_tables() -> dict:
@@ -267,7 +280,7 @@ def check_reducer(d: dict, m: int) -> int:
         need(i == j or not cross(p, q), "(iii)", *who, p, q)
     new = [r if x == "r" else x for x in d["new"]]
     need(len(edges) + len(new) <= r and len(set(edges)) == len(edges) and all(block(x) != block(y) for x, y in edges), "(iii)", *who)
-    # Lemma B: the ends of the edges of the new vertex lie on the border of one region left by the blocks and the added edges
+    # Lemma N: the ends of the edges of the new vertex lie on the border of one region left by the blocks and the added edges
     need(len(set(new)) == len(new) and all(1 <= x <= r for x in new), "new vertex", *who)
     for p in itertools.combinations(new, 2):
         for q, i in chords:
@@ -691,16 +704,66 @@ def pieces(fams: dict, tallies: dict, found: dict) -> dict:
 def check_draft(text: str, fams: dict, tallies: dict, found: dict) -> None:
     want = pieces(fams, tallies, found)
     have = set(re.findall(r"<!-- BEGIN (.+?) -->", text))
-    need(have == set(want) | {"STATEMENTS"}, "draft", "marks", have ^ (set(want) | {"STATEMENTS"}))
+    need(have == set(want) | {"STATEMENTS", "THEOREMS"}, "draft", "marks", have ^ (set(want) | {"STATEMENTS", "THEOREMS"}))
     for k, x in want.items():
         compare(marked(text, k), x, "draft", k)
-    check_statements(marked(text, "STATEMENTS"), fams, tallies, found)
+    check_theorems(marked(text, "THEOREMS"), fams, tallies, found)
+    said = re.search(r"17 of their members had, .*? These are ([\d,\s]+) and (\d+)\.", text, re.S | re.M)
+    need(said, "draft", "section 7: the 17 members")
+    check_statements(marked(text, "STATEMENTS"), fams, tallies, found, {int(x) for x in re.findall(r"\d+", said[1] + " " + said[2])})
     for x in re.findall(r"`((?:src|results|notes)/[\w/.-]+)`", text) + ["notes/" + x for x in re.findall(r"\]\(([\w.-]+\.md)\)", text)]:
         need((ROOT / x).exists(), "draft", f"{x} does not exist")
 
 
-def check_statements(part: str, fams: dict, tallies: dict, found: dict) -> None:
-    """the table of all statements: numbers in order, and the rows that name a theorem here agree with its file"""
+def check_theorems(part: str, fams: dict, tallies: dict, found: dict) -> None:
+    """the table at the top: end pieces, hubs, members, lemmas and kind of proof"""
+    rows = {}
+    for k, (_, no, _) in FILES.items():
+        rows.setdefault(no, []).append(k)
+    table = {int(r[0].strip("*")): r for r in cells(part)}
+    need(list(table) == list(rows) and len(cells(part)) == len(rows), "draft", "THEOREMS", "numbers")
+    for no, keys in rows.items():
+        hubs: dict = {}
+        for k in keys:
+            d = fams[k]
+            hubs.setdefault(f"N = {d['N0']} + 2m" + (", m ≥ 1" if d["m0"] else ""), []).append(d["title"].removeprefix("End piece "))
+        who = ", ".join(map(str, sorted({i for k in keys for i in found[k].values()})))
+        r = table[no]
+        need(r[1] == "; ".join(" and ".join(x) + ", " + hub for hub, x in hubs.items()), "draft", "THEOREMS", "end piece and hub", r)
+        need(r[2] == who and r[3] == ", ".join(str(tallies[k]["lemmas"]) for k in keys), "draft", "THEOREMS", "members or lemmas", r)
+        need(r[4].startswith("table, section 7") if keys[0] in LONG else r[4].startswith("**in words**, section"), "draft", "THEOREMS", "kind of proof", r)
+
+
+def outside_wheel(piece: str) -> str:
+    """the theorem of the outside repository that has this family of wheels: no odd run of fives and a pair, or just one odd run"""
+    if re.fullmatch(r"[56 ]+", piece) is None:
+        return ""
+    rim = piece.replace(" ", "") + "55"                          # the row: any even number of fives
+    rim = rim[rim.index("6"):] + rim[:rim.index("6")]
+    odd = sum(len(x) % 2 for x in rim.split("6"))
+    return {0: "all, `Wheels.reducible_pair`", 1: "all, `Wheels.reducible_one`"}.get(odd, "")
+
+
+def check_outside(r: list[str], families: dict) -> None:
+    """The column "Reported outside": a wheel is named; and for every member and every family of the note that has it, the family stands
+    there, or this member with it, and nothing else does.  That a family named alone is the same family is not tested."""
+    who, items = [int(x) for x in re.findall(r"\d+", r[3])], [] if r[8] == "–" else r[8].split("; ")
+    wheel = outside_wheel(r[1])
+    need((items[:1] == [wheel]) if wheel else not any("Wheels" in x for x in items), "draft", "STATEMENTS", "wheel outside", r)
+    said = set()
+    for x in items[1:] if wheel else items:
+        m = re.fullmatch(r"(?:(\d+) in )?([\w, ]+)", x)
+        need(m, "draft", "STATEMENTS", "outside", r)
+        for f in m[2].split(", "):
+            for i in [int(m[1])] if m[1] else who:
+                need(f in families and (i, f) not in said, "draft", "STATEMENTS", "outside", f, r)
+                said.add((i, f))
+    need(said == {(i, f) for f, (_, there) in families.items() for i in who if i in there}, "draft", "STATEMENTS", "outside", r)
+
+
+def check_statements(part: str, fams: dict, tallies: dict, found: dict, short_of: set) -> None:
+    """the table of all statements: numbers in order; the rows that name a theorem here agree with its file; the members without a short
+    proof before are those of section 7, each in one row with a file; the column on the outside repository agrees with the note"""
     rows = cells(part)
     need([int(r[0]) for r in rows] == list(range(1, len(rows) + 1)), "draft", "STATEMENTS", "numbers")
     sizes = [int(r[4]) for r in rows]
@@ -714,6 +777,14 @@ def check_statements(part: str, fams: dict, tallies: dict, found: dict) -> None:
         r, t = here[file], tallies[k]
         need(r[6].startswith(f"Theorem {no}") and (int(r[4]), int(r[5])) == (t["lemmas"], t["lines"]), "draft", "STATEMENTS", file, r)
         need([int(x) for x in re.findall(r"\d+", r[3])] == list(found[k].values()), "draft", "STATEMENTS", "members", file, r)
+        need((r[1], r[2]) == (fams[k]["title"].removeprefix("End piece "), f"{fams[k]['N0']} + 2m, m ≥ {fams[k]['m0']}"),
+             "draft", "STATEMENTS", "end piece or hub", file, r)
+    none = [(int(x), r) for r in rows for x in re.findall(r"\d+", r[7])]
+    need(sorted(i for i, _ in none) == sorted(short_of) and len(short_of) == 17, "draft", "STATEMENTS", "members without a short proof")
+    need(all(r[6] != "–" and str(i) in r[3].split(", ") for i, r in none), "draft", "STATEMENTS", "members without a short proof, rows")
+    families = read_table(NOTE.read_text(encoding="utf-8"))
+    for r in rows:
+        check_outside(r, families)
 
 
 def check(text, fams: dict, more: int, say=print) -> dict:

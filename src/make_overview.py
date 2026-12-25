@@ -547,7 +547,7 @@ def steps(rows, rest) -> list[list[str]]:
         ("**L011, Theorems E, F, G**", ["L011, by L021"], of("L011", WORDS), own("L011", WORDS), "F is needed only if Theorem T is not taken"),
         ("**L012**: section 4 in words, and lists within 60 word by word", ["L012, by L021b"],
          lambda r: of("L012", WORDS)(r) or word(r), f"{own('L012', WORDS)}; L021b: 6 lemmas, {chars(length('L021b', ('## 1.', '## 5.')))}",
-         "the first step with added edges and parts. L021b, the continuation of L021, stands in place of L004, L007, L008 and (3.3); one reader. It did not go through the arguments in words of L012 again"),
+         "the first step with added edges and parts. L021b, the continuation of L021, stands in place of L004, L007, L008 and (3.3); two readers. Neither proved the arguments in words of L012 again"),
         ("**Lists within 60 by List only**: L012, L015, L018", ["L012, by L021b", "L015, by L021b", "L018, by L021b"], lambda r: r.short,
          "up to 60 by List, more word by word", "the same foundation; whether List is enough has to be decided first"),
         ("**L020**, and **L019, Theorems 2 to 5**", ["L020", "L019"],
@@ -608,10 +608,12 @@ def page_text(rows, hand) -> str:
     out += wrap("""**Credit.** That all 633 are reducible is known (Robertson, Sanders, Seymour and Thomas, RSST, 1997). Fan families were reported
         earlier, for every size and as checked by the Lean kernel, by the public repository `github.com/jepatti/four-color` (commit c7883e4 of
         2026-12-24, MIT licence); its page names Jeff Patti, with an AI assistant, as authors. The statements of L016, L017, L019 and L020 are there,
-        and the reducers of L016 and L017 and of Theorems 0 to 3 of L019 as well; of L022 those on 12 and 363 (Theorem 7) and 326 and 409 (Theorem 12), and it names the other members that are there. For fans of single sizes the repository names earlier
+        and the reducers of L016 and L017 and of Theorems 0 to 3 of L019 as well; of L022 those on 12 and 363 (Theorem 7) and 326 and 409 (Theorem 12), and it names the other members that are there. **The same repository has the wheels of sixes and fives for every size:** the statements of
+        L009, of Theorem A of L010 and of Theorems 1 and 6 of L022 are contained in its theorems `Wheels.reducible_pair`, `reducible_one` and `reducible_six`, which it credits to Franklin (1922), Winn (1938) and Birkhoff (1913), but for
+        odd hubs, where it knows of no earlier proof of the general statement; the idea of the proofs of L009 and of Theorem 1 of L022 is there too. For fans of single sizes the repository names earlier
         hand proofs by Franklin, Winn and Chojnacki, and for Fan2 with an even hub, which is not a theorem of L019, one by Franklin (see L016 and L019; the papers were not opened). Its proofs were not built or judged here.
 
-        The note `notes/outside-families.md` has 17 families there, each reported from a stated size on, with 49 members among the 633; these are treated here in other drafts too (L010 nine, L011 one).""")
+        The note `notes/outside-families.md` has 17 families there, each reported from a stated size on, with 49 members among the 633; these are treated here in other drafts too (L010 nine, L011 one). Its section 5 has the wheels.""")
 
     out += ["", "## 1. The kinds of evidence", ""]
     for x in (
@@ -707,7 +709,7 @@ def page_text(rows, hand) -> str:
             steps 4 and 5, L007 for 6 and 7, L007 and L008 for 8 and 9. The steps, their order and what they bring are as before. Section 5 of L021 and of L021b names the passages that would change.""",
             """*A choice at step 9.* By the strict column all the new lists here are above 60. If only that column counts, step 9 brings nothing.""",
             """*L022, Theorems 1 to 6* are in no step, since after step 5 they bring nothing new. They are families in words, with at most 6 lemmas each. Theorems 5 and 6 need only L021 and could
-            take the place of the lists for 38 and 12 at step 5; Theorems 2 and 3 are other proofs for 93 and 92. One reader tested the tables, but nobody has read the present wording.""",
+            take the place of the lists for 38 and 12 at step 5; Theorems 2 and 3 are other proofs for 93 and 92. A second reader has gone through them by hand. Theorems 1 and 6 are wheels that were reported outside before.""",
             """*L013, L017 and the case tables of L014* are in no step: L013's best list for 567 is longer than that of L018, L017 proves the theorem of L020 with more cases
             (both have had two readers), and the tables of L014 are longer by List than the lists of steps 8 and 9 or, for 26, than the candidate in L018."""):
         out += item(x)
@@ -721,7 +723,7 @@ def page_text(rows, hand) -> str:
     out += ["", *wrap("""*Corrected after one reading of the first version* (which confirmed its counts, dependencies and readers). (1) For Theorem T of L014 it had the lower of two counts, so that this looked shorter
         for 107 and 108. (2) It did not say that no program checks section 9 of L010. (3) It passed over the case tables of L014. (4) It called L009 "the shortest text", which it is not, and Theorem 1 of L019 "very short"
         at 28 thousand characters. (5) It left out earlier hand proofs for fans, and that some colour sets of L017 were left to a program. *Not taken over:* that 12 is a member of Theorem A of L010; that asks for an even
-        degree of the hub, and 12 has degree 5. *Later:* Franklin is credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021, and 8 and 9 on L021b too; the credit covers all drafts; L022 is in, with step 12.""")]
+        degree of the hub, and 12 has degree 5. *Later:* Franklin is credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021, and 8 and 9 on L021b too; the credit covers all drafts; L022 is in, with step 12; the wheels of the outside repository are credited.""")]
     text = "\n".join(out) + "\n"
     need(text.count("\n") <= 270, "the page has", text.count("\n"), "lines")
     return text

@@ -207,7 +207,10 @@ def part_lists(C):
     FOUND["numbers"] = [f"all {total['files']} files", f"All {total['rows']} rows", f"are {total['short']} files for the {len(have)} configurations",
                         f"{total['short rows']} rows", f"{total['tests']} tests for two unmerged ends", f"{total['words']} allowed words",
                         f"{len(own)} different parts", f"({len(parts)} if a part counts again", f"The {len(turns)} printed symmetries",
-                        f"({len({a for a, _ in turns})} files)"]
+                        f"({len({a for a, _ in turns})} files)",
+                        "The unmerged carriers are " + ", ".join(f"{b[0]} in {k[0]}" for k, J, _ in sorted(table, key=lambda x: x[0]) for b in J or () if len(b) == 1) + ".",
+                        *(f"For {i} the other list ({where[0].split()[1]} by List) has sets J" for i in {x[0] for x in none if x[2] <= LIMIT}
+                          for k, J, where in table if k[0] == i and J)]
 
 
 # ------------------------------------------------------------------------------------------------ real: tests on triangulations

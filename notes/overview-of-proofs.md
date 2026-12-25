@@ -11,10 +11,14 @@ A row for each of the 633, with every draft, count and source, is in `results/ov
 for every size and as checked by the Lean kernel, by the public repository `github.com/jepatti/four-color` (commit c7883e4 of 2026-12-24,
 MIT licence); its page names Jeff Patti, with an AI assistant, as authors. The statements of L016, L017, L019 and L020 are there, and the
 reducers of L016 and L017 and of Theorems 0 to 3 of L019 as well; of L022 those on 12 and 363 (Theorem 7) and 326 and 409 (Theorem 12),
-and it names the other members that are there. For fans of single sizes the repository names earlier hand proofs by Franklin, Winn and
-Chojnacki, and for Fan2 with an even hub, which is not a theorem of L019, one by Franklin (see L016 and L019; the papers were not opened).
-Its proofs were not built or judged here. The note `notes/outside-families.md` has 17 families there, each reported from a stated size on,
-with 49 members among the 633; these are treated here in other drafts too (L010 nine, L011 one).
+and it names the other members that are there. **The same repository has the wheels of sixes and fives for every size:** the statements of
+L009, of Theorem A of L010 and of Theorems 1 and 6 of L022 are contained in its theorems `Wheels.reducible_pair`, `reducible_one` and
+`reducible_six`, which it credits to Franklin (1922), Winn (1938) and Birkhoff (1913), but for odd hubs, where it knows of no earlier
+proof of the general statement; the idea of the proofs of L009 and of Theorem 1 of L022 is there too. For fans of single sizes the
+repository names earlier hand proofs by Franklin, Winn and Chojnacki, and for Fan2 with an even hub, which is not a theorem of L019, one
+by Franklin (see L016 and L019; the papers were not opened). Its proofs were not built or judged here. The note
+`notes/outside-families.md` has 17 families there, each reported from a stated size on, with 49 members among the 633; these are treated
+here in other drafts too (L010 nine, L011 one). Its section 5 has the wheels.
 
 ## 1. The kinds of evidence
 
@@ -198,8 +202,8 @@ Readers are counted besides the writer; the column is shortened by hand from the
 | L019 | L004, L016 | L016 | (2.1) (3.3) | section 3 of L016; C0, C1, C2 of L004 | Two, and a third for the shorter table of Theorem 3 only. Theorems 0 and 1 all by hand by the second. By hand by nobody: Lemmas 13 to 27 of Theorem 2, 6 of the 20 lemmas of Theorem 3, the tables of Theorems 4 to 6. |
 | L020 | L016 | L016 | (2.1) | section 1, Lemmas 1 and 3 of L016 | Two, the first for an earlier version. The second read all lemmas and Theorem 1 by hand and followed 15 of 34 rows, 19 by programs only. The corrections after that are unread. |
 | L021 | none | none | (2.1) | one foundation for L010, L011 and Theorem T of L014 | Two, line by line, the first for an earlier wording. The corrections after the second are unread. |
-| L021b | L021 | L021 | (2.1) | continues L021 for the lists of L012, L015 and L018 and the case tables of L014 | One, line by line, with programs of their own for the lists within 60. The eight corrections after that, one of them in the proof of Lemma 7, are unread. |
-| L022, Theorems 1 and 4 to 6 | L021 | L021 | (2.1) |  | One, for an earlier form: the Row Lemma, crossing test and paths by hand, all tables by programs of their own. Unread: the change to L021 and L021b, the proof of Theorem 1, the lemma on a new vertex, the wording of Theorems 2 to 6. The tables of Theorems 7 to 20 have been followed by nobody. |
+| L021b | L021 | L021 | (2.1) | continues L021 for the lists of L012, L015 and L018 and the case tables of L014 | Two, line by line, with programs of their own for the lists within 60; the second read the proof of Lemma 7 as mended and followed three lists by pencil. The five corrections after that are unread. |
+| L022, Theorems 1 and 4 to 6 | L021 | L021 | (2.1) |  | Two, the first for an earlier form. The second read the general sections and Theorems 1 to 6 with all their lemmas by hand, and left the long lists of fronts and part of the colourings and paths to programs of his own. The seven corrections after that are unread. The tables of Theorems 7 to 20 have been followed by nobody. |
 | L022, Theorems 2, 3 and 7 to 20 | L021b, L021 | L021, L021b | (2.1) | Lemmas 7 and 8 of L021b; for Theorem 20 a lemma of its own on a new vertex | see above |
 
 ## 6. A proposal for the order of adoption
@@ -217,7 +221,7 @@ step before has, which would have to be read and adopted first.
 | 5 | **L010 with short lists** | 12, 24, 27, 38, 45, 46, 48, 350, 383 | none | 27 to 59 things to check, by its own count | the same foundation; the lists are tables |
 | 6 | **L014, Theorem T**: a seven with a triangle behind it | 70, 71, 72, 107, 108 | none | 34 to 50 things to check, by the rule of L011 | one argument for 9 configurations. By this count it is shorter than L010 for 45, 46, and *not* shorter than L010 and L011 for 92, 93, 107, 108 |
 | 7 | **L011, Theorems E, F, G** | 105, 396 | none | 22 to 46 things to check, by its own count | F is needed only if Theorem T is not taken |
-| 8 | **L012**: section 4 in words, and lists within 60 word by word | 3, 4, 25, 349 | L021b | 22 to 26 things to check, by its own count; L021b: 6 lemmas, 28 thousand characters | the first step with added edges and parts. L021b, the continuation of L021, stands in place of L004, L007, L008 and (3.3); one reader. It did not go through the arguments in words of L012 again |
+| 8 | **L012**: section 4 in words, and lists within 60 word by word | 3, 4, 25, 349 | L021b | 22 to 26 things to check, by its own count; L021b: 6 lemmas, 29 thousand characters | the first step with added edges and parts. L021b, the continuation of L021, stands in place of L004, L007, L008 and (3.3); two readers. Neither proved the arguments in words of L012 again |
 | 9 | **Lists within 60 by List only**: L012, L015, L018 | 6, 7, 14, 30, 31, 113, 134, 202, 325, 326, 329, 355, 368, 567, 583 | none | up to 60 by List, more word by word | the same foundation; whether List is enough has to be decided first |
 | 10 | **L020**, and **L019, Theorems 2 to 5** | 572, 633 | none | L020: 34 rows, 264 lines; L019: 116 lemmas with 243 lines | they rest on little (L016, L004), but no person has gone through all the cases; L020 rather than L017, because it has fewer cases (476 lines there) |
 | 11 | **L019, Theorem 6** | 405 | none | 171 lemmas with 366 lines | very long for one configuration |
@@ -240,7 +244,7 @@ the mended one).
 - *A choice at step 9.* By the strict column all the new lists here are above 60. If only that column counts, step 9 brings nothing.
 - *L022, Theorems 1 to 6* are in no step, since after step 5 they bring nothing new. They are families in words, with at most 6 lemmas
   each. Theorems 5 and 6 need only L021 and could take the place of the lists for 38 and 12 at step 5; Theorems 2 and 3 are other proofs
-  for 93 and 92. One reader tested the tables, but nobody has read the present wording.
+  for 93 and 92. A second reader has gone through them by hand. Theorems 1 and 6 are wheels that were reported outside before.
 - *L013, L017 and the case tables of L014* are in no step: L013's best list for 567 is longer than that of L018, L017 proves the theorem
   of L020 with more cases (both have had two readers), and the tables of L014 are longer by List than the lists of steps 8 and 9 or, for
   26, than the candidate in L018.
@@ -261,4 +265,4 @@ It passed over the case tables of L014. (4) It called L009 "the shortest text", 
 thousand characters. (5) It left out earlier hand proofs for fans, and that some colour sets of L017 were left to a program. *Not taken
 over:* that 12 is a member of Theorem A of L010; that asks for an even degree of the hub, and 12 has degree 5. *Later:* Franklin is
 credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021, and 8 and 9 on L021b too; the credit covers all drafts;
-L022 is in, with step 12.
+L022 is in, with step 12; the wheels of the outside repository are credited.

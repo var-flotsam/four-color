@@ -137,3 +137,30 @@ argument, for every even N, and Theorems 2 and 3 there treat the other two famil
   leave the graph smaller than the minimal counterexample. The reducers of section 3 have no small graph.
 - **If one of these theorems is published here,** the outside repository has to be named, for the statement and, where
   it is the same, for the reducer. L016, L017 and L019 do so.
+
+## 5. Wheels of sixes and fives, outside the 17 families
+
+*(Added on 2026-12-25, after a reader of the draft [L022](draft-L022-more-rows-of-fives.md) had found that this was
+missing; read by nobody but the writer.)* The same repository has theorems on wheels, a hub with all its neighbours and
+nothing behind them, where every neighbour is a six or a five. A *run* is a longest row of fives round the hub. The first
+four are for every size of the hub and are reported as checked by the Lean kernel (`lean/Extras/Wheels`; the table is that of
+`lean/Extras/README.md`, the remarks on history are from there and from `docs/lemmas.html`).
+
+| Name there | Neighbours of the hub | Credited there to | Here |
+|---|---|---|---|
+| `Wheels.reducible_pair` | sixes and pairs of fives in any order, at least one pair | Franklin 1922: one pair, even hub; he said that the odd case "could easily" be shown. No earlier proof known there of the odd case for every order | [L009](draft-L009-wheels.md); Theorem 1 of L022 |
+| `Wheels.reducible_one` | the same and one more five, so that just one run is odd | Winn 1938 for an even hub; the odd hub is their own as far as they know | even hub: Theorem A of [L010](draft-L010-merge-and-walk.md); odd hub, two sixes on each side of the single five and then a run of 2m fives: Theorem 6 of L022 |
+| `Wheels.reducible_six` | an even number of sixes | Birkhoff 1913 | L009 |
+| `Wheels.reducible_twoSix` | two sixes between two odd runs | Winn 1938 | – |
+| `Wheels.Single.reducible` | three or more sixes, two or more odd runs, at most 14 ring vertices: 54 wheels | – | – |
+
+`lean/Bernhart` has further classes with two or more odd runs, and seven and nine sixes. For one pair and otherwise sixes
+(`FCT.Map.no_franklin_wheel`) there is also a proof by hand: merge, give every neighbour of the hub its list of two
+colours, colour the circuit unless it is odd and all lists are equal, and settle that case by one Kempe step. That is
+the idea of the proofs of L009 and of Theorem 1 of L022.
+
+*Members among the 633.* Exactly five of the 633 are wheels with sixes and fives only (found with a few lines of program,
+which are not in the repository): 8, 19 and 100 without an odd run, 12 and 21 with one. So all five are special cases of
+the first two theorems. 8, 12, 19 and 21 also belong to families of section 1; 100 does not.
+
+That the theorems there contain ours was seen by comparing the statements. Nothing of them was built or judged here.

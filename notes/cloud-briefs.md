@@ -250,9 +250,10 @@ and for one of the two reducers of 325 the contraction of L021 has no sets of ve
 second lemma, with a drawing, covers them. L012, L014, L015, L018 and L021 are not changed but for
 pointers; section 5 of L021b has tables of the passages that would change on adoption, and of those that
 can stay. `src/check_foundation_lists.py` (with `src/foundation_lists.py`) checks the finite conditions,
-every line of these lists and the quotations of section 5; `src/test_foundation_lists.py` damages them. One
-reader has gone through the proofs and refuted nothing; the eight corrections made after that, one of them
-for a gap in the proof of Lemma 7, have been read by nobody but the writer. In the proposal for an order in
+every line of these lists and the quotations of section 5; `src/test_foundation_lists.py` damages them. Two
+readers, one after the other, have gone through the proofs and refuted nothing. The eight corrections made
+after the first, one of them for a gap in the proof of Lemma 7, were read by the second; the five made after
+the second, one of them in section 5 of L021 on the word "safe", have been read by nobody but the writer. In the proposal for an order in
 `notes/overview-of-proofs.md`, steps 8 and 9 now need L021b, and no step needs L007 or L008. L012's section
 4 (proofs in words) and the draft L013 were not gone through again for this. Nothing here is adopted or
 counted as coverage.
@@ -265,11 +266,13 @@ together) for 17 members that had no short proof, among them 220, 366, 385, 386,
 had only the long lists for a program. Nobody has followed the long tables. The finding is that short
 tables came out only for members that have a short proof already. Two of the families, F12 and F326, and
 the members 13, 333, 363 and 409 were reported earlier by the public repository
-`github.com/jepatti/four-color`. `src/check_more_rows.py` checks the tables without a size and that the
+`github.com/jepatti/four-color`, and so were Theorems 1 and 6 as a whole, as cases of its theorems on wheels
+(with the idea of the proof of Theorem 1). The same holds for L009 and for Theorem A of L010; the credit is
+in these drafts and in section 5 of `notes/outside-families.md` now. `src/check_more_rows.py` checks the tables without a size and that the
 draft has the same text; `src/test_more_rows.py` tries them on the configurations up to ring 17 (at
-random up to 21) and damages them. One reader went through an earlier form; the change to L021 and
-L021b, the proof of Theorem 1, the lemma on a new vertex and the wording have been read by nobody but
-the writer. Of the 64 statements that were found, 41 are only named, and no program here checks them.
+random up to 21) and damages them. Two readers, the first for an earlier form, refuted nothing; the second
+read the general sections and Theorems 1 to 6 by hand. The seven corrections after that have been read by
+nobody but the writer. Of the 64 statements that were found, 41 are only named, and no program here checks them.
 Tables for further families may follow. In `notes/overview-of-proofs.md` the long tables are the new
 step 12. Nothing here is adopted or counted as coverage.
 

@@ -27,6 +27,8 @@ change. Nothing in this text has been changed for it.
 reported earlier, as checked by the Lean kernel, that certain families of configurations are reducible for every size
 from a stated one on. Nine of the 14 configurations here belong to families there: 12, 21, 24, 27, 38, 48, 82, 344 and
 383. The families are named under "Prior work" in L021 and described in [outside-families.md](outside-families.md).
+Besides, **the whole of Theorem A** is there for every size, as the case of an even hub of `Wheels.reducible_one`
+(`lean/Extras/Wheels`), credited there to Winn (1938); see section 5 of that note. The paper was not opened here.
 Whether the smallest members are within the range stated there was not looked up; its reducers were not compared with
 the merges here, and its proofs were not built or judged.
 

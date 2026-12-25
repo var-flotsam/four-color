@@ -411,19 +411,21 @@ other type either, A_{m+1} ∪ … ∪ A_k is a union of blocks. ∎
 | windows and fans | L007, Lemmas 8 and 10 | Lemma 6 (a), (c) |
 | arc facts, tail family (Lemma T) | proved in L010 | Lemma 6 (b), (c), the same statements |
 
-(S1), (S2), (S3) are here the same statements as in section 1 of L010, and "pattern" and "block" have the same
-meaning. So **sections 2 to 7 of L010, sections 2 to 4 of L011 and section 2 of L014 stay as they are, word for
-word.** So do the Walk Lemma, the List Lemma, the arc facts and Lemma T in section 1 of L010 and the Parity fact in
-section 1 of L011. These paragraphs would change:
+(S1), (S2), (S3) are here the same statements as in section 1 of L010, but that (S2) asks for the sets J besides; and
+"pattern" and "block" have the same meaning. So **sections 2 to 7 of L010, sections 2 to 4 of L011 and section 2 of
+L014 stay as they are, word for word.** So do the Walk Lemma, the List Lemma, the arc facts and Lemma T in section 1
+of L010 and the Parity fact in section 1 of L011. These paragraphs would change:
 
 - **L010, top:** "What it rests on" (L021 in place of L004, L007, L009 and (3.3)), and in "Reading" the sentence on
   section 9.
 - **L010, section 1:** in "Configurations" the sentence that L004 and L007 need r ≥ 6; the paragraph "We use from
-  L007" with (S1), (S2), (S3); the paragraph on "proper", "non-crossing" and "safe", which would ask for (iii) of
-  Lemma 4 as well (section 7 below gives the sets for it; "non-crossing" then follows); the sentence "Safety is tested
-  with Lemma C of L004"; and the sentence that takes windows and fans from Lemmas 8 and 10 of L007. The first
-  paragraph there, on the minimal counterexample as in L009, and the remark on d = 5 in section 2 name L004 and L009
-  for another purpose and can stay.
+  L007" with (S1), (S2), (S3), where (S2) gets (iii) of Lemma 4 as a further condition (section 7 below gives the sets
+  for it; "non-crossing" then follows); the sentence "Safety is tested with Lemma C of L004"; and the sentence that
+  takes windows and fans from Lemmas 8 and 10 of L007. The first paragraph there, on the minimal counterexample as in
+  L009, and the remark on d = 5 in section 2 name L004 and L009 for another purpose and can stay.
+- **The words "proper", "non-crossing" and "safe" keep their meaning in L010.** The sets J belong to (S2) only and are
+  no part of "safe": Lemma 1 of L012 uses these words too, also for 324 and for a merge of 325, for which there are no
+  sets J ([L021b](draft-L021b-foundation-for-lists.md), section 1).
 - **L010, sections 9 and 12:** section 9 is no longer needed and can go, with the item "The same for all divisions
   into classes" in section 12; in "By hand only" there, L021 comes in place of L004, L007 and L009, and the words on
   section 9 go.
@@ -694,5 +696,7 @@ the merges here, and its proofs were not built or judged. L010 and L011 name tha
 - *What his false copies showed.* Of 30 false changes 25 were refused. The others were the two of (3) and three of the
   prose: hypothesis (iii) of Lemma 4 cut out, a bound in Lemma 3 lowered, and the column "Lemmas used" of section 10
   falsified. These three would be accepted still, as section 9 says.
-- *Later:* two pointers to the continuation L021b, in section 5 (item L014) and at the end of section 10. Nothing else
-  was changed.
+- *Later:* two pointers to the continuation L021b, in section 5 (item L014) and at the end of section 10. And a
+  correction in section 5, asked for by a reader of L021b: it had put the sets J into the paragraph of L010 that says
+  what "safe" is. Lemma 1 of L012 uses that word, and would then not speak of 324. Now they are a condition of (S2)
+  only. Nothing else was changed.

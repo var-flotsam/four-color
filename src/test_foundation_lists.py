@@ -2,9 +2,10 @@
 
 Usage: python -m src.test_foundation_lists [show]       (under a minute; exit code 0 only if every test comes out as said)
 
-1. The files with at most 60 by List and the case table of 26: rows of paths, added edges, colours, rings, names of lemmas, cases, swaps.
-2. The sets J, the shapes, sets of vertices with two walks around them. 3. The quotations in section 5 of the draft L021b. 4. Its tables
-and numbers. The files on disk are not touched. Twelve changes of a list are true and are accepted; with "show" they are printed.
+1. The files with at most 60 by List and the case table of 26: rows of paths, added edges, colours, rings, names of lemmas, cases, swaps,
+Rule R, turned places, lines by symmetry, tables of sides. 2. The sets J, the shapes, sets of vertices with two walks around them. 3. Single
+conditions of the tools, for paths, places and readings, that no change of a file shows. 4. The quotations in section 5 of the draft L021b.
+5. Its tables and numbers. The files on disk are not touched. Twelve changes of a list are true and are accepted; with "show" they are printed.
 """
 from __future__ import annotations
 
@@ -68,6 +69,9 @@ def one_list(C, libs, rng, d, k, name, text):
             a, b = m[6].split("; ")
             put(row, row.replace(m[6], f"{b}; {m[5].split(', ')[1]}"), "row: vertex of the path counted", "side|few")
             put(row, row.replace(m[6], f"{a}; {a}"), "row: one side counted twice", "side|few")
+            if (m[4], m[5].count(",")) in (("C3", 5), ("C4", 4)):             # two are asked for on each side: name one only
+                for one in T.counted(a):
+                    put(row, row.replace(m[6], f"{one}; {b}" if one > c.r else f"ring {one}; {b}"), f"row: one vertex on a side, {m[4]}", "few")
     for (e, b), z in ends.items():
         other = e[0] if z == e[1] else e[1]
         old = f"{e[0]}-{e[1]} and {{{', '.join(map(str, [x for x in merge if frozenset(x) == b][0]))}}}: {z}"
@@ -114,6 +118,34 @@ def one_list(C, libs, rng, d, k, name, text):
     for t in re.finditer(r"^ {5}\d[\d ]*  [abcd]+  .*\n", text, re.M):
         if d != "case_tables":
             put(t[0], "", "family: a swap left out", "without a swap", start=t.start())
+    # Rule R: one of the words above left out
+    for t in re.finditer(r"^([PQ]\d+ in place \d+\. [abcd]+  R (?:in place \d+ )?gives )(.*)$", text, re.M):
+        given = t[2].split(" and ")
+        for i in range(len(given)):
+            put(t[0], t[1] + " and ".join(given[:i] + given[i + 1:]), "Rule R: a word above left out", "the words above", start=t.start())
+    # a place turned by another symmetry of K, or by none
+    for t in re.finditer(r"( turned by )([\d ]+)$", text, re.M):
+        for s in [None] + [x for x in T.completion(c).symmetries() if x != T.numbers(t[2])]:
+            put(t[0], t[1] + " ".join(map(str, s)) if s else "", "place: turned by another symmetry", "another place", start=t.start())
+    # lines by symmetry: the reading turned by one, a letter changed
+    if d != "case_tables" and "\nby symmetry\n" in text:
+        for t in re.finditer(r"^([abcd]+)( is |: ).*, read ([\d ]+)\)$", text[text.index("\nby symmetry\n"):], re.M):
+            at, x = text.index("\nby symmetry\n") + t.start(), t[3].split()
+            put(t[0], t[0].replace(f"read {t[3]})", f"read {' '.join(x[1:] + x[:1])})"), "by symmetry: reading turned by one", start=at)
+            put(t[0], change_letter(t[1], rng.randrange(len(t[1])), rng) + t[0][len(t[1]):], "by symmetry: a letter", start=at)
+    # tables of sides: a vertex moved to another side, so that an edge joins two sides; a ring vertex left out of an arc
+    if d != "case_tables":
+        S = T.completion(c)
+        sides = list(re.finditer(r"^side ([\d ]+), arc ([\d ]+)$", text, re.M))
+        for s in sides:
+            for x in s[1].split():
+                if any(y in S.rows[x] for y in s[1].split() if y != x):
+                    o = next(z for z in sides if z is not s)
+                    new = {s[0]: f"side {' '.join(y for y in s[1].split() if y != x)}, arc {s[2]}", o[0]: f"side {o[1]} {x}, arc {o[2]}"}
+                    changed = re.sub(r"^side .*$", lambda z: new.get(z[0], z[0]), text, flags=re.M)
+                    refused("sides: a vertex moved to another side", (name, x), lambda: whole(changed), "an edge between two")
+            for x in s[2].split():
+                put(s[0], f"side {s[1]}, arc {' '.join(y for y in s[2].split() if y != x)}", "sides: a ring vertex less in an arc", start=s.start())
     # sets J: one vertex less; a vertex in two sets
     J = T.find_sets(c, merge, edges)
     if J:
@@ -123,6 +155,58 @@ def one_list(C, libs, rng, d, k, name, text):
                         r"\(iii\)|\(iv\)")
         if len(J) > 1:
             refused("sets J: a common vertex", name, lambda: T.check_sets(c, merge, edges, {**J, next(iter(J)): tuple(c.K)}), "meet")
+
+
+def conditions(C, libs):
+    """Conditions of the tools that no file shows, each by itself, on the first cases that there are."""
+    # paths: a ring vertex whose image differs from that of one end only (C4); two ring vertices without a common neighbour (both)
+    for kind, edges, name, limit in (("C4", 3, "path: a ring vertex that differs from one end only", 200),
+                                     ("C4", 4, "path: two ring vertices without a common neighbour, C4", 100),
+                                     ("C3", 5, "path: two ring vertices without a common neighbour, C3", 100)):
+        for c in C.values():
+            for u, w in combinations(range(1, c.r + 1), 2):
+                if w in c.nb[u] or done[name] >= limit:
+                    continue
+                for path in T.paths(c, u, w, edges):
+                    if len(path) != edges + 1:
+                        continue
+                    s = [sorted(x) for x in T.sides_of(c, path)]
+                    for one, other in (s, s[::-1]):
+                        inner = [v for v in other if v > c.r]
+                        if len(inner) < 2:                       # the other side is in order
+                            continue
+                        ring = [y for y in one if y <= c.r]
+                        if edges == 3:
+                            for y in ring:
+                                if T.differ(c, y, u) != T.differ(c, y, w):
+                                    refused(name, (c.number, path, y), lambda: T.check_printed(c, kind, path, [[y], inner]), "is not admitted")
+                        else:
+                            ends = (lambda y: T.common(c, y, u) or T.common(c, y, w)) if kind == "C3" else \
+                                (lambda y: T.differ(c, y, u) and T.differ(c, y, w))
+                            for y, z in combinations([y for y in ring if ends(y)], 2):
+                                if not set(c.nb[y]) & set(c.nb[z]) & set(c.K):
+                                    refused(name, (c.number, path, y, z), lambda: T.check_printed(c, kind, path, [[y, z], inner]), "too few")
+    # facts: one that is known at a place, cited at another place; a reading that is no symmetry, for a word that has the letters
+    for d, k, f in Ch.files():
+        if d == "case_tables":
+            continue
+        text = f.read_text(encoding="utf-8")
+        book, _ = Ch.read_file(d, k, text, C[Ch.reducer_of(text)[0]], libs)
+        for name, (at, u) in book.local.items():
+            T.check_reason(book, at, u, name)
+            for other, (shape, _) in book.places.items():
+                if other != at and shape.q == len(u):
+                    refused("place: a fact of another place", (f.name, name, other), lambda: T.check_reason(book, other, u, name), f"^{name}: ")
+        q = book.top.q
+        turns = [tuple((s + e * i) % q + 1 for i in range(q)) for s in range(q) for e in (1, -1)]
+        for name, words in list(book.main.items())[:1]:
+            u = min(words)
+            for t in turns:
+                w = "".join(u[t.index(i)] for i in range(1, q + 1))
+                if t in book.top.symmetries():
+                    T.check_reason(book, None, w, name, u, t)
+                else:
+                    refused("reading: no symmetry", (f.name, name, t), lambda: T.check_reason(book, None, w, name, u, t), "is no symmetry")
 
 
 def shapes(C, libs, rng):
@@ -197,7 +281,7 @@ def main(show):
     C, rng = T.configurations(), random.Random(7)
     libs = Ch.libraries()
     try:
-        lists(C, libs, rng), shapes(C, libs, rng), passages(), text(C, rng)
+        lists(C, libs, rng), conditions(C, libs), shapes(C, libs, rng), passages(), text(C, rng)
     except Refused as e:
         print("FAILED:", e)
         return 1
@@ -210,6 +294,9 @@ def main(show):
         for x in a if show or wrong else ():
             print("   ", x)
     n = sum(map(len, accepted.values()))
+    if f"({sum(done.values())} tests, " not in Ch.TEXT.read_text(encoding="utf-8"):
+        print("the draft L021b, section 6, gives another number of tests")
+        bad = True
     print(f"{sum(done.values())} tests, " + ("NOT all as expected" if bad else f"all as expected; {n} changes accepted, as listed in MAY"))
     return int(bad)
 
