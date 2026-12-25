@@ -1,6 +1,6 @@
 configuration 11
 ring 10
-status proof
+status candidate
 merge {1, 9} {2, 4} {5, 7}
 added edges 1-5
 symmetries (5 4 3 2 1 10 9 8 7 6)
@@ -92,8 +92,8 @@ step 5, read 5 4 3 2 1 10 9 8 7 6: abcbdadbab abcbdadbac
 step 14, read 5 4 3 2 1 10 9 8 7 6: abcbcacdac
 step 16, read 5 4 3 2 1 10 9 8 7 6: abcbcacbac
 count
-13 pairs, 4 colourings, 1 (no word is missing), 40 cases, 1 symmetry: 59
+13 pairs, 4 colourings, 1 (no word is missing), 48 cases, 1 symmetry: 67
 word and line: 62
 by the rule of L011: 84
-as in L012, list: 96
+as in L012, list: 108
 as in L012, word by word: 136

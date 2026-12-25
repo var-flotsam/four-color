@@ -44,7 +44,6 @@ REASON = {
 }
 # (table and line, or case; column; new text) -> why it is right
 SIDE, SAME = "this vertex is on the same side of the path", "this names the same set"
-RENAMED = "in the first kind the words with n₁ = d are renamed or belong to A1"
 ARC = "under ab | cd the positions 1 and 2 are always in one arc"
 COUNT, FIVE, XS = "Counted on the two sides", "h, y₃, y₂, y₁, s", "The x_j"
 HARMLESS: dict[tuple, str] = {
@@ -63,7 +62,6 @@ HARMLESS: dict[tuple, str] = {
     ("A3", XS, "walk from b, end not b"): "the program takes x₁ = c first, and this walk exists",
     ("B4", XS, "walk from b, end not b"): "from b the first step along n₁ = d is c, and then it is the walk of (∗)",
     ("B4", XS, "x₁ = c, walk on, end not b"): "this is the walk of (∗)",
-    ("A5", "For", "n₁ = d"): RENAMED, ("A6", "For", "n₁ = d"): RENAMED,
 }
 
 
@@ -87,7 +85,7 @@ def others(column: str, cell: str, name: str) -> list[str]:
     if column == "For":
         pool = (["first kind, or 5 = d", "5 = c", "5 = d", "first kind", "second kind", "all"] if name == "CASES K" else
                 ["all", "first kind", "second kind", "n₁ = b", "n₁ = c", "n₁ = d", "n_m = c", "n₁ = c or n_m = c",
-                 "n₁ = c or n_m = b", "second kind, n₁ = d", "first kind, n₁ = d", "second kind, n₁ = b"])
+                 "n₁ = c or n_m = b", "second kind, n₁ = d", "all, n₁ = d", "first kind, n₁ = d", "second kind, n₁ = b"])
         out = pool + ["", cell.replace("₁", "₂")]
     elif column == "Split":
         out = ["ab | cd", "ac | bd", "ad | bc", "ab | dd"]
@@ -204,7 +202,7 @@ def damage_text(cfgs, draft: str) -> None:
                 refused(lambda: run(new), {"member", "draft"}, f"member {c[0]}, column {i + 1}: {x}")
         refused(lambda: run(draft.replace(ln + "\n", "")), {"member"}, f"without {c[0]}")
     text = two.Text(draft)
-    for x in two.beyond_sentences(cfgs, text):
+    for x in [*two.beyond_sentences(cfgs, text), two.window_sentence(text)]:
         need(x in text.flat, "test", x)
     for place, all_of in two.REASONS.items():
         for x in all_of:

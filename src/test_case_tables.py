@@ -1,8 +1,9 @@
 """Damage tests for check_case_tables: the files in results/case_tables/ and the tables of the draft L014.
 
-Usage: python -m src.test_case_tables     (about two minutes; exit code 0 if every damage is refused for an expected reason)
+Usage: python -m src.test_case_tables     (about a minute and a half; exit code 0 if every damage is refused for an expected reason)
 
-1. Files: every entry of every file with a proof is changed, one at a time (for the candidates a fifth of the changes): the head, the lists of neighbours, the paths, the lines of
+1. Files: every entry of every file with a proof, and of 11 and 33, is changed, one at a time (for the other candidates a
+   fifth of the changes): the head, the lists of neighbours, the paths, the lines of
    "words that extend", and in the steps every word, split, condition, swap, colouring and reference; lines are left out,
    exchanged and doubled; the list "by symmetry" and all counts. Where a change gives another right line (a colouring that
    fits as well, a swap that gives a word that is settled too), `right` shows this with a program of its own, which goes
@@ -25,6 +26,7 @@ from .merge_walk import Rejected, need
 from .rsst_format import parse
 
 SHARE = 0.2                 # of the changes to the files of candidates that are tried, drawn at random with a fixed seed
+WHOLE = RESULTS + (11, 33)  # the files that get all changes
 SEEN: Counter = Counter()
 RIGHT: Counter = Counter()
 
@@ -204,7 +206,7 @@ def damage_file(c, text: str, rng) -> None:
         """Line i becomes `new`; a list of lines may be put in its place."""
         put = new if isinstance(new, list) else [new]
         need(put != [lines[i]], "test", f"{what}: nothing changed in {lines[i]}")
-        if t.status == "candidate" and rng.random() > SHARE:
+        if t.index not in WHOLE and rng.random() > SHARE:
             return
         refused(lambda: check(lines[:i] + put + lines[i + 1:]), reasons, f"{t.index}: {what}: {lines[i]!r} -> {new!r}", right)
 
@@ -406,7 +408,7 @@ def damage_draft(draft: str, tables, found) -> None:
                 need(changed != block, "test", ln)
                 refused(lambda: run(draft[:begin] + changed + draft[end:]), {"draft"}, f"{name}: {ln!r} -> {x!r}")
         refused(lambda: run(draft.replace(f"<!-- END {name} -->", "")), {"draft"}, f"mark {name}")
-    for x in case.sentences(found):
+    for x in [*case.sentences(found), *case.RULES]:
         refused(lambda: run(re.sub(r"\s+".join(map(re.escape, x.split())), "", draft)), {"draft"}, f"sentence {x}")
     refused(lambda: run(draft + "\n`src/no_such_file.py`\n"), {"draft"}, "a file that does not exist")
 

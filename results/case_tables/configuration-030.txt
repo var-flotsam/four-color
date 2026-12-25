@@ -75,7 +75,7 @@ steps
     2 ≁ 8        D(8)           E bdccdaac
     otherwise    D(5)           E dcaabdca
 count
-11 pairs, 7 colourings, 1 (no word is missing), 31 cases: 50
+11 pairs, 7 colourings, 1 (no word is missing), 34 cases: 53
 word and line: 67
 by the rule of L011: 73
 as in L012, list: 113

@@ -3,11 +3,12 @@
 **Status:** draft (hand proofs and tables; the finite steps are checked by computer, see section 7; not adopted; not
 formalized). Nothing here is counted as coverage: that is decided in `lemmas/`.
 
-*Reading.* Two readers, one after the other. The first went through an earlier version and refuted no proof, but found a
+*Reading.* Three readers, one after the other. The first went through an earlier version and refuted no proof, but found a
 gap (a symmetry was used without a reason) and wrong statements about the text; they were mended. The second read the
 mended text with programs written separately, carried out Theorem T by pencil for 70 and 71 and the table of 26 completely,
-refuted nothing, and asked for ten corrections; see "Record" at the end. What was changed when the text was put into this
-file has been read by nobody else.
+refuted nothing, and asked for ten corrections. The third read this file and the tables in `results/case_tables/`, again with
+separate programs, and refuted no proof and no line of a table; the counting and some wording were wrong, and by the mended
+count 11 and 33 are candidates and no longer results. See "Record" at the end. These last changes have been read by nobody else.
 
 **What it rests on.** Section 1 of the **draft** [L010](draft-L010-merge-and-walk.md), whose terms are used without
 repeating them: 4-colouring, minimal counterexample T, configuration K, ring 1, …, r, free completion, "appears", the set S
@@ -26,78 +27,81 @@ names of the colours count as one. In the tables a colour is often said to stand
 - **Theorem T** (section 2, in words, with a free parameter): nine configurations with a hub, 45, 46, 70, 71, 72, 92, 93, 107
   and 108. New among them are **70, 71 and 72**: L011 has for them only candidates with lists of 33, 33 and 56 lines. Of
   the lists only one window is left for each configuration with m = 4: five swaps for 45 and 72, four for 46, 70 and 71.
-- **Case tables** (sections 3 and 4) for nine configurations without a hub: 26 of ring size 9 and 11, 14, 30, 31, 33, 113,
-  325 and 326 of ring size 10. **They are tables, not arguments in words**, and whether they are short depends on how one
-  counts, see below. Seven more, with more than 60 things to check by the main count, are *candidates*, not results.
+- **Case tables** (sections 3 and 4) for seven configurations without a hub: 26 of ring size 9 and 14, 30, 31, 113, 325 and
+  326 of ring size 10. **They are tables, not arguments in words**, and whether they are short depends on how one counts, see
+  below. Nine more, with more than 60 things to check by the main count, are *candidates*, not results.
 
 <!-- BEGIN TABLES -->
 | Configuration | Ring | Merge | Added edges | Words | Not extending | Steps | Words with patterns | Things to check |
 |---|---|---|---|---|---|---|---|---|
-| 26 | 9 | {1, 6, 8}, {3, 5} | none | 27 | 19 | 15 | 185 | 47 |
-| 11 | 10 | {1, 9}, {2, 4}, {5, 7} | 1–5 | 54 | 10 | 16 | 218 | 59 |
+| 26 | 9 | {1, 6, 8}, {3, 5} | none | 27 | 19 | 15 | 185 | 53 |
 | 14 | 10 | {3, 5, 7, 9} | 1–3 | 54 | 5 | 6 | 74 | 38 |
-| 30 | 10 | {1, 5}, {7, 9} | 1–3, 6–10 | 72 | 18 | 11 | 323 | 50 |
-| 31 | 10 | {1, 3, 5, 7} | 1–9 | 54 | 13 | 10 | 277 | 41 |
-| 33 | 10 | {1, 5, 7, 9}, {2, 4} | none | 41 | 29 | 14 | 632 | 57 |
-| 113 | 10 | {1, 7, 9}, {3, 5} | 2–6 | 54 | 20 | 8 | 310 | 45 |
-| 325 | 10 | {1, 3, 9}, {4, 6, 8} | none | 41 | 33 | 7 | 269 | 37 |
-| 326 | 10 | {1, 3}, {5, 7}, {8, 10} | 1–5 | 54 | 6 | 10 | 109 | 47 |
-| 9 (candidate) | 10 | {1, 6}, {2, 4}, {8, 10} | none | 54 | 46 | 15 | 271 | 64 |
-| 10 (candidate) | 10 | {1, 9}, {4, 6} | 1–3, 1–4, 4–8 | 72 | 38 | 18 | 381 | 71 |
-| 13 (candidate) | 10 | {1, 9}, {4, 6} | 1–4, 1–7, 2–4 | 72 | 14 | 18 | 253 | 73 |
-| 29 (candidate) | 10 | {1, 7}, {3, 5} | 1–3, 1–9 | 72 | 28 | 13 | 364 | 61 |
-| 329 (candidate) | 10 | {1, 9}, {2, 8}, {3, 5} | 2–6 | 54 | 19 | 18 | 261 | 68 |
-| 567 (candidate) | 10 | {1, 9}, {3, 5}, {6, 8} | 2–6 | 54 | 6 | 11 | 155 | 61 |
-| 115 (candidate) | 11 | {1, 3}, {4, 6, 8}, {9, 11} | none | 81 | 13 | 19 | 359 | 80 |
+| 30 | 10 | {1, 5}, {7, 9} | 1–3, 6–10 | 72 | 18 | 11 | 323 | 53 |
+| 31 | 10 | {1, 3, 5, 7} | 1–9 | 54 | 13 | 10 | 277 | 42 |
+| 113 | 10 | {1, 7, 9}, {3, 5} | 2–6 | 54 | 20 | 8 | 310 | 47 |
+| 325 | 10 | {1, 3, 9}, {4, 6, 8} | none | 41 | 33 | 7 | 269 | 40 |
+| 326 | 10 | {1, 3}, {5, 7}, {8, 10} | 1–5 | 54 | 6 | 10 | 109 | 49 |
+| 9 (candidate) | 10 | {1, 6}, {2, 4}, {8, 10} | none | 54 | 46 | 15 | 271 | 71 |
+| 10 (candidate) | 10 | {1, 9}, {4, 6} | 1–3, 1–4, 4–8 | 72 | 38 | 18 | 381 | 80 |
+| 11 (candidate) | 10 | {1, 9}, {2, 4}, {5, 7} | 1–5 | 54 | 10 | 16 | 218 | 67 |
+| 13 (candidate) | 10 | {1, 9}, {4, 6} | 1–4, 1–7, 2–4 | 72 | 14 | 18 | 253 | 76 |
+| 29 (candidate) | 10 | {1, 7}, {3, 5} | 1–3, 1–9 | 72 | 28 | 13 | 364 | 64 |
+| 33 (candidate) | 10 | {1, 5, 7, 9}, {2, 4} | none | 41 | 29 | 14 | 632 | 66 |
+| 329 (candidate) | 10 | {1, 9}, {2, 8}, {3, 5} | 2–6 | 54 | 19 | 18 | 261 | 73 |
+| 567 (candidate) | 10 | {1, 9}, {3, 5}, {6, 8} | 2–6 | 54 | 6 | 11 | 155 | 64 |
+| 115 (candidate) | 11 | {1, 3}, {4, 6, 8}, {9, 11} | none | 81 | 13 | 19 | 359 | 90 |
 <!-- END TABLES -->
 
 "Words" is the number of words that the merge and the added edges allow, "Not extending" the number of those that the table
 has to settle. "Words with patterns" is the number of pairs of a word of a step and a pattern that a program goes through.
 
 **How things are counted.** *Things to check*, the main count: one for each pair of ring vertices in the table of paths; one
-for each colouring that extends words; one for "no word is missing"; one for each symmetry (that it is one); and one for each
-*case*, that is for each line of a step, or two if two results stand in the line. **This count is kind.** A line stands for
-several words and for many patterns; "no word is missing" means looking through all words; a colouring in a line has to be
-compared with the word, and is not counted. Lists of swaps, as in L012, are counted there in a stricter way. So the
+for each colouring that extends words; one for "no word is missing"; one for each symmetry (that it is one); and the *cases*:
+one for each line of a step, and one more for each further result that is named in the line; "step 3, 4" names two, as "step 3
+or step 4" would, because the reader has to find which of them holds. **This count is kind.** A line stands for several words and
+for many patterns; "no word is missing" means looking through all words; a colouring in a line has to be compared with the word,
+and is not counted. Lists of swaps, as in L012, are counted there in a stricter way. So the
 second table gives four other counts:
 
 - *Word and line*: in place of the cases, one for each word of a step together with each line that is used for this word.
-  This is neither of the columns of L012. It is smaller than the main count for 13, 14, 326 and 567, because it counts two
-  results in one line once.
+  This is neither of the columns of L012. It is smaller than the main count for 11, 13, 14, 115, 326 and 567, because it counts
+  several results in one line once.
 - *By the rule of L011*: one for each line and one more for each colouring that is named in it. L011 counts "one for each
   case of a Kempe step and one more if a new colouring has to be checked there"; this is how that rule is read here.
 - *List (L012)* and *Word by word (L012)*: the two columns of L012. In place of the cases stands one for each word of a step
   together with each new word that its swaps give, over all patterns; one is added for each word that is settled only by a
-  symmetry; the symmetries themselves are not counted. The second column has one for each word that extends in place of one
-  for each colouring.
+  symmetry, whether it extends or is led to a step; the symmetries themselves are not counted. The second column has one for each
+  word that extends, by a symmetry or not, in place of one for each colouring; so there only the words that are led to a step by
+  a symmetry are added.
 
 <!-- BEGIN COUNTS -->
 | Configuration | Things to check | Word and line | By the rule of L011 | List (L012) | Word by word (L012) |
 |---|---|---|---|---|---|
-| 26 | 47 | 59 | 67 | 94 | 101 |
-| 11 | 59 | 62 | 84 | 96 | 136 |
-| 14 | 38 | 36 | 48 | 53 | 94 |
-| 30 | 50 | 67 | 73 | 113 | 160 |
-| 31 | 41 | 50 | 57 | 121 | 158 |
-| 33 | 57 | 89 | 85 | 171 | 182 |
-| 113 | 45 | 73 | 64 | 106 | 135 |
-| 325 | 37 | 50 | 46 | 102 | 109 |
-| 326 | 47 | 45 | 61 | 65 | 108 |
-| 9 (candidate) | 64 | 84 | 88 | 154 | 160 |
-| 10 (candidate) | 71 | 85 | 99 | 168 | 199 |
-| 13 (candidate) | 73 | 67 | 98 | 106 | 156 |
-| 29 (candidate) | 61 | 77 | 83 | 142 | 181 |
-| 329 (candidate) | 68 | 76 | 93 | 137 | 164 |
-| 567 (candidate) | 61 | 57 | 79 | 75 | 114 |
-| 115 (candidate) | 80 | 87 | 111 | 153 | 213 |
+| 26 | 53 | 59 | 67 | 94 | 101 |
+| 14 | 38 | 36 | 48 | 61 | 94 |
+| 30 | 53 | 67 | 73 | 113 | 160 |
+| 31 | 42 | 50 | 57 | 121 | 158 |
+| 113 | 47 | 73 | 64 | 106 | 135 |
+| 325 | 40 | 50 | 46 | 102 | 109 |
+| 326 | 49 | 45 | 61 | 74 | 108 |
+| 9 (candidate) | 71 | 84 | 88 | 154 | 160 |
+| 10 (candidate) | 80 | 85 | 99 | 176 | 199 |
+| 11 (candidate) | 67 | 62 | 84 | 108 | 136 |
+| 13 (candidate) | 76 | 67 | 98 | 118 | 156 |
+| 29 (candidate) | 64 | 77 | 83 | 147 | 181 |
+| 33 (candidate) | 66 | 89 | 85 | 171 | 182 |
+| 329 (candidate) | 73 | 76 | 93 | 137 | 164 |
+| 567 (candidate) | 64 | 57 | 79 | 86 | 114 |
+| 115 (candidate) | 90 | 87 | 111 | 153 | 213 |
 <!-- END COUNTS -->
 
-**The limit of about 60 is kept by the main count only.** By word and line 14, 26, 31, 325 and 326 have at most 60, by the
-rule of L011 14, 31 and 325, by the column "List" of L012 only 14, and by its column "Word by word" none. In particular 26
-has 47 things to check by the main count, but 94 (list) and 101 (word by word) counted as in L012, which is *more* than the
+**All seven stay within about 60 only by the main count.** By word and line 14, 26, 31, 325 and 326 have at most 60, by the rule
+of L011 14, 31 and 325, by the column "List" of L012 none (14 has 61), and by its column "Word by word" none. In particular 26
+has 53 things to check by the main count, but 94 (list) and 101 (word by word) counted as in L012, which is *more* than the
 78 and 92 of the list for 26 in L012, a candidate there. What the tables here gain is real only for a reader who
 takes a question "is p in the same block as q?", asked once for all patterns and several words, as one thing. The line
-between results and candidates is a line of the rule as well: 29 and 567 have 61.
+between results and candidates is a line of the rule as well: 29 and 567 have 64. If a list of steps counted once, 11 and 33
+would have 59 and 57 and be within 60; an earlier version counted so without saying it.
 
 ## 1. Added edges
 
@@ -152,8 +156,8 @@ For the other pairs, in both kinds:
 
 *Constant colourings.* Let A have the colour a and 2 and 4 the colour b. The labels are b, c or d; the vertex 3 is a or, after
 renaming, c. If 3 = c we speak of a *c-word*, if 3 = a of an *a-word*. In the second kind 5 is c or d, and for a-words we
-rename so that 5 = c. In all tables below h = a, unless something else is said; then the x_j form a walk: x_j differs from
-n_j and from x_{j−1}, x₁ also differs from s, and x_m differs from s.
+rename so that 5 = c. In all tables below h = a, unless something else is said. Where h = a, the x_j form a walk: x_j
+differs from n_j and from x_{j−1}, x₁ also differs from s, and x_m differs from s. (Where h = c, in 2.2, the x_j are given one by one.)
 
 > **Rule.** A c-word extends if the walk from b along n₁, …, n_m is not forced to b: take h = a, s = b, y₃ = a, and for y₁, y₂
 > the colours c, d in the order for which y₂ ≠ 5 (in the first kind any order).
@@ -162,26 +166,26 @@ n_j and from x_{j−1}, x₁ also differs from s, and x_m differs from s.
 
 Let κ be a c-word for which the walk from b is forced and returns to b. If this walk avoids c, it alternates between b and d;
 then all labels are c and m is even. This word (in the second kind: these two words, 5 = c and 5 = d) is called W and settled
-first, in 2.2. Otherwise let i be the first time with x_i = c, and P the vertex n_i. The labels before P are c; P is b or d;
+first, in 2.2. Otherwise let i be the first time with x_i = c, and Q the vertex n_i. The labels before Q are c; Q is b or d;
 x_{i−1} is the other one of b, d, call it β; and i < m, because the walk ends in b.
 
 <!-- BEGIN CASES K -->
 | Case | For | Split | If | Swap | h, y₃, y₂, y₁, s | The x_j |
 |---|---|---|---|---|---|---|
-| K1 | first kind, or 5 = d | ac \| bd | 2 ≁ P | D(2) | a, a, c, b, d | walk from d, end not d |
-| K2 | first kind, or 5 = d | ac \| bd | 2 ~ P | D(z) | a, d, a, c, d | d and b in turn from s to x_{i−1}; x_i = β; walk on, end not d |
+| K1 | first kind, or 5 = d | ac \| bd | 2 ≁ Q | D(2) | a, a, c, b, d | walk from d, end not d |
+| K2 | first kind, or 5 = d | ac \| bd | 2 ~ Q | D(z) | a, d, a, c, d | d and b in turn from s to x_{i−1}; x_i = β; walk on, end not d |
 | K3 | 5 = c | ab \| cd | 3 ~ 5 | {4} | a, d, b, c, d | walk from d, end not d |
 | K4 | 5 = c | ab \| cd | 3 ≁ 5 | D(3) | a c-word with 5 = d, after the exchange of the names c and d | |
 <!-- END CASES K -->
 
 *K1.* The positions 4 and, in the second kind, 5 are b or d after the swap, whether or not they are in D(2), so the colours
-fit. The labels before P are still c, and P is unchanged. So the new walk from d is the old one with b and d exchanged up to
-time i − 1, and there it is at the colour of P: step i is free. By the Walk Lemma (a) some walk ends in a colour other than d.
+fit. The labels before Q are still c, and Q is unchanged. So the new walk from d is the old one with b and d exchanged up to
+time i − 1, and there it is at the colour of Q: step i is free. By the Walk Lemma (a) some walk ends in a colour other than d.
 
-*K2.* The stretch Z from z to the position before P has only the colours a and c, so it is one arc. Between 2 and P lie the
+*K2.* The stretch Z from z to the position before Q has only the colours a and c, so it is one arc. Between 2 and Q lie the
 arc {3}, the arc Y that consists of 4 (and 5), and Z. If 2 ~ 4, then {3} and Z are blocks by arc fact (i); if not, {3} ∪ Z is a
-block by arc fact (ii). In both cases D(z) consists of Z and perhaps 3. After the swap z and the vertices of B before P are c,
-and the labels before P are a. So x_j with j < i sees a and c and is b or d; x_i sees c, P and h = a, so it is β, and this is
+block by arc fact (ii). In both cases D(z) consists of Z and perhaps 3. After the swap z and the vertices of B before Q are c,
+and the labels before Q are a. So x_j with j < i sees a and c and is b or d; x_i sees c, Q and h = a, so it is β, and this is
 not x_{i−1}, because the alternation now starts with s = d and not with b. From β we go on along n_{i+1}, …, n_m. If the walk
 from β were forced to d, compare it with the old walk, which goes from c to b, forced, along the same labels: by the Walk Lemma
 (b) the ends {b, d} would be the starts {c, β}, which is false. So there is a walk that does not end in d.
@@ -213,6 +217,8 @@ change edges; so for every pattern one of them is a block (a window, L010, secti
 | 66P | ad \| bc | {1} | h = c, s = b, y₃, y₂, y₁ = d, c, a if 5 = d and a, d, c if not; x = d, b, d, a |
 | 66P | ad \| bc | the arc of 2 | rule |
 <!-- END CASES W -->
+
+In the table "if 5 = d" speaks of the ring vertex 5 of the second kind; in the first kind the other colours, after "and", are taken.
 
 *Why the rule applies.* In the lines marked "rule" that change one label vertex the walk from b meets a free step. For the row
 6P6: with n₁ = d it goes to c, and the next label is c; with n₂ = n₃ = d it is at d at time 1; with n₄ = d it is at d at time 3.
@@ -287,7 +293,7 @@ vertices, that is, all of them; none has m = 4 and the row 6666.
 <!-- BEGIN MEMBERS -->
 | Configuration | Kind | Row | K | Ring | Pairs for safety | Things to check | By the rule of L011 |
 |---|---|---|---|---|---|---|---|
-| 45 | first | 6P6 | 15; 11; 12, 13, 17; 14, 18, 19, 16 | 1 2 3 4 5 6 7 8 9 10 | 15 | 29 | 35 |
+| 45 | first | 6P6 | 15; 11; 12, 13, 17; 14, 18, 19, 16 | 1 2 3 4 5 6 7 8 9 10 | 15 | 29 | 34 |
 | 46 | first | P66 | 15; 11; 12, 13, 17; 14, 18, 19, 16 | 1 2 3 4 5 6 7 8 9 10 | 15 | 30 | 36 |
 | 70 | second | 66P | 14; 12; 17, 16, 20; 15, 19, 18, 13 | 1 11 10 9 8 7 6 5 4 3 2 | 15 | 40 | 50 |
 | 71 | second | P66 | 14; 12; 16, 17, 20; 13, 18, 19, 15 | 7 8 9 10 11 1 2 3 4 5 6 | 15 | 40 | 50 |
@@ -301,10 +307,12 @@ vertices, that is, all of them; none has m = 4 and the row 6666.
 *The count.* Pairs for safety + 1 rule + 1 for i and W + cases K1, K2 (second kind: K1 to K4) + for m = 4 the words W: 1 window and
 one for each line of the table in 2.2, 3 for the row 6P6 and 4 for the others + a-words: first kind A0 to A4 and 1 for "every a-word
 is settled"; second kind A0 to A6, 2 for (∗∗) and for who is left, and B1 to B5. *By the rule of L011* there is one more for each new
-choice of colours h, y₃, y₂, y₁, s (B2 repeats A1, A3 repeats A2, A5 repeats K2, B5 repeats B4); **this column is to be compared with the counts of
+choice of colours h, y₃, y₂, y₁, s in the tables, the rule itself apart (B2 repeats A1, A3 repeats A2, A5 repeats K2, B5 repeats B4). For
+the words W this means the choices that differ, whether they stand in two lines or in one line for 5 = c and for 5 = d: one for 45,
+where {z+2} and {z+4} have the same, two for 46 and 72, three for 70 and 71. **This column is to be compared with the counts of
 L010 and L011.** There 92 and 93 have 30 and 107 and 108 have 46. So for these four Theorem T is not shorter; it is one argument for
-both fronts. It needs no list, and for odd m no condition on the row, where Theorem F asked for a pair that is not x₂x₃, and
-Theorem C, for m = 5, for some pair. The idea is to look only at the first and the last label of an a-word.
+both fronts. For odd m it needs no list and no condition on the row (for m = 4 there is the table of the words W), where Theorem F asked for a
+pair that is not x₂x₃, and Theorem C, for m = 5, for some pair. The idea is to look only at the first and the last label of an a-word.
 
 ## 3. How to read a case table
 
@@ -325,8 +333,9 @@ used**, so "otherwise" means that no condition above it holds. The condition is 
 about the colour of a position in the word. (Positions of different type are never in one block; then p ≁ q holds.) Next stands
 the union of blocks that is swapped. As D(p) is a block of the pattern at hand, the swap is legal in every case. Then comes the
 result: E with colours of the vertices of K that fit the new word, or "step n", which means that the new word, up to the names of
-the colours and a symmetry, is one of step n, an earlier one. If two results stand in a line, one of them holds for each word and
-pattern, and the reader has to find which. So by (S1) and (S3) no word of the step is in S. A step may treat a word that is not
+the colours and a symmetry, is one of step n, an earlier one. "Step i, j, …" means that it is in one of these steps. If several
+results stand in a line, joined by "or" or as such a list, one of them holds for each word and pattern, and the reader has to find
+which. So by (S1) and (S3) no word of the step is in S. A step may treat a word that is not
 allowed; it is there because a later step leads to it.
 
 *Symmetry.* A *symmetry* is a one-to-one map σ of the free completion onto itself that takes neighbours to neighbours and the ring
@@ -437,7 +446,7 @@ steps
     2 ≁ 9        D(2)           step 5, 14
     otherwise    D(4) ∪ D(8)    E cbdad
 count
-9 pairs, 1 colouring, 1 (no word is missing), 36 cases: 47
+9 pairs, 1 colouring, 1 (no word is missing), 42 cases: 53
 word and line: 59
 by the rule of L011: 67
 as in L012, list: 94
@@ -511,7 +520,7 @@ count
 10 pairs, 8 colourings, 1 (no word is missing), 18 cases, 1 symmetry: 38
 word and line: 36
 by the rule of L011: 48
-as in L012, list: 53
+as in L012, list: 61
 as in L012, word by word: 94
 ```
 <!-- END FILE 14 -->
@@ -586,7 +595,7 @@ step 6, read 6 7 8 9 10 1 2 3 4 5: abababcbab abababcbac abababcbad
 step 6, read 6 5 4 3 2 1 10 9 8 7: ababcbabab
 step 7, read 1 10 9 8 7 6 5 4 3 2: abacacdcac
 count
-13 pairs, 1 colouring, 1 (no word is missing), 19 cases, 3 symmetries: 37
+13 pairs, 1 colouring, 1 (no word is missing), 22 cases, 3 symmetries: 40
 word and line: 50
 by the rule of L011: 46
 as in L012, list: 102
@@ -596,12 +605,13 @@ as in L012, word by word: 109
 
 ## 5. Candidates, and what was tried and failed
 
-The searches were made by programs that are not in the repository, and the numbers that come from them are not checked here. **"Not
+The searches were made by programs that are not in the repository, and the numbers that come from them are not checked here. Where cases of a
+table are named, how the search counted a list like "step 3, 4" was not looked up again; by the rule of this text there may be more. **"Not
 found" says what a search did not find within its limits; it never says that nothing exists.**
 
-- **Candidates:** 9, 10, 13, 29, 329, 567 (ring 10) and 115 (ring 11). Their tables are complete and checked like the others, but
+- **Candidates:** 9, 10, 11, 13, 29, 33, 329, 567 (ring 10) and 115 (ring 11). Their tables are complete and checked like the others, but
   they have more than 60 things to check by the main count. An attempt to save one case in 29 by other lines for the same steps
-  found nothing.
+  found nothing; it was made when 29 had 61 by the earlier count, and no shorter tables for 11 and 33 were looked for after the count was mended.
 - *Search for the case tables.* Pairs of a safe merge and a set of added edges (up to three for ring size 10, two for 11, fewer
   above; at most 60000 pairs, drawn at random where there are more) were tried, first with a list of windows, fans and tail families
   (L010), then with case tables. A list was found for 22 of the 24 configurations without a hub of ring size 10, for 32 of the 60 of
@@ -637,15 +647,15 @@ found" says what a search did not find within its limits; it never says that not
   of L011. **45 and 46** have proofs with short lists in L010 (50 and 43 things to check) and L012 (22 in words for 45, a list with 36
   for 46), all of them by other rules or tools. Nothing there is replaced.
 - **26** and **567**: L012 has lists for them as candidates (78 and 69 by its first count, 92 and 104 word by word). Counted in the same
-  way the tables here have 94 and 75, 101 and 114, so they are longer. 26 counts as a result here only by the main count.
+  way the tables here have 94 and 86, 101 and 114, so they are longer. 26 counts as a result here only by the main count.
 - **11, 28, 29, 30, 31, 325, 326**: L012 (section 7) found no list for 11 and 29 and only long ones for the others. That stays true for
-  its means and its counting. For the nine configurations with tables here older certificates of the *machine-checked only* kind stand in
+  its means and its counting. For the seven results here, and for 11 and 33, older certificates of the *machine-checked only* kind stand in
   `results/merge_chains/`.
 
 ## 7. Programs
 
 `python -m src.check_two_fronts` (Theorem T, about a minute), `python -m src.check_case_tables` (the tables, some seconds), and the damage
-tests `python -m src.test_two_fronts` (about a minute) and `python -m src.test_case_tables` (about a minute) were written for this file from the
+tests `python -m src.test_two_fronts` (about a minute) and `python -m src.test_case_tables` (somewhat more) were written for this file from the
 definitions. They use from the repository the data file, the tests for Lemma C, patterns, walks and colourings (`src/merge_walk.py`,
 `src/added_edges.py`, `src/check_added_edges.py`), the largest sets with (S3) (`src/check_merge_walk.py`), and what single Kempe steps
 leave (`src/check_hubs.py`).
@@ -656,7 +666,8 @@ leave (`src/check_hubs.py`).
   walk claimed exists; and that the references to other colourings never run in a circle. The same for all divisions into classes
   that do not cross (L010, section 9), for rings up to 10 and 11. The paths for safety, with only the vertices named counted, for all rows
   with 4 ≤ m ≤ 10. The sentences that `REASONS` in `src/check_two_fronts.py` lists are looked for word for word, and what they say is
-  tested where it is used.
+  tested where it is used. The column "For" is also compared for words of the first kind before the names c and d are exchanged: a
+  case that asks for the ring vertex 5 may not be for them.
 - **The nine configurations**: that the lists of neighbours agree with the names given; that no other configuration of the list is a
   member; the pairs and both counts. For 45, 46, 70, 71 and 72 also, without the steps, that no constant word is in the largest set of
   words with (S3) in which no word extends.
@@ -665,17 +676,23 @@ leave (`src/check_hubs.py`).
   step for every word and pattern; that no line, colouring or reference is without use; the list "by symmetry"; that no word is forgotten;
   all five counts; and, without the steps, that no allowed word is in the largest set with (S3).
 - **Section 5**: the numbers for the row 6666 and for 89 and 90.
-- **This text**: the tables between marks, and the sentences with numbers that `sentences` in `src/check_case_tables.py` lists.
-- **Damage.** `test_two_fronts` makes 1440 changes to the tables, the sentences and the program; all are refused. `test_case_tables` makes
-  10711 changes, of which 193 give another right line, which a second program written differently confirms; all others are refused. Each
-  refusal is for a reason expected. The files of the candidates get only a fifth of the changes. That second program also goes through
-  all files once, and single Kempe steps without any table leave no constant word for the small members of Theorem T.
+- **This text**: the tables between marks; the sentences with numbers that `sentences` in `src/check_case_tables.py` lists, and the
+  number of swaps in the windows; and the sentences in `RULES` there, which say how the program reads and counts: these are only
+  looked for word for word. **Apart from these and from `REASONS` no program reads the prose, so a false change there is not noticed.** The third
+  reader made 28 false changes to the prose of the version before this one, and none was refused.
+- **Damage.** `test_two_fronts` makes 1453 changes to the tables, the sentences and the program; all are refused. `test_case_tables` makes
+  10756 changes, of which 205 give another right line, which a second program written differently confirms; all others are refused. Each
+  refusal is for a reason expected. The files of the candidates other than 11 and 33 get only a fifth of the changes. That second program also
+  goes through all files once, and single Kempe steps without any table leave no constant word for the small members of Theorem T.
 
 **By hand only** (no program checks them): Theorem T for rows beyond those named (hand proof for all m); Lemma 1 of L012; the facts taken from
 L004, L007, L010 and RSST; the proof of the claim on symmetry in section 3; the sentences of section 2 that are not in `REASONS`; the
-reading of the counting rules of L011 and L012; section 6; and in section 5 all that comes from the searches.
+reading of the counting rules of L011 and L012; section 6 but for the four numbers for 26 and 567; and in section 5 all that comes from the
+searches.
 
 ## Record
+
+(The numbers in the entries on the first two readers are by the counts of that time.)
 
 - **First reader.** Refuted no proof. A step ended in "step n up to a symmetry" without a reason, although S need not be symmetric; the claim
   in section 3 is the answer. For even m more words than W stay open. The example for 14 did not fit the table. Symmetries were not counted;
@@ -696,6 +713,18 @@ reading of the counting rules of L011 and L012; section 6; and in section 5 all 
   (one each in 11, 326 and 115). Swaps that give the same word up to names count once in the columns of L012, so these are smaller by one
   or two for 9, 11, 30, 115, 326 and 567. By the rule of L011 Theorem T has one less for the second kind than the second reader counted, as
   A5 repeats the colours of K2. The sides of the paths are named now, as in L012, and the words settled only by a symmetry are listed.
+- **Third reader.** Read this file and the tables in the repository. Refuted no proof and no line of a table: Theorem T for the 62 members
+  named in section 7, and all 16 tables, were gone through again with programs written separately. Each finding was tested again before it was
+  taken in; all were right. (1) "Step 3, 4" was used and not explained, and counted as one result, though the rule gave two for two results.
+  Now each step that is named counts. **By this 11 has 67 instead of 59 and 33 has 66 instead of 57: they were called results and are
+  candidates**; the main count of all others but 14 rises too (26 from 47 to 53). (2) The column "List" left out the words that extend only
+  by a symmetry, though L012 counts one for each word settled by a symmetry. With them 10, 11, 13, 14, 29, 326 and 567 have more (14 has 61
+  instead of 53), and the statement that 14 is within 60 by this column was false. (3) "The limit is kept by the main count only" was
+  contradicted by the next sentence; it is meant for all together. (4) By the rule of L011 45 has 34 and not 35, since two lines of
+  its window use one choice of colours; the program counted lines. (5) It read as if the x_j formed a walk also where h = c. (6) "It needs no
+  list" is true for odd m only; "if 5 = d" was not explained for the first kind; P named a pair in a row and also a ring vertex, which is Q
+  now. (7) The program accepted "all, n₁ = d" in the column "For" of A5, which is false for the first kind; it refuses this now. (8) False
+  changes of the prose were not noticed; some more sentences are compared now, the others are not, and section 7 says so.
 - **Errors made before.** The first count of the words that rest on W gave 3 instead of 6 for the first kind, because one of two ways to name c
   and d was overwritten.
 - **Limits.** The tables are those found, not shown to be shortest.

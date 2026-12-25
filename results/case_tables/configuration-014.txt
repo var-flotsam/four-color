@@ -60,5 +60,5 @@ count
 10 pairs, 8 colourings, 1 (no word is missing), 18 cases, 1 symmetry: 38
 word and line: 36
 by the rule of L011: 48
-as in L012, list: 53
+as in L012, list: 61
 as in L012, word by word: 94

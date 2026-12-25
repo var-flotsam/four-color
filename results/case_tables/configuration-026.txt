@@ -73,7 +73,7 @@ steps
     2 ≁ 9        D(2)           step 5, 14
     otherwise    D(4) ∪ D(8)    E cbdad
 count
-9 pairs, 1 colouring, 1 (no word is missing), 36 cases: 47
+9 pairs, 1 colouring, 1 (no word is missing), 42 cases: 53
 word and line: 59
 by the rule of L011: 67
 as in L012, list: 94

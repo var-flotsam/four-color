@@ -1,6 +1,6 @@
 configuration 33
 ring 10
-status proof
+status candidate
 merge {1, 5, 7, 9} {2, 4}
 added edges none
 symmetries none
@@ -83,7 +83,7 @@ steps
     4 ≁ 10       D(2) ∪ D(4)    E badcdc or step 3, 8, 9, 10, 11, 12
     otherwise    D(1)           E acdcdc
 count
-13 pairs, 1 colouring, 1 (no word is missing), 42 cases: 57
+13 pairs, 1 colouring, 1 (no word is missing), 51 cases: 66
 word and line: 89
 by the rule of L011: 85
 as in L012, list: 171

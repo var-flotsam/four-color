@@ -67,7 +67,7 @@ steps
     3 ≁ 8        D(8)           step 5, 7
     otherwise    D(7)           E dababcd
 count
-14 pairs, 5 colourings, 1 (no word is missing), 25 cases: 45
+14 pairs, 5 colourings, 1 (no word is missing), 27 cases: 47
 word and line: 73
 by the rule of L011: 64
 as in L012, list: 106

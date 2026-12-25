@@ -63,7 +63,7 @@ step 6, read 6 7 8 9 10 1 2 3 4 5: abababcbab abababcbac abababcbad
 step 6, read 6 5 4 3 2 1 10 9 8 7: ababcbabab
 step 7, read 1 10 9 8 7 6 5 4 3 2: abacacdcac
 count
-13 pairs, 1 colouring, 1 (no word is missing), 19 cases, 3 symmetries: 37
+13 pairs, 1 colouring, 1 (no word is missing), 22 cases, 3 symmetries: 40
 word and line: 50
 by the rule of L011: 46
 as in L012, list: 102

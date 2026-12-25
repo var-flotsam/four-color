@@ -107,7 +107,7 @@ steps
     3 ≁ 9        D(3) ∪ D(4)    E cdadadbba
     otherwise    D(2)           step 18
 count
-18 pairs, 8 colourings, 1 (no word is missing), 53 cases: 80
+18 pairs, 8 colourings, 1 (no word is missing), 63 cases: 90
 word and line: 87
 by the rule of L011: 111
 as in L012, list: 153

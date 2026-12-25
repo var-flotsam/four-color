@@ -91,7 +91,7 @@ steps
 18. abadacabab  split ab | cd
     always       D(4) ∪ D(9)    E cdadadc or step 17
 count
-14 pairs, 8 colourings, 1 (no word is missing), 45 cases: 68
+14 pairs, 8 colourings, 1 (no word is missing), 50 cases: 73
 word and line: 76
 by the rule of L011: 93
 as in L012, list: 137

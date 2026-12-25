@@ -48,19 +48,20 @@ REASONS = {
     "theorem": ("**Theorem T.** Let m ≥ 4. If m is odd, or if m = 4 and the row contains a pair, then K does not appear in a "
                 "minimal counterexample.", "A = {1, z} ∪ B is one block, {2, 4} the other."),
     "rim paths": (
+        "where j is reached from i by g ≤ (m + 1)/2 steps round the rim.",
         "u, R_{i+1}, w if g = 1 (counted on the sides: h; the middle ring vertex of the six R_{i+1}, or y₁ if R_{i+1} = s);",
         "u, R_{i+1}, R_{i+2}, w if g = 2 (h; the ring vertex shared by R_{i+1} and R_{i+2});",
         "u, R_{i+1}, h, R_{j+1}, w if g ≥ 3 (then m ≥ 5, and at least two rim vertices are on each side)."),
     "rule": ("A c-word extends if the walk from b along n₁, …, n_m is not forced to b: take h = a, s = b, y₃ = a, and for y₁, y₂ "
              "the colours c, d in the order for which y₂ ≠ 5 (in the first kind any order).",),
     "W": ("If this walk avoids c, it alternates between b and d; then all labels are c and m is even.",),
-    "i and P": ("The labels before P are c; P is b or d; x_{i−1} is the other one of b, d, call it β; and i < m, because the "
+    "i and Q": ("The labels before Q are c; Q is b or d; x_{i−1} is the other one of b, d, call it β; and i < m, because the "
                 "walk ends in b.",),
-    "K1": ("The labels before P are still c, and P is unchanged.", "step i is free."),
+    "K1": ("The labels before Q are still c, and Q is unchanged.", "step i is free."),
     "K2": ("If 2 ~ 4, then {3} and Z are blocks by arc fact (i); if not, {3} ∪ Z is a block by arc fact (ii). In both cases "
            "D(z) consists of Z and perhaps 3.",
-           "After the swap z and the vertices of B before P are c, and the labels before P are a. So x_j with j < i sees a and "
-           "c and is b or d; x_i sees c, P and h = a, so it is β,",
+           "After the swap z and the vertices of B before Q are c, and the labels before Q are a. So x_j with j < i sees a and "
+           "c and is b or d; x_i sees c, Q and h = a, so it is β,",
            "compare it with the old walk, which goes from c to b, forced, along the same labels: by the Walk Lemma (b) the ends "
            "{b, d} would be the starts {c, β}, which is false."),
     "K3": ("Between 3 and 5 lies only 4, so {4} is a block. If the walk from d were forced to d, then by the Walk Lemma (b), "
@@ -68,6 +69,8 @@ REASONS = {
     "K4": ("The block D(3) contains neither 5 nor any position coloured a or b. After the swap 3 = d and 5 = c. This word is "
            "settled: by the rule, as a word W, or by K1 and K2.",),
     "window": ("at single arcs that follow each other on the ring, and there are at least half as many of them as change edges",
+               "In the table \"if 5 = d\" speaks of the ring vertex 5 of the second kind; in the first kind the other colours, "
+               "after \"and\", are taken.",
                "for P66 with n₁ = n₂ = d the walk b, c, b, d, b is forced."),
     "A1": ("After the swap 2 = d, and 1, 3, 4, 5, z have the colours they had; so the five colours fit. The labels c have "
            "stayed c.",),
@@ -78,7 +81,9 @@ REASONS = {
     "left": ("(∗) the walk from c along n₂, …, n_m is forced to n₁.", "So {n₁, n_m} = {b, d}. Also:",
              "(∗∗) The walk from c along n₁, …, n_m is not forced to c."),
     "B1": ("The new word is an a-word with n₁ = n_m, so (∗) fails for it and it is settled by A1 to A6.",),
-    "B2 and B3": ("*B2.* No label is in D(2)", "The only position of type bd between 2 and n₁ is 4, and 4 ≁ 2; so {4} is a block."),
+    "B2 and B3": ("*B2.* No label is in D(2)", "So the labels are unchanged, and by (∗∗) there is a walk.",
+                  "The labels are unchanged, and by (∗∗) there is a walk.",
+                  "The only position of type bd between 2 and n₁ is 4, and 4 ≁ 2; so {4} is a block."),
     "B4 and B5": ("The only arc between n_m and 2 is {1}, so it is a block. After its swap 1 = c.",
                   "*B4.* Now n₁ = d, n_m = b. In (∗) x_m = n₁ = d; it sees n_m = b, 1 = c and h = a. And x₁ = c differs from s = b.",
                   "*B5.* Now n₁ = b and n_m = d, and n_m becomes b, while n₁ is unchanged. The first step from b is free"),
@@ -284,9 +289,9 @@ def check_safety(f: Front, text: Text) -> int:
 # --------------------------------------------------------------------------
 
 def place_of(f: Front, name: str, P: int | None = None) -> int:
-    """A position with its name in the tables."""
-    if name == "P":
-        need(P, "table", "P")
+    """A position with its name in the tables. P is the place of the vertex Q."""
+    if name == "Q":
+        need(P, "table", "Q")
         return P
     if m := re.fullmatch(r"n([₁₂₃₄])", name):
         return f.n["₁₂₃₄".index(m[1])]
@@ -330,6 +335,20 @@ def rule_colours(f: Front, word: str) -> dict[str, str]:
     """h, s, y₁, y₂, y₃ of the rule."""
     five = word[4] if f.kind == 2 else "c"
     return {"h": "a", "s": "b", "y₃": "a", "y₂": third("b", five), "y₁": five}
+
+
+def window_colours(f: Front, word: str, result: str) -> tuple[dict[str, str], list[str]] | None:
+    """h, s, y₁, y₂, y₃ and the x_j that a line of the table W gives for the word (before the swap); None for "rule"."""
+    if result == "rule":
+        return None
+    need(m := re.fullmatch(r"h = ([abcd]), s = ([abcd]), (?:y as in the rule|y₃, y₂, y₁ = ([abcd], [abcd], [abcd]) "
+                           r"if 5 = d and ([abcd], [abcd], [abcd]) if not); x = ([abcd], [abcd], [abcd], [abcd])", result),
+         "table", result)
+    front = rule_colours(f, word)
+    if m[3]:
+        front.update(zip(("y₃", "y₂", "y₁"), m[3 if f.kind == 2 and word[4] == "d" else 4].split(", ")))
+    front.update({"h": m[1], "s": m[2]})
+    return front, m[5].split(", ")
 
 
 def fits(f: Front, word: str, front: dict[str, str], xs, what: str) -> None:
@@ -425,10 +444,10 @@ class Steps:
             else:
                 self.open.add(standard(w))
             return []
-        say("i and P")
+        say("i and Q")
         i = walk.index("c")
         P, beta = f.n[i - 1], walk[i - 1]
-        need(set(L[:i - 1]) <= {"c"} and {L[i - 1], beta} == {"b", "d"} and 0 < i < f.m, "claim", "i and P")
+        need(set(L[:i - 1]) <= {"c"} and {L[i - 1], beta} == {"b", "d"} and 0 < i < f.m, "claim", "i and Q")
         names = [k for k in CASES["K"] if self.forms(self.text.case[k]["For"], w)]
         need(names == (["K3", "K4"] if f.kind == 2 and w[4] == "c" else ["K1", "K2"]), "case", f"column For: {names}")
         led = []
@@ -488,7 +507,8 @@ class Steps:
                 found.append(U)
                 v = swapped(w, split, U)
                 self.counts["W"] += 1
-                if row["Result"] == "rule":
+                given = window_colours(f, w, row["Result"])
+                if given is None:
                     if v[1] == "c":
                         v = "".join({"b": "c", "c": "b"}.get(x, x) for x in v)
                     need(v[1] == v[3] == "b" and v[2] == "c" and all(v[y - 1] == "a" for y in f.A), "window", "c-word")
@@ -496,14 +516,7 @@ class Steps:
                     need(xs, "walk", f"the rule does not apply after {t}")
                     fits(f, v, rule_colours(f, v), xs[1:], f"window, {t}")
                     continue
-                need(m := re.fullmatch(r"h = ([abcd]), s = ([abcd]), (?:y as in the rule|y₃, y₂, y₁ = ([abcd], [abcd], [abcd]) "
-                                       r"if 5 = d and ([abcd], [abcd], [abcd]) if not); x = ([abcd], [abcd], [abcd], [abcd])",
-                                       row["Result"]), "table", row["Result"])
-                front = rule_colours(f, w)
-                if m[3]:
-                    front.update(zip(("y₃", "y₂", "y₁"), m[3 if f.kind == 2 and w[4] == "d" else 4].split(", ")))
-                front.update({"h": m[1], "s": m[2]})
-                fits(f, v, front, m[5].split(", "), f"window, {t}")
+                fits(f, v, *given, f"window, {t}")
         n = len(pieces)
         where = sorted(pieces.index(U) for U in found)
         need(2 * len(where) >= n and any({(a + j) % n for j in range(len(where))} == set(where) for a in where), "window",
@@ -515,6 +528,9 @@ class Steps:
     def a_word(self, w: str) -> list[str]:
         f, L, say = self.f, self.f.labels(w), self.text.says
         first, last, two = L[0], L[-1], f.kind == 2
+        for k in CASES["A"]:                        # with the names of c and d as they are: no renaming yet
+            need(two or "5" not in self.text.case[k]["If"] or not self.forms(self.text.case[k]["For"], w), "case",
+                 f"{k} asks for the ring vertex 5, which only the second kind has, but is for the first kind too")
         if not two and "d" in (first, last) and "c" not in (first, last):
             return self.a_word(swapped(w, "cd|ab", [y for y in range(1, f.r + 1) if w[y - 1] in "cd"]))
         names = [k for k in CASES["A"][1:] if self.forms(self.text.case[k]["For"], w)]
@@ -657,8 +673,11 @@ def things(f: Front, text: Text, pairs: int) -> tuple[int, int]:
     count = pairs + 2 + (2 if first else 4) + (1 + len(rows) if rows else 0) + (5 + 1 if first else 7 + 2 + 5)
     used = ["K1", "K2", "A1", "A2", "A3"] + ([] if first else ["K3", "A5", "B2", "B3", "B4", "B5"])
     new = {text.case[k]["h, y₃, y₂, y₁, s"] for k in used}
-    extra = sum(2 if " if 5 = d " in x["Result"] and not first else 1 for x in rows if x["Result"] != "rule")
-    return count, count + len(new) + extra
+    # the choices of the words W: the same choice in two lines, or in one line for 5 = c and another for 5 = d, counts once
+    words = [w for w in f.words() if w[2] == "c" and set(f.labels(w)) == {"c"}]
+    choices = {tuple(given[0][k] for k in FRONT) for x in rows for w in words if (given := window_colours(f, w, x["Result"]))}
+    need(not choices & {tuple(x.split(", ")) for x in new}, "count", "a choice of the words W stands in the other tables")
+    return count, count + len(new) + len(choices)
 
 
 def place_in(f: Front, c: Config, K: str, ring: str) -> bool:
@@ -674,6 +693,17 @@ def place_in(f: Front, c: Config, K: str, ring: str) -> bool:
     turned = lambda a, b: any(a == b[i:] + b[:i] for i in range(len(b)))
     return any(all(turned([to[y] for y in f.c.adj[f.at[x]]][::step], list(c.adj[v])) for x, v in zip(names, inner))
                for step in (1, -1))
+
+
+def window_sentence(text: Text) -> str:
+    """How many swaps the window of each configuration with m = 4 has."""
+    swaps = {}
+    for i, row in (("45", "6P6"), ("46", "P66"), ("70", "66P"), ("71", "P66"), ("72", "6P6")):
+        n = sum(len(re.split(r", | or ", x["Swap"])) for x in text.table["CASES W"] if row in x["Row"].split(" or "))
+        swaps.setdefault(n, []).append(i)
+    name = {3: "three", 4: "four", 5: "five", 6: "six"}
+    most, *rest = sorted(swaps, reverse=True)
+    return f"{name.get(most)} swaps for {listed(swaps[most])}, " + ", ".join(f"{name.get(n)} for {listed(swaps[n])}" for n in rest)
 
 
 def check_members(cfgs, draft: str, text: Text) -> list[str]:
@@ -757,6 +787,7 @@ def main(args: list[str]) -> int:
                 print("\n".join(table + beyond_sentences(cfgs, text)))
                 return 0
             compare(draft, "MEMBERS", table)
+            need((x := window_sentence(text)) in text.flat, "sentence", f"the draft does not say: {x}")
             print(f"the nine configurations {listed(NINE)}: names, rings, pairs and counts agree; no other configuration of "
                   f"the list is a member; {time.time() - start:.0f} s", flush=True)
         if part in ("", "theorem"):

@@ -35,11 +35,14 @@ A file results/case_tables/configuration-NNN.txt, in the numbering of data/rsst/
     10 pairs, 8 colourings, 1 (no word is missing), 18 cases, 1 symmetry: 38
     word and line: 36
     by the rule of L011: 48
-    as in L012, list: 53
+    as in L012, list: 61
     as in L012, word by word: 94
 
 In a condition p ~ q means that the positions p and q are in one block of the pattern, p ≁ q that they are not, p = c or
 p ≠ c speaks of the colour in the word; several conditions are joined by "and". D(p) is the block of p.
+A result "step 3, 4" means: the new word is in one of these steps, and the reader has to find in which. So it counts as two
+cases, as "step 3 or step 4" would. In "as in L012, list" every word that is settled only by a symmetry counts, whether it
+extends or is led to a step.
 The words of a step need not be in standard form: the names of the colours are chosen so that one line serves for several.
 """
 from __future__ import annotations
@@ -61,8 +64,8 @@ FOLDER = ROOT / "results" / "case_tables"
 DRAFT = ROOT / "notes" / "draft-L014-two-fronts-and-tables.md"
 
 # in the order of the draft
-RESULTS = (26, 11, 14, 30, 31, 33, 113, 325, 326)
-CANDIDATES = (9, 10, 13, 29, 329, 567, 115)
+RESULTS = (26, 14, 30, 31, 113, 325, 326)
+CANDIDATES = (9, 10, 11, 13, 29, 33, 329, 567, 115)
 PRINTED = (26, 14, 325)                             # the tables that the draft prints in full
 LIMIT = 60                                          # a table with more things to check is a candidate
 SECTIONS = ("neighbours", "paths", "condition (b)", "words that extend", "steps", "by symmetry", "count")
@@ -250,7 +253,7 @@ def check_extending(disc: Disc, t: Table, words: set[str]) -> tuple[set[str], se
 def check_steps(disc: Disc, t: Table, extending: set[str]) -> tuple[dict[str, int], dict[str, int]]:
     """Every step for every word and pattern. Returns the step of each settled word (images included) and numbers."""
     settled: dict[str, int] = {}
-    n = dict(cases=0, lines=0, colourings=0, patterns=0, word_line=0, swaps=0)
+    n = dict(cases=0, once=0, lines=0, colourings=0, patterns=0, word_line=0, swaps=0)
     for number, step in enumerate(t.steps, 1):
         what = f"{t.index}, step {number}"
         conditions = [x[0] for x in step.lines]
@@ -288,7 +291,8 @@ def check_steps(disc: Disc, t: Table, extending: set[str]) -> tuple[dict[str, in
         for (condition, _, results), u in zip(step.lines, used):
             need(u == {x for _, names in results for x in names}, "not needed", f"{what}, {condition}: used is only {u}")
             n["lines"] += 1
-            n["cases"] += len(results)
+            n["cases"] += sum(len(names) for _, names in results)      # each step that is named is a case
+            n["once"] += len(results)
             n["colourings"] += sum(kind == "E" for kind, _ in results)
         for w in step.words:
             for s in [tuple(range(1, disc.q + 1))] + t.symmetries:
@@ -346,9 +350,10 @@ def check_table(c: Config, t: Table) -> dict:
            "patterns": n["patterns"], "turns": turns, "helpers": len(in_steps - words), "through": len(through),
            "by_symmetry": by_symmetry, "extending": len(extending),
            "things": base + n["cases"] + turns,
+           "once": base + n["once"] + turns,
            "word_line": base + n["word_line"] + turns,
            "L011": base + n["lines"] + n["colourings"] + turns,
-           "list": base + n["swaps"] + by_symmetry,
+           "list": base + n["swaps"] + by_symmetry + len(through),
            "by_word": pairs + len(extending) + 1 + n["swaps"] + by_symmetry}
     plural = lambda k, one, more: f"{k} {one if k == 1 else more}"
     said = [f"{pairs} pairs, {plural(colourings, 'colouring', 'colourings')}, 1 (no word is missing), {n['cases']} cases"
@@ -425,17 +430,37 @@ def sentences(found) -> list[str]:
     within = lambda key: sorted(i for i in RESULTS if found[i][key] <= LIMIT)
     smaller = sorted(i for i in found if found[i]["word_line"] < found[i]["things"])
     turned = [i for i in sorted(found) if found[i]["through"]]
-    f = found[26]
+    kind = [i for i in sorted(found) if found[i]["once"] <= LIMIT < found[i]["things"]]
+    f, g = found[26], found[567]
+    need(not any(all(x[k] <= LIMIT for x in map(found.get, RESULTS)) for k in ("word_line", "L011", "list", "by_word")),
+         "draft", "another count keeps all results within the limit")
     return [
         f"By word and line {listed(within('word_line'))} have at most {LIMIT}",
         f"by the rule of L011 {listed(within('L011'))}",
-        f"by the column \"List\" of L012 only {listed(within('list'))}",
+        f"by the column \"List\" of L012 {listed(within('list'))}",
         f"by its column \"Word by word\" {listed(within('by_word'))}",
         f"It is smaller than the main count for {listed(smaller)}",
+        f"If a list of steps counted once, {listed(kind)} would have {listed(found[i]['once'] for i in kind)}",
+        f"the tables here have {f['list']} and {g['list']}, {f['by_word']} and {g['by_word']}",
+        f"29 and 567 have {listed(sorted({found[29]['things'], g['things']}))}",
         f"26 has {f['things']} things to check by the main count, but {f['list']} (list) and {f['by_word']} (word by word)",
         f"In 14, {found[14]['through']} of the {found[14]['extending']} words that extend fit no line",
         f"the same happens in {listed(i for i in turned if i != 14)}",
     ]
+
+
+# Rules of reading and counting that the program follows: they must stand in the draft word for word.
+RULES = (
+    "if the merge is proper, non-crossing and safe, if it is drawable together with the added edges, and if the conditions "
+    "(a) and (b) stated there hold for the images of the ends,",
+    "All seven stay within about 60 only by the main count.",
+    "one for each line of a step, and one more for each further result that is named in the line; \"step 3, 4\" names two",
+    "one is added for each word that is settled only by a symmetry, whether it extends or is led to a step;",
+    "**the first line whose condition holds is used**, so \"otherwise\" means that no condition above it holds.",
+    "\"Step i, j, …\" means that it is in one of these steps.",
+    "one of them holds for each word and pattern, and the reader has to find which.",
+    "no image ρ(w) of w under a symmetry ρ lies in any of the sets S_σ.",
+)
 
 
 def check_draft(text: str, tables, found, folder: Path = FOLDER) -> None:
@@ -445,7 +470,7 @@ def check_draft(text: str, tables, found, folder: Path = FOLDER) -> None:
         file = (folder / f"configuration-{i:03d}.txt").read_text(encoding="utf-8")
         compare(text, f"FILE {i}", [x for x in file.split("\n") if x.strip()])
     flat = " ".join(text.split())
-    for x in sentences(found):
+    for x in [*sentences(found), *RULES]:
         need(x in flat, "draft", f"the draft does not say: {x}")
     for name in re.findall(r"`(src/\w+\.py|results/[\w/.-]+)`", text):
         need("NNN" in name or (ROOT / name).exists(), "draft", f"{name} does not exist")

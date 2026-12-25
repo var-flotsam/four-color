@@ -84,8 +84,8 @@ extend, read 3 2 1 10 9 8 7 6 5 4: ababacbcad abacacbcad abacacdcab abacadcdab a
 extend, read 3 2 1 10 9 8 7 6 5 4: abcacdcdab abcdcdadab abcdcdcdab
 step 11, read 3 2 1 10 9 8 7 6 5 4: abcbcdcdab
 count
-15 pairs, 9 colourings, 1 (no word is missing), 35 cases, 1 symmetry: 61
+15 pairs, 9 colourings, 1 (no word is missing), 38 cases, 1 symmetry: 64
 word and line: 57
 by the rule of L011: 79
-as in L012, list: 75
+as in L012, list: 86
 as in L012, word by word: 114

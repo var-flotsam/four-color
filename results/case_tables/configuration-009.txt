@@ -98,7 +98,7 @@ step 12, read 1 10 9 8 7 6 5 4 3 2: abcbcabdbd abcbdabcbc
 step 13, read 1 10 9 8 7 6 5 4 3 2: ababcacbcb
 step 14, read 1 10 9 8 7 6 5 4 3 2: abcbcadbab abcbdacbab
 count
-13 pairs, 2 colourings, 1 (no word is missing), 47 cases, 1 symmetry: 64
+13 pairs, 2 colourings, 1 (no word is missing), 54 cases, 1 symmetry: 71
 word and line: 84
 by the rule of L011: 88
 as in L012, list: 154

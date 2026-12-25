@@ -63,7 +63,7 @@ steps
     2 ≁ 7        D(3) ∪ D(4)    E dcabbcda or E dcabcadb or E dcacbadd
     otherwise    D(8) ∪ D(10)   step 9
 count
-10 pairs, 4 colourings, 1 (no word is missing), 26 cases: 41
+10 pairs, 4 colourings, 1 (no word is missing), 27 cases: 42
 word and line: 50
 by the rule of L011: 57
 as in L012, list: 121

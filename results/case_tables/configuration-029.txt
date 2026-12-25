@@ -81,8 +81,8 @@ step 5, read 7 6 5 4 3 2 1 10 9 8: abcdcdadcd
 step 6, read 7 6 5 4 3 2 1 10 9 8: abcbcdadcd
 step 12, read 7 6 5 4 3 2 1 10 9 8: abcacdabcb
 count
-8 pairs, 5 colourings, 1 (no word is missing), 46 cases, 1 symmetry: 61
+8 pairs, 5 colourings, 1 (no word is missing), 49 cases, 1 symmetry: 64
 word and line: 77
 by the rule of L011: 83
-as in L012, list: 142
+as in L012, list: 147
 as in L012, word by word: 181
