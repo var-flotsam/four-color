@@ -9,6 +9,7 @@ another way.
   1 words    For every ring size up to rmax the configuration itself is taken.  Every word that the contraction allows extends or is a
              word of a lemma.  For every word of every lemma and EVERY pattern of its split some line applies, and every line that
              applies leads to a word that extends (all colours are tried on the whole configuration) or to a word of an earlier lemma.
+             The first table of Theorem 3, which stands in a file of its own, is tried too.
   2 rows     The Row Lemma: every word with a front as in section 5 that E, E*, H or R says to extend is tried on the configuration.
   3 merges   The merges pass the test `partition_is_safe` of L004 (Lemma C), m = 0 to 2.
   4 damage   False changes of the files, of the lemmas and of the draft are refused.
@@ -347,6 +348,10 @@ def main(args: list[str]) -> int:
                 a, b, p = check_words(d, m)
                 total += p
                 say(f"words, {C.FAMILIES[k][1]}, hub {d['N0'] + 2 * m}, ring {d['s'] + 2 * m}: {a} allowed, {b} of them do not extend; {p} pairs of a word and a pattern")
+        first = C.read_first(fams)
+        for m in range((rmax - first["s"]) // 2 + 1):
+            a, b, p = check_words(first, m)
+            say(f"words, first table of {C.FAMILIES[C.FIRST[0]][1]}, ring {first['s'] + 2 * m}: {a} allowed, {b} of them do not extend; {p} pairs of a word and a pattern")
         say(f"words: {total} pairs of a word and a pattern in all")
         n = [check_row_lemma(d, m, rng) for d in fams.values() for m in range(4)]
         say(f"Row Lemma: {sum(x for x, _ in n)} words by E, E*, H and {sum(x for _, x in n)} by R tried")
@@ -355,6 +360,7 @@ def main(args: list[str]) -> int:
                 need(partition_is_safe(as_config(d, m), [[x - 1 for x in b] for b in C.blocks_of(d, m)[0] if len(b) > 1]), "merge", k, m, "is not safe by Lemma C")
         say("merges: safe by Lemma C of L004 for m = 0 to 2")
         damage_lemmas(fams, say)
+        damage_lemmas({C.FIRST[0]: first}, lambda x: say("first table of Theorem 3, " + x))
         damage_files(fams, rng, say)
         damage_draft(fams, tallies, rng, say)
     except Rejected as err:

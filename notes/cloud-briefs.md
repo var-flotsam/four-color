@@ -230,8 +230,14 @@ are not changed but for a pointer each; section 5 of L021 names the paragraphs t
 damages them. One reader went through an earlier wording and refuted nothing; the corrections and the
 present wording have been read by nobody but the writer. In the proposal for an order in
 `notes/overview-of-proofs.md`, steps 4 to 7 now need L021 and no longer L007, L009 or L004. The lemma
-number proposed in `notes/proposed-lemma-odd-fans.md` became L022. Nothing here is adopted or counted as
-coverage.
+number proposed in `notes/proposed-lemma-odd-fans.md` became L022.
+
+It also puts a shorter table for Theorem 3 (Heptagon, odd hub) into the draft L019: 20 lemmas with 42
+lines and 67 results in place of 23, 51 and 83. That is about a fifth less, and the kind of work is the same.
+The old table is `results/row_families/heptagon-odd-first-table.txt`; both are checked. For Theorems 2, 4
+and 5 the same search gave nothing that is really less to read, and nothing was replaced. No person has gone
+through the new table by hand; of the old one a reader had done 14 lemmas. Nothing here is adopted or
+counted as coverage.
 
 ## Which kind of session
 

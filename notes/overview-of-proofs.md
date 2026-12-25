@@ -172,7 +172,7 @@ Readers are counted besides the writer; the column is shortened by hand from the
 | L016 | none | none | (2.1) |  | Two for the source of sections 4 to 6 and 8, a third for the whole text. Unread since: the reason under (∗) for no parallel edges, a remark on even k, names in section 3. |
 | L017 | L016 | L016 | (2.1) | section 1, Lemmas 1 and 3 of L016 | Two, for earlier versions. 33 of 113 rows were followed from the text, with some of the colour sets left to a program, 80 by programs only. Newer and unread: long tails and impossible partners in section 6. |
 | L018 | L004, L012, L015, L010, L007, L008 | L007, L008, L010, L012, L015 | (2.1) (3.3) |  | Two for the derivations, one for the file. Later corrections unread. |
-| L019 | L004, L016 | L016 | (2.1) (3.3) | section 3 of L016; C0, C1, C2 of L004 | Two. Theorems 0 and 1 all by hand by the second. By hand by nobody: Lemmas 13 to 27 of Theorem 2, 15 to 23 of Theorem 3, the tables of Theorems 4, 5 and 6. |
+| L019 | L004, L016 | L016 | (2.1) (3.3) | section 3 of L016; C0, C1, C2 of L004 | Two. Theorems 0 and 1 all by hand by the second. By hand by nobody: Lemmas 13 to 27 of Theorem 2, the tables of Theorems 3 to 6 (the second read 14 of 23 lemmas of an older one for Theorem 3). |
 | L020 | L016 | L016 | (2.1) | section 1, Lemmas 1 and 3 of L016 | Two, the first for an earlier version. The second read all lemmas and Theorem 1 by hand and followed 15 of 34 rows, 19 by programs only. The corrections after that are unread. |
 | L021 | none | none | (2.1) | one foundation for L010, L011 and Theorem T of L014 | One, line by line, for an earlier wording. The corrections and the present wording are unread. |
 
@@ -193,7 +193,7 @@ step before has, which would have to be read and adopted first.
 | 7 | **L011, Theorems E, F, G** | 105, 396 | none | 22 to 46 things to check, by its own count | F is needed only if Theorem T is not taken |
 | 8 | **L012**: section 4 in words, and lists within 60 word by word | 3, 4, 25, 349 | L007, L008 | 22 to 26 things to check, by its own count | the first step that needs L007, parts (L008) and added edges; L021 does not cover added edges |
 | 9 | **Lists within 60 by List only**: L012, L015, L018 | 6, 7, 14, 30, 31, 113, 134, 202, 325, 326, 329, 355, 368, 567, 583 | none | up to 60 by List, more word by word | whether List is enough has to be decided first |
-| 10 | **L020**, and **L019, Theorems 2 to 5** | 572, 633 | none | L020: 34 rows, 264 lines; L019: 119 lemmas with 252 lines | they rest on little (L016, L004), but no person has gone through all the cases; L020 rather than L017, because it has fewer cases (476 lines there) |
+| 10 | **L020**, and **L019, Theorems 2 to 5** | 572, 633 | none | L020: 34 rows, 264 lines; L019: 116 lemmas with 243 lines | they rest on little (L016, L004), but no person has gone through all the cases; L020 rather than L017, because it has fewer cases (476 lines there) |
 | 11 | **L019, Theorem 6** | 405 | none | 171 lemmas with 366 lines | very long for one configuration |
 
 **Are L016 and Theorem 1 of L019 the strongest?** L016: yes, by what it rests on (neither L004 nor (3.3); so do L017 and L020 through it,

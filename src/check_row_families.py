@@ -6,7 +6,7 @@ Usage:
 
 The exit code is 0 only if all is right.  What no program checks stands in the draft, section 9.
 
-Read are the files results/row_families/*.txt (every line) and from the draft what stands between the marks BEGIN and END.  The
+Read are the files results/row_families/*.txt (every line; heptagon-odd-first-table.txt is a second table for Theorem 3) and from the draft what stands between the marks BEGIN and END.  The
 prose of the draft is not read: a false change there is accepted.  The proof of Theorem 1 and the text of the general lemmas are
 followed by copies made by hand (PROSE below).  What is done, for each of the seven families:
   members        the end piece with a row of 2m fives is a configuration, and which of the 633 it is;
@@ -38,6 +38,7 @@ FAMILIES = {  # key: (file, title, theorem)
     "HexTailOdd": ("hextail-odd.txt", "HexTail, odd hub", 2), "HeptagonOdd": ("heptagon-odd.txt", "Heptagon, odd hub", 3),
     "HexFanEven": ("hexfan-even.txt", "HexFan, even hub", 4), "HexFanOdd": ("hexfan-odd.txt", "HexFan, odd hub", 5),
     "HeptagonEven": ("heptagon-even.txt", "Heptagon, even hub from 8 on", 6)}
+FIRST = ("HeptagonOdd", "heptagon-odd-first-table.txt")       # the longer table that Theorem 3 had first, a second way
 ALL = ("END", "CONTRACTION", "RING", "ARMS", "BLOCKS", "FRONTS", "LEMMAS")
 IN_DRAFT = {0: ALL, 1: ALL, 2: ("END", "CONTRACTION", "FRONTS", "LEMMAS"), 3: ("END", "CONTRACTION", "FRONTS", "LEMMAS"),
             4: ("END",), 5: ("END",), 6: ("END",)}
@@ -813,11 +814,29 @@ def read_tables() -> dict:
     return {k: read_family(k, (TABLES / f[0]).read_text(encoding="utf-8")) for k, f in FAMILIES.items()}
 
 
+def read_first(fams: dict) -> dict:
+    """The first table of Theorem 3.  All but the last two parts has to be the same as in the file that is used."""
+    k, file = FIRST
+    d = read_family(k, (TABLES / file).read_text(encoding="utf-8"))
+    need(all(d["sec"][x] == fams[k]["sec"][x] for x in ALL[:-2]) and d["sec"]["LEMMAS"] != fams[k]["sec"]["LEMMAS"], "first table", file)
+    return d
+
+
 def show_counts(tallies: dict, fams: dict) -> str:
     out = ["| Theorem | Family | s | Lemmas | Lines | New fronts | Fronts that the reducer allows |", "|---|---|---|---|---|---|---|"]
-    for k, t in tallies.items():
+    for k, t in ((k, tallies[k]) for k in fams):
         out.append(f"| {FAMILIES[k][2]} | {FAMILIES[k][1]} | {fams[k]['s']} | {t['lemmas']} | {t['lines']} | {t['fronts']} | {t['allowed']} |")
     return "\n".join(out)
+
+
+def show_two(fams: dict, first: dict, tallies: dict) -> str:
+    """The two tables of Theorem 3 side by side."""
+    k, old, new = FIRST[0], tallies["first"], tallies[FIRST[0]]
+    avoid = lambda d: sum(len(li["avoid"]) for L in d["lemmas"] for li in L["lines"])
+    size = lambda d: len(d["sec"]["LEMMAS"].strip())
+    return "\n".join(["| Theorem 3 | Lemmas | Lines | New fronts | Arcs after \"not with\" | Signs |", "|---|---|---|---|---|---|"] + [
+        f"| {name} | {t['lemmas']} | {t['lines']} | {t['fronts']} | {avoid(d)} | {size(d)} |"
+        for name, d, t in (("first table", first, old), ("table above", fams[k], new))])
 
 
 def check_draft(text: str, fams: dict, tallies: dict, found: dict) -> None:
@@ -825,6 +844,7 @@ def check_draft(text: str, fams: dict, tallies: dict, found: dict) -> None:
         for sec in IN_DRAFT[no]:
             compare(marked(text, f"{sec} {k}"), fams[k]["sec"][sec], "draft", sec, k)
     compare(marked(text, "COUNTS"), show_counts(tallies, fams), "draft", "COUNTS")
+    compare(marked(text, "TWOTABLES"), show_two(fams, read_first(fams), tallies), "draft", "TWOTABLES")
     d = fams["HexTailEven"]
     for m, no in ((0, 8), (1, 344)):
         need(found["HexTailEven"][6 + 2 * m] == no, "members", no)
@@ -849,6 +869,9 @@ def check(text: str | None, fams: dict, mmax: int, say=print) -> dict:
         t = tallies[k]
         say(f"{FAMILIES[k][1]}: m = 0 to {mmax}: {n} paths; without a size: {t['lemmas']} lemmas, {t['lines']} lines, {t['outcomes']} swaps "
             f"with sets of labels, {t['choices']} choices of chords; hub: number among the 633: {found[k]}")
+    t = tallies["first"] = check_without_size(read_first(fams))
+    say(f"the first table of {FAMILIES[FIRST[0]][1]}: {t['lemmas']} lemmas, {t['lines']} lines, {t['fronts']} new fronts, {t['outcomes']} swaps with sets of labels, "
+        f"{t['choices']} choices of chords")
     n, c = check_theorem_1(fams["HexTailEven"], mmax)
     say(f"the proof of Theorem 1 as written: {n} pairs of a word and a pattern, {c} cases")
     if text is not None:

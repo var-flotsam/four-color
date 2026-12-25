@@ -5,13 +5,13 @@ for every size: a search program found the tables, programs check them, and **no
 Theorems 2 to 6 as a whole.** Not adopted; not formalized. Nothing here is counted as coverage: that is decided in
 `lemmas/`.
 
-*Reading.* Two readers besides the writer went through this draft, the first through an earlier version, the second through
-the present one, and neither refuted anything. The second read by hand: Lemmas P, D, N, M and K, the Row Lemma and the
-crossing test, for every m; all of Theorems 0 and 1; Lemmas 1 to 12 of Theorem 2 and Lemmas 1 to 14 of Theorem 3. **Read
-by hand by nobody:** Lemmas 13 to 27 of Theorem 2, Lemmas 15 to 23 of Theorem 3, and the tables of Theorems 4, 5 and 6.
-Both readers tested the tables, as they were at the time, with programs of their own that read the printed text. The second
-reader did not repeat section 10. The changes of wording made after the second report are in the record at the end; no
-reader has seen them.
+*Reading.* Two readers besides the writer went through this draft, the first through an earlier version, the second
+through the present one, and neither refuted anything. The second read by hand: Lemmas P, D, N, M and K, the Row Lemma
+and the crossing test, for every m; all of Theorems 0 and 1; Lemmas 1 to 12 of Theorem 2 and Lemmas 1 to 14 of the first
+table of Theorem 3, which was replaced by a shorter one later. **Read by hand by nobody:** Lemmas 13 to 27 of Theorem 2,
+and the tables of Theorems 3, 4, 5 and 6 as they stand now. Both readers tested the tables, as they were at the time,
+with programs of their own that read the printed text. The second reader did not repeat section 10. The changes of
+wording made after the second report are in the record at the end; no reader has seen them.
 
 *A shorter arrangement* of Theorem 1 alone, in the form of a lemma and on one foundation with Theorem O of L016, is the
 proposal [proposed-lemma-odd-fans.md](proposed-lemma-odd-fans.md) (not adopted).
@@ -25,7 +25,7 @@ list of 633 configurations of Robertson, Sanders, Seymour and Thomas (RSST).
 | **1** | **HexTail, every even N ≥ 6** | 8, 344 | 5 | **in words**, section 6 |
 | 0 | Fan2, every odd N ≥ 5 | 1 | 3 | table, an exercise, section 7 |
 | 2 | HexTail, every odd N ≥ 7 | 38, 583 | 27 | table, section 7 |
-| 3 | Heptagon, every odd N ≥ 5 | 24, 113 | 23 | table, section 7 |
+| 3 | Heptagon, every odd N ≥ 5 | 24, 113 | 20 | table, section 7 |
 | 4 | HexFan, every even N ≥ 6 | 5, 329 | 31 | table in `results/row_families/hexfan-even.txt`, section 8 |
 | 5 | HexFan, every odd N ≥ 7 | 27, 572 | 38 | table in `results/row_families/hexfan-odd.txt`, section 8 |
 | 6 | Heptagon, every even N ≥ 8 | 405 | 171 | table in `results/row_families/heptagon-even.txt`, section 8; long |
@@ -50,7 +50,7 @@ orientation only, and not to be compared with those columns or with the limit of
 | 0 | Fan2, odd hub | 6 | 3 | 6 | 9 | 6 |
 | 1 | HexTail, even hub | 8 | 5 | 11 | 13 | 24 |
 | 2 | HexTail, odd hub | 9 | 27 | 56 | 107 | 36 |
-| 3 | Heptagon, odd hub | 8 | 23 | 51 | 83 | 18 |
+| 3 | Heptagon, odd hub | 8 | 20 | 42 | 67 | 18 |
 | 4 | HexFan, even hub | 8 | 31 | 67 | 97 | 24 |
 | 5 | HexFan, odd hub | 9 | 38 | 78 | 137 | 36 |
 | 6 | Heptagon, even hub from 8 on | 11 | 171 | 366 | 874 | 144 |
@@ -334,9 +334,9 @@ are exchanged too, so the set of labels can change, and the results listed take 
 the block is the arc of s, the swap gives a swapped beginning, case R. But if the word has no label of the other type, the
 arc of s is all of s, …, r. Then a is renamed back after the swap, and the result is marked W.
 
-*Example for W.* Heptagon with an odd hub, Lemma 11: front `bcbababa`, labels c, split ac ∣ bd. The line "8, not with 2, 4,
-6" swaps a and c at 8 and at everything behind it. The front becomes `bcbababc`. Exchanging a and c in the whole word gives
-`babcbcba`, and behind 8 the word is as it was, with labels c.
+*Example for W.* Heptagon with an odd hub, Lemma 2: front `bcbdbcba`, labels c, split ac ∣ bd. The line "8, not with 2" swaps
+a and c at 8 and at everything behind it. If the block of 8 does not contain 6, the front becomes `bcbdbcbc`. Exchanging a and
+c in the whole word gives `babdbaba`, and behind 8 the word is as it was, with labels c.
 
 *When "with 1" is no choice.* If the word has no label of the other type and the vertex 1 has the row type, then the arc of 1
 and that of s are one arc, though the first line of the lemma lists them apart. A swap of the arc of s then always takes the
@@ -693,6 +693,8 @@ The other 13 fronts, by the set of labels:
 **Theorem 3.** *For every odd N ≥ 5 the configuration Heptagon with hub N does not appear in a minimal counterexample.*
 Here s = 8 and N = 5 + 2m. m = 0 is configuration 24, m = 1 is 113.
 
+The table is a shorter one than this draft had at first, see the end of this section.
+
 <!-- BEGIN END HeptagonOdd -->
 | vertex | neighbours in cyclic order |
 |---|---|
@@ -714,95 +716,108 @@ Here s = 8 and N = 5 + 2m. m = 0 is configuration 24, m = 1 is 113.
 
 The other 12 fronts, by the set of labels:
 
-- `bcbababa`: Lemma 11 for ∅, {c}; Lemma 8 for {b}, {bc}, {bd}, {bcd}; Lemma 12 for {d}, {cd}
-- `bcbabcba`: Lemma 9 for ∅, {c}, {d}; E* cadb for {b}, {bc}, {bd}, {bcd}; Lemma 10 for {cd}
-- `bcbabdba`: Lemma 14 for ∅, {d}; E* cadb for {b}, {bc}, {bd}, {bcd}; Lemma 15 for {c}, {cd}
-- `bcbcbaba`: H, hub d, acdc for ∅, {d}; Lemma 3 for {b}, {bc}, {bd}, {bcd}; Lemma 7 for {c}, {cd}
-- `bcbcbcba`: Lemma 13 for ∅, {c}, {d}, {cd}; E* dacb for {b}, {bc}, {bd}, {bcd}
-- `bcbcbdba`: H, hub d, acdc for ∅, {d}; E* dacb for {b}, {bc}, {bd}, {bcd}; Lemma 4 for {c}, {cd}
-- `bcbdbaba`: H, hub d, acdc for ∅, {d}; Lemma 21 for {b}, {c}, {bc}, {bd}, {cd}, {bcd}
-- `bcbdbcba`: Lemma 16 for ∅, {c}, {d}; E* cadb for {b}, {bc}, {bd}, {bcd}; Lemma 17 for {cd}
-- `bcbdbdba`: H, hub d, acdc for ∅, {d}; E* cadb for {b}, {bc}, {bd}, {bcd}; Lemma 20 for {c}, {cd}
-- `bcdadada`: Lemma 1 for every set
-- `bcdbdada`: Lemma 22 for ∅, {c}; Lemma 6 for {b}, {bc}, {bd}, {bcd}; Lemma 23 for {d}, {cd}
-- `bcdcdada`: Lemma 2 for every set
+- `bcbababa`: Lemma 10 for every set
+- `bcbabcba`: Lemma 4 for ∅, {c}, {d}, {cd}; E* cadb for {b}, {bc}, {bd}, {bcd}
+- `bcbabdba`: Lemma 7 for ∅, {d}; E* cadb for {b}, {bc}, {bd}, {bcd}; Lemma 8 for {c}, {cd}
+- `bcbcbaba`: H, hub d, acdc for ∅, {d}; Lemma 13 for {b}, {bc}, {bd}, {bcd}; Lemma 18 for {c}, {cd}
+- `bcbcbcba`: Lemma 19 for ∅, {c}, {d}, {cd}; E* dacb for {b}, {bc}, {bd}, {bcd}
+- `bcbcbdba`: H, hub d, acdc for ∅, {d}; E* dacb for {b}, {bc}, {bd}, {bcd}; Lemma 20 for {c}, {cd}
+- `bcbdbaba`: H, hub d, acdc for ∅, {d}; Lemma 11 for {b}, {c}, {bc}, {bd}, {cd}, {bcd}
+- `bcbdbcba`: Lemma 2 for ∅, {c}; E* cadb for {b}, {bc}, {bd}, {bcd}; Lemma 3 for {d}, {cd}
+- `bcbdbdba`: H, hub d, acdc for ∅, {d}; E* cadb for {b}, {bc}, {bd}, {bcd}; Lemma 9 for {c}, {cd}
+- `bcdadada`: Lemma 14 for every set
+- `bcdbdada`: Lemma 12 for ∅, {c}; Lemma 16 for {b}, {bc}, {bd}, {bcd}; Lemma 17 for {d}, {cd}
+- `bcdcdada`: Lemma 15 for every set
 <!-- END FRONTS HeptagonOdd -->
 <!-- BEGIN LEMMAS HeptagonOdd -->
-1. `bcdadada`, labels b, c, d; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
-   - 6, not with 2, 8 → `bcdadcda` E bacd; with 4: `bcdcdcda` E bacd
-   - 7, not with 3, 5 → `bcdadaba` E bcdc; with 1: `dcdadaba` E bcdc
-2. `bcdcdada`, labels b, c, d; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
-   - 6, not with 2, 8 → `bcdcdcda` E bacd; with 4: `bcdadcda` E bacd
-   - 7, not with 3, 5 → `bcdcdaba` E bcdc; with 1: `dcdcdaba` E bcdc
-3. `bcbcbaba`, labels b, c, d, at least one b; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
-   - 6, not with 2, 8 → `bcbcbcba` E* dacb; with 4: `bcbabcba` E* cadb
-   - 7, not with 3, 5 → `bcbcbada` E dcbc; with 1: `dcbcbada` E dcbc
-4. `bcbcbdba`, labels c, d, at least one c; ad ∣ bc; arcs 12345 · 6 · 7 · 8
-   - 8, not with 6 → `bcbcbdbd` R dcac
-   - 7, not with L₁ → `bcbcbdca` E dabc; with 12345: `cbcbcdca` E* dabc
-5. `bcdbcdca`, labels b, c, d, at least one b; ab ∣ cd; arcs 1 · 23 · 4 · 567 · 8
-   - 23, not with 567 → `bdcbcdca` E dabc
+1. `bcdbcdca`, sets of labels {b}, {d}, {b, c}, {b, d}, {c, d}, {b, c, d}; ab ∣ cd; arcs 1 · 23 · 4 · 567 · 8
    - 4, not with 8 → `bcdacdca` E badc
-6. `bcdbdada`, labels b, c, d, at least one b; ab ∣ cd; arcs 1 · 23 · 4 · 5 · 6 · 7 · 8
-   - 7, not with 23, 5 → `bcdbdaca` E* cbdb
-   - 6, not with 8 → `bcdbdbda` E cabd; with 4: `bcdadbda` E bacd
-7. `bcbcbaba`, labels c, d, at least one c; ad ∣ bc; arcs 12345 · 6 · 7 · 8
-   - 12345 and 7, not with L₁ → `cbcbcaca` L3 (b ↔ c)
-   - 8 → `bcbcbabd` R dcac; with 6: `bcbcbdbd` R dcac
-8. `bcbababa`, labels b, c, d, at least one b; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
-   - 6, not with 2, 8 → `bcbabcba` E* cadb; with 4: `bcbcbcba` E* dacb
-   - 7, not with 3, 5 → `bcbabada` E dcbc; with 1: `dcbabada` E dcbc
-9. `bcbabcba`, sets of labels ∅, {c}, {d}; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
-   - 7, not with 1, 3 → `bcbabcda` E dabc; with 5: `bcbadcda` E cabd
-   - 4 and 6, not with 8 → `bcbcbaba` H, hub d, acdc for ∅, {d}; L7 for {c}; with 2: `babcbaba` H, hub c, adcd for ∅, {c}; H, hub d, acdc for {d}
-10. `bcbabcba`, sets of labels {c, d}; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
-    - 8, not with 2, 4 → `bcbabcbc` R cdad; with 6: `bcbababc` R cdad
-    - 5 and 7, not with L₁ → `bcbadcda` E cabd; with 1: `dcbadcda` E* cabd; with 3: `bcdadcda` E bacd; with 1, 3: `dcdadcda` E* bacd
-11. `bcbababa`, labels c; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
-    - 1, not with 3, 5, 7 → `dcbababa` L1 (b ↔ d)
-    - 6, not with 2, 4, 8 → `bcbabcba` L9
-    - 8, not with 2, 4, 6 → `babcbcba` W, H, hub c, adcd
-    - 7, not with 1, 3, 5 → `bcbabada` E dcbc
-12. `bcbababa`, labels c, d, at least one d; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
-    - 1 and 3 and 5, not with 7 → `dcdadaba` E bcdc
-    - 6, not with 2, 4, 8 → `bcbabcba` L9 for {d}; L10 for {cd}
-    - 3 and 5 and 7, not with L₁ → `bcdadada` L1; with 1: `dcdadada` L8 (b ↔ d)
-    - 8, not with 2, 4, 6 → `bcbababc` R cdad
-13. `bcbcbcba`, labels c, d; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
-    - 7, not with 3, 5 → `bcbcbcda` E dabc; with 1: `dcbcbcda` E dacb
-    - 6, not with 2, 8 → `bcbcbaba` H, hub d, acdc for ∅, {d}; L7 for {c}, {cd}; with 4: `bcbababa` L11 for ∅, {c}; L12 for {d}, {cd}
-14. `bcbabdba`, labels d; ad ∣ bc; arcs 123 · 4 · 5 · 6 · 7 · 8
-    - 123, not with 5, 7 → `cbcabdba` E dacb
-    - 4, not with 8 → `bcbdbdba` H, hub d, acdc; with 6: `bcbdbaba` H, hub d, acdc
-15. `bcbabdba`, labels c, d, at least one c; ad ∣ bc; arcs 123 · 4 · 5 · 6 · 7 · 8
-    - 8, not with 4 → `bcbabdbd` R dcac; with 6: `bcbababd` R dcac
-    - 5 and 7, not with L₁ → `bcbacdca` E dabc; with 123: `cbcacdca` E* badc
-16. `bcbdbcba`, sets of labels ∅, {c}, {d}; ac ∣ bd; arcs 1 · 2 · 345 · 6 · 7 · 8
-    - 2 and 6, not with 8 → `babdbaba` H, hub c, adcd for ∅, {c}; H, hub d, acdc for {d}
-    - 1, not with 7 → `dcbdbcba` E cadb; with 345: `dcdbdcba` E cadb
-17. `bcbdbcba`, sets of labels {c, d}; ac ∣ bd; arcs 1 · 2 · 345 · 6 · 7 · 8
-    - 8, not with 2 → `bcbdbcbc` R cdad; with 6: `bcbdbabc` R cdad
-    - 345 and 7, not with L₁ → `bcdbdcda` E cabd; with 1: `dcdbdcda` E* cabd
-18. `bcbdcbca`, sets of labels {b}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs 123 · 4 · 567 · 8
-    - 4, not with 8 → `bcbacbca` E dabc
-    - 123, not with 567 → `cbcdcbca` L16 (b ↔ c) for {b}; E* badc for {c}, {bc}, {cd}, {bcd}; L17 (b ↔ c) for {bd}
-19. `bcbdcdca`, labels b, c, d, at least one b; ac ∣ bd; arcs 1 · 2 · 34 · 5 · 6 · 78
-    - 5, not with 2, 78 → `bcbdadca` E* cbdb
-    - 34, not with 1, 6, any label → `bcdbcdca` L5
-    - 6, not with 1, 34 → `bcbdcbca` L18 for {b}, {bc}, {bd}, {cd}, {bcd}; H, hub d, adbc for {d}
-20. `bcbdbdba`, labels c, d, at least one c; ad ∣ bc; arcs 123 · 4 · 5 · 6 · 7 · 8
-    - 123, not with 7, L₁ → `cbcdbdba` L19 (b ↔ c); with 5: `cbcdcdba` E bacd
-    - 4 and 6 → `bcbababa` L11 for {c}; L12 for {cd}; with 8: `bcbababd` R dcac
-21. `bcbdbaba`, sets of labels {b}, {c}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs 123 · 4 · 5 · 6 · 7 · 8
+   - 567, not with 23 → `bcdbdcda` E cabd
+2. `bcbdbcba`, labels c; ac ∣ bd; arcs 1 · 2 · 345 · 6 · 7 · 8
+   - 1, not with 345, 7 → `dcbdbcba` E cadb
+   - 8, not with 2 → `babdbaba` W, H, hub c, adcd; with 6: `babdbcba` W, H, hub c, adcd
+3. `bcbdbcba`, labels c, d, at least one d; ac ∣ bd; arcs 1 · 2 · 345 · 6 · 7 · 8
+   - 345 and 7, not with L₁ → `bcdbdcda` E cabd; with 1: `dcdbdcda` E* cabd
+   - 8, not with 2 → `bcbdbcbc` R cdad; with 6: `bcbdbabc` R cdad
+4. `bcbabcba`, labels c, d; ad ∣ bc; arcs 123 · 4 · 567 · 8
+   - 4, not with 8 → `bcbdbcba` L2 for ∅, {c}; L3 for {d}, {cd}
+   - 567, not with 123 → `bcbacbca` E dabc
+5. `bcbdcbca`, sets of labels {b}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs 123 · 4 · 567 · 8
+   - 4, not with 8 → `bcbacbca` E dabc
+   - 567, not with 123 → `bcbdbcba` E* cadb for {b}, {bc}, {bd}, {bcd}; L2 for {c}; L3 for {cd}
+6. `bcbdcdca`, labels b, c, d, at least one b; ac ∣ bd; arcs 1 · 2 · 34 · 5 · 6 · 78
+   - 5, not with 2, 78 → `bcbdadca` E* cbdb
+   - 6, not with 34 → `bcbdcbca` L5 for {b}, {bc}, {bd}, {cd}, {bcd}; H, hub d, adbc for {d}; with 1: `dcbdcbca` L1 (b ↔ d)
+7. `bcbabdba`, labels d; ad ∣ bc; arcs 123 · 4 · 5 · 6 · 7 · 8
+   - 7, not with 123 → `bcbabdca` E dabc; with 5: `bcbacdca` E dabc
+   - 8, not with 4, 6 → `bcbdbaba` W, H, hub d, acdc
+8. `bcbabdba`, labels c, d, at least one c; ad ∣ bc; arcs 123 · 4 · 5 · 6 · 7 · 8
+   - 123 and 5, not with L₁ → `cbcacdba` E dacb; with 7: `cbcacdca` E* badc
+   - 7, not with 123 → `bcbabdca` E dabc; with 5: `bcbacdca` E dabc
+   - 8, not with 4, 6 → `bcbabdbd` R dcac
+9. `bcbdbdba`, labels c, d, at least one c; ad ∣ bc; arcs 123 · 4 · 5 · 6 · 7 · 8
+   - 123 and 5, not with L₁ → `cbcdcdba` E bacd; with 7: `cbcdcdca` E* badc
+   - 123, not with 5, 7, L₁ → `cbcdbdba` L6 (b ↔ c)
+   - 4 and 8 → `bcbabdbd` R dcac; with 6: `bcbababd` R dcac
+10. `bcbababa`, labels b, c, d; ad ∣ bc; arcs 123 · 4 · 5 · 6 · 7 · 8
+    - 6, not with 8 → `bcbabdba` L7 for ∅, {d}; E* cadb for {b}, {bc}, {bd}, {bcd}; L8 for {c}, {cd}; with 4: `bcbdbdba` H, hub d, acdc for ∅, {d}; E* cadb for {b}, {bc}, {bd}, {bcd}; L9 for {c}, {cd}
+    - 7, not with 123, 5 → `bcbabaca` E cdbd
+11. `bcbdbaba`, sets of labels {b}, {c}, {b, c}, {b, d}, {c, d}, {b, c, d}; ad ∣ bc; arcs 123 · 4 · 5 · 6 · 7 · 8
+    - 6, not with 8 → `bcbdbdba` E* cadb for {b}, {bc}, {bd}, {bcd}; L9 for {c}, {cd}; with 4: `bcbabdba` E* cadb for {b}, {bc}, {bd}, {bcd}; L8 for {c}, {cd}
     - 7, not with 123, 5 → `bcbdbaca` E cdbd
-    - 6, not with 8 → `bcbdbdba` E* cadb for {b}, {bc}, {bd}, {bcd}; L20 for {c}, {cd}; with 4: `bcbabdba` E* cadb for {b}, {bc}, {bd}, {bcd}; L15 for {c}, {cd}
-22. `bcdbdada`, labels c; ac ∣ bd; arcs 1 · 2 · 345 · 6 · 7 · 8
-    - 1, not with 345, 7 → `dcdbdada` H, hub b, acbc for ∅; L21 (b ↔ d) for {c}
-    - 2, not with 8 → `badbdada` H, hub c, abcd; with 6: `badbdcda` H, hub c, abcd
-23. `bcdbdada`, labels c, d, at least one d; ac ∣ bd; arcs 1 · 2 · 345 · 6 · 7 · 8
+12. `bcdbdada`, labels c; ac ∣ bd; arcs 1 · 2 · 345 · 6 · 7 · 8
+    - 1, not with 345, 7 → `dcdbdada` H, hub b, acbc for ∅; L11 (b ↔ d) for {c}
+    - 8, not with 2 → `badbdcda` W, H, hub c, abcd; with 6: `badbdada` W, H, hub c, abcd
+13. `bcbcbaba`, labels b, c, d, at least one b; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
+    - 3 and 5, not with 7 → `bcdcdaba` E bcdc; with 1: `dcdcdaba` E bcdc
+    - 6, not with 2, 8 → `bcbcbcba` E* dacb; with 4: `bcbabcba` E* cadb
+14. `bcdadada`, labels b, c, d; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
+    - 3 and 5, not with 7 → `bcbabada` E dcbc; with 1: `dcbabada` E dcbc
+    - 6, not with 2, 8 → `bcdadcda` E bacd; with 4: `bcdcdcda` E bacd
+15. `bcdcdada`, labels b, c, d; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
+    - 3 and 5, not with 7 → `bcbcbada` E dcbc; with 1: `dcbcbada` E dcbc
+    - 6, not with 2, 8 → `bcdcdcda` E bacd; with 4: `bcdadcda` E bacd
+16. `bcdbdada`, labels b, c, d, at least one b; ab ∣ cd; arcs 1 · 23 · 4 · 5 · 6 · 7 · 8
+    - 6, not with 8 → `bcdbdbda` E cabd; with 4: `bcdadbda` E bacd
+    - 7, not with 23, 5 → `bcdbdaca` E* cbdb
+17. `bcdbdada`, labels c, d, at least one d; ac ∣ bd; arcs 1 · 2 · 345 · 6 · 7 · 8
+    - 345 and 7, not with L₁ → `bcbdbaba` H, hub d, acdc for {d}; L11 for {bd}, {cd}, {bcd}; with 1: `dcbdbaba` L16 (b ↔ d)
     - 8, not with 2 → `bcdbdadc` R cbad; with 6: `bcdbdcdc` R cabd
-    - 345 and 7, not with L₁ → `bcbdbaba` H, hub d, acdc for {d}; L21 for {bd}, {cd}, {bcd}; with 1: `dcbdbaba` L6 (b ↔ d)
+18. `bcbcbaba`, labels c, d, at least one c; ad ∣ bc; arcs 12345 · 6 · 7 · 8
+    - 12345 and 7, not with L₁ → `cbcbcaca` L13 (b ↔ c)
+    - 8 → `bcbcbabd` R dcac; with 6: `bcbcbdbd` R dcac
+19. `bcbcbcba`, labels c, d; ac ∣ bd; arcs 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
+    - 3 and 5, not with 7 → `bcdcdcba` E badc; with 1: `dcdcdcba` E badc
+    - 6, not with 2, 8 → `bcbcbaba` H, hub d, acdc for ∅, {d}; L18 for {c}, {cd}; with 4: `bcbababa` L10
+20. `bcbcbdba`, labels c, d, at least one c; ad ∣ bc; arcs 12345 · 6 · 7 · 8
+    - 12345 and 7, not with L₁ → `cbcbcdca` E* dabc
+    - 8 → `bcbcbdbd` R dcac; with 6: `bcbcbabd` R dcac
 <!-- END LEMMAS HeptagonOdd -->
+
+**Two tables for Theorem 3.** The first table of this draft for Theorem 3 is kept in
+`results/row_families/heptagon-odd-first-table.txt`, as a second way. It has the same reducer and proves the same
+theorem. The table above is less to read, but not by much:
+
+<!-- BEGIN TWOTABLES -->
+| Theorem 3 | Lemmas | Lines | New fronts | Arcs after "not with" | Signs |
+|---|---|---|---|---|---|
+| first table | 23 | 51 | 83 | 82 | 5559 |
+| table above | 20 | 42 | 67 | 53 | 4628 |
+<!-- END TWOTABLES -->
+
+The number of results falls by about a fifth, that of letters by about a sixth; the kind of work is the same. Lemmas 1
+to 14 of the first table have been read by hand, nothing of the new one has. *How it was found:* a search program, not
+in the repository, looked for lemmas that hold for many fronts at once ("a or b here, c or d there"). Taken apart into
+lemmas with one front each, its table gave this one.
+
+*For Theorems 2, 4 and 5 nothing was replaced.* The same search gave tables for them too. In the form used here that for
+Theorem 2 has 55 lines and 108 new fronts in place of 56 and 107, and that for Theorem 5 has 74 and 133 in place of 78
+and 137. That is no real gain, and for Theorem 2 a reader has gone through 12 of the lemmas here. For Theorem 4 the new
+table was longer than the old one in its own form (68 lines and 111 results against 67 and 97), and was not rewritten.
+In that other form, with several fronts to a lemma, there are only 10, 10, 14 and 14 lemmas for Theorems 2 to 5, but a
+reader has to work out the arcs of every front himself, and the results are as many. So it was not taken. These counts
+come from programs that are not in the repository, except those for the tables that are. No minimum is claimed: a
+shorter table may exist.
 
 ## 8. Theorems 4, 5 and 6, and the files
 
@@ -854,7 +869,8 @@ fives next to the end piece are counted to the end piece: they are g₁ and u, a
 | h | 1, 2, 3, x, y, u₁, g₁, u, f₁, …, f₂ₘ |
 <!-- END END HeptagonEven -->
 
-**The files.** `results/row_families/` has one text file for each of the seven families, in the same form. Lines that
+**The files.** `results/row_families/` has one text file for each of the seven families, in the same form, and an eighth one with
+the first table of Theorem 3. Lines that
 begin with # are remarks; one of them gives the family, s, N and r. Then come seven parts, each after its name in square
 brackets:
 
@@ -902,7 +918,7 @@ change of the prose is accepted. The proof of Theorem 1 stands in the program as
 
 `src/check_row_families.py`, results of 2026-12-25:
 
-- *Without any size:* every line of the 298 lemmas, with every set of labels, every set of other front arcs in the block
+- *Without any size,* and for the first table of Theorem 3 as well: every line of the 295 lemmas, with every set of labels, every set of other front arcs in the block
   and every set of labels that can result; the crossing test; every front that the reducer allows with every set of
   labels. The results are computed again and have to be those printed, letter by letter. In the crossing test the row gets
   as many labels of the other type as there are lines, plus two. That is enough: a choice of forbidden arcs uses at most
@@ -918,11 +934,12 @@ change of the prose is accepted. The proof of Theorem 1 stands in the program as
 - *Words on the configurations themselves,* rings with at most 17 vertices (19 with the option, which was run once): every
   word that Lemma M allows extends or belongs to a lemma. For every word of every lemma and *every* pattern some line
   applies, and every line that applies gives a word that extends, by trying all colours on the whole configuration, or
-  belongs to an earlier lemma. These are 2031287 pairs of a word and a pattern up to ring 17, and 15097169 up to ring 19.
+  belongs to an earlier lemma. These are 1996664 pairs of a word and a pattern up to ring 17, and 14842122
+  up to ring 19; the first table of Theorem 3 is gone through as well.
 - The Row Lemma against trying, for random fronts, m = 0 to 3; the merges are safe by the program for Lemma C of L004, m =
   0 to 2.
-- *Damage:* all 635 removals of one line and all 298 of one lemma are refused. Of 1140 removals of one arc after "not
-  with" 1003 are refused. The other 137 leave a lemma that is still right on the configurations with m = 0 to 2 (m = 0, 1
+- *Damage:* all 626 removals of one line and all 295 of one lemma are refused. Of 1111 removals of one arc after "not
+  with" 980 are refused. The other 131 leave a lemma that is still right on the configurations with m = 0 to 2 (m = 0, 1
   for Theorem 6). False changes of the tables, of the files and of this draft between its marks are refused.
 
 **By hand only:** (S1), Lemmas P, D, N and M as statements about T and for every m; Lemma K; the Row Lemma for every m;
@@ -972,7 +989,7 @@ crossing test replaces the distinction of cases.
 - *Second reading* (2026-12-25, of the whole draft; the paragraph "Reading" at the top says which parts by hand). Nothing was
   refuted, and no proof, table or count had to be changed. Five points of wording were wrong or missing. Each was tested
   before it was mended, and each was justified. (1) Four lemmas of Theorem 6 have results that all begin with "with 1", and
-  the text did not say why (now section 5); a run over all 298 lemmas found this in no other. (2) For m = 0 "f₁" was said to
+  the text did not say why (now section 5); a run over all lemmas, 298 at that time, found this in no other. (2) For m = 0 "f₁" was said to
   mean the vertex 1 "in the lists of neighbours". That is wrong for the list of h, where 1 would stand twice (section 1).
   (3) W was explained in section 5 only and not where the other signs are, and there "the whole row" was said, although the
   row as defined does not contain the arc of s (sections 4 and 5). (4) "m ≥ 1" in the first line of seven lemmas of Theorem 6
@@ -982,5 +999,8 @@ crossing test replaces the distinction of cases.
   two are true statements: Lemma 1 of Theorem 1 holds with labels b, c, d as well, and in the table RING of Theorem 6 the
   vertex 10 can stand for u₁ in the row for 6 and 11. Five false changes of the prose were accepted, among them a wrong
   colour in the proof of Lemma 1 and "N ≥ 6" in Theorem 6. So the prose rests on readers alone, as section 9 says.
+- *A shorter table for Theorem 3* (2026-12-25, after both readings). The numbers of section 9 changed with it: before, there were
+  298 lemmas with 635 lines, 2031287 and 15097169 pairs, and 1140, 1003 and 137 removals of an arc. No reader has seen it, nor the
+  paragraph on the two tables at the end of section 7. The example for W in section 5 is now one from the new table.
 - *While the programs of this draft were written:* the generator of the table RING first took paths that exist for m = 0
   only (from 1 to u). The test of the sides refused them.
