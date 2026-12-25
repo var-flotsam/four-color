@@ -178,9 +178,9 @@ seven theorems: they are from the public repository github.com/jepatti/four-colo
 not built here. `notes/outside-families.md` says what is reported there. `src/check_row_families.py`
 checks the tables without a size and the merges for m = 0 to 3; `src/test_row_families.py` has second
 ways on the configurations themselves and damage tests. One reader besides the writer has gone
-through an earlier version; the sections on the ring vertices and on the contraction have been read
-by nobody else. It is not adopted: nothing in it is counted as coverage. (`brief-25`, on ring size
-11, is another branch.)
+through an earlier version and another through this one, by hand Theorems 0 and 1, the general lemmas
+and about half of the tables of Theorems 2 and 3; the corrections after that have been read by nobody
+else. It is not adopted: nothing in it is counted as coverage.
 
 ## Which kind of session
 

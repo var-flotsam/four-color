@@ -879,17 +879,18 @@ draft has no such count.
 | 8 | HexTail | 6 | Theorem 1 | adopted (L005) |
 | 344 | HexTail | 8 | Theorem 1 | L010 in words with a short list; L015: 34 / 74 |
 | 38 | HexTail | 7 | Theorem 2 | L010 in words; L012: 23 / 42 |
-| 583 | HexTail | 9 | Theorem 2 | no proof for a reader |
+| 583 | HexTail | 9 | Theorem 2 | L018: 49 / 141 |
 | 24 | Heptagon | 5 | Theorem 3 | L010; L012: 20 / 39 |
 | 113 | Heptagon | 7 | Theorem 3 | L015: 47 / 89 |
 | 5 | HexFan | 6 | Theorem 4 | adopted (L005) |
-| 329 | HexFan | 8 | Theorem 4 | L015: 60 / 103 |
+| 329 | HexFan | 8 | Theorem 4 | L015: 60 / 103; L018: 59 / 100 |
 | 27 | HexFan | 7 | Theorem 5 | L010; L012: 32 / 61 |
-| 572 | HexFan | 9 | Theorem 5 | no proof for a reader |
-| 405 | Heptagon | 8 | Theorem 6 | no proof for a reader |
+| 572 | HexFan | 9 | Theorem 5 | only a candidate, L018: 71 / 139 |
+| 405 | Heptagon | 8 | Theorem 6 | only a candidate, L018: 104 / 224 |
 <!-- END MEMBERS -->
 
-(A draft on ring size 11 that is not merged yet has lists for 583, 572 and 405; its counts are left out here.)
+(The counts of the draft [L018](draft-L018-ring-11-and-shorter.md) were added when this draft was put on top of it. A *candidate*
+is a list with more than 60 by the first count. The one for 405 is not in the repository, only its counts are.)
 
 **Programs.** `python -m src.check_row_families` and `python -m src.test_row_families`, each well under three minutes.
 Both take a larger size as an option. Read from this text are the tables between the marks BEGIN and END, the figures, the

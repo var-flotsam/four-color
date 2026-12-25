@@ -127,7 +127,9 @@ argument, for every even N, and Theorems 2 and 3 there treat the other two famil
 - **Few new members.** Before L017 and L019, 24 of the 49 members had neither an adopted proof nor, in the drafts of
   this repository, a proof in words or a list of at most 60 by the column "List". L017 has a proof for 633, L019 for
   405, 572 and 583. The other 20 are 13, 37, 51, 53, 98, 115, 119, 326, 327, 333, 338, 340, 360, 361, 363, 395, 409,
-  421, 430, 605. (Some of them have longer lists. A draft on ring size 11 that is not merged yet is not counted.)
+  421, 430, 605. (Some of them have longer lists. This was counted before the draft
+  [L018](draft-L018-ring-11-and-shorter.md), which has lists within 60 by the first count for 326 and 583, and candidates for
+  others.)
 - **Not tried for a table:** F53, F51, F7, F12, F19, F25, F324, F326 and F327. What was tried for F21, F98 and F119
   stands in section 10 of L019.
 - **If a reducer with a small graph is to be used,** Lemma 1 of L012, or Lemma M of L019, has to be extended first. *By
