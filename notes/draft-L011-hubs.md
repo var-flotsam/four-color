@@ -21,6 +21,12 @@ the number of edges is as small as possible.
 section 1 of L010, but for the Walk Lemma, which is proved there, from (2.1) alone. With it neither L004 nor L007 nor
 (3.3) is needed. Sections 2 to 4 would stay word for word; section 5 of L021 names the paragraphs that would change.
 
+**Prior work.** The public repository `github.com/jepatti/four-color` (commit c7883e4 of 2026-12-24, MIT licence)
+reported earlier, as checked by the Lean kernel, that certain families of configurations are reducible for every size
+from a stated one on. Of the four configurations here 396 belongs to such a family, F21; 105, 107 and 108 are in none
+of the 17 families that the note [outside-families.md](outside-families.md) describes. The reducer there for F21 was
+not compared with the merge of Theorem G, and its proofs were not built or judged.
+
 | Section | Configurations | Form of the proof | Separate things to check |
 |---|---|---|---|
 | 2, Theorem E (free parameter: any row with an odd number of vertices) | 105 | words, no list | 22 |

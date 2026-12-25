@@ -225,18 +225,19 @@ lemmas that give the drafts L010, L011 and Theorem T of L014 one foundation, RSS
 L007, L009, L004 and (3.3). The contraction and the Kempe steps with patterns are classical and no
 novelty is claimed. New against our drafts is that two ring vertices may have the same image in the
 minimal counterexample; for 70, 93, 107 and 108 this cannot be excluded by (2.1) alone. The three drafts
-are not changed but for a pointer each; section 5 of L021 names the paragraphs that would change on adoption.
-`src/check_foundation.py` (with `src/foundation.py`) checks the finite steps, `src/test_foundation.py`
-damages them. One reader went through an earlier wording and refuted nothing; the corrections and the
-present wording have been read by nobody but the writer. In the proposal for an order in
-`notes/overview-of-proofs.md`, steps 4 to 7 now need L021 and no longer L007, L009 or L004. The lemma
-number proposed in `notes/proposed-lemma-odd-fans.md` became L022.
+are not changed but for a pointer each; section 5 of L021 names the paragraphs that would change on
+adoption. `src/check_foundation.py` (with `src/foundation.py`) checks the finite steps,
+`src/test_foundation.py` damages them. Two readers, the first for an earlier wording, went through the
+lemmas and refuted nothing; the corrections made after the second (record at the end of L021) have been
+read by nobody but the writer. In the proposal for an order in `notes/overview-of-proofs.md`, steps 4 to
+7 now need L021 and no longer L007, L009 or L004. The lemma number proposed in
+`notes/proposed-lemma-odd-fans.md` became L022.
 
 It also puts a shorter table for Theorem 3 (Heptagon, odd hub) into the draft L019: 20 lemmas with 42
-lines and 67 results in place of 23, 51 and 83. That is about a fifth less, and the kind of work is the same.
+lines and 67 results in place of 23, 51 and 83. That is about a fifth less (by signs a sixth), and the kind of work is the same.
 The old table is `results/row_families/heptagon-odd-first-table.txt`; both are checked. For Theorems 2, 4
-and 5 the same search gave nothing that is really less to read, and nothing was replaced. No person has gone
-through the new table by hand; of the old one a reader had done 14 lemmas. Nothing here is adopted or
+and 5 the same search gave nothing that is really less to read, and nothing was replaced. A reader has gone
+through 14 of the 20 lemmas of the new table by hand and refuted nothing. Nothing here is adopted or
 counted as coverage.
 
 ## Which kind of session

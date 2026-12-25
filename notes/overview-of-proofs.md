@@ -5,15 +5,15 @@ here has been proved or checked again. **Nothing here is counted as coverage.** 
 configurations 1, 2, 5, 8, 19, 77, 99. **Whether anything is adopted, and in which order, is the collaborator's decision.** Section 6 is a
 proposal and nothing more.
 
-A row for each of the 633 configurations, with every draft, count and source, is in `results/overview.csv`. Section 7 says how the page is
-made and what in it is typed by hand.
+A row for each of the 633, with every draft, count and source, is in `results/overview.csv`. Section 7 says how the page is made.
 
 **Credit.** That all 633 are reducible is known (Robertson, Sanders, Seymour and Thomas, RSST, 1997). Fan families were reported earlier,
 for every size and as checked by the Lean kernel, by the public repository `github.com/jepatti/four-color` (commit c7883e4 of 2026-12-24,
 MIT licence); its page names Jeff Patti, with an AI assistant, as authors. The statements of L016, L017, L019 and L020 are there, and the
 reducers of L016 and L017 and of Theorems 0 to 3 of L019 as well. For fans of single sizes the repository names earlier hand proofs by
 Franklin, Winn and Chojnacki, and for Fan2 with an even hub, which is not a theorem of L019, one by Franklin (see L016 and L019; the
-papers were not opened). Its proofs were not built or judged here. See the drafts.
+papers were not opened). Its proofs were not built or judged here. The note `notes/outside-families.md` has 17 families there, each
+reported from a stated size on, with 49 members among the 633; these are treated here in other drafts too (L010 nine, L011 one).
 
 ## 1. The kinds of evidence
 
@@ -172,9 +172,9 @@ Readers are counted besides the writer; the column is shortened by hand from the
 | L016 | none | none | (2.1) |  | Two for the source of sections 4 to 6 and 8, a third for the whole text. Unread since: the reason under (∗) for no parallel edges, a remark on even k, names in section 3. |
 | L017 | L016 | L016 | (2.1) | section 1, Lemmas 1 and 3 of L016 | Two, for earlier versions. 33 of 113 rows were followed from the text, with some of the colour sets left to a program, 80 by programs only. Newer and unread: long tails and impossible partners in section 6. |
 | L018 | L004, L012, L015, L010, L007, L008 | L007, L008, L010, L012, L015 | (2.1) (3.3) |  | Two for the derivations, one for the file. Later corrections unread. |
-| L019 | L004, L016 | L016 | (2.1) (3.3) | section 3 of L016; C0, C1, C2 of L004 | Two. Theorems 0 and 1 all by hand by the second. By hand by nobody: Lemmas 13 to 27 of Theorem 2, the tables of Theorems 3 to 6 (the second read 14 of 23 lemmas of an older one for Theorem 3). |
+| L019 | L004, L016 | L016 | (2.1) (3.3) | section 3 of L016; C0, C1, C2 of L004 | Two, and a third for the shorter table of Theorem 3 only. Theorems 0 and 1 all by hand by the second. By hand by nobody: Lemmas 13 to 27 of Theorem 2, 6 of the 20 lemmas of Theorem 3, the tables of Theorems 4 to 6. |
 | L020 | L016 | L016 | (2.1) | section 1, Lemmas 1 and 3 of L016 | Two, the first for an earlier version. The second read all lemmas and Theorem 1 by hand and followed 15 of 34 rows, 19 by programs only. The corrections after that are unread. |
-| L021 | none | none | (2.1) | one foundation for L010, L011 and Theorem T of L014 | One, line by line, for an earlier wording. The corrections and the present wording are unread. |
+| L021 | none | none | (2.1) | one foundation for L010, L011 and Theorem T of L014 | Two, line by line, the first for an earlier wording. The corrections after the second are unread. |
 
 ## 6. A proposal for the order of adoption
 
@@ -187,7 +187,7 @@ step before has, which would have to be read and adopted first.
 | 1 | **L016, Theorem O**: all odd fans | 324, 622 | none | 14 lemmas; 33 thousand characters | rests on least: one statement of RSST and no other text; two readers for its source, a third for all |
 | 2 | **L009**: wheels of sixes and pairs of fives | 100 | none | one Kempe step; 26 thousand characters | no draft behind it, and a short text; one reader |
 | 3 | **L019, Theorem 1**: HexTail, even hub | 344 | none | 5 lemmas with 11 lines; 28 thousand characters | 7 of these thousand are the theorem itself, the rest are general sections that step 10 needs too; the second reader of L019 did all of it by hand |
-| 4 | **L010 in words**: Theorems A, B, C without lists | 21, 82, 92, 93 | L021 | 17 to 30 things to check, by its own count; L021: 6 lemmas, 24 thousand characters | with L021 in place of L004, L007 and (3.3). **L021 is the foundation of steps 4 to 7,** so it has to be read first; its present wording has had no reader but the writer |
+| 4 | **L010 in words**: Theorems A, B, C without lists | 21, 82, 92, 93 | L021 | 17 to 30 things to check, by its own count; L021: 6 lemmas, 24 thousand characters | with L021 in place of L004, L007 and (3.3). **L021 is the foundation of steps 4 to 7,** so it has to be read first; two readers, the second for the present wording |
 | 5 | **L010 with short lists** | 12, 24, 27, 38, 45, 46, 48, 350, 383 | none | 27 to 59 things to check, by its own count | the same foundation; the lists are tables |
 | 6 | **L014, Theorem T**: a seven with a triangle behind it | 70, 71, 72, 107, 108 | none | 34 to 50 things to check, by the rule of L011 | one argument for 9 configurations. By this count it is shorter than L010 for 45, 46, and *not* shorter than L010 and L011 for 92, 93, 107, 108 |
 | 7 | **L011, Theorems E, F, G** | 105, 396 | none | 22 to 46 things to check, by its own count | F is needed only if Theorem T is not taken |
@@ -226,5 +226,5 @@ programs, not by this one.
 had the lower of two counts, so that this looked shorter for 107 and 108. (2) It did not say that no program checks section 9 of L010. (3)
 It passed over the case tables of L014. (4) It called L009 "the shortest text", which it is not, and Theorem 1 of L019 "very short" at 28
 thousand characters. (5) It left out earlier hand proofs for fans, and that some colour sets of L017 were left to a program. *Not taken
-over:* that 12 is a member of Theorem A of L010; that asks for an even degree of the hub, and 12 has degree 5. *Later:* the credit to
-Franklin belongs to Fan2 with an even hub, no theorem of L019; steps 4 to 7 were put on L021.
+over:* that 12 is a member of Theorem A of L010; that asks for an even degree of the hub, and 12 has degree 5. *Later:* Franklin is
+credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021; the credit covers all drafts.

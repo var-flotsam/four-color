@@ -4,7 +4,7 @@ expected; a few tests compute a number in a second way or see that a harmless ch
 Usage: python -m src.test_foundation             (about a minute)
 
 1. free completions, merges, sets J, rows of paths, lists of L010; 2. patterns, classes and families of swaps; 3. the lemmas on random
-triangulations; 4. numbers in a second way; 5. the tables of the draft L021 between its marks.
+triangulations; 4. numbers in a second way, and the admission of ring vertices in C4; 5. the tables of the draft L021 between its marks.
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from itertools import combinations
 from math import comb
 
 from src import check_foundation as F
+from src import foundation as G
 from src.foundation import (Conf, Extends, Refused, Sphere, all_blocks, arcs, blocks_of, check_completion, close_up, constant_words, divisions,
                             is_pattern, is_union, layered, need, pattern_from, patterns, read_data, settle, shape, shape_of, sides, swap)
 
@@ -89,6 +90,72 @@ def merges(D):
                         raise SystemExit(f"NOT REFUSED: {i} {x}")
             for row in table or []:
                 rows(c, merge, row)
+
+
+def admission(D):
+    """C4 of Lemma 3 admits a ring vertex only if its image is known to be different from those of BOTH ends. For all paths with at most 4
+    edges in the 633 it makes no difference to ask this for one end only, so no result shows the condition. Here one pair, a ring
+    vertex and one end, is made "not known to be different", for each path where the count of a side needs this ring vertex."""
+    kind, right = "Lemma 3: a ring vertex counted for C4 that may have the image of one end", G.differ
+    for i in F.COVERED:
+        c = D[i]
+        for u, w in combinations(range(1, c.r + 1), 2):
+            for p in G.k_paths(c, u, w, 4):
+                if not G.c4_path(c, p):
+                    continue
+                least = 2 if len(p) == 5 else 1
+                for side in sides(c, p):
+                    ring = [y for y in side if y <= c.r and c.nb[y] & set(p[1:-1])]
+                    if sum(v > c.r for v in side) != least - 1 or len(ring) != 1:
+                        continue
+                    for end in (u, w):
+                        G.differ = lambda c, a, b, bad={ring[0], end}: {a, b} != bad and right(c, a, b)
+                        try:
+                            need(not G.c4_path(c, p), f"NOT REFUSED: {kind}: {i}, {p}, {ring[0]} and {end}")
+                        finally:
+                            G.differ = right
+                        DONE[kind] = DONE.get(kind, 0) + 1
+                    need(G.c4_path(c, p), "admission: not restored")
+    paths = 0
+    for i, c in D.items():
+        for u, w in combinations(range(1, c.r + 1), 2):
+            for p in G.k_paths(c, u, w, 4) if w not in c.nb[u] else ():
+                paths += 1
+                one_end = min(map(sum, G.counts(c, p, lambda y: right(c, y, u) or right(c, y, w)))) >= (2 if len(p) == 5 else 1)
+                need(one_end == G.c4_path(c, p), f"admission: one end is not enough for {i}, {p}; the text says that this never occurs")
+    need(paths == 146108, f"admission: {paths} paths, not the number in the text")
+    DONE["Lemma 3: one end or both, no difference for the paths in the 633"] = 1
+
+
+def fillings():
+    """The fillings of a hole with 3, 4 or 5 edges in a second way: all triangulations with no inner vertex or with one are reached from one
+    of them by flips; those are kept whose inner vertex has degree at least 5."""
+    turn = lambda t: min(t[i:] + t[:i] for i in range(3))
+
+    def flips(start):
+        seen, todo = set(), [frozenset(map(turn, start))]
+        while todo:
+            s = todo.pop()
+            if s in seen:
+                continue
+            seen.add(s)
+            at = {e: t for t in s for e in (t[:2], t[1:], (t[2], t[0]))}
+            for a, b in at:
+                if (b, a) in at:
+                    x, y = (next(v for v in at[e] if v not in e) for e in ((a, b), (b, a)))
+                    if (x, y) not in at and (y, x) not in at and frozenset((x, y)) not in edges:
+                        todo.append(s - {at[a, b], at[b, a]} | {turn((x, a, y)), turn((y, b, x))})
+        return seen
+    for n in (3, 4, 5):
+        hole = [f"v{i}" for i in range(n)]
+        edges = {frozenset((hole[i], hole[i - 1])) for i in range(n)}
+        plain = flips([(hole[0], hole[i], hole[i + 1]) for i in range(1, n - 1)])
+        one = flips([(hole[i], hole[(i + 1) % n], "n") for i in range(n)])
+        need((len(plain), len(one)) == {3: (1, 1), 4: (2, 5), 5: (5, 21)}[n], f"fillings: numbers for {n}: {len(plain)}, {len(one)}")
+        want = plain | {s for s in one if sum("n" in t for t in s) >= 5}
+        got = [frozenset(map(turn, x)) for x in G.fillings(hole)]
+        need(len(got) == len(set(got)) and set(got) == want, f"NOT REFUSED: the fillings of a hole with {n} edges")
+        DONE["second way: the fillings of a hole with n edges"] = DONE.get("second way: the fillings of a hole with n edges", 0) + 1
 
 
 def rows(c, merge, row):
@@ -315,12 +382,17 @@ def text(D):
             for x in rng.sample(places, min(len(places), 6)):
                 new = rng.choice([y for y in ("0123456789" if row[x].isdigit() else "abcdxyz") if y != row[x]])
                 refused("text: a letter or a digit", name, F.compare_text, put("\n".join(rows[:n] + [row[:x] + new + row[x + 1:]] + rows[n + 1:])), want)
+    rests = F.marked(whole, "RESTS")
+    for old, new in (("Walk Lemma for 48 and 350", "Walk Lemma for 350"), ("List Lemma for 48, ", ""), ("Walk Lemma, Parity fact", "Walk Lemma"),
+                     ("| 1–5, 6 (b) | Walk Lemma |", "| 1–5, 6 (b) | Parity fact |"), ("Walk Lemma for 48 and 350", "Walk Lemma for 27, 48 and 350")):
+        need(old in rests, f"the test of RESTS is out of date: {old}")
+        refused("text: RESTS: a tool too few or a wrong one", "tools", F.compare_text, whole.replace(rests, rests.replace(old, new, 1)), want)
     refused("text: a file that does not exist", "does not exist", F.compare_text, whole.replace("draft-L016-odd-fans.md", "draft-L016-odd.md"), want)
 
 
 def main():
     D = read_data()
-    completions(D), merges(D), combinatorics(), lists(D), real(D), second_ways(D), shapes(D), text(D)
+    completions(D), merges(D), admission(D), fillings(), combinatorics(), lists(D), real(D), second_ways(D), shapes(D), text(D)
     for k, v in DONE.items():
         print(f"  {k}: {v}")
     print(f"{sum(DONE.values())} tests, all as expected")

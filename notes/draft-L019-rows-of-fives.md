@@ -6,12 +6,14 @@ Theorems 2 to 6 as a whole.** Not adopted; not formalized. Nothing here is count
 `lemmas/`.
 
 *Reading.* Two readers besides the writer went through this draft, the first through an earlier version, the second
-through the present one, and neither refuted anything. The second read by hand: Lemmas P, D, N, M and K, the Row Lemma
-and the crossing test, for every m; all of Theorems 0 and 1; Lemmas 1 to 12 of Theorem 2 and Lemmas 1 to 14 of the first
-table of Theorem 3, which was replaced by a shorter one later. **Read by hand by nobody:** Lemmas 13 to 27 of Theorem 2,
-and the tables of Theorems 3, 4, 5 and 6 as they stand now. Both readers tested the tables, as they were at the time,
-with programs of their own that read the printed text. The second reader did not repeat section 10. The changes of
-wording made after the second report are in the record at the end; no reader has seen them.
+through the version before the shorter table for Theorem 3, and neither refuted anything. The second read by hand: Lemmas
+P, D, N, M and K, the Row Lemma and the crossing test, for every m; all of Theorems 0 and 1; Lemmas 1 to 12 of Theorem 2
+and Lemmas 1 to 14 of the first table of Theorem 3. A third reader went through the shorter table for Theorem 3 only and
+refuted nothing; by hand he read 14 of its 20 lemmas: 1 to 7, 9 to 12, 17, 18 and 20. **Read by hand by nobody:** Lemmas 13
+to 27 of Theorem 2, Lemmas 8, 13 to 16 and 19 of Theorem 3, and the tables of Theorems 4, 5 and 6. All three tested the
+tables they read, as they were at the time, with programs of their own that read the printed text. The second reader did
+not repeat section 10. The changes of wording made after the second and the third report are in the record at the end; no
+reader has seen them.
 
 *A shorter arrangement* of Theorem 1 alone, in the form of a lemma and on one foundation with Theorem O of L016, is the
 proposal [proposed-lemma-odd-fans.md](proposed-lemma-odd-fans.md) (not adopted).
@@ -799,25 +801,27 @@ The other 12 fronts, by the set of labels:
 theorem. The table above is less to read, but not by much:
 
 <!-- BEGIN TWOTABLES -->
-| Theorem 3 | Lemmas | Lines | New fronts | Arcs after "not with" | Signs |
-|---|---|---|---|---|---|
-| first table | 23 | 51 | 83 | 82 | 5559 |
-| table above | 20 | 42 | 67 | 53 | 4628 |
+| Theorem 3 | Lemmas | Lines | New fronts | Arcs after "not with" | Signs, lemmas | Signs, table of fronts |
+|---|---|---|---|---|---|---|
+| first table | 23 | 51 | 83 | 82 | 5559 | 1190 |
+| table above | 20 | 42 | 67 | 53 | 4628 | 1121 |
 <!-- END TWOTABLES -->
 
-The number of results falls by about a fifth, that of letters by about a sixth; the kind of work is the same. Lemmas 1
-to 14 of the first table have been read by hand, nothing of the new one has. *How it was found:* a search program, not
-in the repository, looked for lemmas that hold for many fronts at once ("a or b here, c or d there"). Taken apart into
-lemmas with one front each, its table gave this one.
+("Signs" are the characters in the file: first of the part with the lemmas, then of the table that sends every front to
+a lemma.) The numbers of lines and of results fall by about a fifth, that of signs by about a sixth, with or without the
+table of fronts; the kind of work is the same. Lemmas 1 to 14 of the first table have been read by hand, and 14 lemmas
+of the new one. *How it was found:* a search program, not in the repository, looked for lemmas that hold for many fronts
+at once ("a or b here, c or d there"). Taken apart into lemmas with one front each, its table gave this one.
 
-*For Theorems 2, 4 and 5 nothing was replaced.* The same search gave tables for them too. In the form used here that for
-Theorem 2 has 55 lines and 108 new fronts in place of 56 and 107, and that for Theorem 5 has 74 and 133 in place of 78
-and 137. That is no real gain, and for Theorem 2 a reader has gone through 12 of the lemmas here. For Theorem 4 the new
-table was longer than the old one in its own form (68 lines and 111 results against 67 and 97), and was not rewritten.
-In that other form, with several fronts to a lemma, there are only 10, 10, 14 and 14 lemmas for Theorems 2 to 5, but a
-reader has to work out the arcs of every front himself, and the results are as many. So it was not taken. These counts
-come from programs that are not in the repository, except those for the tables that are. No minimum is claimed: a
-shorter table may exist.
+*For Theorems 2, 4 and 5 nothing was replaced.* **The numbers of the other tables in this paragraph are a report: no
+program here checks them.** They come from search programs that are not in the repository, and the tables they count are
+not kept. Only the numbers for the tables that stand here are checked (table of counts at the beginning). The same
+search gave tables for them too. In the form used here that for Theorem 2 has 55 lines and 108 new fronts in place of 56
+and 107, and that for Theorem 5 has 74 and 133 in place of 78 and 137. That is no real gain, and for Theorem 2 a reader
+has gone through 12 of the lemmas here. For Theorem 4 the new table was longer than the old one in its own form (68
+lines and 111 results against 67 and 97), and was not rewritten. In that other form, with several fronts to a lemma,
+there are only 10, 10, 14 and 14 lemmas for Theorems 2 to 5, but a reader has to work out the arcs of every front
+himself, and the results are as many. So it was not taken. No minimum is claimed: a shorter table may exist.
 
 ## 8. Theorems 4, 5 and 6, and the files
 
@@ -999,8 +1003,18 @@ crossing test replaces the distinction of cases.
   two are true statements: Lemma 1 of Theorem 1 holds with labels b, c, d as well, and in the table RING of Theorem 6 the
   vertex 10 can stand for u₁ in the row for 6 and 11. Five false changes of the prose were accepted, among them a wrong
   colour in the proof of Lemma 1 and "N ≥ 6" in Theorem 6. So the prose rests on readers alone, as section 9 says.
-- *A shorter table for Theorem 3* (2026-12-25, after both readings). The numbers of section 9 changed with it: before, there were
-  298 lemmas with 635 lines, 2031287 and 15097169 pairs, and 1140, 1003 and 137 removals of an arc. No reader has seen it, nor the
-  paragraph on the two tables at the end of section 7. The example for W in section 5 is now one from the new table.
+- *A shorter table for Theorem 3* (2026-12-25, after both readings). The numbers of section 9 changed with it: before,
+  there were 298 lemmas with 635 lines, 2031287 and 15097169 pairs, and 1140, 1003 and 137 removals of an arc. The example
+  for W in section 5 is now one from the new table.
+- *Third reading* (2026-12-25, only of the shorter table for Theorem 3 and of what was said about it). Nothing was refuted. By
+  hand: the 14 lemmas named at the top. By a program of the reader's own, written from the text: both tables, every front
+  that the reducer allows on rings with 8 to 16 vertices, every lemma with every pattern for m = 0 to 4 (the new table to 5),
+  and the crossing test. He counted the comparison of the two tables again. Of 22 false or changed copies of the new
+  table the program here refused all. His own accepted one: Lemma 1 seems to hold with the set of labels {c} too, on
+  every ring tried, up to 16 vertices. *Three faults of the prose,* each right and mended: (1) the paragraph "Reading" still
+  said that the second reader had read the present version; (2) it was not said plainly enough that no program here
+  checks the numbers for the other tables of Theorems 2, 4 and 5; (3) the column "Signs" counted the lemmas only and
+  did not say so. "About a fifth less to read," as it was put when the table was brought in, is right for lines and
+  results; by signs it is a sixth.
 - *While the programs of this draft were written:* the generator of the table RING first took paths that exist for m = 0
   only (from 1 to u). The test of the sides refused them.

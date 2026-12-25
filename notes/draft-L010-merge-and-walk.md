@@ -23,6 +23,13 @@ C and what is said below on windows and fans from (2.1) alone. With it neither L
 is section 9 with L009. Sections 2 to 7 would stay word for word; section 5 of L021 names the paragraphs that would
 change. Nothing in this text has been changed for it.
 
+**Prior work.** The public repository `github.com/jepatti/four-color` (commit c7883e4 of 2026-12-24, MIT licence)
+reported earlier, as checked by the Lean kernel, that certain families of configurations are reducible for every size
+from a stated one on. Nine of the 14 configurations here belong to families there: 12, 21, 24, 27, 38, 48, 82, 344 and
+383. The families are named under "Prior work" in L021 and described in [outside-families.md](outside-families.md).
+Whether the smallest members are within the range stated there was not looked up; its reducers were not compared with
+the merges here, and its proofs were not built or judged.
+
 | Section | Configurations | Form of the proof | Separate things to check |
 |---|---|---|---|
 | 2, Theorem A (free parameter) | 21; 12 with a short list | words; 12: words and 13 lines | 17; 27 |

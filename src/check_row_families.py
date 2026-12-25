@@ -830,12 +830,12 @@ def show_counts(tallies: dict, fams: dict) -> str:
 
 
 def show_two(fams: dict, first: dict, tallies: dict) -> str:
-    """The two tables of Theorem 3 side by side."""
+    """The two tables of Theorem 3 side by side.  "Signs" are the characters of the parts LEMMAS and FRONTS of the two files."""
     k, old, new = FIRST[0], tallies["first"], tallies[FIRST[0]]
     avoid = lambda d: sum(len(li["avoid"]) for L in d["lemmas"] for li in L["lines"])
-    size = lambda d: len(d["sec"]["LEMMAS"].strip())
-    return "\n".join(["| Theorem 3 | Lemmas | Lines | New fronts | Arcs after \"not with\" | Signs |", "|---|---|---|---|---|---|"] + [
-        f"| {name} | {t['lemmas']} | {t['lines']} | {t['fronts']} | {avoid(d)} | {size(d)} |"
+    size = lambda d, part: len(d["sec"][part].strip())
+    return "\n".join(["| Theorem 3 | Lemmas | Lines | New fronts | Arcs after \"not with\" | Signs, lemmas | Signs, table of fronts |", "|---|---|---|---|---|---|---|"] + [
+        f"| {name} | {t['lemmas']} | {t['lines']} | {t['fronts']} | {avoid(d)} | {size(d, 'LEMMAS')} | {size(d, 'FRONTS')} |"
         for name, d, t in (("first table", first, old), ("table above", fams[k], new))])
 
 

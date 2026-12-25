@@ -3,9 +3,10 @@
 **Status:** draft (Lemmas 1 to 6 are hand proofs; the finite steps are checked by program, see section 9; not adopted;
 not formalized). Nothing here is counted as coverage: that is decided in `lemmas/`.
 
-**Reading.** One reader besides the writer went through an earlier wording of Lemmas 1 to 6 line by line, found no
-wrong step and one missing sentence, and tested the finite steps with programs of his own. The corrections made after
-that, and the present wording, have been read by nobody but the writer.
+**Reading.** Two readers besides the writer went through Lemmas 1 to 6 line by line, the first in an earlier wording,
+the second in the present one, and tested the finite steps with programs of their own. Neither found a wrong step. The
+second also followed every use of the lemmas in the three drafts. He asked for seven corrections; they are in the
+record at the end, and have been read by nobody but the writer.
 
 **What it rests on.** One statement of Robertson, Sanders, Seymour and Thomas (RSST), *The Four-Colour Theorem*, J.
 Combin. Theory Ser. B 70 (1997), namely (2.1), quoted as (∗) in section 1; their definitions; and the usual facts
@@ -60,7 +61,10 @@ and a vertex on each side, or 5 edges and two vertices on each side. So T has no
 - *Every vertex of T has degree at least 5* (the *degree* is the number of edges at it). T has more than five
   vertices, since it has no 4-colouring and is not a complete graph on five vertices, which is not planar. The
   neighbours of a vertex of degree 3 or 4 would form a circuit with 3 or 4 edges, with this vertex on one side and
-  another on the other.
+  another on the other. A vertex of degree 0 or 1 cannot lie on the boundary of a region that is bounded by a circuit.
+  At a vertex v of degree 2, with the neighbours u and w, both regions would be bounded by the circuit v, u, w, since
+  there is only one edge uw; these two regions with their boundary fill the sphere, so T would have only three
+  vertices. (Lemmas 1 to 6 do not use this property of T.)
 
 **The configuration and its ring.** A *configuration* K is a connected plane graph with at least two vertices, and
 with a prescribed degree, at least 5, for each vertex. Its *free completion* S₀ is K drawn in a disc with a circuit
@@ -412,7 +416,8 @@ meaning. So **sections 2 to 7 of L010, sections 2 to 4 of L011 and section 2 of 
 word.** So do the Walk Lemma, the List Lemma, the arc facts and Lemma T in section 1 of L010 and the Parity fact in
 section 1 of L011. These paragraphs would change:
 
-- **L010, top:** "What it rests on" (L021 in place of L004, L007, L009 and (3.3)).
+- **L010, top:** "What it rests on" (L021 in place of L004, L007, L009 and (3.3)), and in "Reading" the sentence on
+  section 9.
 - **L010, section 1:** in "Configurations" the sentence that L004 and L007 need r ≥ 6; the paragraph "We use from
   L007" with (S1), (S2), (S3); the paragraph on "proper", "non-crossing" and "safe", which would ask for (iii) of
   Lemma 4 as well (section 7 below gives the sets for it; "non-crossing" then follows); the sentence "Safety is tested
@@ -420,11 +425,18 @@ section 1 of L011. These paragraphs would change:
   paragraph there, on the minimal counterexample as in L009, and the remark on d = 5 in section 2 name L004 and L009
   for another purpose and can stay.
 - **L010, sections 9 and 12:** section 9 is no longer needed and can go, with the item "The same for all divisions
-  into classes" in section 12; in "By hand only" there, L021 comes in place of L004, L007 and L009.
+  into classes" in section 12; in "By hand only" there, L021 comes in place of L004, L007 and L009, and the words on
+  section 9 go.
 - **L011:** "What it rests on" at the top, and "By hand only" in section 9. (Section 1 there sends the reader to
   section 1 of L010 and can stay.)
 - **L014:** "What it rests on" at the top and "By hand only" in section 7, both for Theorem T only. Sections 3 and 4
   use Lemma 1 of L012 on added edges, and go on resting on what L012 rests on.
+- **Two places that refer to section 9 of L010:** the item "The same for all divisions into classes (L010, section 9)"
+  in section 9 of L011, and the sentence "The same for all divisions into classes that do not cross (L010, section 9)"
+  in section 7 of L014. If that section goes, they go with it, or refer to the classes of section 4 here. The first
+  lines of `src/merge_walk_families.py` and `src/merge_walk_hubs.py` name that section too.
+- **L010, section 8** (candidates, not results): a merge there would need (iii) of Lemma 4 as well. Sets J exist for
+  the merges of 349, 3, 105 (the earlier list), 236 and 390; section 7 gives them.
 
 The proposal [A hub with an odd number of fives](proposed-lemma-odd-fans.md) proves its own contraction and
 consistency lemmas for the case that all ring vertices are different in T. It does not need this text, and this text
@@ -480,6 +492,19 @@ For the four configurations that L010 treats by a rule and a list alone, the sma
 | 350 | {1, 6, 8, 10}; {2, 5} | 16, 17, 18, 19; 12, 13, 15 |
 <!-- END SMALL -->
 
+For the merges of section 8 of L010, *which are no results,* the smallest sets, found in the same way. By the same
+program every pair there is safe by Lemma 3. For 105 this is the merge of the earlier list, not that of Theorem E:
+
+<!-- BEGIN CANDIDATES -->
+| Configuration | Blocks | Sets J |
+|---|---|---|
+| 349 | {1, 6, 8, 10}; {2, 5} | 16, 17, 18; 12, 13, 15 |
+| 3 | {1, 4}; {6, 8} | 9, 11; 15 |
+| 105 | {1, 3, 5, 7}; {8, 10} | 12, 14, 16; 17, 19 |
+| 236 | {1, 7, 9, 11}; {2, 4, 6} | 18, 20, 21; 16, 17, 19 |
+| 390 | {1, 5, 7, 9, 11}; {2, 4} | 13, 16, 18, 23; 20 |
+<!-- END CANDIDATES -->
+
 ## 8. Do the ring vertices have different images?
 
 Lemma 3 of L016 and Lemma K of L019 say "the ring is a circuit of T". For that all ring vertices must have different
@@ -518,9 +543,10 @@ takes the place that the ring has in L016 and L019.
 `python -m src.check_foundation` (about a minute; its tools are in `src/foundation.py`), results of 2026-12-25:
 
 - (K1) to (K5) for all 633 free completions of the data file.
-- For the covered configurations the merges: (i) and (ii) of Lemma 4 for all 420 pairs with a path found anew; each of
-  the 306 printed rows of paths (the files of L010 and L011, and the tables of 24, 27, 48 and 350 in the text of
-  L010), with only the vertices named there counted; (iii), with the smallest sets J.
+- For the covered configurations the merges: (i) and (ii) of Lemma 4 for all 306 pairs with a path found anew; each of
+  the 261 printed rows of paths for them (the files of L010 and L011; 45 of these rows stand in the text of L010 as
+  well, for 24, 27, 48 and 350, and are the same there), with only the vertices named there counted; (iii), with the
+  smallest sets J. The same for the merges of section 8 of L010: 78 pairs and 36 printed rows.
 - Step 2 of Lemma 5: each division into classes that do not cross gives a pattern whose blocks are unions of classes,
   k ≤ 7. Lemma 6 for all patterns, k ≤ 7.
 - The finite steps of section 9 of L010.
@@ -548,13 +574,18 @@ takes the place that the ring has in L016 and L019.
 - The credit under "Prior work", as far as the note [outside-families.md](outside-families.md) goes. The program tests
   on the plane graphs that the members named there for a family arise from the first by putting in fives at one place.
   It does not test what the outside repository says.
-- The tables of this text between the marks BEGIN and END, with the configurations named in the table of section 10.
-  *The rest of the prose is read by no program.*
+- The tables of this text between the marks BEGIN and END. Of the table of section 10 only this: the configurations, and
+  that "Besides" names the Walk Lemma, the List Lemma and the Parity fact exactly where the sections with the proofs do.
+  Its column "Lemmas used" is by hand. *The rest of the prose is read by no program,* the statements of Lemmas 1 to 6
+  included: a false change there is accepted.
 
-`python -m src.test_foundation` (11569 tests) makes changes in all of this, nearly all of them one change that makes
+`python -m src.test_foundation` (12853 tests) makes changes in all of this, nearly all of them one change that makes
 something false, and asks that each is refused for the reason expected. The other tests compute a number in a second
 way, for instance the number of words that extend, which agrees with the one RSST print for the 15 covered
-configurations with r ≤ 11.
+configurations with r ≤ 11. In C4 of Lemma 3 a ring vertex has to have another image than *both* ends. For the 146108
+paths with at most 4 edges between ring vertices that are not neighbours, in all 633 configurations, a program that
+asks this for one end only gives the same answers; `test_foundation` counts this. So no result shows the condition, and
+it is tested by itself.
 
 *By hand only:* Lemmas 1 to 6 as general statements; the table of section 7 beyond ring size 15; that the definitions
 of RSST are as given here.
@@ -575,7 +606,7 @@ L007, L009, (3.3), contracts, or a largest consistent set. Besides this each res
 | L010, C, with a pair | 92, 93 | 1–5, 6 (b) | Walk Lemma |
 | L010, A, B, C and lists | 12, 38, 45, 46 | 1–6 | Walk Lemma, the words left over, and the lists |
 | L010, D | 383, 344 | 1–6 | Walk Lemma, the lists, two families of swaps of their own for 344 |
-| L010, sections 6 and 7 | 24, 27, 48, 350 | 1–6 | the colouring rules (List Lemma for 48, Walk Lemma for 350) and the lists |
+| L010, sections 6 and 7 | 24, 27, 48, 350 | 1–6 | the colouring rules (List Lemma for 48, Walk Lemma for 48 and 350) and the lists |
 | L011, E | 105 | 1–5, 6 (b) | Walk Lemma, Parity fact |
 | L011, F | 107, 108 | 1–5, 6 (b) | Walk Lemma |
 | L011, G | 396 | 1–5, 6 (b) | Walk Lemma, Parity fact |
@@ -622,7 +653,7 @@ The names are those of that repository; the note [outside-families.md](outside-f
 and L016 and L019 say more on four of them. Each theorem there is stated from some size on; whether the smallest of
 these members are within that range was not looked up. That the other eleven are in none of the 17 families of the
 note says nothing about other pages of that repository. Its reducers for F12, F19, F21 and F98 were not compared with
-the merges here, and its proofs were not built or judged.
+the merges here, and its proofs were not built or judged. L010 and L011 name that repository now as well.
 
 ## Record
 
@@ -644,4 +675,20 @@ the merges here, and its proofs were not built or judged.
   family.
 - *This wording, 2026-12-25.* The text was rewritten in the words of the proposal for `lemmas/` ("class" for what was
   called "trace", "ring vertex" and "image"), with pictures, the example of section 4 and the marked tables. No lemma
-  and no proof was changed in substance. Nobody but the writer has read it in this form.
+  and no proof was changed in substance.
+- *Second reader, 2026-12-25, of this wording.* Nothing was refuted. By pencil: Lemmas 1 to 6, and their uses in sections
+  2 to 7 of L010, 2 to 4 of L011 and 2 of L014. By his own programs: (K1) to (K5), the merges and the printed rows, step
+  2 of Lemma 5 and Lemma 6 for k ≤ 7, the 273 lines, the words, section 8, and the families for rows of up to 11
+  vertices. Not repeated that way: the cases of Theorems A to G and T for free sizes, the numbers 681 and 396, and the
+  finite steps of section 9 of L010. *Seven corrections* were asked for; each was tested, each was right, and all were
+  made. (1) Section 1 gave no reason why T has no vertex of degree 0, 1 or 2. (2) The table of section 10 named only the
+  List Lemma for 48; its case 7 = c, 9 = d uses the Walk Lemma. The program compares this now. (3) Two false changes of
+  the program passed all tests: that C4 admits a ring vertex which differs from one end only, and that a hole of 5
+  edges is never filled with an inner vertex. No result changes by either; both are refused now. (4) Section 5 let
+  section 9 of L010 go and did not name the places that refer to it. (5) It did not say that (iii) concerns section 8 of
+  L010 as well. (6) "All 420 pairs" counted 114 pairs twice, as six merges stand in two drafts, and "306 printed rows"
+  counted 45 rows twice. The numbers are 306 and 261. (7) L010, L011 and the overview did not say which of their
+  configurations belong to families of the public repository.
+- *What his false copies showed.* Of 30 false changes 25 were refused. The others were the two of (3) and three of the
+  prose: hypothesis (iii) of Lemma 4 cut out, a bound in Lemma 3 lowered, and the column "Lemmas used" of section 10
+  falsified. These three would be accepted still, as section 9 says.

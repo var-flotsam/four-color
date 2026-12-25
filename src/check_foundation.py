@@ -5,7 +5,7 @@ Usage:
 
   completions  (K1) to (K5) for all 633 free completions
   merges       for the 21 covered configurations: every pair of the merge is safe by Lemma 3, with a path found here; every printed row
-               of paths, with the vertices named; smallest sets J for Lemma 4
+               of paths, with the vertices named; smallest sets J for Lemma 4; the same for the merges of section 8 of L010
   patterns     step 2 of Lemma 5 and all of Lemma 6, for up to 14 change edges
   section9     the finite steps of section 9 of L010 (no longer needed)
   words        without the arguments of the drafts: single Kempe steps remove every constant word; every line of the ten lists of L010
@@ -43,9 +43,19 @@ L011 = (105, 107, 108, 396)
 L014 = (45, 46, 70, 71, 72, 92, 93, 107, 108)
 COVERED = tuple(sorted({*L010, *L011, *L014}))
 DRAFT = REPO / "notes" / "draft-L010-merge-and-walk.md"
+DRAFT11 = REPO / "notes" / "draft-L011-hubs.md"
 DRAFT14 = REPO / "notes" / "draft-L014-two-fronts-and-tables.md"
 TEXT = REPO / "notes" / "draft-L021-one-foundation.md"
 FOUND: dict = {}                    # what the parts compute for the tables of the draft; part_text compares
+
+# The merges of section 8 of L010, which are no results: configuration, words of that section with the merge, file with the rows of paths
+CANDIDATES = (
+    (349, "The merge, the colours of 12, 13, 14, 15 and the common swaps are the same.", "configuration-349.txt"),
+    (3, "merge {1, 4}, {6, 8}", "configuration-003.txt"),
+    (105, "with the merge {1, 3, 5, 7}, {8, 10}", "configuration-105-earlier-list.txt"),
+    (236, "merge {1, 7, 9, 11}, {2, 4, 6}", None),
+    (390, "merge {1, 5, 7, 9, 11}, {2, 4}", None),
+)
 
 # The table of section 7 of the draft: theorem -> its row, and the same for the program: the names of the blocks and of the sets J, one
 # for each block. "x" stands for all x_j that are not named otherwise; None: all of K. The program checks the names, and that the row
@@ -194,9 +204,36 @@ def find_tree_sets(c, merge):
     return go(rest, set(c.K))
 
 
+def candidates(D):
+    """The merges of section 8 of L010: safe, with sets J. FOUND gets them for the table of the draft."""
+    section = " ".join(DRAFT.read_text(encoding="utf-8").split("\n## 8. ")[1].split("\n## 9. ")[0].split())
+    same = read_merges()[350][0][1]
+    n, rows = set(), 0
+    for i, words, file in CANDIDATES:
+        need(words in section, f"candidate {i}: not in section 8 of L010: {words}")
+        blocks = lambda t: [[int(x) for x in b.split(",")] for b in re.findall(r"\{([\d, ]+)\}", t)]
+        merge = blocks(words) or same                    # 349 has the merge of 350
+        c = D[i]
+        check_shape_of_merge(c, merge)
+        check_safe(c, merge)
+        n |= {(i, p) for p in all_pairs(merge)}
+        if file:
+            t = (REPO / "results" / "merge_walk" / file).read_text(encoding="utf-8")
+            need(blocks(re.search(r"^merge.*", t, re.M)[0]) == merge, f"candidate {i}: the merge of the file")
+            got = [p for x in t.splitlines() if x.startswith("| ") and (p := check_row(c, merge, x))]
+            need(len(set(got)) == len(got) and set(got) == set(all_pairs(merge)), f"candidate {i}: pairs of the table")
+            rows += len(got)
+        J = find_tree_sets(c, merge)
+        need(J, f"candidate {i}: no sets J")
+        check_tree_sets(c, merge, J)
+        FOUND.setdefault("candidates", {})[i] = merge, [sorted(j) for j in J]
+    print(f"merges of section 8 of L010, no results: {', '.join(str(i) for i, *_ in CANDIDATES)}; {len(n)} pairs safe, {rows} printed rows of "
+          "paths right, and sets J for each")
+
+
 def part_merges(D):
     M = read_merges()
-    rows = pairs = 0
+    rows, again, pairs = 0, 0, set()
     seen = set()
     print("the sets J of Lemma 4 (for the blocks in the order printed):")
     for i in COVERED:
@@ -205,7 +242,7 @@ def part_merges(D):
         for name, merge, table in M[i]:
             check_shape_of_merge(c, merge)
             check_safe(c, merge)
-            pairs += len(all_pairs(merge))
+            pairs |= {(i, p) for p in all_pairs(merge)}
             if table is not None:
                 got = [p for x in table if (p := check_row(c, merge, x))]
                 need(len(set(got)) == len(got) and set(got) == set(all_pairs(merge)), f"{i}: pairs of the table")
@@ -223,11 +260,15 @@ def part_merges(D):
     for i in (24, 27, 48, 350):
         block = text.split(f"<!-- BEGIN PATHS {i} -->")[1].split(f"<!-- END PATHS {i} -->")[0]
         merge = M[i][0][1]
-        got = [p for x in block.strip().splitlines()[2:] if (p := check_row(D[i], merge, x))]
+        printed = block.strip().splitlines()[2:]
+        got = [p for x in printed if (p := check_row(D[i], merge, x))]
         need(set(got) == set(all_pairs(merge)), f"{i}: pairs of the table in L010")
-        rows += len(got)
-    print(f"merges: {len(seen)} for {len(COVERED)} configurations; {pairs} pairs safe by Lemma 3 with a path found here; "
-          f"{rows} printed rows of paths right")
+        need(printed == M[i][0][2], f"{i}: the table in L010 is not that of the file")       # so these rows are not counted again
+        again += len(got)
+    need(len(seen) == len(COVERED), "merges: two merges for one configuration")
+    print(f"merges: {len(seen)} for {len(COVERED)} configurations; {len(pairs)} different pairs safe by Lemma 3 with a path found here; "
+          f"{rows} different printed rows of paths right, {again} of them printed twice, in a file and in L010")
+    candidates(D)
 
 
 # ------------------------------------------------------------------------------------------------ completions
@@ -952,6 +993,8 @@ def tables(D):
     b = lambda x: "{" + ", ".join(map(str, x)) + "}"
     out["SMALL"] = "\n".join(["| Configuration | Blocks | Sets J |", "|---|---|---|"] + [
         f"| {i} | {'; '.join(map(b, FOUND['sets'][i][0]))} | {'; '.join(', '.join(map(str, j)) for j in FOUND['sets'][i][1])} |" for i in (24, 27, 48, 350)])
+    out["CANDIDATES"] = "\n".join(["| Configuration | Blocks | Sets J |", "|---|---|---|"] + [
+        f"| {i} | {'; '.join(map(b, m))} | {'; '.join(', '.join(map(str, j)) for j in J)} |" for i, (m, J) in FOUND["candidates"].items()])
     yes, circuits, false = FOUND["different"]
     say = lambda i: ", ".join(f"{u} and {w} ({n} vertices)" for (x, (u, w)), n in FOUND["one image"].items() if x == i)
     out["DIFFERENT"] = "\n".join(["| Configuration | Have the ring vertices different images? |", "|---|---|",
@@ -968,6 +1011,38 @@ def tables(D):
     return out
 
 
+TOOLS = {"Walk Lemma": r"\bwalks?\b|Walk Lemma", "List Lemma": r"List Lemma", "Parity fact": r"[Pp]arity fact"}
+# Row of RESTS (its first cell) -> draft and the sections with its proof
+PLACES = {
+    "L010, A, even degree": (DRAFT, "2"), "L010, B, even degree": (DRAFT, "3"), "L010, C, with a pair": (DRAFT, "4"),
+    "L010, A, B, C and lists": (DRAFT, "234"), "L010, D": (DRAFT, "5"), "L010, sections 6 and 7": (DRAFT, "67"),
+    "L011, E": (DRAFT11, "2"), "L011, F": (DRAFT11, "3"), "L011, G": (DRAFT11, "4"),
+    "L014, T, m odd": (DRAFT14, "2"), "L014, T, m = 4": (DRAFT14, "2"),
+}
+
+
+def tools_in(text):
+    return [name for name, x in TOOLS.items() if re.search(x, text)]
+
+
+def check_tools(rows):
+    """The column "Besides" of RESTS names a tool exactly if the sections with the proof do; for 24, 27, 48 and 350 one by one."""
+    need([x[0].strip() for x in rows] == list(PLACES), "text: RESTS: first column")
+    for row in rows:
+        file, numbers = PLACES[row[0].strip()]
+        text = file.read_text(encoding="utf-8")
+        parts = [re.search(rf"^## {n}\. .*?(?=^## )", text, re.M | re.S)[0] for n in numbers]
+        said = row[3]
+        if numbers == "67":
+            for i in (24, 27, 48, 350):
+                own = re.search(rf"^\*\*Configuration {i}\*\*.*?(?=^\*\*Configuration |\Z)", "".join(parts), re.M | re.S)[0]
+                there = [name for name, y in re.findall(r"(\w+ (?:Lemma|fact)) for ([\d, and]+)", said) if str(i) in re.findall(r"\d+", y)]
+                need(sorted(there) == sorted(tools_in(own)), f"text: RESTS: tools for {i}: {there}, the proof has {tools_in(own)}")
+        else:
+            there = [name for name in TOOLS if name in said]
+            need(there == tools_in("".join(parts)), f"text: RESTS: tools for {row[0].strip()}: {there}")
+
+
 def compare_text(text, want):
     for name, x in want.items():
         for a, b in zip_longest(marked(text, name).split("\n"), x.split("\n")):
@@ -976,7 +1051,7 @@ def compare_text(text, want):
     for draft, those in (("L010", L010), ("L011", L011), ("L014", L014)):
         said = [int(i) for x in rows if x[0].strip().startswith(draft) for i in re.findall(r"\d+", x[1])]
         need(sorted(said) == sorted(those), f"text: RESTS: configurations of {draft}")
-    need(all(x[0].strip()[:4] in ("L010", "L011", "L014") for x in rows), "text: RESTS: a row of another draft")
+    check_tools(rows)
     names = set(re.findall(r"<!-- (?:BEGIN|END) ([A-Z]+) -->", text))
     need(names == {*want, "RESTS"}, f"text: marks {names}")
     for name in re.findall(r"`((?:src|results|notes)/[\w/.-]+)`", text) + ["notes/" + x for x in re.findall(r"\]\(([\w.-]+\.md)\)", text)]:
@@ -989,7 +1064,7 @@ def part_text(D):
             part(D)
     want = tables(D)
     compare_text(TEXT.read_text(encoding="utf-8"), want)
-    print(f"the draft has these tables: {', '.join(want)}, and RESTS names the covered configurations")
+    print(f"the draft has these tables: {', '.join(want)}, and RESTS names the covered configurations and the tools of their proofs")
 
 
 PARTS = dict(completions=part_completions, merges=part_merges, patterns=part_patterns, section9=part_section9, words=part_words, real=part_real,

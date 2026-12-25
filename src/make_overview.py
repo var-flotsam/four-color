@@ -504,7 +504,7 @@ def steps(rows, rest) -> list[list[str]]:
          "reader of L019 did all of it by hand"),
         ("**L010 in words**: Theorems A, B, C without lists", ["L010, by L021"], of("L010", WORDS),
          f"{own('L010', WORDS)}; L021: 6 lemmas, {chars(length('L021', ('## 1.', '## 5.')))}",
-         "with L021 in place of L004, L007 and (3.3). **L021 is the foundation of steps 4 to 7,** so it has to be read first; its present wording has had no reader but the writer"),
+         "with L021 in place of L004, L007 and (3.3). **L021 is the foundation of steps 4 to 7,** so it has to be read first; two readers, the second for the present wording"),
         ("**L010 with short lists**", ["L010, by L021"], of("L010", SHORT), own("L010", SHORT),
          "the same foundation; the lists are tables"),
         ("**L014, Theorem T**: a seven with a triangle behind it", ["L014, Theorem T, by L021"], of("L014", WORDS), own("L014", WORDS, "the rule of L011"),
@@ -563,13 +563,14 @@ def page_text(rows, hand) -> str:
         and nothing here has been proved or checked again. **Nothing here is counted as coverage.** Coverage is decided in `lemmas/` and is now
         {len(adopted)} of {len(rows)}: configurations {names(adopted)}. **Whether anything is adopted, and in which order, is the
         collaborator's decision.** Section 6 is a proposal and nothing more.""")
-    out += ["", *wrap("""A row for each of the 633 configurations, with every draft, count and source, is in `results/overview.csv`. Section 7 says how
-        the page is made and what in it is typed by hand."""), ""]
+    out += ["", *wrap("""A row for each of the 633, with every draft, count and source, is in `results/overview.csv`. Section 7 says how the page is made."""), ""]
     out += wrap("""**Credit.** That all 633 are reducible is known (Robertson, Sanders, Seymour and Thomas, RSST, 1997). Fan families were reported
         earlier, for every size and as checked by the Lean kernel, by the public repository `github.com/jepatti/four-color` (commit c7883e4 of
         2026-12-24, MIT licence); its page names Jeff Patti, with an AI assistant, as authors. The statements of L016, L017, L019 and L020 are there,
         and the reducers of L016 and L017 and of Theorems 0 to 3 of L019 as well. For fans of single sizes the repository names earlier
-        hand proofs by Franklin, Winn and Chojnacki, and for Fan2 with an even hub, which is not a theorem of L019, one by Franklin (see L016 and L019; the papers were not opened). Its proofs were not built or judged here. See the drafts.""")
+        hand proofs by Franklin, Winn and Chojnacki, and for Fan2 with an even hub, which is not a theorem of L019, one by Franklin (see L016 and L019; the papers were not opened). Its proofs were not built or judged here.
+
+        The note `notes/outside-families.md` has 17 families there, each reported from a stated size on, with 49 members among the 633; these are treated here in other drafts too (L010 nine, L011 one).""")
 
     out += ["", "## 1. The kinds of evidence", ""]
     for x in (
@@ -676,7 +677,7 @@ def page_text(rows, hand) -> str:
     out += ["", *wrap("""*Corrected after one reading of the first version* (which confirmed its counts, dependencies and readers). (1) For Theorem T of L014 it had the lower of two counts, so that this looked shorter
         for 107 and 108. (2) It did not say that no program checks section 9 of L010. (3) It passed over the case tables of L014. (4) It called L009 "the shortest text", which it is not, and Theorem 1 of L019 "very short"
         at 28 thousand characters. (5) It left out earlier hand proofs for fans, and that some colour sets of L017 were left to a program. *Not taken over:* that 12 is a member of Theorem A of L010; that asks for an even
-        degree of the hub, and 12 has degree 5. *Later:* the credit to Franklin belongs to Fan2 with an even hub, no theorem of L019; steps 4 to 7 were put on L021.""")]
+        degree of the hub, and 12 has degree 5. *Later:* Franklin is credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021; the credit covers all drafts.""")]
     text = "\n".join(out) + "\n"
     need(text.count("\n") <= 230, "the page has", text.count("\n"), "lines")
     return text
