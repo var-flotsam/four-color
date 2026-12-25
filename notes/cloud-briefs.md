@@ -124,13 +124,29 @@ word"). A proof in words has no list, so it has no value in either column of L01
 can be read alone: it quotes one statement of RSST, (2.1), and proves the rest, also the
 special cases of Lemma F of L013, Lemma 1 of L012 and rule (S3) of L010 that it needs. The
 open families Qx and Qd of L013 are no longer needed for odd k. For all even k together
-nothing is proved. The statement (for all k) and the reducer are not new: the public repository
+nothing is proved there (see `brief-24`). The statement (for all k) and the reducer are not new: the public repository
 github.com/jepatti/four-color reports a proof checked by Lean, which was not built or read here.
 `src/check_odd_fans.py` follows the finite steps for odd k up to 13 (larger k as an option), and
 `src/test_odd_fans.py` has second ways and damage tests. Two readers have gone through an
 earlier version of the lemmas and a third through the whole draft; the corrections made
 after that have been read by nobody else. The programs do not read the prose of the draft, so
 a false change there is accepted (section 9). It is not adopted: nothing in it is counted as coverage.
+
+`brief-24` (2026-12-25, no brief was written) adds the draft `notes/draft-L017-even-fans.md`:
+for every even k >= 8 a vertex with a path of k fives around it is not in a minimal
+counterexample. 633 is the member k = 8; until now it had only a machine check. The lemmas are
+hand proofs for all k. The main step is a proof by cases, 113 rows with 476 swaps that are the
+same for every k; a search program found them, programs check them, and no person has followed
+all of them. The swaps are in `results/even_fans/cases.txt`. This is one proof for a whole
+family, so there is no list and no value in either column of L012. The draft uses only section 1
+and Lemmas 1 and 3 of L016 and proves its reducer directly. With L016 (odd k) and the lists for
+24 (L012: 20 by "List", 39 by "Word by word") and 567 (L013: 60 and 96) every k >= 3 is treated;
+all four are drafts. The statement and the reducer are not new, see the paragraph on `brief-23`.
+`src/check_even_fans.py` checks the rows for k = 8 to 14 (larger k as an option) and once without
+any k; `src/test_even_fans.py` has second ways and damage tests. One reader besides the writer
+has gone through an earlier version; the proof of the reducer, the renamings in the list of
+swaps, most of the examples and the section on all fans have been read by nobody else. It is not
+adopted: nothing in it is counted as coverage.
 
 ## Which kind of session
 

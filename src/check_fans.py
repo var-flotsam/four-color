@@ -483,8 +483,9 @@ def status_table(x: dict) -> list[str]:
         ["26, 622", "the same, by complete lists above the limit", "**the lists are candidates only** (section 5); 622 is proved "
          "in words in the later draft L016"],
         ["633", "the same, by a machine check only: every word on the ring extends or falls (section 3)",
-         "**no proof for a reader here**; no list is kept"],
-        ["all fans", "reducible for every k", "**not proved** (sections 3 and 8); for all odd k proved in the later draft L016"]])
+         "**no proof for a reader here**, and no list is kept; proved in the later draft L017, by cases checked by program"],
+        ["all fans", "reducible for every k", "**not proved here** (sections 3 and 8); proved in the later drafts "
+         "L016 for all odd k and L017 for all even k ≥ 8, and by the lists for 24 and 567"]])
 
 
 def check_draft(text: str, proofs, found, computed: list[str]) -> None:

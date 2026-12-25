@@ -15,10 +15,12 @@ as it stands here and followed it for odd k from 3 to 13 with programs written s
 in it, but found one sentence that reads too wide; see "Record". The corrections made after that have been read by
 nobody else.
 
-**Later: L016.** The draft [L016](draft-L016-odd-fans.md) proves for every odd k ≥ 3 that Fan(k) does not appear in a
-minimal counterexample, so also for 2, 324 and 622. It uses another reducer than Theorem U. Of section 8 it takes the
-Lemmas B1 to B7, (P1), (P2) and Lemma E, with their proofs; **the open families Qx and Qd are no longer needed for odd k**.
-For even k nothing is changed by it. The pointers to L016 here are younger than the readings.
+**Later: L016.** The draft [L016](draft-L016-odd-fans.md) proves for every odd k ≥ 3 that Fan(k) does not appear in
+a minimal counterexample, so also for 2, 324 and 622. It uses another reducer than Theorem U. Of section 8 it takes
+the Lemmas B1 to B7, (P1), (P2) and Lemma E, with their proofs; **the open families Qx and Qd are no longer needed
+for odd k**. For even k ≥ 8, so also for 633, the later draft [L017](draft-L017-even-fans.md) proves the same, again
+with another reducer; its main step is a proof by 113 cases that a program has checked. For k = 4 and 6 the lists
+for 24 (L012) and 567 (section 4) stay the proofs. The pointers to L016 and L017 here are younger than the readings.
 
 **What it rests on.** The adopted L004 (Lemma C with its parts C1, C3, C4) and the **draft**
 [L012](draft-L012-added-edges.md): its Lemma 1 on added edges, its Rule P, its lemmas on parts and its way to count.
@@ -44,8 +46,8 @@ F has nothing to do with Fact F of L007.)
 | **567** | not in a minimal counterexample | list with **60** things to check, word by word 96 (section 4) |
 | 324 | the same | proved in L012, and in words in the later draft L016; here a second list, longer (section 5) |
 | 26, 622 | the same, by complete lists above the limit | **the lists are candidates only** (section 5); 622 is proved in words in the later draft L016 |
-| 633 | the same, by a machine check only: every word on the ring extends or falls (section 3) | **no proof for a reader here**; no list is kept |
-| all fans | reducible for every k | **not proved** (sections 3 and 8); for all odd k proved in the later draft L016 |
+| 633 | the same, by a machine check only: every word on the ring extends or falls (section 3) | **no proof for a reader here**, and no list is kept; proved in the later draft L017, by cases checked by program |
+| all fans | reducible for every k | **not proved here** (sections 3 and 8); proved in the later drafts L016 for all odd k and L017 for all even k ≥ 8, and by the lists for 24 and 567 |
 <!-- END STATUS -->
 
 **567 is within the limit of about 60 by the first count only.** The limit was set for this work. Counted word by
@@ -178,13 +180,13 @@ allow exactly 2^m are left over: two for 2 and 24, four for 324 and 567, eight f
 
 ## 3. What is missing for all fans
 
-It would be enough to show, for all m, that the 2^m words of Theorem U are not in S. **This is not proved here.** (For
-odd k the later draft [L016](draft-L016-odd-fans.md) reaches the goal with another reducer, so there nothing is missing any more; for
-even k it is.) For
-odd k section 8 proves it for half of the words, those with e₁ = b, and leads the others to two families, Qx and Qd,
-that are open. For all even k together only fact (1) is proved. (24 and 567, that is k = 4 and 6, have proofs of their
-own, in L012 and in section 4.) What else is known are results of programs, and they do not settle whether some fixed
-number of rounds is enough for all k.
+It would be enough to show, for all m, that the 2^m words of Theorem U are not in S. **This is not proved here.**
+(The later drafts [L016](draft-L016-odd-fans.md), for odd k, and [L017](draft-L017-even-fans.md), for even k ≥ 8,
+reach the goal with other reducers, so for the fans nothing is missing any more. Whether the words of Theorem U can
+be refuted for all k in a way of their own stays open.) For odd k section 8 proves it for half of the words, those
+with e₁ = b, and leads the others to two families, Qx and Qd, that are open. For all even k together only fact (1)
+is proved here. (24 and 567, that is k = 4 and 6, have proofs of their own, in L012 and in section 4.) What else is
+known are results of programs, and they do not settle whether some fixed number of rounds is enough for all k.
 
 *Rounds.* For 3 ≤ k ≤ 8 every word on the ring extends or falls by repeated Kempe steps (rounds as in L012, section
 7), so S is empty. The words of Theorem U need 4 rounds for k = 3, 2 to 3 for k = 4, 3 to 6 for k = 5, 3 to 4 for k =
@@ -393,7 +395,7 @@ need `numpy` for the rounds of section 3. They use the tools of L012 (`src/added
   `src/check_fans.py` looks for. Of the status table at the head the program computes only the numbers for 567 and the
   range of k; the rest is compared with a copy in the program, so that it cannot be changed unnoticed. Other numbers
   and sentences of the prose are not compared, and a false change there is accepted.
-- **Damage**: `src/test_fans.py` changes the lists, the new lemmas and this text, one place at a time; 6093 changes
+- **Damage**: `src/test_fans.py` changes the lists, the new lemmas and this text, one place at a time; 6121 changes
   are refused, each for a reason expected; 63 more give another right line (a second name for a small family of swaps,
   another right row of Lemma F, or labels in the table of section 8 for which the proof holds as well: b, c, d for Qt,
   and b, c for Y), which is shown separately. Changed rows of Lemma F and changed entries of the table of Theorem U
@@ -413,13 +415,14 @@ RSST.
 
 ## 8. Half of the words for every odd k
 
-**That no fan appears in a minimal counterexample is not proved here either.** (For odd k it is proved in the later draft
-[L016](draft-L016-odd-fans.md). It takes over Lemmas B1 to B7 and does not need Theorem U, Theorem B, Chain C, Qx or Qd.) What is new: for odd k no word of
-Theorem U with e₁ = b is in S (Theorem B), and if one with e₁ = c is in S, then so is a word of one of two explicit
-families (Chain C). Those two families, Qx and Qd, are open, and for all even k together only Fact (1) is proved (for
-k = 4 and 6 there are the proofs of 24 and 567). Theorem B removes 1 of the 2 words for 2, 2 of 4 for 324 and 4 of 8
-for 622. It settles no configuration, so there is no count by the rules of L012. All of it rests on Lemma F, Theorem U
-and rule (S3) of L010.
+**That no fan appears in a minimal counterexample is not proved here either.** (It is proved in the later drafts
+[L016](draft-L016-odd-fans.md) for odd k and [L017](draft-L017-even-fans.md) for even k ≥ 8. L016 takes over Lemmas
+B1 to B7 and does not need Theorem U, Theorem B, Chain C, Qx or Qd.) What is new: for odd k no word of Theorem U
+with e₁ = b is in S (Theorem B), and if one with e₁ = c is in S, then so is a word of one of two explicit families
+(Chain C). Those two families, Qx and Qd, are open, and for all even k together only Fact (1) is proved here (for k
+= 4 and 6 there are the proofs of 24 and 567). Theorem B removes 1 of the 2 words for 2, 2 of 4 for 324 and 4 of 8
+for 622. It settles no configuration, so there is no count by the rules of L012. All of it rests on Lemma F, Theorem
+U and rule (S3) of L010.
 
 *Patterns.* Split and pattern as in L010, section 1. An *arc* is a longest stretch of ring vertices with colours of
 one pair of the split; its *type* is that pair. Blocks are unions of arcs of one type. All swaps below are of one
@@ -571,8 +574,9 @@ its block contains an ab-arc after x₂, and the block of {x₂} consists of x�
 - For Qd and ac | bd it was claimed that the block of {t} always gives an extension when it does not contain p. That
   is false for k = 3 already in 1 case, and in 7, 49, 351, 2577 cases for k = 5, 7, 9, 11. That split alone, with the
   helpers above, does not refute Qd from k = 7 on.
-- For even k nothing uniform was found. There neither half of the words stays at a constant number of rounds up to k =
-  10, unlike e₁ = b for odd k, where 5 rounds are enough up to k = 11.
+- For even k nothing uniform was found with the words of Theorem U. (The later draft [L017](draft-L017-even-fans.md)
+  uses another reducer.) There neither half of the words stays at a constant number of rounds up to k = 10, unlike
+  e₁ = b for odd k, where 5 rounds are enough up to k = 11.
 
 ## Record
 

@@ -186,7 +186,7 @@ def damage_draft(text: str, proofs, found, said, rng) -> None:
                 bad(join([ln[:m.start()] + ("7" if m[0] != "7" else "8") + ln[m.end():]]), f"{name}: {m[0]} in {ln}")
         bad(text.replace(f"<!-- END {name} -->", ""), f"{name}: mark")
 
-    bad(text.replace("| **not proved** (", "| **proved** ("), "STATUS: not proved -> proved")
+    bad(text.replace("| **not proved here** (", "| **proved here** ("), "STATUS: not proved -> proved")
 
     def uniform(new):
         for k in SHORT:

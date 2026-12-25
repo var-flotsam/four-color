@@ -4,12 +4,14 @@
 see section 9; not adopted; not formalized). Nothing here is counted as coverage: that is decided in `lemmas/`.
 
 *Reading.* Two readers, one after the other, went through the text from which sections 4 to 6 and 8 were made. They
-refuted no lemma, no step that the theorem needs and not the theorem. The second found false side remarks (which words
-of Theorem J extend; Σ for k = 3; "the state stays to the end"); they are mended. A third reader went through all of
-this text, with programs written anew, and refuted no lemma and not the theorem either. Found were a false remark on
-even k, a description of the programs that said too much, and smaller faults (see the Record). **The corrections made
-after that have been read by nobody else:** the reason under (∗) why T has no parallel edges, the remark on even k after
-Lemma 2, the first item of section 8 with its table, and the new names in section 3.
+refuted no lemma, no step that the theorem needs and not the theorem. The second found false side remarks (which
+words of Theorem J extend; Σ for k = 3; "the state stays to the end"); they are mended. A third reader went through
+all of this text, with programs written anew, and refuted no lemma and not the theorem either. Found were a false
+remark on even k, a description of the programs that said too much, and smaller faults (see the Record). **The
+corrections made after that have been read by nobody else:** the reason under (∗) why T has no parallel edges, the
+remark on even k after Lemma 2, the first item of section 8 with its table, and the new names in section 3. The
+pointers to the later draft [L017](draft-L017-even-fans.md), which treats even k ≥ 8 and uses section 1 and Lemmas 1
+and 3 of this text, are younger still.
 
 A *fan* Fan(k), k ≥ 3, is a vertex h, the *hub*, of degree k + 3 with a path v₁, …, v_k of vertices of degree 5
 (*fives*) around it. The configurations 2, 24, 324, 567, 622 and 633 of the list of Robertson, Sanders, Seymour and
@@ -24,7 +26,7 @@ Thomas (RSST) are Fan(3), …, Fan(8).
 | Lemmas B1 to B6, J1 to J8 | 14 families, the nine among them, have no word in S | hand proofs for all odd k, section 6; followed for odd k ≤ 13 |
 | **Theorem O** | **for every odd k ≥ 3, Fan(k) does not appear in a minimal counterexample** | **hand proof for all odd k**, section 6 |
 | 2, 324, 622 | Fan(3), Fan(5) and Fan(7), so not in a minimal counterexample | by Theorem O |
-| even k | the same for Fan(4), Fan(6), Fan(8), … | **not proved here**, section 8 |
+| even k | the same for Fan(4), Fan(6), Fan(8), … | **not proved here**, section 8; for all even k ≥ 8 proved in the later draft [L017](draft-L017-even-fans.md), 24 and 567 have lists |
 
 **What it rests on.** (1) One statement of RSST, *The Four-Colour Theorem*, J. Combin. Theory Ser. B 70 (1997), number
 (2.1), which goes back to Birkhoff. It stands in section 2 as (∗), and is taken as L004 and the draft L007 quote it; the
@@ -632,9 +634,11 @@ L012**, and it is not counted.
 
 ## 8. Even k: what was tried
 
-**Nothing is proved here for general even k.** For k = 4 and 6 the drafts L012 (24) and L013 (567) have proofs of their
-own, for k = 8 (633) there is only a machine check (L013, section 3). The repository named at the head reports a proof
-for all n = k + 3, also for odd n; it was not built or checked here.
+**Nothing is proved here for general even k.** The later draft [L017](draft-L017-even-fans.md) proves for every even
+k ≥ 8, so also for 633 (k = 8), that Fan(k) is not in a minimal counterexample. It uses the merge {x₀, x₃, x₅, …,
+x_{k−3}}, {p, x_{k−1}} named below and a proof by 113 cases that a program has checked. For k = 4 and 6 the drafts
+L012 (24) and L013 (567) have lists. What follows is the record of what was tried before. The repository named at
+the head reports a proof for all n = k + 3, also for odd n; it was not built or checked here.
 
 *Rounds.* A word is *settled in round* n if it has a split for which every pattern has a swap of blocks of one type to a
 word that extends or is settled in a round before n. A word that is settled is not in S, by Lemma 3 and (S1). **"Not
@@ -669,11 +673,11 @@ What follows now comes from search programs that are not in the repository and i
 - *Merge {t, x₁}, {x₂, x₄, …, x_{k−2}}, {p, x_{k−1}}, edge q–x₂:* 6, 12, 24 and 48 words are left over for k = 6, 8, 10,
   12, with largest rounds 4, 5, 5, 6. An attempt at a proof by hand with three helper families broke down: one helper
   does not follow from the others in one step.
-- *Merge {x₀, x₃, x₅, …, x_{k−3}}, {p, x_{k−1}}, edges q–x₃ and p–x₃.* This is what the page of the outside repository
-  draws for odd n ≥ 11, that is, even k ≥ 8. If only words with x₃ = x₅ = … = x_{k−3} are used on the way, all words
-  left over fall in at most 10 rounds, for k = 8, 10, 12 and 14 alike. With swaps of both types at once 8 rounds are
-  enough for k = 8 and 10, the number that the page gives. This is the most promising way found. A proof by hand with
-  about ten layers was not attempted.
+- *Merge {x₀, x₃, x₅, …, x_{k−3}}, {p, x_{k−1}}, edges q–x₃ and p–x₃.* This is what the page of the outside
+  repository draws for odd n ≥ 11, that is, even k ≥ 8. If only words with x₃ = x₅ = … = x_{k−3} are used on the
+  way, all words left over fall in at most 10 rounds, for k = 8, 10, 12 and 14 alike. With swaps of both types at
+  once 8 rounds are enough for k = 8 and 10, the number that the page gives. This is the reducer of
+  [L017](draft-L017-even-fans.md), which proves the statement for all even k ≥ 8 with it.
 - *Searches for a reducer with few rounds* for k = 8: among merges with added edges (no new vertices) that contain x₂ =
   x₄ = x₆, or x₃ = x₅, or x₄ = x₆, none was found that leaves only words of at most 4 rounds; some leave words of at
   most 5. For k = 10 these searches were stopped by their time limit without an answer.

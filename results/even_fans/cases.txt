@@ -1,0 +1,668 @@
+# Part of the proof of Theorem T in the draft L017: every swap of every row. How to read it stands in section 6 of the draft.
+# A line: arc whose block is swapped : partners that lead to it : block -> new front : result. The result is E, with its reason
+# A, B or R and [right set|left set], or a row with [the renaming and the reflection that carry the new front to the front of that row].
+# "for" is followed by the label sets of the new word, in its own colours, before the renaming.
+
+#1  bac dcb cbc  labels b:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> bac dcb cac : A[cd|d]
+      x2 : q|t : block {y0 p q x2} (+ labels) -> bad cdb cbd : A[cd|b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bac dcb cbd : A[cd|b]
+#2  bac dcd cdc  labels b:1 bc:1 bd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> bac dcd cac : A[cd|b]
+      x2 : y0|p : block {y0 x2} (+ labels) -> bab dcd cdb : A[c|d]
+      x2 : y0|p : block {y2 y0 x2} (+ labels) -> cab dcd cdb : A[bd|d]
+      x2 : q|t : block {q x2} (+ labels) -> bac dbd cdb : A[cd|d]
+      x2 : q|t : block {y2 q x2} (+ labels) -> cac dbd cdb : A[b|d]
+      x2 : q|t : block {y0 q x2} (+ labels) -> bab dbd cdb : A[c|d]
+      x2 : q|t : block {y2 y0 q x2} (+ labels) -> cab dbd cdb : A[bd|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bac dcd cdb : A[cd|d]
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> cac dcd cdb : A[b|d]
+#3  bca dcb cbc  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> bca dcb cac : A[c|d]
+      x2 : q|t : block {p q x2} (+ labels) -> bca cdb cbd : A[c|b]
+      x2 : q|t : block {y1 p q x2} (+ labels) -> bda cdb cbd : A[d|b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bca dcb cbd : A[c|b]
+      x2 : y1|y0 : block {y1 x2} (+ labels) -> bda dcb cbd : A[d|b]
+#4  bca dcb dbd  labels c:1 bc:1 cd:1 bcd:1  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> bca dcb dad : A[c|c]
+      x2 : q|t : block {p q x2} (+ labels) -> bca cdb dbc : A[c|b]
+      x2 : q|t : block {y1 p q x2} (+ labels) -> bda cdb dbc : A[d|b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bca dcb dbc : A[c|b]
+      x2 : y1|y0 : block {y1 x2} (+ labels) -> bda dcb dbc : A[d|b]
+#5  bca dcd bdb  labels c:1 bc:1 cd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> bca dcd bab : A[c|c]
+      x2 : q|t : block {q x2} (+ labels) -> bca dbd bdc : A[c|d]
+      x2 : q|t : block {y2 y1 q x2} (+ labels) -> cba dbd bdc : A[b|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bca dcd bdc : A[c|d]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> cba dcd bdc : A[b|d]
+#6  bca dcd cdc  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> bca dcd cac : A[c|b]
+      x2 : q|t : block {q x2} (+ labels) -> bca dbd cdb : A[c|d]
+      x2 : q|t : block {y2 y1 q x2} (+ labels) -> cba dbd cdb : A[b|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bca dcd cdb : A[c|d]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> cba dcd cdb : A[b|d]
+#7  bda dcb cbc  labels c:2 d:1 bc:2 bd:1 cd:1 bcd:1  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> bda dcb cac : A[d|d] for d, bd, cd, bcd; #30 [mirror, b<->d] for c, bc
+      x2 : q|t : block {p q x2} (+ labels) -> bda cdb cbd : A[d|b]
+      x2 : q|t : block {y1 p q x2} (+ labels) -> bca cdb cbd : A[c|b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bda dcb cbd : A[d|b]
+      x2 : y1|y0 : block {y1 x2} (+ labels) -> bca dcb cbd : A[c|b]
+#8  bda dcb dbd  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> bda dcb dad : A[d|c]
+      x2 : q|t : block {p q x2} (+ labels) -> bda cdb dbc : A[d|b]
+      x2 : q|t : block {y1 p q x2} (+ labels) -> bca cdb dbc : A[c|b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bda dcb dbc : A[d|b]
+      x2 : y1|y0 : block {y1 x2} (+ labels) -> bca dcb dbc : A[c|b]
+#9  bda dcd bdb  labels c:2 d:1 bc:2 bd:1 cd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> bda dcd bab : A[d|c]
+      x2 : q|t : block {q x2} (+ labels) -> bda dbd bdc : A[d|d] for d, bd, cd, bcd; #40 [mirror, b<->c] for b; #56 [mirror, b<->c] for c, bc
+      x2 : q|t : block {y2 q x2} (+ labels) -> cda dbd bdc : B[bd|d] for c; A[d|d] for d, bd, cd, bcd; #29 [mirror, b<->c] for b, bc
+      x2 : tail, x2|a : block {x2} (+ labels) -> bda dcd bdc : B[cd|d] for b; A[d|d] for d, bd, cd, bcd; #31 [mirror] for c, bc
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> cda dcd bdc : A[d|d] for d, bd, cd, bcd; #32 [mirror] for b, bc; #43 [mirror] for c
+#10  bda dcd cdc  labels b:2 c:2 d:1 bc:2 bd:1 cd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> bda dcd cac : A[d|b]
+      x2 : q|t : block {q x2} (+ labels) -> bda dbd cdb : A[d|d] for d, bd, cd, bcd; #32 [mirror, b<->c] for c, bc; #43 [mirror, b<->c] for b
+      x2 : q|t : block {y2 q x2} (+ labels) -> cda dbd cdb : B[bd|d] for c; A[d|d] for d, bd, cd, bcd; #31 [mirror, b<->c] for b, bc
+      x2 : tail, x2|a : block {x2} (+ labels) -> bda dcd cdb : B[cd|d] for b; A[d|d] for d, bd, cd, bcd; #29 [mirror] for c, bc
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> cda dcd cdb : A[d|d] for d, bd, cd, bcd; #40 [mirror] for c; #56 [mirror] for b, bc
+#11  bdc dcb dbd  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> bdc dcb dad : A[d|c]
+      x2 : q|t : block {y1 y0 p q x2} (+ labels) -> bcd cdb dbc : A[c|b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bdc dcb dbc : A[d|b]
+#12  cab dcd bdb  labels c:1 bc:1 cd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> cab dcd bab : A[bd|c]
+      x2 : y0|p : block {y0 x2} (+ labels) -> cac dcd bdc : A[b|d]
+      x2 : y0|p : block {y2 y0 x2} (+ labels) -> bac dcd bdc : A[cd|d]
+      x2 : q|t : block {q x2} (+ labels) -> cab dbd bdc : A[bd|d]
+      x2 : q|t : block {y2 q x2} (+ labels) -> bab dbd bdc : A[c|d]
+      x2 : q|t : block {y0 q x2} (+ labels) -> cac dbd bdc : A[b|d]
+      x2 : q|t : block {y2 y0 q x2} (+ labels) -> bac dbd bdc : A[cd|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cab dcd bdc : A[bd|d]
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> bab dcd bdc : A[c|d]
+#13  cba dcd bdb  labels c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> cba dcd bab : A[b|c]
+      x2 : q|t : block {q x2} (+ labels) -> cba dbd bdc : A[b|d]
+      x2 : q|t : block {y2 y1 q x2} (+ labels) -> bca dbd bdc : A[c|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cba dcd bdc : A[b|d]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> bca dcd bdc : A[c|d]
+#14  cba dcd cdc  labels b:1 bc:1 bd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> cba dcd cac : A[b|b]
+      x2 : q|t : block {q x2} (+ labels) -> cba dbd cdb : A[b|d]
+      x2 : q|t : block {y2 y1 q x2} (+ labels) -> bca dbd cdb : A[c|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cba dcd cdb : A[b|d]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> bca dcd cdb : A[c|d]
+#15  cda dcd cdc  labels b:2 c:2 d:1 bc:2 bd:1 cd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> cda dcd cac : A[d|b]
+      x2 : q|t : block {q x2} (+ labels) -> cda dbd cdb : B[bd|d] for c; A[d|d] for d, bd, cd, bcd; #31 [mirror, b<->c] for b, bc
+      x2 : q|t : block {y2 q x2} (+ labels) -> bda dbd cdb : A[d|d] for d, bd, cd, bcd; #32 [mirror, b<->c] for c, bc; #43 [mirror, b<->c] for b
+      x2 : tail, x2|a : block {x2} (+ labels) -> cda dcd cdb : A[d|d] for d, bd, cd, bcd; #40 [mirror] for c; #56 [mirror] for b, bc
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> bda dcd cdb : B[cd|d] for b; A[d|d] for d, bd, cd, bcd; #29 [mirror] for c, bc
+#16  dab dcd bdb  labels c:1 bc:1 cd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> dab dcd bab : A[c|c]
+      x2 : y0|p : block {y0 x2} (+ labels) -> dac dcd bdc : A[b|d]
+      x2 : q|t : block {q x2} (+ labels) -> dab dbd bdc : A[c|d]
+      x2 : q|t : block {y0 q x2} (+ labels) -> dac dbd bdc : A[b|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> dab dcd bdc : A[c|d]
+#17  dab dcd cdc  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> dab dcd cac : A[c|b]
+      x2 : y0|p : block {y0 x2} (+ labels) -> dac dcd cdb : A[b|d]
+      x2 : q|t : block {q x2} (+ labels) -> dab dbd cdb : A[c|d]
+      x2 : q|t : block {y0 q x2} (+ labels) -> dac dbd cdb : A[b|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> dab dcd cdb : A[c|d]
+#18  dac dcd bdb  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> dac dcd bab : A[b|c]
+      x2 : y0|p : block {y0 x2} (+ labels) -> dab dcd bdc : A[c|d]
+      x2 : q|t : block {q x2} (+ labels) -> dac dbd bdc : A[b|d]
+      x2 : q|t : block {y0 q x2} (+ labels) -> dab dbd bdc : A[c|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> dac dcd bdc : A[b|d]
+#19  dac dcd cdc  labels b:1 bc:1 bd:1 bcd:1  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> dac dcd cac : A[b|b]
+      x2 : y0|p : block {y0 x2} (+ labels) -> dab dcd cdb : A[c|d]
+      x2 : q|t : block {q x2} (+ labels) -> dac dbd cdb : A[b|d]
+      x2 : q|t : block {y0 q x2} (+ labels) -> dab dbd cdb : A[c|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> dac dcd cdb : A[b|d]
+#20  bab dcb adb  labels c:1 bc:1 cd:1 bcd:1  split ad|bc  rule 2
+      x1 : t|x0 : block {x0 x1} -> bab dcb dab : A[c|c]
+      x2 : y0|p : block {y0 x2} (+ labels) -> bac dcb adc : A[cd|d]
+      x2 : y0|p : block {y2 y0 x2} (+ labels) -> cac dcb adc : A[b|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bab dcb adc : A[c|d]
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> cab dcb adc : A[bd|d]
+#21  bda dcb adb  labels b:2 c:2 d:1 bc:2 bd:1 cd:1 bcd:1  split ad|bc  rule 2
+      x1 : t|x0 : block {x0 x1} -> bda dcb dab : A[d|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bda dcb adc : A[d|d] for d, bd, cd, bcd; #37 [mirror, b<->d] for c, bc; #59 [as is] for b
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> cda dcb adc : A[d|d] for d, bd, cd, bcd; #36 [mirror, b<->d] for b, bc; #41 [as is] for c
+#22  bdc dcd abd  labels c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ab|cd  rule 2
+      x1 : t|x0 : block {x0 x1} -> bdc dcd bad : A[d|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bdc dcd abc : A[d|b]
+#23  cac dcb acb  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ac|bd  rule 2
+      x1 : t|x0 : block {x0 x1} -> cac dcb cab : A[b|d]
+      x2 : p|q : block {p x2} (+ labels) -> cac bcb acd : A[d|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cac dcb acd : A[b|c]
+#24  cac dcb adb  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ad|bc  rule 2
+      x1 : t|x0 : block {x0 x1} -> cac dcb dab : A[b|c]
+      x2 : y0|p : block {y0 x2} (+ labels) -> cab dcb adc : A[bd|d]
+      x2 : y0|p : block {y2 y0 x2} (+ labels) -> bab dcb adc : A[c|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cac dcb adc : A[b|d]
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> bac dcb adc : A[cd|d]
+#25  cda dcb adb  labels b:2 c:2 d:1 bc:2 bd:1 cd:1 bcd:1  split ad|bc  rule 2
+      x1 : t|x0 : block {x0 x1} -> cda dcb dab : A[d|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cda dcb adc : A[d|d] for d, bd, cd, bcd; #36 [mirror, b<->d] for b, bc; #41 [as is] for c
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> bda dcb adc : A[d|d] for d, bd, cd, bcd; #37 [mirror, b<->d] for c, bc; #59 [as is] for b
+#26  cda dcd abd  labels c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ab|cd  rule 2
+      x1 : t|x0 : block {x0 x1} -> cda dcd bad : A[d|c]
+      x1 : y1|y0 : block {y0 x0 x1} -> cdb dcd bad : A[d|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cda dcd abc : A[d|b]
+#27  cdb dcd abd  labels c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ab|cd  rule 2
+      x1 : t|x0 : block {x0 x1} -> cdb dcd bad : A[d|c]
+      x1 : y1|y0 : block {y0 x0 x1} -> cda dcd bad : A[d|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cdb dcd abc : A[d|b]
+#28  cdb dcd acd  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ac|bd  rule 2
+      x1 : t|x0 : block {x0 x1} -> cdb dcd cad : A[d|b]
+      x2 : p|q : block {y1 y0 p x2} (+ labels) -> cbd bcd acb : A[b|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cdb dcd acb : A[d|c]
+#29  bdc dcd adb  labels c:1 bc:1  split ab|cd  rule 3
+      x2 : t|x0 : block {x0 x2} + T -> bdc dcd bda : R[d|cd]
+      x2 : x1|x2 : block {x2} + T -> bdc dcd ada : R[d|cd]
+      L  : tail : block  labels only -> bdc dcd adb : A[d|d]
+#30  cac dcb abd  labels c:1 cd:1  split ad|bc  rule 3
+      x2 : t|x0 : block {x0 x2} + T -> cac dcb dba : R[b|bc]
+      x2 : x1|x2 : block {x2} + T -> cac dcb aba : R[b|bc]
+      L  : y0|p : block {y0} + labels -> cab dcb abd : A[bd|b]
+      L  : y0|p : block {y2 y0} + labels -> bab dcb abd : A[c|b]
+      L  : tail : block  labels only -> cac dcb abd : A[b|b]
+      L  : y2|y1 : block {y2} + labels -> bac dcb abd : A[cd|b]
+#31  cdb dcd adb  labels c:1 bc:1  split ab|cd  rule 3
+      x2 : t|x0 : block {x0 x2} + T -> cdb dcd bda : R[d|cd]
+      x2 : x1|x2 : block {x2} + T -> cdb dcd ada : R[d|cd]
+      x2 : y1|y0 : block {y0 x2} + T -> cda dcd ada : R[d|cd]
+      x2 : y1|y0 : block {y0 x0 x2} + T -> cda dcd bda : R[d|cd]
+      L  : tail : block  labels only -> cdb dcd adb : A[d|d]
+#32  cdb dcd adc  labels b:1 bc:1  split ac|bd  rule 3
+      x2 : t|x0 : block {x0 x2} + T -> cdb dcd cda : R[d|bd]
+      x2 : x1|x2 : block {x2} + T -> cdb dcd ada : R[d|bd]
+      L  : p|q : block {y1 y0 p} + labels -> cbd bcd adc : A[b|d]
+      L  : tail : block  labels only -> cdb dcd adc : A[d|d]
+#33  dac dcb abc  labels d:1 cd:1  split ac|bd  rule 3
+      x2 : t|x0 : block {x0 x2} + T -> dac dcb cba : R[b|bd]
+      x2 : x1|x2 : block {x2} + T -> dac dcb aba : R[b|bd]
+      L  : p|q : block {p} + labels -> dac bcb abc : A[bc|b]
+      L  : p|q : block {y2 p} + labels -> bac bcb abc : A[d|b]
+      L  : tail : block  labels only -> dac dcb abc : A[b|b]
+      L  : y2|y1 : block {y2} + labels -> bac dcb abc : A[cd|b]
+#34  dac dcb abd  labels c:1 cd:1  split ad|bc  rule 3
+      x2 : t|x0 : block {x0 x2} + T -> dac dcb dba : R[b|bc]
+      x2 : x1|x2 : block {x2} + T -> dac dcb aba : R[b|bc]
+      L  : y0|p : block {y0} + labels -> dab dcb abd : A[c|b]
+      L  : tail : block  labels only -> dac dcb abd : A[b|b]
+#35  bda dcd adb  labels c:1 bc:1  split ab|cd  rule 4
+      x2 : t|x0 : block {x0 x2} + T -> bda dcd bda : R[d|cd]
+      x2 : x1|x2 : block {x2} + T -> bda dcd ada : R[d|cd]
+      L  : tail : block  labels only -> bda dcd adb : A[d|d]
+      L  : y1|y0 : block {y1} + labels -> bca dcd adb : A[c|d]
+#36  cba dcb abc  labels d:1 cd:1  split ac|bd  rule 4
+      x2 : t|x0 : block {x0 x2} + T -> cba dcb cba : R[b|bd]
+      x2 : x1|x2 : block {x2} + T -> cba dcb aba : R[b|bd]
+      L  : p|q : block {p} + labels -> cba bcb abc : A[b|b]
+      L  : p|q : block {y1 p} + labels -> cda bcb abc : A[d|b]
+      L  : tail : block  labels only -> cba dcb abc : A[b|b]
+      L  : y1|y0 : block {y1} + labels -> cda dcb abc : A[d|b]
+#37  cba dcb abd  labels c:1 cd:1  split ad|bc  rule 4
+      x2 : t|x0 : block {x0 x2} + T -> cba dcb dba : R[b|bc]
+      x2 : x1|x2 : block {x2} + T -> cba dcb aba : R[b|bc]
+      L  : tail : block  labels only -> cba dcb abd : A[b|b]
+      L  : y1|y0 : block {y2 y1} + labels -> bca dcb abd : A[c|b]
+#38  cda dcd adc  labels b:1 bc:1  split ac|bd  rule 4
+      x2 : t|x0 : block {x0 x2} + T -> cda dcd cda : R[d|bd]
+      x2 : x1|x2 : block {x2} + T -> cda dcd ada : R[d|bd]
+      L  : p|q : block {p} + labels -> cda bcd adc : A[d|d]
+      L  : p|q : block {y1 p} + labels -> cba bcd adc : A[b|d]
+      L  : tail : block  labels only -> cda dcd adc : A[d|d]
+      L  : y1|y0 : block {y1} + labels -> cba dcd adc : A[b|d]
+#39  bdb dcd acb  labels b:1  split ab|cd  rule 5
+      x0 : t|x0 : block {x0} -> bdb dcd bcb : B[cd|c]
+      x0 : y1|y0 : block {y0 x0} -> bda dcd bcb : B[cd|c]
+      x1 : x1|x2 : block {x1} -> bdb dcd adb : B[cd|cd]
+#40  bdc dcd adc  labels c:1  split ac|bd  rule 6
+      x1 : q|t : block {t x1} -> bdc dcb abc : A[d|b]
+      x1 : x0|x1 : block {x1} -> bdc dcd abc : A[d|b]
+      x2 : y0|p : block {y0 x2} + all the tail -> bda dcd ada : B[d|bd]
+      x2 : y2|a : block {x2} + all the tail -> bdc dcd ada : B[d|bd]
+#41  cda dcb adc  labels c:1  split ac|bd  rule 6
+      x1 : q|t : block {t x1} -> cda dcd abc : A[d|b]
+      x1 : x0|x1 : block {x1} -> cda dcb abc : A[d|b]
+      x2 : y0|p : block {y2 y0 x2} + all the tail -> adc dcb ada : B[bd|d]
+      x2 : y2|y1 : block {y2 x2} + all the tail -> ada dcb ada : B[bd|d]
+#42  cda dcd adc  labels c:1  split ac|bd  rule 6
+      x1 : q|t : block {t x1} -> cda dcb abc : A[d|b]
+      x1 : x0|x1 : block {x1} -> cda dcd abc : A[d|b]
+      x2 : y0|p : block {y2 y0 x2} + all the tail -> adc dcd ada : B[bd|bd]
+      x2 : y2|y1 : block {y2 x2} + all the tail -> ada dcd ada : B[bd|bd]
+#43  cdb dcd adc  labels c:1  split ac|bd  rule 6
+      x1 : q|t : block {t x1} -> cdb dcb abc : A[d|b]
+      x1 : x0|x1 : block {x1} -> cdb dcd abc : A[d|b]
+      x2 : y2|y1 : block {y2 x2} + all the tail -> adb dcd ada : B[d|bd]
+#44  bab dcb acb  labels b:19 c:1 d:19 bc:1 bd:19 cd:1 bcd:1  split ac|bd  rule 7
+      t  : p|q : block {t} -> bab dcd acb : A[c|c] for c, bc, cd, bcd; #60 [mirror] for b, d, bd
+      x1 : t|x0 : block {x0 x1} -> bab dcb cab : A[c|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bab dcb acd : A[c|c] for c, bc, cd, bcd; #105 [mirror, b<->d] for b, d, bd
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> dab dcb acd : A[c|c] for c, bc, cd, bcd; #111 [mirror, b<->d] for b, d, bd
+#45  bca dcb adb  labels c:1 bc:1 cd:1 bcd:1  split ad|bc  rule 7
+      x1 : t|x0 : block {x0 x1} -> bca dcb dab : A[c|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bca dcb adc : A[c|d]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> cba dcb adc : A[b|d]
+#46  cda dcb acb  labels b:2 d:1 bc:2 bd:1 cd:1 bcd:1  split ac|bd  rule 7
+      t  : p|q : block {t} -> cda dcd acb : A[d|c]
+      x1 : t|x0 : block {x0 x1} -> cda dcb cab : A[d|d] for d, bd, cd, bcd; #33 [mirror, b<->d] for b, bc
+      x2 : tail, x2|a : block {x2} (+ labels) -> cda dcb acd : A[d|c]
+      x2 : y1|y0 : block {y1 x2} (+ labels) -> cba dcb acd : A[b|c]
+#47  cda dcd acd  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ac|bd  rule 7
+      t  : p|q : block {t} -> cda dcb acd : A[d|c]
+      x1 : t|x0 : block {x0 x1} -> cda dcd cad : A[d|b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cda dcd acb : A[d|c]
+      x2 : y1|y0 : block {y1 x2} (+ labels) -> cba dcd acb : A[b|c]
+#48  bda dcb acb  labels d:1 bd:1  split ac|bd  rule 8
+      t  : p|q, y1|y0+q|t : block {t} -> bda dcd acb : A[d|c]
+      x1 : t|x0 : block {x0 x1} -> bda dcb cab : A[d|d]
+      x1 : y1|y0+y0|p : block {y0 x0 x1} -> bdc dcb cab : A[d|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bda dcb acd : A[d|c]
+#49  bda dcd acd  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ac|bd  rule 8
+      t  : p|q, y1|y0+q|t : block {t} -> bda dcb acd : A[d|c]
+      x1 : t|x0 : block {x0 x1} -> bda dcd cad : A[d|b]
+      x1 : y1|y0+y0|p : block {y0 x0 x1} -> bdc dcd cad : A[d|b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bda dcd acb : A[d|c]
+#50  bdc dcd acd  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ac|bd  rule 8
+      t  : p|q, y1|y0+q|t : block {t} -> bdc dcb acd : A[d|c]
+      x1 : t|x0 : block {x0 x1} -> bdc dcd cad : A[d|b]
+      x1 : y1|y0+y0|p : block {y0 x0 x1} -> bda dcd cad : A[d|b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bdc dcd acb : A[d|c]
+#51  bdc dcb adb  labels d:1 bd:1 cd:1 bcd:1  split ad|bc  rule 9
+      t  : y0|p, y2|y1+p|q : block {q t} -> bdc dbc adb : A[d|d]
+      x1 : t|x0 : block {x0 x1} -> bdc dcb dab : A[d|c]
+      x1 : y2|y1+y1|y0 : block {y1 x0 x1} -> bac dcb dab : A[cd|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bdc dcb adc : A[d|d]
+#52  cdb dcb adb  labels d:1 bd:1 cd:1 bcd:1  split ad|bc  rule 9
+      t  : y0|p, y2|y1+p|q : block {q t} -> cdb dbc adb : A[d|d]
+      x1 : t|x0 : block {x0 x1} -> cdb dcb dab : A[d|c]
+      x1 : y2|y1+y1|y0 : block {y1 x0 x1} -> cab dcb dab : A[bd|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cdb dcb adc : A[d|d]
+#53  cda dcb cbc  labels d:1 bd:1 cd:1 bcd:1  split ab|cd  rule 10
+      x0 : q|t, y1|y0+t|x0 : block {x0} -> cda dcb dbc : A[d|b]
+      x1 : x0|x1 : block {x1} -> cda dcb cac : A[d|d]
+      x1 : y1|y0+y0|p : block {y0 x1} -> cdb dcb cac : A[d|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cda dcb cbd : A[d|b]
+#54  cda dcb dbd  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ab|cd  rule 10
+      x0 : q|t, y1|y0+t|x0 : block {x0} -> cda dcb cbd : A[d|b]
+      x1 : x0|x1 : block {x1} -> cda dcb dad : A[d|c]
+      x1 : y1|y0+y0|p : block {y0 x1} -> cdb dcb dad : A[d|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cda dcb dbc : A[d|b]
+#55  cdb dcb dbd  labels b:1 c:1 d:1 bc:1 bd:1 cd:1 bcd:1  split ab|cd  rule 10
+      x0 : q|t, y1|y0+t|x0 : block {x0} -> cdb dcb cbd : A[d|b]
+      x1 : x0|x1 : block {x1} -> cdb dcb dad : A[d|c]
+      x1 : y1|y0+y0|p : block {y0 x1} -> cda dcb dad : A[d|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cdb dcb dbc : A[d|b]
+#56  bdc dcd adc  labels b:1 bc:1  split ac|bd  rule 11
+      y0 : y0|p+T| : block {y0 x2} + T -> bda dcd ada : R[d|bd]
+      x1 : q|t : block {t x1} -> bdc dcb abc : A[d|b]
+      x1 : x0|x1 : block {x1} -> bdc dcd abc : A[d|b]
+      x2 : T| : block {x2} + T -> bdc dcd ada : R[d|bd]
+      L  : y0|p+y2|a, y0|p+tail, y2|a, tail : block  labels only -> bdc dcd adc : A[d|d]
+#57  bdc dcd bdb  labels d:1 bd:1 cd:1 bcd:1  split ad|bc  rule 13
+      x0 : q|t, y0|p, y2|y1+t|x0 : block {x0} -> bdc dcd cdb : A[d|d]
+      x0 : y0|p, y2|y1+p|q : block {q x0} -> bdc dbd cdb : A[d|d]
+      x1 : x0|x1 : block {x1} -> bdc dcd bab : A[d|c]
+      x1 : y2|y1+y1|y0 : block {y1 x1} -> bac dcd bab : A[cd|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bdc dcd bdc : A[d|d]
+#58  cdb dcd bdb  labels d:1 bd:1 cd:1 bcd:1  split ad|bc  rule 13
+      x0 : q|t, y0|p, y2|y1+t|x0 : block {x0} -> cdb dcd cdb : A[d|d]
+      x0 : y0|p, y2|y1+p|q : block {q x0} -> cdb dbd cdb : A[d|d]
+      x1 : x0|x1 : block {x1} -> cdb dcd bab : A[d|c]
+      x1 : y2|y1+y1|y0 : block {y1 x1} -> cab dcd bab : A[bd|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cdb dcd bdc : A[d|d]
+#59  bda dcb adc  labels b:1  split ab|cd  rule 14
+      t  : q|t : block {t x0} -> bda dca bdc : B[cd|d]
+      t  : y1|y0 : block {y0 t x0} -> bdb dca bdc : B[cd|d]
+      x1 : x2|a : block {x1 x2} -> bda dcb acd : A[d|c]
+#60  bca dcd bab  labels b:2 d:4 bd:4  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> bca dcd bdb : #39 [mirror] for b; #78 [as is] for d, bd
+      x2 : q|t : block {q x2} (+ labels) -> bca dbd bac : A[c|bd]
+      x2 : q|t : block {y2 y1 q x2} (+ labels) -> cba dbd bac : A[b|bd]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bca dcd bac : A[c|bd]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> cba dcd bac : A[b|bd]
+#61  cba dcb cbc  labels b:2 c:8 d:8 bc:2 bd:2 cd:8 bcd:2  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> cba dcb cac : A[b|d]
+      x2 : q|t : block {p q x2} (+ labels) -> cba cdb cbd : #52 [mirror, b->d->c->b] for b, bc, bd, bcd; #89 [mirror, b->d->c->b] for c; #93 [mirror, b->d->c->b] for d, cd
+      x2 : q|t : block {y2 p q x2} (+ labels) -> dba cdb cbd : A[b|b] for b, bc, bd, bcd; #96 [mirror, b->d->c->b] for c, d, cd
+      x2 : tail, x2|a : block {x2} (+ labels) -> cba dcb cbd : A[b|b] for b, bc, bd, bcd; #95 [mirror, b<->d] for c, d, cd
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> dba dcb cbd : #51 [mirror, b<->d] for b, bc, bd, bcd; #88 [mirror, b<->d] for d; #92 [mirror, b<->d] for c, cd
+#62  cba dcb dbd  labels b:2 c:8 d:8 bc:2 bd:2 cd:8 bcd:2  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> cba dcb dad : A[b|c]
+      x2 : q|t : block {p q x2} (+ labels) -> cba cdb dbc : #51 [mirror, b->d->c->b] for b, bc, bd, bcd; #88 [mirror, b->d->c->b] for c; #92 [mirror, b->d->c->b] for d, cd
+      x2 : q|t : block {y2 p q x2} (+ labels) -> dba cdb dbc : A[b|b] for b, bc, bd, bcd; #95 [mirror, b->d->c->b] for c, d, cd
+      x2 : tail, x2|a : block {x2} (+ labels) -> cba dcb dbc : A[b|b] for b, bc, bd, bcd; #96 [mirror, b<->d] for c, d, cd
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> dba dcb dbc : #52 [mirror, b<->d] for b, bc, bd, bcd; #89 [mirror, b<->d] for d; #93 [mirror, b<->d] for c, cd
+#63  dba dcb cbc  labels b:2 c:8 d:8 bc:2 bd:2 cd:8 bcd:2  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> dba dcb cac : #24 [mirror, b<->d]
+      x2 : q|t : block {p q x2} (+ labels) -> dba cdb cbd : A[b|b] for b, bc, bd, bcd; #96 [mirror, b->d->c->b] for c, d, cd
+      x2 : q|t : block {y2 p q x2} (+ labels) -> cba cdb cbd : #52 [mirror, b->d->c->b] for b, bc, bd, bcd; #89 [mirror, b->d->c->b] for c; #93 [mirror, b->d->c->b] for d, cd
+      x2 : tail, x2|a : block {x2} (+ labels) -> dba dcb cbd : #51 [mirror, b<->d] for b, bc, bd, bcd; #88 [mirror, b<->d] for d; #92 [mirror, b<->d] for c, cd
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> cba dcb cbd : A[b|b] for b, bc, bd, bcd; #95 [mirror, b<->d] for c, d, cd
+#64  dba dcb dbd  labels b:21 c:8 bc:2 bd:21 cd:8 bcd:2  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> dba dcb dad : #20 [mirror, b<->d] for c, bc, cd, bcd; #112 [mirror, b<->d] for b, bd
+      x2 : q|t : block {p q x2} (+ labels) -> dba cdb dbc : A[b|b] for b, bc, bd, bcd; #95 [mirror, b->d->c->b] for c, d, cd
+      x2 : q|t : block {y2 p q x2} (+ labels) -> cba cdb dbc : #51 [mirror, b->d->c->b] for b, bc, bd, bcd; #88 [mirror, b->d->c->b] for c; #92 [mirror, b->d->c->b] for d, cd
+      x2 : tail, x2|a : block {x2} (+ labels) -> dba dcb dbc : #52 [mirror, b<->d] for b, bc, bd, bcd; #89 [mirror, b<->d] for d; #93 [mirror, b<->d] for c, cd
+      x2 : y2|y1 : block {y2 x2} (+ labels) -> cba dcb dbc : A[b|b] for b, bc, bd, bcd; #96 [mirror, b<->d] for c, d, cd
+#65  bda dcd abd  labels c:2 d:3 bc:2 bd:3 cd:2 bcd:2  split ab|cd  rule 2
+      x1 : t|x0 : block {x0 x1} -> bda dcd bad : A[d|c]
+      x1 : y1|y0 : block {y0 x0 x1} -> bdb dcd bad : #16 [mirror] for c, bc, cd, bcd; #71 [mirror] for d, bd
+      x2 : tail, x2|a : block {x2} (+ labels) -> bda dcd abc : A[d|b]
+#66  bdb dcd abd  labels c:2 d:3 bc:2 bd:3 cd:2 bcd:2  split ab|cd  rule 2
+      x1 : t|x0 : block {x0 x1} -> bdb dcd bad : #16 [mirror] for c, bc, cd, bcd; #71 [mirror] for d, bd
+      x1 : y1|y0 : block {y0 x0 x1} -> bda dcd bad : A[d|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bdb dcd abc : #13 [mirror]
+#67  bdb dcd acd  labels b:10 c:2 d:10 bc:2 bd:10 cd:2 bcd:2  split ac|bd  rule 2
+      x1 : t|x0 : block {x0 x1} -> bdb dcd cad : #18 [mirror]
+      x2 : p|q : block {y2 y1 y0 p x2} (+ labels) -> dbd bcd acb : #4 [mirror] for c, bc, cd, bcd; #99 [mirror] for b, bd; #104 [b<->d] for d
+      x2 : tail, x2|a : block {x2} (+ labels) -> bdb dcd acb : #5 [mirror] for c, bc, cd, bcd; #39 [as is] for b; #78 [mirror] for d, bd
+#68  cdc dcd abd  labels b:2 c:10 d:10 bc:2 bd:2 cd:10 bcd:2  split ab|cd  rule 2
+      x1 : t|x0 : block {x0 x1} -> cdc dcd bad : #17 [mirror]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cdc dcd abc : #14 [mirror] for b, bc, bd, bcd; #101 [mirror] for d, cd; #103 [as is] for c
+#69  bdc dcd bdb  labels c:2 bc:2  split ab|cd  rule 3
+      x2 : t|x0 : block {x0 x2} + T -> bdc dcd ada : R[d|cd]
+      x2 : x1|x2 : block {x2} + T -> bdc dcd bda : R[d|cd]
+      L  : tail : block  labels only -> bdc dcd bdb : #57 [as is]
+#70  cdb dcd bdb  labels c:2 bc:2  split ab|cd  rule 3
+      x2 : t|x0 : block {x0 x2} + T -> cdb dcd ada : R[d|cd]
+      x2 : x1|x2 : block {x2} + T -> cdb dcd bda : R[d|cd]
+      x2 : y1|y0 : block {y0 x2} + T -> cda dcd bda : R[d|cd]
+      x2 : y1|y0 : block {y0 x0 x2} + T -> cda dcd ada : R[d|cd]
+      L  : tail : block  labels only -> cdb dcd bdb : #58 [as is]
+#71  dab dcd bdb  labels d:2 bd:2  split ab|cd  rule 3
+      x2 : t|x0 : block {x0 x2} + T -> dab dcd ada : R[c|cd]
+      x2 : x1|x2 : block {x2} + T -> dab dcd bda : R[c|cd]
+      L  : tail : block  labels only -> dab dcd bdb : #16 [as is]
+      L  : y2|y1 : block {y2} + labels -> cab dcd bdb : #12 [as is]
+#72  bda dcb acb  labels c:2 bc:2 cd:2 bcd:2  split ac|bd  rule 7
+      t  : p|q : block {t} -> bda dcd acb : A[d|c]
+      x1 : t|x0 : block {x0 x1} -> bda dcb cab : A[d|d] for cd, bcd; #34 [mirror, b<->d] for c, bc
+      x2 : tail, x2|a : block {x2} (+ labels) -> bda dcb acd : A[d|c]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> dba dcb acd : #45 [mirror, b<->d]
+#73  cdc dcd acd  labels b:2 d:14 bc:2 bd:2 cd:14 bcd:2  split ac|bd  rule 8
+      t  : p|q, y1|y0+q|t : block {t} -> cdc dcb acd : #3 [mirror, b<->d]
+      x1 : t|x0 : block {x0 x1} -> cdc dcd cad : #19 [mirror] for b, bc, bd, bcd; #108 [mirror] for d, cd
+      x1 : y1|y0+y0|p : block {y0 x0 x1} -> cda dcd cad : A[d|b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cdc dcd acb : #6 [mirror]
+#74  bdc dcb dcd  labels b:2 c:2 d:2 bc:2 bd:2 cd:2 bcd:2  split ad|bc  rule 12
+      t  : y0|p, y2|y1+p|q : block {q t} -> bdc dbc dcd : #55 [b<->c]
+      x0 : t|x0 : block {x0} -> bdc dcb acd : A[d|c]
+      x0 : y2|y1+y1|y0 : block {y1 x0} -> bac dcb acd : A[cd|c]
+      x1 : tail, x1|x2 : block {x1} (+ labels) -> bdc dcb dbd : #11 [as is]
+#75  cdb dcb dcd  labels b:2 c:2 d:2 bc:2 bd:2 cd:2 bcd:2  split ad|bc  rule 12
+      t  : y0|p, y2|y1+p|q : block {q t} -> cdb dbc dcd : #11 [b<->c]
+      x0 : t|x0 : block {x0} -> cdb dcb acd : A[d|c]
+      x0 : y2|y1+y1|y0 : block {y1 x0} -> cab dcb acd : A[bd|c]
+      x1 : tail, x1|x2 : block {x1} (+ labels) -> cdb dcb dbd : #55 [as is]
+#76  cda dcb acb  labels c:2  split ac|bd  rule 15
+      q  : p|q : block {q} -> cda dab acb : B[bd|d]
+      q  : y1|y0 : block {y0 q} -> cdc dab acb : B[bd|d]
+      t  : t|x0 : block {t} -> cda dcd acb : A[d|c]
+      t  : x2|a : block {t x2} -> cda dcd acd : #47 [as is]
+#77  bda dcb acb  labels b:3  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> bda dcb adb : #21 [as is]
+      x2 : y0|p : block {y2 y0 x2} + all the tail -> adb dcb aca : B[cd|cd]
+      x2 : y2|y1 : block {y2 x2} + all the tail -> ada dcb aca : B[cd|cd]
+#78  bca dcd bdb  labels d:3 bd:3  split ab|cd  rule 4
+      x2 : t|x0 : block {x0 x2} + T -> bca dcd ada : R[c|cd]
+      x2 : x1|x2 : block {x2} + T -> bca dcd bda : R[c|cd]
+      L  : tail : block  labels only -> bca dcd bdb : #5 [as is]
+      L  : y1|y0 : block {y1} + labels -> bda dcd bdb : #9 [as is]
+#79  bda dcd adc  labels c:3 bc:3  split ab|cd  rule 5
+      x0 : t|x0 : block {x0} -> bda dcd bdc : #31 [mirror]
+      x0 : y1|y0 : block {y0 x0} -> bdb dcd bdc : #70 [mirror]
+      x1 : tail, x2|a : block {x1 x2} (+ labels) -> bda dcd acd : #49 [as is]
+#80  bdc dcd bcb  labels c:3 d:3 bc:3 bd:3 cd:3 bcd:3  split ab|cd  rule 5
+      x0 : t|x0 : block {x0} -> bdc dcd acb : A[d|c]
+      x1 : tail, x1|x2 : block {x1} (+ labels) -> bdc dcd bdb : #57 [as is] for d, bd, cd, bcd; #69 [as is] for c, bc
+#81  cdb dcd bcb  labels c:3 d:3 bc:3 bd:3 cd:3 bcd:3  split ab|cd  rule 5
+      x0 : t|x0 : block {x0} -> cdb dcd acb : A[d|c]
+      x0 : y1|y0 : block {y0 x0} -> cda dcd acb : A[d|c]
+      x1 : tail, x1|x2 : block {x1} (+ labels) -> cdb dcd bdb : #58 [as is] for d, bd, cd, bcd; #70 [as is] for c, bc
+#82  bdc dcb dcb  labels b:3 c:4 d:4 bc:4 bd:4 cd:4 bcd:4  split ac|bd  rule 16
+      x0 : p|q, y1|y0+q|t : block {t x0} -> bdc dcd bcb : B[d|c] for b; #80 [as is] for c, d, bc, bd, cd, bcd
+      x1 : x0|x1 : block {x1} -> bdc dcb dab : A[d|c]
+      x1 : y1|y0+y0|p : block {y0 x1} -> bda dcb dab : A[d|c]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bdc dcb dcd : #74 [as is]
+#83  cda dcb cdc  labels c:3  split ac|bd  rule 17
+      q  : p|q : block {q} -> cda dab cdc : B[bd|d]
+      q  : y1|y0 : block {y0 q} -> cdc dab cdc : B[bd|d]
+      t  : t|x0 : block {t} -> cda dcd cdc : #15 [as is]
+      x0 : x1|x2 : block {x0} -> cda dcb adc : #41 [as is]
+#84  cdb dcb dcb  labels b:4 c:4 d:4 bc:4 bd:4 cd:4 bcd:4  split ac|bd  rule 1
+      x1 : x0|x1 : block {x1} -> cdb dcb dab : A[d|c]
+      x2 : p|q : block {y1 y0 p x2} (+ labels) -> cbd bcb dcd : B[b|c] for d; #81 [b<->d] for b, c, bc, bd, cd, bcd
+      x2 : tail, x2|a : block {x2} (+ labels) -> cdb dcb dcd : #75 [as is]
+#85  cda dcb cbc  labels c:4  split ac|bd  rule 6
+      x1 : q|t : block {t x1} -> cda dcd cdc : #15 [as is]
+      x1 : x0|x1 : block {x1} -> cda dcb cdc : #83 [as is]
+      x2 : y0|p : block {y2 y0 x2} + all the tail -> adc dcb cba : B[bd|bd]
+      x2 : y2|y1 : block {y2 x2} + all the tail -> ada dcb cba : B[bd|bd]
+#86  bdc dcb acb  labels b:5 c:5 d:10 bc:5 bd:10 cd:10 bcd:10  split ad|bc  rule 5
+      x0 : t|x0 : block {x0} -> bdc dcb dcb : #82 [as is]
+      x1 : y0|p : block {y0 x1 x2} (+ labels) -> bdb dcb abc : #54 [mirror, b<->d]
+      x1 : y0|p : block {y2 y0 x1 x2} (+ labels) -> cdb dcb abc : A[d|b]
+      x1 : tail, x2|a : block {x1 x2} (+ labels) -> bdc dcb abc : A[d|b]
+      x1 : y2|y1 : block {y2 x1 x2} (+ labels) -> cdc dcb abc : #53 [mirror, b<->d] for b, bc, bd, bcd; #85 [mirror, b<->d] for c; #102 [mirror, b<->d] for d, cd
+#87  cdb dcb acb  labels b:5 c:5 d:10 bc:5 bd:10 cd:10 bcd:10  split ad|bc  rule 5
+      x0 : t|x0 : block {x0} -> cdb dcb dcb : #84 [as is]
+      x1 : y0|p : block {y0 x1 x2} (+ labels) -> cdc dcb abc : #53 [mirror, b<->d] for b, bc, bd, bcd; #85 [mirror, b<->d] for c; #102 [mirror, b<->d] for d, cd
+      x1 : y0|p : block {y2 y0 x1 x2} (+ labels) -> bdc dcb abc : A[d|b]
+      x1 : tail, x2|a : block {x1 x2} (+ labels) -> cdb dcb abc : A[d|b]
+      x1 : y2|y1 : block {y2 x1 x2} (+ labels) -> bdb dcb abc : #54 [mirror, b<->d]
+#88  bdc dcb adb  labels b:6  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> bdc dcb acb : #86 [as is]
+      x2 : y2|y1 : block {y2 x2} + all the tail -> adc dcb ada : B[d|cd]
+#89  cdb dcb adb  labels b:6  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> cdb dcb acb : #87 [as is]
+      x2 : y0|p : block {y0 x2} + all the tail -> cda dcb ada : B[d|cd]
+      x2 : y2|a : block {x2} + all the tail -> cdb dcb ada : B[d|cd]
+#90  dca dcb cbc  labels b:11 c:6 d:6 bc:11 bd:11 cd:6 bcd:11  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> dca dcb cac : #23 [mirror, b<->d]
+      x2 : q|t : block {p q x2} (+ labels) -> dca cdb cbd : A[c|b]
+      x2 : q|t : block {y2 y1 p q x2} (+ labels) -> cda cdb cbd : #87 [mirror, b->d->c->b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> dca dcb cbd : #86 [mirror, b<->d]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> cda dcb cbd : A[d|b]
+#91  dca dcb dbd  labels b:20 c:6 d:20 bc:11 bd:20 cd:6 bcd:11  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> dca dcb dad : #44 [mirror, b<->d]
+      x2 : q|t : block {p q x2} (+ labels) -> dca cdb dbc : A[c|b]
+      x2 : q|t : block {y2 y1 p q x2} (+ labels) -> cda cdb dbc : #86 [mirror, b->d->c->b]
+      x2 : tail, x2|a : block {x2} (+ labels) -> dca dcb dbc : #87 [mirror, b<->d]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> cda dcb dbc : A[d|b]
+#92  bdc dcb adb  labels c:6 bc:6  split ab|cd  rule 11
+      x1 : x0|x1 : block {x1} -> bdc dcb acb : #86 [as is]
+      x2 : T| : block {x2} + T -> bdc dcb ada : R[d|cd]
+      L  : y2|y1, tail : block  labels only -> bdc dcb adb : #51 [as is]
+#93  cdb dcb adb  labels c:6 bc:6  split ab|cd  rule 11
+      y0 : y0|p+T| : block {y0 x2} + T -> cda dcb ada : R[d|cd]
+      x1 : x0|x1 : block {x1} -> cdb dcb acb : #87 [as is]
+      x2 : T| : block {x2} + T -> cdb dcb ada : R[d|cd]
+      L  : y0|p+y2|a, y0|p+tail, y2|a, tail : block  labels only -> cdb dcb adb : #52 [as is]
+#94  cdc dcb cab  labels b:7 bc:7 bd:12 bcd:12  split ac|bd  rule 8
+      t  : p|q, y1|y0+q|t : block {t} -> cdc dcd cab : #2 [mirror]
+      x1 : t|x0 : block {x0 x1} -> cdc dcb acb : #90 [mirror, b<->d]
+      x1 : y1|y0+y0|p : block {y0 x0 x1} -> cda dcb acb : #46 [as is]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cdc dcb cad : #1 [mirror, b<->d]
+#95  bdc dcb adc  labels b:7 c:7 bc:7  split ad|bc  rule 9
+      t  : y0|p, y2|y1+p|q : block {q t} -> bdc dbc adc : #89 [b<->c] for c; #93 [b<->c] for b, bc
+      x1 : t|x0 : block {x0 x1} -> bdc dcb dac : A[d|bd]
+      x1 : y2|y1+y1|y0 : block {y1 x0 x1} -> bac dcb dac : A[cd|bd]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bdc dcb adb : #88 [as is] for b; #92 [as is] for c, bc
+#96  cdb dcb adc  labels b:7 c:7 bc:7  split ad|bc  rule 9
+      t  : y0|p, y2|y1+p|q : block {q t} -> cdb dbc adc : #88 [b<->c] for c; #92 [b<->c] for b, bc
+      x1 : t|x0 : block {x0 x1} -> cdb dcb dac : A[d|bd]
+      x1 : y2|y1+y1|y0 : block {y1 x0 x1} -> cab dcb dac : A[bd|bd]
+      x2 : tail, x2|a : block {x2} (+ labels) -> cdb dcb adb : #89 [as is] for b; #93 [as is] for c, bc
+#97  cdc dcd acd  labels c:7  split ac|bd  rule 15
+      q  : p|q : block {q} -> cdc dad acd : B[bd|b]
+      q  : y1|y0 : block {y0 q} -> cda dad acd : B[bd|b]
+      t  : t|x0 : block {t} -> cdc dcb acd : #3 [mirror, b<->d]
+      t  : x2|a : block {t x2} -> cdc dcb acb : #90 [mirror, b<->d]
+#98  bca dcb cdc  labels b:15 c:8 d:15 bc:15 bd:15 cd:15 bcd:15  split ac|bd  rule 5
+      x0 : t|x0 : block {x0} -> bca dcb adc : A[c|d]
+      x1 : p|q : block {p x1} (+ labels) -> bca bcb cbc : #73 [mirror, b<->d] for b, d, bc, bd, cd, bcd; #97 [mirror, b<->d] for c
+      x1 : p|q : block {y2 p x1} (+ labels) -> dca bcb cbc : #6 [b<->d]
+      x1 : tail, x1|x2 : block {x1} (+ labels) -> bca dcb cbc : #3 [as is]
+      x1 : y2|y1 : block {y2 x1} (+ labels) -> dca dcb cbc : #90 [as is]
+#99  bca dcb dbd  labels b:9 bd:9  split ad|bc  rule 4
+      x2 : t|x0 : block {x0 x2} + T -> bca dcb aba : R[c|bc]
+      x2 : x1|x2 : block {x2} + T -> bca dcb dba : R[c|bc]
+      L  : tail : block  labels only -> bca dcb dbd : #4 [as is]
+      L  : y1|y0 : block {y2 y1} + labels -> cba dcb dbd : #62 [as is]
+#100  bda dcb cbc  labels b:9  split ac|bd  rule 4
+      x2 : t|x0 : block {x0 x2} + T -> bda dcb aba : R[d|bd]
+      x2 : x1|x2 : block {x2} + T -> bda dcb cba : R[d|bd]
+      L  : p|q : block {p} + labels -> bda bcb cbc : #68 [mirror, b<->d]
+      L  : p|q : block {y2 y1 p} + labels -> dba bcb cbc : #10 [b<->d]
+      L  : tail : block  labels only -> bda dcb cbc : #7 [as is]
+      L  : y1|y0 : block {y2 y1} + labels -> dba dcb cbc : #63 [as is]
+#101  cba dcd cdc  labels d:9 cd:9  split ac|bd  rule 4
+      x2 : t|x0 : block {x0 x2} + T -> cba dcd ada : R[b|bd]
+      x2 : x1|x2 : block {x2} + T -> cba dcd cda : R[b|bd]
+      L  : p|q : block {p} + labels -> cba bcd cdc : #53 [b<->d]
+      L  : p|q : block {y1 p} + labels -> cda bcd cdc : #61 [b<->d]
+      L  : tail : block  labels only -> cba dcd cdc : #14 [as is]
+      L  : y1|y0 : block {y1} + labels -> cda dcd cdc : #15 [as is]
+#102  cda dcb cbc  labels b:9 bc:9  split ac|bd  rule 4
+      x2 : t|x0 : block {x0 x2} + T -> cda dcb aba : R[d|bd]
+      x2 : x1|x2 : block {x2} + T -> cda dcb cba : R[d|bd]
+      L  : p|q : block {p} + labels -> cda bcb cbc : #14 [b<->d]
+      L  : p|q : block {y1 p} + labels -> cba bcb cbc : #15 [b<->d]
+      L  : tail : block  labels only -> cda dcb cbc : #53 [as is]
+      L  : y1|y0 : block {y1} + labels -> cba dcb cbc : #61 [as is]
+#103  cdc dcd abc  labels c:9  split ac|bd  rule 6
+      x1 : q|t : block {t x1} -> cdc dcb adc : #61 [mirror, b<->d]
+      x1 : x0|x1 : block {x1} -> cdc dcd adc : #15 [mirror]
+      x2 : y0|p : block {y2 y0 x2} + all the tail -> ada dcd aba : B[bd|b]
+      x2 : y2|y1 : block {y2 x2} + all the tail -> adc dcd aba : B[bd|b]
+#104  bdb dcb acd  labels b:9  split ab|cd  rule 14
+      t  : q|t : block {t x0} -> bdb dca bcd : B[cd|c]
+      t  : y1|y0 : block {y0 t x0} -> bda dca bcd : B[cd|c]
+      x1 : x2|a : block {x1 x2} -> bdb dcb adc : #62 [mirror, b<->d]
+#105  bca dcb dad  labels b:10 d:10 bd:10  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> bca dcb dbd : #99 [as is] for b, bd; #104 [mirror, b<->d] for d
+      x2 : q|t : block {p q x2} (+ labels) -> bca cdb dac : A[c|bd]
+      x2 : q|t : block {y1 p q x2} (+ labels) -> bda cdb dac : A[d|bd]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bca dcb dac : A[c|bd]
+      x2 : y1|y0 : block {y1 x2} (+ labels) -> bda dcb dac : A[d|bd]
+#106  cba dcb cdc  labels b:10 c:10 d:10 bc:10 bd:10 cd:10 bcd:10  split ac|bd  rule 12
+      x0 : t|x0 : block {x0} -> cba dcb adc : A[b|d]
+      x1 : p|q : block {p x1} (+ labels) -> cba bcb cbc : #15 [b<->d]
+      x1 : p|q : block {y1 p x1} (+ labels) -> cda bcb cbc : #14 [b<->d] for d, bd, cd, bcd; #101 [b<->d] for b, bc; #103 [mirror, b<->d] for c
+      x1 : tail, x1|x2 : block {x1} (+ labels) -> cba dcb cbc : #61 [as is]
+      x1 : y1|y0 : block {y1 x1} (+ labels) -> cda dcb cbc : #53 [as is] for d, bd, cd, bcd; #85 [as is] for c; #102 [as is] for b, bc
+#107  bdb dcd adc  labels c:11 d:11 bc:11 bd:11 cd:11 bcd:11  split ab|cd  rule 5
+      x0 : t|x0 : block {x0} -> bdb dcd bdc : #58 [mirror] for d, bd, cd, bcd; #70 [mirror] for c, bc
+      x0 : y1|y0 : block {y0 x0} -> bda dcd bdc : A[d|d] for d, bd, cd, bcd; #31 [mirror] for c, bc
+      x1 : tail, x2|a : block {x1 x2} (+ labels) -> bdb dcd acd : #67 [as is]
+#108  dac dcd cdc  labels d:13 cd:13  split ac|bd  rule 3
+      x2 : t|x0 : block {x0 x2} + T -> dac dcd ada : R[b|bd]
+      x2 : x1|x2 : block {x2} + T -> dac dcd cda : R[b|bd]
+      L  : p|q : block {p} + labels -> dac bcd cdc : #1 [b<->d]
+      L  : p|q : block {y2 p} + labels -> bac bcd cdc : #94 [mirror]
+      L  : tail : block  labels only -> dac dcd cdc : #19 [as is]
+      L  : y2|y1 : block {y2} + labels -> bac dcd cdc : #2 [as is]
+#109  bca dcb cdb  labels b:16 d:16 bd:16  split ad|bc  rule 1
+      x1 : x0|x1 : block {x1} -> bca dcb cab : A[c|d]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bca dcb cdc : #98 [as is]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> cba dcb cdc : #106 [as is]
+#110  bca dcb adb  labels b:17 d:17 bd:17  split ac|bd  rule 5
+      x0 : t|x0 : block {x0} -> bca dcb cdb : #109 [as is]
+      x1 : p|q : block {p x1 x2} (+ labels) -> bca bcb abd : #49 [mirror, b<->d]
+      x1 : p|q : block {y2 p x1 x2} (+ labels) -> dca bcb abd : A[c|b]
+      x1 : tail, x2|a : block {x1 x2} (+ labels) -> bca dcb abd : A[c|b]
+      x1 : y2|y1 : block {y2 x1 x2} (+ labels) -> dca dcb abd : #48 [mirror, b<->d] for b, bd; #77 [mirror, b<->d] for d
+#111  bca dcb dab  labels b:18 d:18 bd:18  split ad|bc  rule 7
+      x1 : t|x0 : block {x0 x1} -> bca dcb adb : #110 [as is]
+      x2 : tail, x2|a : block {x2} (+ labels) -> bca dcb dac : A[c|bd]
+      x2 : y1|y0 : block {y2 y1 x2} (+ labels) -> cba dcb dac : A[b|bd]
+#112  bab dcb adb  labels d:20 bd:20  split ab|cd  rule 3
+      x2 : x1|x2 : block {x2} + T -> bab dcb ada : R[c|cd]
+      L  : q|t : block {p q} + labels -> bab cdb adb : #44 [c<->d]
+      L  : tail : block  labels only -> bab dcb adb : #20 [as is]
+#113  bdb dcb adb  labels b:21  split ab|cd  rule 1
+      x1 : x0|x1 : block {x1} -> bdb dcb acb : #91 [mirror, b<->d]
+      x2 : y0|p : block {y2 y0 x2} + all the tail -> ada dcb ada : B[cd|cd]
+      x2 : y2|y1 : block {y2 x2} + all the tail -> adb dcb ada : B[cd|cd]
+
+#cells  the words that the reducer leaves (Theorem L): the front, then for every label set what becomes of the word
+      bda dcb abc : A[d|b]
+      cda dcb abc : A[d|b]
+      bdb dcb abc : #54 [mirror, b<->d]
+      cdb dcb abc : A[d|b]
+      bdc dcb abc : A[d|b]
+      cdc dcb abc : #53 [mirror, b<->d] for b, bc, bd, bcd; #85 [mirror, b<->d] for c; #102 [mirror, b<->d] for d, cd
+      bda dcb abd : A[d|b]
+      cda dcb abd : A[d|b]
+      bdb dcb abd : #8 [mirror, b<->d]
+      cdb dcb abd : A[d|b]
+      bdc dcb abd : A[d|b]
+      cdc dcb abd : #7 [mirror, b<->d] for b, c, bc, bd, cd, bcd; #100 [mirror, b<->d] for d
+      bda dcb acb : #48 [as is] for d, bd; #72 [as is] for c, bc, cd, bcd; #77 [as is] for b
+      cda dcb acb : #46 [as is] for b, d, bc, bd, cd, bcd; #76 [as is] for c
+      bdb dcb acb : #91 [mirror, b<->d]
+      cdb dcb acb : #87 [as is]
+      bdc dcb acb : #86 [as is]
+      cdc dcb acb : #90 [mirror, b<->d]
+      bda dcb acd : A[d|c]
+      cda dcb acd : A[d|c]
+      bdb dcb acd : #4 [mirror, b<->d] for c, bc, cd, bcd; #99 [mirror, b<->d] for d, bd; #104 [as is] for b
+      cdb dcb acd : A[d|c]
+      bdc dcb acd : A[d|c]
+      cdc dcb acd : #3 [mirror, b<->d]
+      bda dcb adb : #21 [as is]
+      cda dcb adb : #25 [as is]
+      bdb dcb adb : #64 [mirror, b<->d] for c, d, bc, bd, cd, bcd; #113 [as is] for b
+      cdb dcb adb : #52 [as is] for d, bd, cd, bcd; #89 [as is] for b; #93 [as is] for c, bc
+      bdc dcb adb : #51 [as is] for d, bd, cd, bcd; #88 [as is] for b; #92 [as is] for c, bc
+      cdc dcb adb : #63 [mirror, b<->d]
+      bda dcb adc : A[d|d] for d, bd, cd, bcd; #37 [mirror, b<->d] for c, bc; #59 [as is] for b
+      cda dcb adc : A[d|d] for d, bd, cd, bcd; #36 [mirror, b<->d] for b, bc; #41 [as is] for c
+      bdb dcb adc : #62 [mirror, b<->d]
+      cdb dcb adc : A[d|d] for d, bd, cd, bcd; #96 [as is] for b, c, bc
+      bdc dcb adc : A[d|d] for d, bd, cd, bcd; #95 [as is] for b, c, bc
+      cdc dcb adc : #61 [mirror, b<->d]
+      bda dcd abc : A[d|b]
+      cda dcd abc : A[d|b]
+      bdb dcd abc : B[cd|d] for b; #13 [mirror] for c, d, bc, bd, cd, bcd
+      cdb dcd abc : A[d|b]
+      bdc dcd abc : A[d|b]
+      cdc dcd abc : #14 [mirror] for b, bc, bd, bcd; #101 [mirror] for d, cd; #103 [as is] for c
+      bda dcd abd : B[cd|c] for b; #65 [as is] for c, d, bc, bd, cd, bcd
+      cda dcd abd : B[d|c] for b; #26 [as is] for c, d, bc, bd, cd, bcd
+      bdb dcd abd : B[cd|c] for b; #66 [as is] for c, d, bc, bd, cd, bcd
+      cdb dcd abd : B[d|c] for b; #27 [as is] for c, d, bc, bd, cd, bcd
+      bdc dcd abd : B[d|c] for b; #22 [as is] for c, d, bc, bd, cd, bcd
+      cdc dcd abd : #68 [as is]
+      bda dcd acb : A[d|c]
+      cda dcd acb : A[d|c]
+      bdb dcd acb : #5 [mirror] for c, bc, cd, bcd; #39 [as is] for b; #78 [mirror] for d, bd
+      cdb dcd acb : A[d|c]
+      bdc dcd acb : A[d|c]
+      cdc dcd acb : #6 [mirror]
+      bda dcd acd : #49 [as is]
+      cda dcd acd : #47 [as is]
+      bdb dcd acd : #67 [as is]
+      cdb dcd acd : #28 [as is]
+      bdc dcd acd : #50 [as is]
+      cdc dcd acd : #73 [as is] for b, d, bc, bd, cd, bcd; #97 [as is] for c
+      bda dcd adb : B[cd|cd] for b; A[d|d] for d, bd, cd, bcd; #35 [as is] for c, bc
+      cda dcd adb : B[d|cd] for b; A[d|d] for d, bd, cd, bcd; #79 [mirror] for c, bc
+      bdb dcd adb : B[cd|cd] for b; #9 [mirror] for c, d, bc, bd, cd, bcd
+      cdb dcd adb : B[d|cd] for b; A[d|d] for d, bd, cd, bcd; #31 [as is] for c, bc
+      bdc dcd adb : B[d|cd] for b; A[d|d] for d, bd, cd, bcd; #29 [as is] for c, bc
+      cdc dcd adb : #10 [mirror]
+      bda dcd adc : B[cd|d] for b; A[d|d] for d, bd, cd, bcd; #79 [as is] for c, bc
+      cda dcd adc : A[d|d] for d, bd, cd, bcd; #38 [as is] for b, bc; #42 [as is] for c
+      bdb dcd adc : B[cd|d] for b; #107 [as is] for c, d, bc, bd, cd, bcd
+      cdb dcd adc : A[d|d] for d, bd, cd, bcd; #32 [as is] for b, bc; #43 [as is] for c
+      bdc dcd adc : A[d|d] for d, bd, cd, bcd; #40 [as is] for c; #56 [as is] for b, bc
+      cdc dcd adc : #15 [mirror]
