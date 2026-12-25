@@ -2,14 +2,18 @@
 
 Usage:
   python -m src.test_odd_fans [kmax]         second ways for odd k from 3 to kmax, default 11 (about two minutes in all)
+  python -m src.test_odd_fans even [kmax]    only the table EVEN of section 8, for even k from 4 to kmax, default 8
 
 1. Second ways. (a) The merge of Theorem J with its added edge is drawable and safe by the tests used for L012 and L013 (Lemma C,
    conditions (a) and (b) of Lemma 1); so Lemma 2 of L016 follows from these drafts too. (b) The plain statements, with
    the graph and the test "extends" of src/check_fans.py and src/added_edges.py, and with patterns made from divisions of the arcs of one type
    that do not cross: every pattern of every word of a family has a swap of blocks of one type that gives a word that extends
    or is in an earlier family. Theorem J is recomputed from all words that the reducer allows. (c) The merge of Theorem J is
-   the one that the page docs/fan-n3.html of github.com/jepatti/four-color draws for the same k.
-2. Damage. False changes of the program and of the draft must be refused, with k up to 7; a program error is no refusal.
+   the one that the page docs/fan-n3.html of github.com/jepatti/four-color draws for the same k. (The page itself is not read
+   here: page_merge below repeats by hand what its script does.)
+2. The same reducer for even k (section 8): how many words are left over, and which of them swaps settle. This proves nothing
+   for general even k.
+3. Damage. False changes of the program and of the draft must be refused, with k up to 7; a program error is no refusal.
 """
 from __future__ import annotations
 
@@ -129,6 +133,63 @@ def second_way(k: int, table) -> tuple[int, int]:
 
 
 # --------------------------------------------------------------------------
+# even k
+# --------------------------------------------------------------------------
+
+def every_word(r: int) -> list[str]:
+    """All ring colourings in standard form."""
+    out = ["a"]
+    for _ in range(r - 1):
+        out = [w + c for w in out for c in odd.COLOURS[:len(set(w)) + 1] if c != w[-1]]
+    return [w for w in out if w[0] != w[-1]]
+
+
+def rounds(words) -> dict[str, int]:
+    """Round n: a word that does not extend and has a split for which every pattern has a swap of blocks of one type to a word that
+    extends or is in a round before n. Only `words` are used on the way. A word without a round is missing."""
+    todo, found, n = [w for w in words if not odd.extends(w)], {}, 0
+    while todo:
+        n += 1
+        good = lambda u: odd.extends(u) or standard(u) in found
+        new = [w for w in todo if any(refuted(w, s, good) for s in ("ab | cd", "ac | bd", "ad | bc") if len({c in s[:2] for c in w}) == 2)]
+        if not new:
+            break
+        found.update(dict.fromkeys(new, n))
+        todo = [w for w in todo if w not in found]
+    return found
+
+
+def even_column(k: int) -> list[int]:
+    """The reducer of Lemma 2 for even k: x0, x3, x5, ..., x_(k-1) and the hub merged, so that p, q and t (ring numbers 1, 2, 3)
+    differ from them; t is a neighbour of x0 already."""
+    r, merge, edges = k + 4, ((4, *range(7, k + 4, 2)),), ((1, 4), (2, 4))
+    check_drawable(r, merge, edges)
+    if not partition_is_safe(fan(k), [[x - 1 for x in b] for b in merge]):
+        raise odd.Rejected(f"even k: k = {k}: the merge is not safe")
+    left = [w for w in allowed_words(r, merge, edges) if not odd.extends(w)]
+    form = [w for w in every_word(r) if len({w[y] for y in range(6, r - 1, 2)}) == 1 and w[6] not in w[:3]]
+    out = [len(left)]
+    for words in (form, every_word(r)):
+        n = rounds(words)
+        out += [sum(w not in n for w in left), max(n[w] for w in left if w in n)]
+    return out
+
+
+EVEN = ("Words left over", "Not settled, only words of the form on the way", "Largest round of the others",
+        "Not settled, any words on the way", "Largest round")
+
+
+def check_even(text: str, columns: dict[int, list[int]]) -> None:
+    rows = [odd.cells(ln) for ln in odd.marked(text, "EVEN")]
+    odd.need([c[0] for c in rows] == ["k", "---", *EVEN], "even k", "the rows")
+    for k, column in columns.items():
+        odd.need(rows[0].count(str(k)) == 1, "even k", f"no column for k = {k}")
+        at = rows[0].index(str(k))
+        for c, n in zip(rows[2:], column):
+            odd.need(len(c) == len(rows[0]) and c[at] == str(n), "even k", f"{c[0]}, k = {k}: {n}")
+
+
+# --------------------------------------------------------------------------
 # damage
 # --------------------------------------------------------------------------
 
@@ -145,7 +206,7 @@ PROGRAM = [
     ('EXTENDING = ("G1", "G3")', 'EXTENDING = ("G1", "G3", "G4")'),
     ('return [0] + list(range(3, k + 1, 2))', 'return [0] + list(range(5, k + 1, 2))'),     # another merge
     ('pairs += [tuple(sorted((a + 1, b)))', 'pairs += [tuple(sorted((a, b)))'),             # Lemma 3: another pairing
-    ('{x(i + 1), v(i + 2)}, {P, Q, T}', '{x(i + 1), v(i)}, {P, Q, T}'),                     # (T2): a vertex on the wrong side
+    ('{x(i + 1), v(i + 2)}, {P, Q, T}', '{x(i + 1), v(i)}, {P, Q, T}'),                     # Lemma 1 (c): a vertex on the wrong side
     ('    if p.same(X2, T):\n        return p.alone(X0), E("dcbcaba", "dcd")\n', ''),           # J5: a case left out
 ]
 
@@ -179,13 +240,13 @@ def changed_letters(line: str):
         yield line[:m.start()] + "abcd"["abcd".index(m[0]) - 1] + line[m.end():], m.start()
 
 
-def damage_draft(text: str) -> dict[str, int]:
+def damage_draft(text: str, columns: dict[int, list[int]]) -> dict[str, int]:
     count = {}
 
-    def section(name: str, changes) -> None:
+    def section(name: str, changes, check=lambda new: odd.check(new, SHORT, quiet=True)) -> None:
         for new, what in changes:
             odd.need(new != text, "test", f"nothing changed: {what}")
-            refusal(lambda: odd.check(new, SHORT, quiet=True), f"{name}: {what}")
+            refusal(lambda: check(new), f"{name}: {what}")
             count[name] = count.get(name, 0) + 1
 
     def rows(name: str, change):
@@ -219,6 +280,11 @@ def damage_draft(text: str) -> dict[str, int]:
         for i in range(1, (SHORT + 1) // 2):
             yield "| " + " | ".join(c[:i] + [str(int(c[i]) + 1)] + c[i + 1:]) + " |"
 
+    def even(ln):
+        c = odd.cells(ln)
+        for i in range(1, len(columns) + 1):
+            yield "| " + " | ".join(c[:i] + [str(int(c[i]) + 1)] + c[i + 1:]) + " |"
+
     def entry(ln):
         yield None
         yield from (new for new, at in list(changed_letters(ln))[::4])
@@ -233,17 +299,27 @@ def damage_draft(text: str) -> dict[str, int]:
     section("fronts", rows("FRONTS", front))
     section("counts", rows("COUNTS", counts))
     section("claims", said())
+    section("even k", rows("EVEN", even), lambda new: check_even(new, columns))
     section("example", (x for name in ("PATTERNS", "EXAMPLE") for x in rows(name, entry)))
     return count
 
 
 def main(args: list[str]) -> int:
-    if len(args) > 1 or args and not (args[0].isdigit() and int(args[0]) >= 3):
+    only_even = args[:1] == ["even"]
+    args = args[only_even:]
+    if len(args) > 1 or args and not (args[0].isdigit() and int(args[0]) >= 3 + only_even):
         print(__doc__)
         return 2
     t = time.time()
     try:
         text = odd.DRAFT.read_text(encoding="utf-8")
+        columns = {}
+        for k in range(4, (int(args[0]) if only_even and args else 8) + 1, 2):
+            columns[k] = even_column(k)
+            print(f"k = {k}: the same reducer; {', '.join(f'{s}: {n}' for s, n in zip(EVEN, columns[k]))}; {time.time() - t:.0f} s", flush=True)
+        check_even(text, columns)
+        if only_even:
+            return 0
         table = odd.families(text)
         for k in range(3, (int(args[0]) if args else 11) + 1, 2):
             words, left = second_way(k, table)
@@ -252,7 +328,7 @@ def main(args: list[str]) -> int:
         odd.check(text, SHORT, quiet=True)
         n = damage_program(text)
         print(f"{n} false changes of the program refused; {time.time() - t:.0f} s", flush=True)
-        count = damage_draft(text)
+        count = damage_draft(text, columns)
         print(f"{sum(count.values())} false changes of the draft refused: {', '.join(f'{k} {v}' for k, v in count.items())}")
         if not args:
             for s in (f"{n} false changes of the program", f"{sum(count.values())} false changes of this text"):

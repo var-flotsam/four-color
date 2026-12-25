@@ -128,8 +128,9 @@ nothing is proved. The statement (for all k) and the reducer are not new: the pu
 github.com/jepatti/four-color reports a proof checked by Lean, which was not built or read here.
 `src/check_odd_fans.py` follows the finite steps for odd k up to 13 (larger k as an option), and
 `src/test_odd_fans.py` has second ways and damage tests. Two readers have gone through an
-earlier version of the lemmas; the proofs of the special cases, the example and the latest
-corrections have been read by nobody else. It is not adopted: nothing in it is counted as coverage.
+earlier version of the lemmas and a third through the whole draft; the corrections made
+after that have been read by nobody else. The programs do not read the prose of the draft, so
+a false change there is accepted (section 9). It is not adopted: nothing in it is counted as coverage.
 
 ## Which kind of session
 

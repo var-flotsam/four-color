@@ -6,11 +6,13 @@ Usage:
 
 The exit code is 0 only if all is right. What no program checks stands in the draft, section 9.
 
-The tables of fronts and of families and the claims "`word` → E (v1, v2, v3)" are read from the draft. The proofs are followed in
-the order of the text: for every word of a family and every pattern of its split the case is found, the swap named there is
-taken (it has to consist of blocks of one type without p, and the vertices that the text excludes must not be in it), and the
-result has to be what the text says. Only the definitions are used; the graph, "extends", arcs and patterns are written here
-anew, not taken from src/check_fans.py. src/test_odd_fans.py does the same in a second way.
+The tables of fronts and of families and the claims "`word` → E (v1, v2, v3)" are read from the draft. The cases of the 14
+proofs, their colourings written out and the sentences of the lemmas are not read: they are written once more in this file, by
+hand, and a false change of them in the draft is accepted. The proofs are followed in the order of the text: for every word of a
+family and every pattern of its split the case is found, the swap named there is taken (it has to consist of blocks of one type
+without p, and the vertices that the text excludes must not be in it), and the result has to be what the text says. Only the
+definitions are used; the graph, "extends", arcs and patterns are written here anew, not taken from src/check_fans.py.
+src/test_odd_fans.py does the same in a second way.
 """
 from __future__ import annotations
 
@@ -121,7 +123,7 @@ def standard(w: str) -> str:
 # --------------------------------------------------------------------------
 
 def check_section_two(k: int) -> int:
-    """What the proofs of (T1), (T2) and Lemma 1 say about Fan(k) itself: the order around the fives, the vertices on the two sides
+    """What the proofs of Lemma 1 (a) to (c) and Lemma 2 say about Fan(k) itself: the order around the fives, the vertices on the two sides
     of each circuit, the ring edges as sides opposite to K, and the set M that is contracted. Returns the number of circuits."""
     rows, n = around(k), 0
     x = lambda i: i + 3
@@ -154,9 +156,9 @@ def check_section_two(k: int) -> int:
         left, right = sides(path)
         need(not left & right and (one <= left and two <= right or one <= right and two <= left), "section 2",
              f"k = {k}: sides for {i}, {j}")
-    for i in range(k + 1):                          # (T1): x_i is a neighbour of v_i (x_0 of v_1), not next to h there
+    for i in range(k + 1):                          # Lemma 1 (a): x_i is a neighbour of v_i (x_0 of v_1), not next to h there
         row = rows[v(max(i, 1))]
-        need(row[0] == hub(k) and x(i) in row[2:4], "section 2", "(T1)")
+        need(row[0] == hub(k) and x(i) in row[2:4], "section 2", "Lemma 1 (a)")
     opposite = set()                                # the sides of triangles at K that do not meet K
     for y, row in rows.items():
         for a, b in zip(row, row[1:] + row[:1]):
@@ -240,7 +242,7 @@ def divisions(items: list[int]):
 
 def check_pattern_of_chains(most: int = 14) -> int:
     """The pattern built in the proof of Lemma 3: for every division of the arcs of one type into classes that do not cross, the
-    pairs named there do not cross, its blocks of this type are the classes, and two arcs of the other type are in different
+    chords named there do not cross, its blocks of this type are the classes, and two arcs of the other type are in different
     blocks only if a class separates them."""
     count = 0
     for n in range(2, most + 1, 2):
