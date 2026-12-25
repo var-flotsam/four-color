@@ -3,31 +3,37 @@
 **Status:** draft (hand proofs; the finite steps are checked by computer, see section 7; not adopted; not formalized).
 Nothing here is counted as coverage: that is decided in `lemmas/`.
 
-*Reading.* Two readers, one after the other. The first went through an earlier version and refuted its counts for two
-of the lists; they are corrected. The second read the text from which this file was made, with programs written
-separately, and refuted no proof, list or count, but found one false sentence and asked for ten more corrections; see
-"Record" at the end. The wording of this file has been read by nobody else.
+*Reading.* Three readers, one after the other. The first went through an earlier version and refuted its counts for
+two of the lists; they are corrected. The second read the text from which this file was made, with programs written
+separately, and refuted no proof, list or count, but found one false sentence and asked for ten more corrections. The
+third read this file, again with programs written separately. This reader too refuted no lemma, proof, list or count,
+but found one false sentence, one that claimed too much and four smaller faults; see "Record" at the end. The
+corrections made after that have been read by nobody else.
 
 **What it rests on.** The adopted L004 (Lemma C with its parts C1, C3, C4) and the **draft**
 [L012](draft-L012-added-edges.md): its Lemma 1 on added edges, its Rule P, its lemmas on parts and its way to count.
 Through L012 it rests on the drafts L007, L008 and section 1 of L010, and on the statements of Robertson, Sanders,
 Seymour and Thomas (RSST) that they quote. The words merge, drawable, added edge, word, S, part, helper are used as in
-L012.
+L012. So is the letter K: it stands for the configuration that is looked at, together with T, the minimal counterexample
+in which it appears; in sections 1 to 3 K is the fan Fan(k) defined next. A *reducer* is a merge together with its added
+edges (there may be none).
 
 A *fan* Fan(k), k ≥ 3, is a vertex h, the *hub*, of degree k + 3 with a path v₁, …, v_k of fives around it. The
 configurations 2, 24, 324, 567, 622 and 633 of RSST are Fan(3), …, Fan(8). (This has nothing to do with the families
 of swaps called "fan" in the lists. In the lists k is the number of swaps, everywhere else the number of fives. Lemma
 F has nothing to do with Fact F of L007.)
 
+<!-- BEGIN STATUS -->
 | What | Statement | Status |
 |---|---|---|
 | Lemma F | for every k ≥ 3 all ring vertices of Fan(k) have different images, and every proper non-crossing merge is safe | hand proof for all k; every row checked for 3 ≤ k ≤ 12 |
 | Theorem U | for every k ≥ 3, S contains one of 2^m explicit words, m = ⌊(k − 1)/2⌋ | hand proof for all k; checked for 3 ≤ k ≤ 12 |
 | **567** | not in a minimal counterexample | list with **60** things to check, word by word 96 (section 4) |
 | 324 | the same | proved in L012; here a second list, longer (section 5) |
-| 26, 622 | | **candidates only** (section 5) |
-| 633 | | no list worth printing; machine check only (section 3) |
+| 26, 622 | the same, by complete lists above the limit | **candidates only** (section 5) |
+| 633 | the same, by a machine check only: every word on the ring extends or falls (section 3) | **no proof for a reader here**; no list is kept |
 | all fans | reducible for every k | **not proved** (section 3) |
+<!-- END STATUS -->
 
 **567 is within the limit of about 60 by the first count only.** The limit was set for this work. Counted word by
 word, the list has 96 things to check and is far above it.
@@ -181,11 +187,12 @@ pattern of the longer word need not come from one of the shorter word. This is n
 
 *Runs of fives with the hub coloured* (Rule P), checked for 3 ≤ k ≤ 8: no word of Theorem U is refuted *directly* by a
 run. For every colour of the hub, every run of consecutive fives and every colouring of the other fives, the word on
-the ring of the run is one that no chain of Kempe steps on that ring refutes. (Such a word may also extend to the
-run.) The words that neither extend nor are refuted are many: for runs of 1, …, 8 fives 5, 16, 50, 154, 464, 1403,
-4223, 12683. Programs that are not in the repository report 37923 for nine fives, and the same for the words of
-Theorem U with k = 9. All this says nothing about helper words; the lists from Theorem U do settle helper words by
-runs of three fives.
+the ring of the run is one that no chain of Kempe steps on that ring refutes. Nor does it extend to the run: together
+with the colours already given that would extend the word of Theorem U to all of K. For 3 ≤ k ≤ 8 these are 688 cases
+(word of Theorem U, run, word on the ring of the run). The words that neither extend nor are refuted are many: for
+runs of 1, …, 8 fives 5, 16, 50, 154, 464, 1403, 4223, 12683. Programs that are not in the repository report 37923 for
+nine fives, and the same for the words of Theorem U with k = 9. All this says nothing about helper words; the lists
+from Theorem U do settle helper words by runs of three fives.
 
 ## 4. The list for 567
 
@@ -290,7 +297,7 @@ checked in every line. The six lemmas P36 to P41 on a run of four fives, which o
 `results/added_edges/L013-parts.txt`.
 
 - **From Theorem U**: `results/added_edges/L013-324-uniform.txt` and `results/added_edges/L013-567-uniform.txt`.
-- **26: candidate, no list within the limit.** The best list for 26 has 77 (word by word 91),
+- **26: candidate; no list within the limit was found.** The shortest list kept here for 26 has 77 (word by word 91),
   `results/added_edges/L013-026-a.txt`, with the merge of L012; the second 80 (word by word 107),
   `results/added_edges/L013-026-b.txt`, with the merge {3, 5}, {6, 8} and the added edges 1–6 and 2–6. The candidate
   of L012 for 26 has 78 (word by word 92). The variant with 71 that L012 mentions is shorter by the first count, but
@@ -347,11 +354,18 @@ for the rounds of section 3. They use the tools of L012 (`src/added_edges.py`, `
   U have its reducer and its words; and that no smaller number of colourings is enough: there are as many words that
   extend, no two of them by one colouring.
 - **This text**: what stands between the marks `BEGIN` and `END`, and the sentences with numbers that `check_draft` in
-  `src/check_fans.py` looks for. Other numbers and sentences of the prose are not compared.
-- **Damage**: `src/test_fans.py` changes the lists, the new lemmas and this text, one place at a time; 5180 changes
+  `src/check_fans.py` looks for. Of the status table at the head the program computes only the numbers for 567 and the
+  range of k; the rest is compared with a copy in the program, so that it cannot be changed unnoticed. Other numbers
+  and sentences of the prose are not compared, and a false change there is accepted.
+- **Damage**: `src/test_fans.py` changes the lists, the new lemmas and this text, one place at a time; 5399 changes
   are refused, each for a reason expected; 61 more give another right line (a second name for a small family of swaps,
-  or another right row of Lemma F), which is shown separately. It also carries out every changed row of Lemma F with a
-  second program for Lemma C, and computes the words of Theorem U and the rounds in a second way.
+  or another right row of Lemma F), which is shown separately. Changed rows of Lemma F and changed entries of the
+  table of Theorem U are carried out for 3 ≤ k ≤ 7 only.
+- **Second ways**, also in `src/test_fans.py`: a second program for Lemma C carries out the rows of Lemma F as printed
+  for 3 ≤ k ≤ 12, and every changed row for 3 ≤ k ≤ 7; the words of Theorem U are computed in a second way for 3 ≤ k ≤
+  12; the rounds only for k = 3, 4, 5 and for runs of 1 to 5 fives. For k = 6, 7, 8 and runs of 6 to 8 fives the
+  rounds are computed here in one way only; the third reader reports the same numbers from a program that is not in
+  the repository.
 
 **By hand only** (no program checks them): Lemma F and Theorem U for k > 12, that is, the general proofs; the lemma on
 new vertices; the conclusion drawn from fact (1); all of section 6 and the reports in section 3 that are said to come
@@ -385,3 +399,15 @@ from programs that are not in the repository; and what is taken from L004, L007,
   first version had the mirror images of the fives wrong and refused right rows. The damage test found two more
   faults: a vertex that does not exist ended the check with a program error and not with a refusal, and the second
   program for Lemma C took the hub for an end of a path.
+- **Third reading, 6 corrections.** Each was tested before it was taken in, and none was rejected. (1) One sentence of
+  section 3 was false: "Such a word may also extend to the run", said of the words on the ring of a run around a word
+  of Theorem U. It had come in with the first correction of the second reading. None of them extends, for the reason
+  now given. The checker did not notice, because its test let a word that extends count as not refuted; it now asks
+  that the word neither extends nor falls. (2) Section 5 said "no list within the limit" and "the best list" for 26.
+  The searches show only that none was found, and this text itself reports shorter ones that were not kept. (3) In the
+  table at the head the statements for 26, 622 and 633 were missing. (4) Section 7 did not say that the changed rows
+  of Lemma F are carried out only for k ≤ 7, and the rounds computed in a second way only for k ≤ 5 and runs of up to
+  5 fives. (5) K and "reducer" were used without a definition. (6) L012 said of the merges here that they leave "few
+  words"; their number 2^m grows with k. The reader also reports 46 changes made on copies, of which
+  `src/check_fans.py` accepted 36. Most of them made prose false that is not compared, among them "not proved" changed
+  to "proved" in the table at the head; that table now stands between marks and is compared.

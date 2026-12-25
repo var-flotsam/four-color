@@ -81,10 +81,11 @@ every k it proves by hand that all proper non-crossing merges are safe, and give
 added edges that leaves 2^m words, m = (k - 1)/2 rounded down. That these words can be refuted
 for every k is not proved. 567, until then a candidate of L012, gets a list with 60 things to
 check; word by word it is 96, so it is within the limit by the first count only. For 26 (77,
-word by word 91) and 622 (106, word by word 154) there are only candidates, and 633 has no list.
+word by word 91) and 622 (106, word by word 154) there are only candidates, and
+for 633 no list is kept.
 The lists are `results/added_edges/L013-*.txt`; `src/check_fans.py` and `src/test_fans.py`
 check the steps. It rests on L012 and what that rests on; two readers have gone through earlier
-versions, none through the wording in the repository, and it is not adopted: nothing in it is
+versions and a third through the one in the repository, and it is not adopted: nothing in it is
 counted as coverage.
 
 ## Which kind of session

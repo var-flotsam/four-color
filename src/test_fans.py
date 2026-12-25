@@ -1,11 +1,12 @@
 """Damage tests and second ways of computing, for src/check_fans.py. The draft is L013.
 
-Usage:  python -m src.test_fans        (about a minute; exit code 0 only if all is right)
+Usage:  python -m src.test_fans        (one to two minutes; exit code 0 only if all is right)
 
 1. The files L013-*.txt in results/added_edges/ are damaged at every line, with the changes of src/test_added_edges.py.
 2. The draft is damaged: its tables, the list for 567 and the numbers in sentences. Every changed row of Lemma F is
    carried out by the check and by a second program for Lemma C written here; they have to agree on each.
-3. The words of Theorem U, the fans, the rounds and the runs of fives are computed in a second way.
+3. The words of Theorem U and the fans are computed in a second way, and the rounds for k = 3, 4, 5 and for runs of 1 to
+   5 fives.
 """
 from __future__ import annotations
 
@@ -167,7 +168,7 @@ def damage_draft(text: str, proofs, found, said, rng) -> None:
         need(new != text, "test", f"nothing changed: {what}")
         refused(lambda: (run or (lambda t: fans.check_draft(t, proofs, found, said)))(new), set(reasons), f"draft: {what}")
 
-    for name in ("LISTS", "PATHS 567", "LIST 567"):
+    for name in ("STATUS", "LISTS", "PATHS 567", "LIST 567"):
         a, b = text.index(f"<!-- BEGIN {name} -->"), text.index(f"<!-- END {name} -->")
         block = text[a:b].split("\n")
         for j, ln in enumerate(block):
@@ -176,9 +177,11 @@ def damage_draft(text: str, proofs, found, said, rng) -> None:
             join = lambda new: text[:a] + "\n".join(block[:j] + new + block[j + 1:]) + text[b:]
             bad(join([]), f"{name}: line deleted: {ln}")
             words = list(re.finditer(r"\w+", ln))
-            for m in words if name == "LISTS" else rng.sample(words, 1) if words else ():
+            for m in words if name in ("STATUS", "LISTS") else rng.sample(words, 1) if words else ():
                 bad(join([ln[:m.start()] + ("7" if m[0] != "7" else "8") + ln[m.end():]]), f"{name}: {m[0]} in {ln}")
         bad(text.replace(f"<!-- END {name} -->", ""), f"{name}: mark")
+
+    bad(text.replace("| **not proved** (", "| **proved** ("), "STATUS: not proved -> proved")
 
     def uniform(new):
         for k in SHORT:
@@ -198,7 +201,7 @@ def damage_draft(text: str, proofs, found, said, rng) -> None:
                 "for 26 has 78 (word by word 92)", "are left: 56 for 567", "49 for 324", "has 77 (word by word 91)",
                 "second 80 (word by word 107)", "list with 106 (word by word 154)", "checked for 3 ≤ k ≤ 12",
                 "54 words are allowed", "34 extend", "with 5 colourings", "20 words left over", "*Merge* {1, 3, 5} and {7, 10}",
-                "need 4 rounds for k = 3", "3 to 4 for k = 6", "fives 5, 16, 50", "12683", "`src/test_fans.py`"):
+                "need 4 rounds for k = 3", "3 to 4 for k = 6", "fives 5, 16, 50", "12683", "are 688 cases", "`src/test_fans.py`"):
         need(m := re.search(re.escape(old).replace(r"\ ", r"\s+"), text), "test", f"the draft does not have {old!r}")
         at = re.search(r"\d", m[0])
         new = m[0].replace("test_", "tset_") if at is None else \
@@ -237,6 +240,10 @@ def second_ways(cfgs, text: str) -> None:
     some = [fans.fan(k) for k in (3, 4, 5)] + [fans.run_of_fives(n) for n in range(1, 6)]
     for c in some:
         need(rounds(c) == rounds_by_patterns(disc_of(c)), "test", f"rounds for a ring of {c.r}")
+    for k in (3, 4, 5):                             # around a word that extends, some run shows a word that is settled
+        merge, edges, said = fans.reducer(text, k)
+        for w in set(allowed_words(k + 4, merge, edges)) - set(map(standard, said)):
+            refused(lambda: fans.check_shown(w, k), {"extends", "rounds"}, f"runs around {w}")
     print("rounds for k = 3, 4, 5 and for runs of 1 to 5 fives, by patterns", flush=True)
 
 
@@ -264,7 +271,8 @@ def main() -> int:
         section("draft", lambda: damage_draft(text, proofs, found, said, rng))
         second_ways(cfgs, text)
         line = f"{sum(SEEN.values())} changes are refused, each for a reason expected; {sum(HARMLESS.values())} more give"
-        need(line in " ".join(text.split()), "test", f"the draft does not say: {line}")
+        for said in (line, f"every changed row for {SHORT[0]} ≤ k ≤ {SHORT[-1]}"):
+            need(said in " ".join(text.split()), "test", f"the draft does not say: {said}")
     except Rejected as err:
         print("FAILED", err)
         return 1

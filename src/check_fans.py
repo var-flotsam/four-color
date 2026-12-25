@@ -280,37 +280,46 @@ def check_rounds(text: str) -> str:
     return "The words of Theorem U need " + ", ".join(out[:-1]) + " and " + out[-1] + "."
 
 
-def check_runs(text: str) -> list[int]:
-    """The numbers of words that neither extend nor ever fall, for runs of 1, 2, ... fives; and that no word of Theorem U is refuted directly by a run of fives with the hub coloured."""
-    never, falls = [], {}
-    for n in RUNS:
-        when = falls[n] = rounds(run_of_fives(n))
-        never.append(sum(v is None for v in when.values()))
-    for k in KS:
-        if k > max(RUNS):
-            break
-        c = fan(k)
-        for w in reducer(text, k)[2]:
-            ring, fives = dict(enumerate(w, 1)), range(k + 6, 2 * k + 6)
-            for h in sorted(set("abcd") - set(w[:3])):
-                for first, last in combinations(range(k + 6, 2 * k + 7), 2):
-                    run = range(first, last)        # the other fives get all colours that fit
-                    rest = [v for v in fives if v not in run]
-                    for some in product("abcd", repeat=len(rest)):
-                        col = {**ring, k + 5: h, **dict(zip(rest, some))}
-                        if any(col[v] == col.get(y) for v in rest for y in c.adj[v]):
-                            continue
-                        n, i = len(run), first - (k + 5)
-                        left = col[first - 1] if i > 1 else col[3]
-                        right = col[last] if last < 2 * k + 6 else col[1]
-                        shown = h + left + "".join(col[4 + y] for y in range(i - 1, i + n)) + right
-                        need(not falls[n][standard(shown)], "rounds", f"k = {k}: a run refutes {w}")
-    return never
+@lru_cache(maxsize=None)
+def rounds_of_run(n: int) -> dict:
+    return rounds(run_of_fives(n))
+
+
+def check_shown(w: str, k: int) -> int:
+    """That no run of fives with the hub coloured refutes w directly, and that no word shown on the ring of a run extends
+    to it (then w would extend to K). Returns the number of pairs of a run and a word shown there."""
+    c, seen = fan(k), set()
+    ring, fives = dict(enumerate(w, 1)), range(k + 6, 2 * k + 6)
+    for h in sorted(set("abcd") - set(w[:3])):
+        for first, last in combinations(range(k + 6, 2 * k + 7), 2):
+            run = range(first, last)                # the other fives get all colours that fit
+            rest = [v for v in fives if v not in run]
+            for some in product("abcd", repeat=len(rest)):
+                col = {**ring, k + 5: h, **dict(zip(rest, some))}
+                if any(col[v] == col.get(y) for v in rest for y in c.adj[v]):
+                    continue
+                n, i = len(run), first - (k + 5)
+                left = col[first - 1] if i > 1 else col[3]
+                right = col[last] if last < 2 * k + 6 else col[1]
+                shown = standard(h + left + "".join(col[4 + y] for y in range(i - 1, i + n)) + right)
+                when = rounds_of_run(n)[shown]      # 0: it extends; None: it neither extends nor ever falls
+                need(when is None, "extends" if when == 0 else "rounds", f"k = {k}: {w}, a run shows {shown}: {when}")
+                seen.add((first, last, shown))
+    return len(seen)
+
+
+def check_runs(text: str) -> tuple[list[int], int]:
+    """The numbers of words that neither extend nor ever fall, for runs of 1, 2, ... fives; and the number of cases in
+    which a run shows a word around a word of Theorem U, none of them refuted or extending."""
+    never = [sum(v is None for v in rounds_of_run(n).values()) for n in RUNS]
+    return never, sum(check_shown(w, k) for k in KS if k <= max(RUNS) for w in reducer(text, k)[2])
 
 
 def section_three(text: str) -> list[str]:
     """What the draft has to say on rounds and runs."""
-    return [check_rounds(text), f"for runs of 1, …, {RUNS[-1]} fives {', '.join(map(str, check_runs(text)))}."]
+    never, cases_shown = check_runs(text)
+    return [check_rounds(text), f"for runs of 1, …, {RUNS[-1]} fives {', '.join(map(str, never))}.",
+            f"For {KS[0]} ≤ k ≤ {RUNS[-1]} these are {cases_shown} cases"]
 
 
 def check_facts(text: str) -> None:
@@ -426,7 +435,26 @@ def lists_table(proofs, found) -> list[str]:
 # the draft
 # --------------------------------------------------------------------------
 
+def status_table(x: dict) -> list[str]:
+    """The table at the head of the draft. Computed are only the range of k and the numbers for 567; the rest is a copy,
+    there so that a change of a status in the draft does not go unnoticed."""
+    checked = f"checked for {KS[0]} ≤ k ≤ {KS[-1]}"
+    return table(["What", "Statement", "Status"], [
+        ["Lemma F", "for every k ≥ 3 all ring vertices of Fan(k) have different images, and every proper non-crossing merge "
+         "is safe", f"hand proof for all k; every row {checked}"],
+        ["Theorem U", "for every k ≥ 3, S contains one of 2^m explicit words, m = ⌊(k − 1)/2⌋",
+         f"hand proof for all k; {checked}"],
+        ["**567**", "not in a minimal counterexample",
+         f"list with **{x['total']}** things to check, word by word {x['by_word']} (section 4)"],
+        ["324", "the same", "proved in L012; here a second list, longer (section 5)"],
+        ["26, 622", "the same, by complete lists above the limit", "**candidates only** (section 5)"],
+        ["633", "the same, by a machine check only: every word on the ring extends or falls (section 3)",
+         "**no proof for a reader here**; no list is kept"],
+        ["all fans", "reducible for every k", "**not proved** (section 3)"]])
+
+
 def check_draft(text: str, proofs, found, computed: list[str]) -> None:
+    compare(text, "STATUS", status_table(found["L013-567.txt"]))
     compare(text, "LISTS", lists_table(proofs, found))
     p = proofs["L013-567.txt"]
     s = p.sections
@@ -447,7 +475,7 @@ def check_draft(text: str, proofs, found, computed: list[str]) -> None:
         f"has {older[324][0]} (word by word {older[324][1]})",
         f"candidate of L012 for 26 has {older[26][0]} (word by word {older[26][1]})",
         f"only the lines are left: {without(y)} for 567 and {without(z)} for 324",
-        f"The best list for 26 has {a['total']} (word by word {a['by_word']})",
+        f"The shortest list kept here for 26 has {a['total']} (word by word {a['by_word']})",
         f"the second {b['total']} (word by word {b['by_word']})",
         f"For 622 there is a list with {six['total']} (word by word {six['by_word']})",
         f"checked for {KS[0]} ≤ k ≤ {KS[-1]}",
