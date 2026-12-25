@@ -151,16 +151,18 @@ adopted: nothing in it is counted as coverage.
 `brief-25` (2026-12-25, no brief was written) adds the draft
 `notes/draft-L018-ring-11-and-shorter.md`. By the column "List" of L012 it has derivations with
 at most 60 things to check for 12 of the 81 configurations of ring size 11 (21, 71, 72, 82, 105,
-134, 202, 349, 350, 355, 368, 583) and for six of ring size 10 (14, 31, 325, 326, 329, 567). By
-"Word by word" none is within 60, and for ring size 11 a hand proof shows that no merge with
-added edges can be. For 67 more of ring size 11 there are candidates that are too long; only
+134, 202, 349, 350, 355, 368, 583) and new, shorter ones for six of ring size 10 (14, 31, 325, 326,
+329, 567). By "Word by word" none of these is within 60, and for ring size 11 a hand proof shows
+that no merge with added edges can be. Together with L012 to L015, 14 of the 31 configurations of
+ring size 10 are within 60 by "List" and three (19, 48, 77) by "Word by word"; an earlier version of
+this entry said six and none. For 67 more of ring size 11 there are candidates that are too long; only
 the ten with at most 100 by "List" are in the repository, in `results/case_steps_11/`, the
 others only with reducer and counts in `results/case_steps_11.csv`. For 116 and 334 there is
 none, and the draft says which means cannot give one. 26 stays a candidate (67 by "List", 78 by
 "Word by word"). 622 is only a candidate there, but L016 proves it by hand with all odd fans.
 `src/check_ring11.py` and `src/test_ring11.py` check the steps. Readers have gone through the
-two texts from which the draft was made; the draft itself has been read by nobody else. It is
-not adopted: nothing in it is counted as coverage.
+two texts from which the draft was made, and one more through the draft itself; the corrections
+after that have been read by nobody else. It is not adopted: nothing in it is counted as coverage.
 
 ## Which kind of session
 

@@ -477,14 +477,15 @@ def follow_file(cfgs, text: str, library: dict) -> dict:
     right(set(re.findall(r"P\d+", " ".join(s["count"]))) == lemmas and ("steps" not in s or s["count"][2].startswith("lemmas: ")), "names of lemmas")
     if "sides" in s:
         right(s["count"][2].endswith(f": {pairs + top + cells + 1 + part_words + lines + len(more) + of_lemmas}"), "third number")
-    return {"total": total, "by_word": by_word, "words": len(words), "left": len(left), "used": lemmas}
+    return {"total": total, "by_word": by_word, "words": len(words),
+            "stay": sum(not plane.extends(w) for w in words), "left": len(left), "used": lemmas}
 
 
 def second_ways(cfgs, texts, found) -> dict:
     libraries = {f: follow_library(texts[f + "parts.txt"]) for f in ("", "near/", "steps/")}
     for name, n in found.items():
         x = follow_file(cfgs, texts[name], libraries[main.folder_of(name)])
-        need(all(x[k] == n[k] for k in ("total", "by_word", "words", "left")) and x["used"] == n["used"], "test", f"{name}: {x}")
+        need(all(x[k] == n[k] for k in ("total", "by_word", "words", "stay", "left")) and x["used"] == n["used"], "test", f"{name}: {x}")
     return libraries
 
 
@@ -743,16 +744,18 @@ def damage_table(cfgs, found, text: str, sets, rng) -> None:
         def bad(k, new, reasons=()):
             row = dict(zip(main.COLUMNS, c[:k] + [new] + c[k + 1:]))
             refused(lambda: main.check_row(cfgs, found, row, long, sets[int(c[0])]), {"csv", *reasons}, f"csv: {main.COLUMNS[k]}: {ln} -> {new}")
-        for k in (1, 8, 9):
+        for k in (1, 9, 10):
             bad(k, str(int(c[k]) + 1))
-        bad(10, "" if c[10] else "configuration-021.txt")
+        bad(11, "" if c[11] else "configuration-021.txt")
         if c[2]:
             bad(4, str(int(c[4]) + 27))
             bad(3, "1-2" if c[3] == "none" else f"{c[3]} 1-2", ("merge",))
             bad(2, put(c[2], re.search(r"\d+", c[2]), "12"))
-            bad(7, c[6])
-        if c[10]:
-            for k in (5, 6, 7):
+            bad(5, str(int(c[5]) + 1))
+            bad(6, str(int(c[5]) + 1))
+            bad(8, c[7])
+        if c[11]:
+            for k in (6, 7, 8):
                 bad(k, str(int(c[k]) + 1))
 
 
@@ -794,6 +797,15 @@ def damage_draft(state: dict, text: str, rng) -> None:
                     new = join([put(ln, m, "7" if m[0] != "7" else "8")])
                     refused(lambda: draft.compare(new, name, lines), {"draft"}, f"draft: {name}: {m[0]}")
         refused(lambda: draft.compare(text.replace(f"<!-- END {name} -->", ""), name, lines), {"draft"}, f"draft: {name}: mark")
+    for name, said in limits.SAID.items():
+        a = re.search(r"\s+".join(map(re.escape, said.split())), text)
+        for m in rng.sample(list(re.finditer(r"\w+|[≠=]", a[0])), 6):
+            new = text[:a.start()] + put(a[0], m, {"≠": "=", "=": "≠"}.get(m[0], "7" if m[0] != "7" else "8")) + text[a.end():]
+            refused(lambda: draft.check_said(state["found"], new), {"draft"}, f"draft: the sentence on {name}: {m[0]}")
+    for folder, i in draft.PRINTED:
+        m = re.search(rf"### Configuration {i} .*?(\d+) /", text)
+        new = text[:m.start(1)] + str(int(m[1]) - 1) + text[m.end(1):]
+        refused(lambda: draft.check_said(state["found"], new), {"draft"}, f"draft: the heading of {i}")
     refused(lambda: draft.check_draft(state, text.replace("`src/test_ring11.py`", "`src/tset_ring11.py`").replace(
         "`src/ring11_sides.py`", "`src/ring11_side.py`")), {"draft"}, "draft: name of a file")
 

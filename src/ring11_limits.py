@@ -169,6 +169,18 @@ def no_81(cfgs, indices, sets) -> list[int]:
     return out
 
 
+# What the draft says in words; ring11_draft.check_draft looks for exactly these sentences (line breaks do not count). That a
+# sentence means the same as the function says() or rule_NNN() below is seen by reading only.
+SAID = {
+    "V4": "*V4 (46, 70, 71, 350) can be continued with h = q except if l₂ = l₄ ≠ q and l₆ ≠ q.*",
+    "V5": "*V5 (45, 72, 349) can be continued with h = q except if l₂ = l₆ ≠ q and l₄ is q or l₂.*",
+    "134": "Let a be the colour of 1, 5, 7, 10, and β, p, s those of 2, 8, 9; z is the colour other than a, p, s. A word is left over "
+           "exactly if one of these holds: (1) 2 and 4 have the same colour β, and β = p; (2) 2 and 4 have the same colour β, β = s, and "
+           "p is the colour of 6 or of 11; (3) 11 has p, 6 has s, and β = z or 2 and 4 differ.",
+    "21": "Give 12 the colour a. Then 18 must have the colour z other than a, l₁, l₁₁, and 13 the colour l₁₁. Go along 14, 15, 16, 17: "
+          "each needs a colour other than a, than the one before, and than l₃, l₅, l₇, l₉ in turn, and 17 must not have z.",
+    "26": "*Such a word extends exactly if x ≠ a, y ≠ c and z ≠ b.*"}
+
 # --------------------------------------------------------------------------
 # the sides in words
 # --------------------------------------------------------------------------
@@ -252,7 +264,7 @@ def rule_21(w: str) -> bool:
 
 
 def rule_134(w: str) -> bool:
-    """Is the word left over? b is the colour of 2; p, s are those of 8, 9; z is the third colour besides a, p, s."""
+    """Is the word left over? b is the colour of 2; p, s are those of 8, 9; z is the colour other than a, p, s."""
     a, b, p, s = w[0], w[1], w[7], w[8]
     (z,) = set("abcd") - {a, p, s}
     same = b == w[3]

@@ -19,7 +19,8 @@ adopted L004 and the **draft** L007, and on the statements (2.1) and (3.3) of Ro
 *The Four-Colour Theorem*, J. Combin. Theory Ser. B 70 (1997), as those drafts quote them. The paper was not opened.
 
 **Later: L018.** The draft [L018](draft-L018-ring-11-and-shorter.md) has shorter derivations by both columns of L012 (List / Word by word) for 11,
-13, 14, 26, 29, 31, 33, 115, 325 and 326. 14, 31, 325 and 326 are within 60 by List there; 26 (67 / 78) is not. For 71 and 72, proved here in words, it has lists with
+13, 14, 26, 29, 31, 33, 115, 325, 326, 329 (59 / 100) and 567 (59 / 93). 14, 31, 325, 326, 329 and 567 are within 60 by List there, none by Word
+by word; 26 (67 / 78) is within 60 by neither. For 71 and 72, proved here in words, it has lists with
 59 / 145 and 50 / 114. The sentences here on "the shortest" and on what stays a candidate do not take this into account.
 
 *Words.* A *hub* is a vertex of K without a neighbour on the ring. A *six* is a vertex of degree 6, a *five* one of degree 5,

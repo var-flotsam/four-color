@@ -35,7 +35,7 @@ from . import ring11_draft as draft
 from . import ring11_limits as limits
 from . import ring11_places as places
 from . import ring11_sides as sides
-from .added_edges import allowed_words
+from .added_edges import Disc, allowed_words
 from .merge_walk import Rejected, need
 from .rsst_format import parse
 from .stage3_small_identities import partition_is_safe
@@ -49,8 +49,8 @@ NEAR = tuple(f"near/configuration-{i:03}.txt" for i in (78, 115, 130, 242, 333, 
 STEPS = tuple(f"steps/configuration-{i:03}.txt" for i in (11, 13, 26, 28, 29, 33, 117, 325, 326, 567)) \
     + ("steps/configuration-325-list.txt",)
 LIBRARIES = tuple(f + "parts.txt" for f in ("", "near/", "steps/"))
-COLUMNS = ["configuration", "vertices", "merge", "added_edges", "words", "left_over", "list", "word_by_word", "long_list",
-           "largest_set", "file"]
+COLUMNS = ["configuration", "vertices", "merge", "added_edges", "words", "not_extending", "left_over", "list", "word_by_word",
+           "long_list", "largest_set", "file"]
 NOTHING = (116, 334)                                # no derivation at all
 LONG = (("merge_chains.csv", "total_with_justification"), ("part_lemmas.csv", "lines_with_justification"),
         ("part_lemmas_shorter.csv", "lines_with_justification"))
@@ -63,8 +63,21 @@ def read_texts(folder: Path = FOLDER) -> dict[str, str]:
     return {x: (folder / x).read_text(encoding="utf-8") for x in names}
 
 
+def not_extending(c, words) -> int:
+    disc = Disc(c.r, {v: list(c.adj[v]) for v in range(c.r + 1, c.n + 1)})
+    return sum(not disc.extends(w) for w in words)
+
+
 def check_file(cfgs, name: str, text: str, lemmas) -> dict:
-    """One derivation. lemmas: the library of its folder."""
+    """One derivation, and how many of the allowed words do not extend. With cells fewer words can be left over."""
+    n = check_steps(cfgs, name, text, lemmas)
+    n["stay"] = not_extending(cfgs[draft.index_of(name) - 1], allowed_words(n["ring"], n["merge"], n["edges"]))
+    need(n["left"] <= n["stay"] and (n.get("cells") or n["left"] == n["stay"]), "words", f"{name}: left over")
+    return n
+
+
+def check_steps(cfgs, name: str, text: str, lemmas) -> dict:
+    """The lines of one derivation. lemmas: the library of its folder."""
     need((m := re.match(r"configuration (\d+)\n", text)) and int(m[1]) == int(re.search(r"-(\d{3})", name)[1]), "format",
          f"{name}: file name")
     c = cfgs[int(m[1]) - 1]
@@ -133,7 +146,7 @@ def check_row(cfgs, found, row: dict, long: dict, m: set | None = None) -> tuple
          "csv", f"{what}: vertices, long list or largest set")
     out = {"index": i, "vertices": c.n - c.r, "long": long[i], "largest": len(m), "file": row["file"], "merge": None, "total": None}
     if i in NOTHING:
-        need(not any(row[k] for k in COLUMNS[2:8] + ["file"]), "csv", what)
+        need(not any(row[k] for k in COLUMNS[2:9] + ["file"]), "csv", what)
         return out, m
     merge = tuple(tuple(int(x) for x in b.split()) for b in re.findall(r"\{([\d ]+)\}", row["merge"]))
     edges = tuple(tuple(int(x) for x in e.split("-")) for e in re.findall(r"\d+-\d+", row["added_edges"]))
@@ -146,20 +159,23 @@ def check_row(cfgs, found, row: dict, long: dict, m: set | None = None) -> tuple
     words = allowed_words(11, merge, edges)
     total, left, by_word = (int(row[k]) for k in ("list", "left_over", "word_by_word"))
     need(row["words"] == str(len(words)) and not m & set(words), "csv", f"{what}: words")
-    need(left <= len(words) < by_word and total < by_word, "csv", f"{what}: counts")
+    stay = not_extending(c, words)
+    need(row["not_extending"] == str(stay), "csv", f"{what}: words that do not extend")
+    need(left <= stay <= len(words) < by_word and total < by_word, "csv", f"{what}: counts")
     need(bool(row["file"]) == (total <= draft.NEAR), "csv", f"{what}: file")
     if row["file"]:
         need(row["file"] in found and int(re.search(r"-(\d{3})", row["file"])[1]) == i, "csv", f"{what}: file")
         n = found[row["file"]]
         need((merge, edges, left, total, by_word) == (n["merge"], n["edges"], n["left"], n["total"], n["by_word"]),
              "csv", f"{what}: not as in the file")
-    return {**out, "merge": merge, "edges": edges, "words": len(words), "left": left, "total": total, "by_word": by_word}, m
+    return {**out, "merge": merge, "edges": edges, "words": len(words), "stay": stay, "left": left, "total": total, "by_word": by_word}, m
 
 
 def check_table(cfgs, found, text: str) -> tuple[list[dict], dict]:
     """The csv: all configurations of ring size 11 once; the reducer is drawable, safe and has (a) and (b); the number of
-    allowed words; none of them in the largest consistent set. "left_over", "list" and "word_by_word" are compared with the
-    file; if there is none, they are only copied from a derivation that is not in the repository. Returns rows and sets M."""
+    allowed words, and of those that do not extend; no allowed word in the largest consistent set. "left_over", "list" and
+    "word_by_word" are compared with the file; if there is none, they are only copied from a derivation that is not in the
+    repository, and any numbers in the right order are accepted. Returns rows and sets M."""
     lines = text.rstrip("\n").split("\n")
     need(lines[0] == ",".join(COLUMNS), "csv", "columns")
     some, long = list(csv.DictReader(lines)), long_lists()

@@ -6,8 +6,10 @@ import re
 from pathlib import Path
 
 from . import case_steps_draft as earlier_draft
+from . import ring11_limits as limits
 from .added_edges_draft import braces, compare, marked, table
 from .merge_walk import need
+from .rsst_format import parse
 
 ROOT = Path(__file__).resolve().parent.parent
 NOTES = ROOT / "notes"
@@ -25,10 +27,15 @@ EARLIER = {21: "L010, Theorem A (words)", 70: "L014, Theorem T (words)", 71: "L0
            355: "L012 47 / 137", 622: "L016, Theorem O (words, no count); L013 106 / 154"}
 
 listed = earlier_draft.listed
+THREE = "Words / not extending / left over"
 
 
 def both(n) -> str:
     return f"{n['total']} / {n['by_word']}"
+
+
+def three(n) -> str:
+    return f"{n['words']} / {n['stay']} / {n['left']}"
 
 
 def reducer(n) -> str:
@@ -69,12 +76,28 @@ def index_of(name: str) -> int:
 
 def head(found) -> list[str]:
     rows = []
+    title = {11: "ring size 11", 10: "ring size 10, only the derivations of section 5"}
     for ring in (11, 10):
         some = short(found, ring)
         out = [f"{index_of(k)} ({both(n)})" for k, n in sorted(some.items(), key=lambda x: (index_of(x[0]), "list" in x[0]))]
         need(all(n["by_word"] > LIMIT for n in found.values()), "draft", "Word by word")
-        rows.append([f"ring size {ring}", str(len({index_of(k) for k in some})), "none", ", ".join(out)])
+        rows.append([title[ring], str(len({index_of(k) for k in some})), "none", ", ".join(out)])
+    low = smallest(found)
+    some = [[i for i, x in low.items() if x[k] <= LIMIT] for k in (0, 1)]
+    rows.append(["ring size 10, with the tables of L012 to L015", *(str(len(x)) for x in some), "; ".join(
+        f"by {name}: " + ", ".join(f"{i} ({low[i][k]})" for i in x) for k, (name, x) in enumerate(zip(("List", "Word by word"), some)))])
     return table(["", "At most 60 by List", "At most 60 by Word by word", "Which (List / Word by word)"], rows)
+
+
+def smallest(found) -> dict[int, tuple[int, int]]:
+    """Ring size 10: the smallest List and the smallest Word by word, here and in the tables of L012 to L015. The two numbers
+    can belong to different derivations."""
+    ten = {i for i, c in enumerate(parse(), 1) if c.r == 10}
+    all_of = {i: [x[:2] for x in some] for i, some in before().items() if i in ten}
+    for k, n in found.items():
+        if n["ring"] == 10:
+            all_of.setdefault(index_of(k), []).append((n["total"], n["by_word"]))
+    return {i: (min(a for a, _ in some), min(b for _, b in some)) for i, some in sorted(all_of.items())}
 
 
 def sides_in(sides) -> dict[int, str]:
@@ -95,9 +118,9 @@ def main_table(rows, sides) -> list[str]:
         if r["merge"] is None:
             out.append([f"{i}{star}", str(r["vertices"]), "none found", "", "", "", *last])
         else:
-            out.append([f"{i}{star}", str(r["vertices"]), reducer(r), f"{r['words']} / {r['left']}", bold(r["total"]),
+            out.append([f"{i}{star}", str(r["vertices"]), reducer(r), three(r), bold(r["total"]),
                         bold(r["by_word"]), *last])
-    return table(["Configuration", "Vertices", "Merge; added edges", "Words / left over", "List", "Word by word", "Long list",
+    return table(["Configuration", "Vertices", "Merge; added edges", THREE, "List", "Word by word", "Long list",
                   "Earlier drafts", "Sides"], out)
 
 
@@ -143,9 +166,9 @@ def one_table(found) -> list[str]:
     rows = []
     for k, n in sorted(found.items()):
         if k.startswith("one-table"):
-            rows.append([str(index_of(k)), str(n["ring"]), reducer(n), f"{n['words']} / {n['left']}", str(n["pairs"]),
+            rows.append([str(index_of(k)), str(n["ring"]), reducer(n), three(n), str(n["pairs"]),
                          str(n["cells"]), str(n["total"]), str(n["by_word"])])
-    return table(["Configuration", "Ring", "Merge; added edges", "Words / left over", "Pairs", "Cells", "List", "Word by word"], rows)
+    return table(["Configuration", "Ring", "Merge; added edges", THREE, "Pairs", "Cells", "List", "Word by word"], rows)
 
 
 def near_text(rows, found) -> list[str]:
@@ -375,6 +398,19 @@ def check_draft(state: dict, text: str | None = None) -> None:
     text = DRAFT.read_text(encoding="utf-8") if text is None else text
     for name, lines in everything(state).items():
         compare(text, name, lines)
+    check_said(state["found"], text)
     names = re.findall(r"`((?:src|results|lemmas|notes)/[\w/.-]*)`", text) + [f"notes/{x}" for x in re.findall(r"\]\(([\w.-]+)\)", text)]
     for name in names:
         need((ROOT / name).exists(), "draft", f"{name} does not exist")
+
+
+def check_said(found, text: str) -> None:
+    """The sentences that src/ring11_limits.py tests, and the headings of section 8, stand in the text."""
+    flat = " ".join(text.split())
+    for name, said in limits.SAID.items():
+        need(flat.count(said) == 1, "draft", f"the sentence on {name} is not {said!r}")
+    heads = [ln for ln in text.split("\n") if ln.startswith("### Configuration ")]
+    need(len(heads) == len(PRINTED), "draft", "headings of section 8")
+    for (folder, i), ln in zip(PRINTED, heads):
+        n = found[f"{folder}configuration-{i:03}.txt"]
+        need(ln == f"### Configuration {i} (ring size {n['ring']}), {both(n)}" + ": a candidate" * (n["total"] > LIMIT), "draft", ln)
