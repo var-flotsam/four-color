@@ -1,0 +1,100 @@
+configuration 325
+ring 10
+merge {1, 6} {2, 5} {7, 10}
+added edges none
+neighbours
+11: 13 14 6 15 16 17 1 12
+12: 2 3 13 11 1
+13: 3 4 14 11 12
+14: 4 5 6 11 13
+15: 7 8 16 11 6
+16: 8 9 17 11 15
+17: 9 10 1 11 16
+paths
+| 2, 4 different (C3) | 2, 12, 13, 4 | ring 3; 11 |
+| 7, 9 different (C3) | 7, 15, 16, 9 | ring 8; 11 |
+| 1, 6 merged (C4) | 1, 11, 6 | 12; 15 |
+| 2, 5 merged (C4) | 2, 12, 11, 14, 5 | 13, ring 4; 15, 16 |
+| 7, 10 merged (C4) | 7, 15, 11, 17, 10 | 16, ring 9; 12, 13 |
+| 1, 5 different (C3) | 1, 11, 14, 5 | 12; 15 |
+| 1, 7 different (C3) | 1, 11, 15, 7 | 12; 16 |
+| 2, 6 different (C3) | 2, 12, 11, 6 | 13; 15 |
+| 2, 7 different (C3) | 2, 12, 11, 15, 7 | 13; 16 |
+| 2, 10 different (C3) | 2, 12, 11, 17, 10 | 13; ring 1 |
+| 5, 7 different (C3) | 5, 14, 11, 15, 7 | ring 6; 12 |
+| 5, 10 different (C3) | 5, 14, 11, 17, 10 | 15; 12 |
+| 6, 10 different (C3) | 6, 11, 17, 10 | 15; 12 |
+two sides
+h 11
+side 12 13 14, arc 1 2 3 4 5 6
+row abacba
+   h = b by part 12 13, colours 11 = b, 14 = d, ring 1 2 3 4 14 11 shows abacdb: Q1
+   h = c with dbd
+row abcaba
+   h = b by part 13 14, colours 11 = b, 12 = d, ring 12 3 4 5 6 11 shows dcabab: Q1 (as babdca, read 4 5 6 1 2 3)
+   h = c with dbd
+row abcdba
+   h = b with dac
+   h = c by part 13 14, colours 11 = c, 12 = d, ring 12 3 4 5 6 11 shows dcdbac: Q1 (as abacdb)
+   h = d by part 12 13, colours 11 = d, 14 = c, ring 1 2 3 4 14 11 shows abcdcd: Q1 (as dcdabc, read 4 5 6 1 2 3)
+side 15 16 17, arc 6 7 8 9 10 1
+row abacba
+   h = b by part 15 16, colours 11 = b, 17 = d, ring 17 9 8 7 6 11 shows dcabab: Q1 (as babdca, read 4 5 6 1 2 3)
+   h = c with dbd
+row abcaba
+   h = b by part 16 17, colours 11 = b, 15 = d, ring 1 10 9 8 15 11 shows abacdb: Q1
+   h = c with dbd
+row abcdba
+   h = b with dac
+   h = c by part 16 17, colours 11 = c, 15 = d, ring 1 10 9 8 15 11 shows abdcdc: Q1 (as cdcabd, read 4 5 6 1 2 3)
+   h = d by part 15 16, colours 11 = d, 17 = c, ring 17 9 8 7 6 11 shows cdcbad: Q1 (as abacdb)
+left over
+   abacbabadb abacbabdab abcababadb abcababdab
+steps
+step 1. acabacbcac, bdbdabdcbd
+     if 6 ~ 9: swap D(2) u D(4)
+        E cdadada: bcbcabdcbc, bcbcabdcbd
+     if 3 !~ 4: swap D(5)
+        E dcacbac: adbdbadcbd, bdbdbadcbd
+        E dcbcbac: adadbadcbd, bdadbadcbd
+     if 1 !~ 9: swap D(1)
+        E adcddbd: bcabacacac, bcabacbcac, bcbabcacac, bcbabcbcac
+     otherwise: swap D(10)
+        E bdcdadc: acabacbcad
+step 2. babacabdba
+     always: swap D(5) u D(6)
+        step 1: ababdbadab (as abadabdbab, read 1 10 9 8 7 6 5 4 3 2), babadbacba (as ababcabdab)
+step 3. acacacacbc
+     if 1 ~ 3: swap D(2)
+        step 2: adacacacbc (as cacadacbca, read 6 5 4 3 2 1 10 9 8 7)
+     if 3 !~ 9: swap D(3)
+        E bdaddad: acbcacacbc, acbcacbcbc, acbcbcacbc, acbcbcbcbc
+     otherwise: swap D(1) u D(2)
+        E acbdbdc: bdacacacbd
+step 4. dacadadbda, adcdadadbd
+     if 1 ~ 7: swap D(8) u D(10)
+        E cbabbad: adcdadacbc
+        step 2: dacadadadb (as adadbdacad, read 6 7 8 9 10 1 2 3 4 5)
+     if 3 ~ 7: swap D(1) u D(4)
+        E dbaccab: cacbdadbca, cacbdadbda, cacbdbdbca, cacbdbdbda
+     if 2 !~ 3: swap D(1) u D(3)
+        E dbcbcab: cadacadbca, cadacadbda, cadadadbca, cadadadbda
+     if 6 !~ 10: swap D(10)
+        E cbabbad: acdcadacbc, acdcadadbc, adcdadadbc
+     if 6 !~ 8: swap D(7) u D(8)
+        E cbabadb: adcdadbcad
+     otherwise: swap D(9)
+        step 3: adcdadadad (as adadadadcd, read 1 10 9 8 7 6 5 4 3 2)
+step 5. cdcbdcdacd, cdbcdcdacd
+     always: swap D(3) u D(4)
+        E abcbbcb: dcadcdcadc, dcdacdcadc
+        step 4: cdadcdcbcd (as abcbabadab), dcdadcdbdc (as cdadcdcdbd, read 6 5 4 3 2 1 10 9 8 7)
+symmetry
+6 7 8 9 10 1 2 3 4 5
+1 10 9 8 7 6 5 4 3 2
+6 5 4 3 2 1 10 9 8 7
+count
+List: 13 pairs, 14 cells, 1 (no word is missing), 0 parts, 38 results, 2 words by symmetry, 4 of lemmas: 72
+Word by word: 13 pairs, 50 words that the tables settle, 1 (no word is missing), 0 words of parts, 38 results, 2 words by symmetry, 4 of lemmas: 108
+kinder count: 13 pairs, 14 cells, 1 (no word is missing), 18 lines, 2 words by symmetry, 2 lines of lemmas: 50
+lemmas Q1

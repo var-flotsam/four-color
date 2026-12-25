@@ -1,0 +1,96 @@
+configuration 326
+ring 10
+merge {1, 5, 7}
+added edges 2-4, 7-9
+neighbours
+11: 13 14 15 7 16 17 1 12
+12: 2 3 13 11 1
+13: 3 4 14 11 12
+14: 4 5 15 11 13
+15: 5 6 7 11 14
+16: 8 18 17 11 7
+17: 1 11 16 18 10
+18: 16 8 9 10 17
+paths
+| 1, 5 merged (C4) | 1, 11, 14, 5 | 12; 15 |
+| 1, 7 merged (C4) | 1, 11, 7 | 12; 16 |
+| 5, 7 merged (C4) | 5, 15, 7 | ring 6; 11 |
+| 1, 9 different (C3) | 1, 17, 18, 9 | 11; ring 10 |
+| 2, 4 different (C3) | 2, 12, 13, 4 | ring 3; 11 |
+| 2, 5 different (C3) | 2, 12, 11, 14, 5 | 13; 15 |
+| 2, 7 different (C3) | 2, 12, 11, 7 | 13; 16 |
+| 5, 9 different (C3) | 5, 14, 11, 16, 18, 9 | 15, ring 7; 12, 13 |
+| 7, 9 different (C3) | 7, 16, 18, 9 | ring 8; 11 |
+condition (b)
+2-4 and {1, 5, 7}: 2
+two sides
+h 11
+side 12 13 14 15, arc 1 2 3 4 5 6 7
+row abacaba
+   h = b by part 12 13, colours 11 = b, 14 = d, 15 = c, ring 1 2 3 4 14 11 shows abacdb: Q1
+row abacaca
+   h = c with dbdb
+row abacada
+   h = b by part 12 13, colours 11 = b, 14 = d, 15 = c, ring 1 2 3 4 14 11 shows abacdb: Q1
+   h = c with dbdb
+   h = d by part 14 15, colours 11 = d, 12 = c, 13 = b, ring 13 4 5 6 7 11 shows bcadad: Q1 (as dadbca, read 4 5 6 1 2 3)
+row abcdaba
+   h = b with dacd
+   h = c with dabd
+row abcdaca
+   h = b with dacd
+   h = c with dabd
+row abcdada
+   h = c by part 13 14, colours 11 = c, 12 = d, 15 = b, ring 12 3 4 5 15 11 shows dcdabc: Q1 (as abacdb)
+   h = d by part 12 13, colours 11 = d, 14 = c, 15 = b, ring 1 2 3 4 14 11 shows abcdcd: Q1 (as dcdabc, read 4 5 6 1 2 3)
+side 16 17 18, arc 7 8 9 10 1
+row abcba
+   h = b with cda
+   h = d by part 16 18, colours 11 = d, 17 = c, ring 10 9 8 7 11 17 shows bcbadc: Q1 (as abacdb)
+row abcda
+   h = b with dca
+   h = c with dba
+   h = d with cba
+left over
+   abacabacbc abacabacdc abacabadbd abacabadcd abacacabcb abacacadcd abcdadabcb abcdadabdb
+steps
+part 1. 16 18, colours 11 = c, 12 = b, 13 = d, 14 = b, 15 = a, 17 = a, ring 9 10 17 11 7 8 shows abacdb: Q1
+     abcbabadcd as dcacdcdbab, abcbacadbd as dacadcdbab, abcbcdadbd as dacacbdbab
+part 2. 13 14 15, colours 11 = b, 12 = d, 16 = c, 17 = d, 18 = a, ring 7 6 5 4 3 12 11 shows abacadb: Q7
+     ababacacbc as acacababcb, ababacacdc as acacababdb, abacababdc
+part 3. 17 18, colours 11 = c, 12 = b, 13 = d, 14 = a, 15 = b, 16 = a, ring 9 8 16 11 1 10 shows abacdb: Q1
+     abcdabadbd as dacbdadbab, abcdabadcd as dcabdcdbab, abcdcbadbd as dacbcadbab
+step 1. dbdadbdaca, bdbcbdbcdc
+     if 4 ~ 6: swap D(5)
+        part 3: bdbcadbcdc (as bdacbdbcdc, read 7 6 5 4 3 2 1 10 9 8), dbdacbdaca (as dbcadbdaca, read 7 6 5 4 3 2 1 10 9 8)
+     if 6 !~ 10: swap D(4) u D(10)
+        E bcacacad: dadbdbdacb, dadbdbdbcb, dbdbdbdacb, dbdbdbdbcb
+        E dacacacb: bcbdbdbdcd, bdbdbdbdcd
+     if 2 !~ 8: swap D(8)
+        part 2: bdbcbcbdcd (as bcbcbdbdcd, read 7 6 5 4 3 2 1 10 9 8), dbdadadbcb (as dadadbdbcb, read 7 6 5 4 3 2 1 10 9 8), dbdadbdbca (as abacababdc)
+     if 8 !~ 9: swap D(2) u D(7)
+        E acbcbdca: dadadacbcb
+     otherwise: swap D(3) u D(5)
+        part 3: bdacadbcdc (as abcdcbadbd)
+step 2. cdcacacbab, cdcacdcbab, dbcadadbab, dbcadadbcb, dcdadcdbcb
+     if 3 ~ 5: swap D(4)
+        E badacacd: dbcbdadbab, dbcbdadbcb
+        E badadadc: cdcbcacbab
+        step 1: cdcbcdcbab (as abacabacdc), dcdbdcdbcb (as abacabacbc)
+     if 2 ~ 4: swap D(3)
+        part 2: dbdadadbab (as dadadbdbab, read 7 6 5 4 3 2 1 10 9 8), dbdadadbcb (as dadadbdbcb, read 7 6 5 4 3 2 1 10 9 8)
+     if 6 !~ 10: swap D(2) u D(10)
+        E abdcbcbd: cdcbdcdaca, cdcbdcdbca, dacadadaba, dacadadaca, dacadadbca, dacbdadaba, dacbdadaca, dacbdadbca
+        E abcdbbcd: dcdacadaba, dcdbcacaba, dcdbcdcaba
+        E badcaadc: cdcadcdbda
+     if 8 ~ 9: swap D(3) u D(7)
+        part 1: cbdadacbab (as cadadbcbab, read 7 6 5 4 3 2 1 10 9 8), dcdacadbab (as dacadcdbab, read 7 6 5 4 3 2 1 10 9 8)
+     otherwise: swap D(6) u D(8)
+        part 1: dbcbdbdaca (as abcbabadcd)
+by symmetry
+abacacabcb: part 2 (as acacababcb, read 7 6 5 4 3 2 1 10 9 8)
+count
+List: 9 pairs, 16 cells, 1 (no word is missing), 3 parts, 35 results, 1 words by symmetry, 9 of lemmas: 74
+Word by word: 9 pairs, 64 words that the tables settle, 1 (no word is missing), 9 words of parts, 35 results, 1 words by symmetry, 9 of lemmas: 128
+kinder count: 9 pairs, 16 cells, 1 (no word is missing), 18 lines, 1 words by symmetry, 6 lines of lemmas: 51
+lemmas Q1 Q6 Q7

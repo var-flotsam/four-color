@@ -612,12 +612,15 @@ found" says what a search did not find within its limits; it never says that not
 - **Candidates:** 9, 10, 11, 13, 29, 33, 329, 567 (ring 10) and 115 (ring 11). Their tables are complete and checked like the others, but
   they have more than 60 things to check by the main count. An attempt to save one case in 29 by other lines for the same steps
   found nothing; it was made when 29 had 61 by the earlier count, and no shorter tables for 11 and 33 were looked for after the count was mended.
+  *Later:* the draft [L015](draft-L015-ring-10.md) has shorter derivations for all eight of ring size 10, with other merges or added edges. By
+  List and Word by word of L012 they are 81 / 121 for 11, 88 / 142 for 13, 95 / 140 for 29, 85 / 126 for 33, 60 / 103 for 329 and
+  63 / 100 for 567. So 329 is within 60 by List, and the others stay candidates; word by word none is within 60.
 - *Search for the case tables.* Pairs of a safe merge and a set of added edges (up to three for ring size 10, two for 11, fewer
   above; at most 60000 pairs, drawn at random where there are more) were tried, first with a list of windows, fans and tail families
   (L010), then with case tables. A list was found for 22 of the 24 configurations without a hub of ring size 10, for 32 of the 60 of
   ring size 11, for 3 of the 121 of ring size 12 and for none of the 166 of ring size 13. In ring size 11 the shortest table found is
   that of 115. For 28 the best table had 65 cases and 11 pairs for safety; for 32, 34, 35, 36, 37, 111, 112, 327 and 328 no table with
-  at most 70 cases was found.
+  at most 70 cases was found. (L015 has long derivations for all of these but 36.)
 - *Merges that single Kempe steps close through allowed words only*, without added edges, for configurations without a hub of ring
   size 9 to 13 and merges with at most 120 constant words that do not extend: found for 6, 25, 27, 324 (ring 9), 33, 325 (ring 10) and
   57 (ring 11), and for none of ring size 12 or 13. In all other cases tried words that are not constant, or an added edge, are needed.
@@ -650,7 +653,8 @@ found" says what a search did not find within its limits; it never says that not
   way the tables here have 94 and 86, 101 and 114, so they are longer. 26 counts as a result here only by the main count.
 - **11, 28, 29, 30, 31, 325, 326**: L012 (section 7) found no list for 11 and 29 and only long ones for the others. That stays true for
   its means and its counting. For the seven results here, and for 11 and 33, older certificates of the *machine-checked only* kind stand in
-  `results/merge_chains/`.
+  `results/merge_chains/`. *Later:* L015 has derivations for all of these and for 14 and 113. By List 14, 30, 31 and 113 are within
+  60 there; 325 and 326 are not.
 
 ## 7. Programs
 

@@ -99,6 +99,15 @@ an earlier version called results), all in `results/case_tables/`. The seven tab
 L010 and L012, three readers have gone through it, the last before the latest corrections, and
 it is not adopted: nothing in it is counted as coverage.
 
+`brief-22` (2026-12-25, no brief was written) adds the draft `notes/draft-L015-ring-10.md`. It
+has a hand proof in tables for 30 of the 31 configurations of ring size 10, all but 36, in
+`results/case_steps/`. By the column "List" of L012 eleven of them have at most 60 things to
+check (14, 19, 30, 31, 45, 46, 48, 77, 113, 329, 344), by "Word by word" three (19, 48, 77);
+the others are candidates. For 36 it shows that no merge with added edges that is safe by
+Lemma C leads to a proof with these rules. `src/check_case_steps.py` and
+`src/test_case_steps.py` check the steps. Two readers have gone through earlier versions, and it
+is not adopted: nothing in it is counted as coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort

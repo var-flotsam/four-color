@@ -1,0 +1,69 @@
+configuration 46
+ring 10
+merge {1, 5, 7, 9}
+added edges 2-4
+neighbours
+11: 13 5 14 15 16 1 12
+12: 2 17 13 11 1
+13: 5 11 12 17 4
+14: 6 18 15 11 5
+15: 16 11 14 18 19
+16: 10 1 11 15 19 9
+17: 12 2 3 4 13
+18: 6 7 19 15 14
+19: 16 15 18 7 8 9
+paths
+| 1, 5 merged (C4) | 1, 11, 5 | 12; 14 |
+| 1, 7 merged (C4) | 1, 16, 19, 7 | 11; ring 9 |
+| 1, 9 merged (C4) | 1, 16, 9 | 11; ring 10 |
+| 5, 7 merged (C4) | 5, 14, 18, 7 | ring 6; 11 |
+| 5, 9 merged (C4) | 5, 11, 16, 9 | 14; 12 |
+| 7, 9 merged (C4) | 7, 19, 9 | ring 8; 11 |
+| 2, 4 different (C1) | common neighbour 17 | |
+| 2, 5 different (C3) | 2, 12, 11, 5 | 13; 14 |
+| 2, 7 different (C3) | 2, 12, 11, 14, 18, 7 | 13, 17; 15, 16 |
+| 2, 9 different (C3) | 2, 12, 11, 16, 9 | 13; ring 1 |
+condition (b)
+2-4 and {1, 5, 7, 9}: 2
+words
+abccdbdbc  allows cd ac abc ab bd ad ad abd ad acd
+   dacbdadada dacbdadadc dacbdadbda dacbdadbdc dcabdadadc dcabdadada dcabdadbdc dcabdadbda dcbadadbdc
+   dcbadadbda dcbadadadc dcbadadada
+abcbdcdcb  allows d ac abc ab d ad ad acd ad abd
+   dacbdadadb dacbdadcda dacbdadcdb dcabdadcda dcabdadcdb dcabdadadb dcbadadcdb dcbadadcda dcbadadadb
+abccdcaab  allows d cd bcd bd bd bd cd acd ad abd
+   dcdbdbdcdb dcdbdbdcda dcdbdbdadb dcdbdbdada
+abccdbabc  allows cd cd bcd bd bd ad ad abd ad acd
+   dcdbdadbdc dcdbdadbda dcdbdadadc dcdbdadada
+abcbdcaab  allows d cd bcd bd d cd cd acd ad abd
+   dcdbdcdcdb dcdbdcdcda dcdbdcdadb dcdbdcdada
+abccdbaac  allows cd cd bcd bd bd bd bd abd ad acd
+   dcdbdbdbdc dcdbdbdbda dcdbdbdadc
+abcbdcacb  allows d cd bcd bd d ad ad acd ad abd
+   dcdbdadcdb dcdbdadcda dcdbdadadb
+abcbdbaac  allows cd cd bcd bd d cd bd abd ad acd
+   dcdbdcdbdc dcdbdcdbda dcdbdcdadc
+abccdcdab  allows d ac abc ab bd bd cd acd ad abd
+   dcbadbdada dacbdbdada dcabdbdada
+abcbdcdab  allows d ac abc ab d cd cd acd ad abd
+   dcabdcdada dcbadcdada dacbdcdada
+abcbdcaca  allows d cd bcd bd d ad bd bcd bd abd
+   dcdbdadbdb
+abcbdbaca  allows cd cd bcd bd d ad bd bcd cd acd
+   dcdbdadcdc
+left over
+   abacababab abacabacac abacacabab abacacacac
+steps
+part 1. 14 15, colours 11 = a, 12 = b, 13 = d, 16 = b, 17 = a, 18 = b, 19 = a, ring 19 16 11 5 6 18 shows abacdb: Q1
+     abacababab as cdcbcdcdcd
+part 2. 11 12 17, colours 13 = b, 14 = b, 15 = a, 16 = b, 18 = d, 19 = c, ring 5 14 15 16 1 2 3 4 13 shows ababacadb: Q12
+     abacabacac as acadacadad
+part 3. 11 12 17, colours 13 = b, 14 = b, 15 = a, 16 = b, 18 = c, 19 = d, ring 5 14 15 16 1 2 3 4 13 shows ababacadb: Q12
+     abacacabab as acadadacac
+part 4. 14 15, colours 11 = a, 12 = d, 13 = b, 16 = b, 17 = a, 18 = b, 19 = a, ring 19 16 11 5 6 18 shows abacdb: Q1
+     abacacacac as cbcdcdcdcd
+count
+List: 10 pairs, 12 colourings, 1 (no word is missing), 4 parts, 0 results, 0 words by symmetry, 12 of lemmas: 39
+Word by word: 10 pairs, 50 words that extend, 1 (no word is missing), 4 words of parts, 0 results, 0 words by symmetry, 12 of lemmas: 77
+kinder count: 10 pairs, 12 colourings, 1 (no word is missing), 4 lines, 0 words by symmetry, 6 lines of lemmas: 33
+lemmas Q1 Q11 Q12

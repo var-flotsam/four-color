@@ -1,0 +1,48 @@
+configuration 48
+ring 10
+merge {2, 4, 6, 8, 10}
+added edges none
+neighbours
+11: 13 14 15 16 12
+12: 2 13 11 16 1
+13: 2 3 4 14 11 12
+14: 4 5 6 15 11 13
+15: 6 7 8 17 16 11 14
+16: 12 11 15 17 10 1
+17: 15 8 9 10 16
+paths
+| 2, 4 merged (C4) | 2, 13, 4 | ring 3; 11 |
+| 2, 6 merged (C4) | 2, 13, 14, 6 | ring 4; 11 |
+| 2, 8 merged (C4) | 2, 12, 11, 15, 8 | 13, 14; 16, 17 |
+| 2, 10 merged (C4) | 2, 12, 16, 10 | 11; ring 1 |
+| 4, 6 merged (C4) | 4, 14, 6 | ring 5; 11 |
+| 4, 8 merged (C4) | 4, 14, 15, 8 | ring 6; 11 |
+| 4, 10 merged (C4) | 4, 14, 11, 16, 10 | 15, 17; 12, 13 |
+| 6, 8 merged (C4) | 6, 15, 8 | ring 7; 11 |
+| 6, 10 merged (C4) | 6, 15, 16, 10 | 17; 11 |
+| 8, 10 merged (C4) | 8, 17, 10 | ring 9; 11 |
+words
+abcbdcb  allows ad ad abd ad acd ac abc ac acd ad
+   dadadabada dadadacaca dadadabaca dadacacada dadacacaca dadacabada dadacabaca dabadabada dabadabaca
+   dabadacada dabadacaca dabacabada dabacabaca dabacacada dabacacaca
+abcdbdc  allows ac ad abd ab abc ac acd ad abd ab
+   cabacacaba cabacacada cadacadada cabacadaba cababacaba cababacada cababadaba cababadada cadabacada
+   cadabacaba cadabadada
+abcdbcd  allows ad ad abd ab abc ac acd ac abc ab
+   dadabadaba dadabadaca dadacacaba dadabacaca dabacacaba
+abcdcdb  allows ac ad abd ab abc ab abd ad acd ac
+   cabababaca cabababada cababadaca
+abcbcdb  allows ac ad abd ad acd ad abd ad acd ac
+   cadadadada
+left over
+   ababababab ababababcb ababcbabab abcbababab abcbcbabab abcbdbabab
+steps
+part 1. 11 12 16, colours 13 = d, 14 = a, 15 = d, 17 = a, ring 17 10 1 2 13 14 15 shows abcbdad: Q5 (as badadbc, read 2 1 7 6 5 4 3)
+     ababababab as cbcbcbcbcb, ababababcb as cbcbcbcbdb, ababcbabab as cbcbdbcbcb, abcbababab as cbabcbcbcb, abcbdbabab as cbabdbcbcb
+part 2. 11 12 16, colours 13 = c, 14 = a, 15 = d, 17 = a, ring 17 10 1 2 13 14 15 shows abcbcad: Q5
+     abcbcbabab as cbdbdbcbcb
+count
+List: 10 pairs, 5 colourings, 1 (no word is missing), 2 parts, 0 results, 0 words by symmetry, 6 of lemmas: 24
+Word by word: 10 pairs, 35 words that extend, 1 (no word is missing), 6 words of parts, 0 results, 0 words by symmetry, 6 of lemmas: 58
+kinder count: 10 pairs, 5 colourings, 1 (no word is missing), 2 lines, 0 words by symmetry, 4 lines of lemmas: 22
+lemmas Q4 Q5

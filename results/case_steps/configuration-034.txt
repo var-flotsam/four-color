@@ -1,0 +1,179 @@
+configuration 34
+ring 10
+merge {1, 9} {5, 7}
+added edges 1-7, 2-7, 3-7
+neighbours
+11: 2 3 12 13 14 15 1
+12: 3 4 5 13 11
+13: 12 5 6 7 14 11
+14: 13 7 8 16 15 11
+15: 14 16 10 1 11
+16: 14 8 9 10 15
+paths
+| 1, 9 merged (C4) | 1, 15, 16, 9 | 11; ring 10 |
+| 5, 7 merged (C4) | 5, 13, 7 | ring 6; 11 |
+| 1, 5 different (C3) | 1, 11, 12, 5 | ring 2; 13 |
+| 1, 7 different (C3) | 1, 11, 13, 7 | 12; 14 |
+| 2, 5 different (C3) | 2, 11, 12, 5 | ring 3; 13 |
+| 2, 7 different (C3) | 2, 11, 13, 7 | 12; 14 |
+| 3, 5 different (C1) | common neighbour 12 | |
+| 3, 7 different (C3) | 3, 11, 13, 7 | 12; 14 |
+| 5, 9 different (C3) | 5, 13, 14, 16, 9 | ring 6; 11 |
+| 7, 9 different (C3) | 7, 14, 16, 9 | ring 8; 11 |
+words
+abcdca  allows bd bcd cd acd ad abd ab bc bcd bd
+   dcdcadacdb dcdcadabdb dcdcabacdb dcdcababdb dbdcadabdb dbdcadacdb dbdcababdb dbdcabacdb dbcdadabdb
+   dbcdadacdb dbcdababdb dbcdabacdb bcdcabacbd bdcdabacbd bdcdadacbd bcdcadacbd
+abcdba  allows cd bcd cd acd ad abd ab bc bcd cd
+   dcdcadacdc dcdcadabdc cdcdadabcd dcdcabacdc cdcdababcd dbdcadabdc dbdcadacdc cbcdababcd dbdcabacdc
+   cbcdadabcd dbcdadabdc dbcdadacdc cbdcababcd dbcdabacdc cbdcadabcd
+abcbda  allows bc bcd cd acd ad abd ad cd bcd bc
+   cdcdadadcb cbcdadadcb cbdcadadcb bcdcabacbc bdcdabacbc bdcdadadbc bdcdadacbc bcdcadacbc bcdcadadbc
+abcdcb  allows bd bcd cd acd ad abd ab ac acd ad
+   dcdcadacda dcdcabacda dbdcadacda dbdcabacda dbcdadacda dbcdabacda
+abcdbc  allows cd bcd cd acd ad abd ab ab abd ad
+   dcdcadabda dcdcababda dbdcadabda dbdcababda dbcdadabda dbcdababda
+abcbdc  allows bc bcd cd acd ad abd ad ad abd ab
+   bdcdabadba bcdcabadba bdcdadadba bcdcadadba
+abcbcd  allows bd bcd cd acd ad abd ad ac abc ab
+   bdcdadacba bcdcadacba
+abcbca  allows bd bcd cd acd ad abd ad cd bcd bd
+   bdcdadadbd bcdcadadbd
+left over
+   ababcbcbab ababcbcbac ababcbcdac ababcbcdad abacdcdbab abacdcdbad abacdcdcac abacdcdcad abcadcdbab
+   abcadcdbad abcadcdcac abcadcdcad
+steps
+part 1. 11 15, colours 12 = a, 13 = b, 14 = a, 16 = c, ring 2 3 12 13 14 16 10 1 shows ababacdb: Q3
+     abacdcdcac as babdcdcdbd
+part 2. 11 12, colours 13 = b, 14 = a, 15 = b, 16 = c, ring 14 15 1 2 3 4 5 13 shows ababacdb: Q3
+     abacdcdbad
+step 1. acacbabdbd
+     if 4 ~ 8: swap D(5)
+        E dbcbca: acacabadbd
+     if 8 !~ 10: swap D(4) u D(10)
+        E bcdcda: acadbabdbc, adadbabdbc
+     otherwise: swap D(8) u D(9)
+        E bdcadb: acacbabcac, adacbabcac
+step 2. dadcbcbada, ababcbcdcd
+     if 1 !~ 6: swap D(6)
+        E bacdcb: dacdbdbaca, dacdbdbada, dadcbdbaca, dadcbdbada
+        step 1: ababcacdcd
+     if 8 ~ 10: swap D(6) u D(8)
+        E bacdac: cacdbdabdb, cadcbdabdb
+        E cdbadb: babacadcdc
+     otherwise: swap D(10)
+        part 2: dadcbcbadb (as abacdcdbad)
+step 3. acacbcbdad
+     if 8 !~ 10: swap D(10)
+        E bcacdb: acadbcbdac, acadbdbdac, adadbcbdac, adadbdbdac
+        E bdacdb: acacbcbdac, acacbdbdac, adacbcbdac, adacbdbdac
+     otherwise: swap D(9)
+        step 2: acacbcbdbd (as ababcbcdcd)
+step 4. dbdcdacaca, ababcbcdac
+     if 6 ~ 8: swap D(7)
+        E abcbcd: dbdcdadaca
+     if 8 ~ 10: swap D(9)
+        E cabdbc: dbdcdacada
+        E cdabda: ababcbcdbc
+     if 7 !~ 8: swap D(8)
+        E cababd: dadcdacbca, dbdcdacbca
+     if 1 ~ 9: swap D(10)
+        step 3: ababcbcdad
+     otherwise: swap D(2) u D(7)
+        E cdabad: babacbdcac
+step 5. acadcdcbac
+     if 2 !~ 7: swap D(5) u D(6)
+        E dbacbd: acacdcdbac
+        step 4: acacdcdbad (as ababcbcdac)
+     otherwise: swap D(3)
+        E dababd: acbdcdcbac
+step 6. abacbdbcab
+     if 3 !~ 5: swap D(9)
+        E dacbcd: babcbdacba
+        E dacacd: babcbdbcba
+     otherwise: swap D(6) u D(8)
+        step 5: abacbcbdab
+step 7. acadcbcdad
+     if 1 ~ 9: swap D(10)
+        step 6: acadcbcdac (as abacbdbcab)
+     if 8 ~ 10: swap D(9)
+        E dbabca: acadcbcdbd
+     if 2 ~ 10: swap D(1)
+        E dbabac: bcadcbcdad
+     otherwise: swap D(2) u D(6)
+        E cbdabc: adadcacdbd
+step 8. cbdcbabdcd, abacbdcdcd
+     always: swap D(2) u D(9)
+        E bacdab: dacdbabcdc
+        E cdbadb: babcacdcdc
+        step 4: babdbcdcdc (as abacadcdcd)
+        step 7: dadcabacdc (as abacbdbcac)
+step 9. acabcdbdad
+     if 7 ~ 9: swap D(8)
+        E bdadcb: acabcdbcad
+     if 8 !~ 10: swap D(10)
+        E bdacdb: acabcdbdac, adabcdbdac
+     otherwise: swap D(9)
+        step 8: acabcdbdbd (as abacbdcdcd)
+step 10. acadcbcbab
+     if 6 !~ 9: swap D(7) u D(8)
+        E cbabdc: bdacdbdaba, bdadcbdaba
+        E dacbcd: bcbcdbdaba
+     otherwise: swap D(2) u D(5)
+        step 9: adacdbcbab (as abacbdcdad)
+step 11. abacbcbcac
+     if 2 ~ 5: swap D(4)
+        step 10: abadbcbcac (as abacbdbdad)
+     if 5 !~ 7: swap D(1) u D(7)
+        E cadbad: babcbcacac, babcbcacbc
+     otherwise: swap D(8) u D(10)
+        step 7: abadbcbdad (as abacbdbcac)
+step 12. dbcdbabada, dcdbababda, acbacdcbac, acacdcdcad
+     if 3 ~ 9: swap D(5)
+        E abcdbc: dbcdababda
+        E dcacbd: acbadcdbac
+        part 1: dcdababada (as abacdcdcac)
+        step 11: acadcdcdad (as abacbcbcac)
+     if 4 ~ 5: swap D(9)
+        E dbabca: acacdcdcbd, bcacdcdcbd
+        E acdcbd: dcdbababca
+     if 2 ~ 6: swap D(4)
+        step 10: dbdcbabada (as abacbdbdad)
+        step 6: acabcdcbac (as abacbdbcab)
+     otherwise: swap D(6) u D(7)
+        E abcdca: dbcdababdb
+        E dcbabc: acbadcdbad
+step 13. acdadbdcac, dbadacacdc
+     if 4 ~ 9: swap D(5) u D(7)
+        step 12: acdacbcdac (as abcabdbcab), dbadbcbcdc (as abcabdbdad)
+     if 1 !~ 4: swap D(1) u D(9)
+        E abcbda: bcdadadcbc, bcdadbdcbc
+        E dcbcab: cbadacadcd, cbadadadcd
+     otherwise: swap D(2) u D(3)
+        step 8: adcadbdcac (as abcabdbcac)
+step 14. dadababada, cdbcababcb, dcbdabacdc
+     if 1 ~ 4: swap D(6) u D(10)
+        step 13: cdbcbabaca (as abcacdcdad), cdbcbabdcd (as abcacdcbab)
+     if 6 != a: swap D(2)
+        E adcdca: dcbcababcb, dcbcababdb
+        E acdcba: cdbdabadcd
+     if 1 !~ 3: swap D(1)
+        E bcdcdb: cadababaca, cadababada
+     otherwise: swap D(7) u D(10)
+        step 11: dadbababdb (as abacbcbcac)
+step 15. badbcdcdbc, acbadbdcad
+     if 1 ~ 9: swap D(10)
+        step 14: acbadbdcac (as abcadcdbab), badbcdcdbd (as abcadcdcac)
+     if 6 ~ 9: swap D(1) u D(8)
+        E dcabac: bcabdbcdad, bcbadbcdad
+     if 4 = a: swap D(6)
+        E dcbacb: acabdadcad, acbadadcad, bcabdadcad, bcbadadcad
+     if 8 ~ 10: swap D(1) u D(4)
+        E cbabda: abdacdcdbc
+     otherwise: swap D(5) u D(9)
+        E cbabad: badadcdcac
+count
+List: 10 pairs, 8 colourings, 1 (no word is missing), 2 parts, 92 results, 0 words by symmetry, 6 of lemmas: 119
+Word by word: 10 pairs, 60 words that extend, 1 (no word is missing), 2 words of parts, 92 results, 0 words by symmetry, 6 of lemmas: 171
+kinder count: 10 pairs, 8 colourings, 1 (no word is missing), 66 lines, 0 words by symmetry, 2 lines of lemmas: 87
+lemmas Q3

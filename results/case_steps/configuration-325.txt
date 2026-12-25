@@ -1,0 +1,75 @@
+configuration 325
+ring 10
+merge {1, 3, 9} {4, 6, 8}
+added edges none
+neighbours
+11: 13 14 6 15 16 17 1 12
+12: 2 3 13 11 1
+13: 3 4 14 11 12
+14: 4 5 6 11 13
+15: 7 8 16 11 6
+16: 8 9 17 11 15
+17: 9 10 1 11 16
+paths
+| 1, 3 merged (C4) | 1, 12, 3 | ring 2; 11 |
+| 1, 9 merged (C4) | 1, 17, 9 | 11; ring 10 |
+| 3, 9 merged (C4) | 3, 12, 11, 16, 9 | 13, 14; 17, ring 1 |
+| 4, 6 merged (C4) | 4, 14, 6 | ring 5; 11 |
+| 4, 8 merged (C4) | 4, 13, 11, 15, 8 | 14, ring 6; 12, 16 |
+| 6, 8 merged (C4) | 6, 15, 8 | ring 7; 11 |
+| 1, 4 different (C3) | 1, 11, 13, 4 | 12; 14 |
+| 1, 6 different (C1) | common neighbour 11 | |
+| 1, 8 different (C3) | 1, 11, 15, 8 | 12; 16 |
+| 3, 6 different (C3) | 3, 12, 11, 6 | 13; 15 |
+| 3, 8 different (C3) | 3, 12, 11, 15, 8 | 13; 16 |
+| 4, 9 different (C3) | 4, 13, 11, 16, 9 | 14; 12 |
+| 6, 9 different (C3) | 6, 11, 16, 9 | 15; 12 |
+words
+abcddcb  allows cd acd ad ab abc bc abc ab ad acd
+   dadbababda dadbababdc dadbabcbda dadbabcbdc dadbcbabda dadbcbabdc dadbcbcbda dadbcbcbdc
+left over
+   ababababab ababababac abababcbab abababcbac abababcbad ababcbabab ababcbabac ababcbabad ababcbcbab
+   ababcbcbac ababcbcbad ababcbdbab ababcbdbac ababcbdbad abacacacab abacacacac abacacacad abacacbcab
+   abacacbcac abacacbcad abacacdcab abacacdcac abacacdcad abacbcacab abacbcacac abacbcacad abacbcbcac
+   abacbcdcac abacdcacab abacdcacac abacdcacad abacdcbcac abacdcdcac
+steps
+part 1. 15 16 17, colours 11 = c, 12 = a, 13 = d, 14 = b, ring 6 7 8 9 10 1 11 shows ababcbc: Q6
+     abacbcacab as bcbacababc, abacbcacad as bdbadababc, abacdcacab as bcbadababc, abacdcacad as bdbacababc
+part 2. 15 16 17, colours 11 = c, 12 = d, 13 = b, 14 = d, ring 1 10 9 8 7 6 11 shows ababcbc: Q6
+     ababacbcac as acacabcbab, abacabcbab
+step 1. acacbcbcac, abadbdadad, abadcdadad, abadadbdad
+     if 1 ~ 9: swap D(10)
+        part 1: abadadbdac (as acadbdadab, read 1 10 9 8 7 6 5 4 3 2), abadbdadac (as abacbcacad), abadcdadac (as abacdcacad), acacbcbcad (as cbcadacacb, read 6 7 8 9 10 1 2 3 4 5)
+     if 1 !~ 3: swap D(1)
+        E adbddbd: bcacacacac, bcacacbcac, bcacbcacac, bcacbcbcac
+     otherwise: swap D(2)
+        E adcbcbc: babdadadad, babdadbdad, babdcdadad, babdcdbdad
+        part 2: babdbdadad (as dadadbabdb, read 6 7 8 9 10 1 2 3 4 5), babdbdbdad (as dbdadbabdb, read 6 7 8 9 10 1 2 3 4 5)
+        part 1: adacbcbcac (as cbcadacacb, read 6 5 4 3 2 1 10 9 8 7)
+step 2. babacadaba, ababdbabac
+     if 1 ~ 6: swap D(7) u D(10)
+        step 1: ababcbcbab, babadababd (as bdbabadaba, read 1 10 9 8 7 6 5 4 3 2)
+     otherwise: swap D(8) u D(10)
+        E bdcdcdc: ababcababd, ababcadbab
+step 3. dadadabada
+     if 4 !~ 6: swap D(6)
+        E acbcdcb: dadadbabda, dbdadbabda
+        part 2: dadadbabdb (as ababacbcac), dbdadbabdb (as abacabcbab)
+     otherwise: swap D(5)
+        step 2: dadacabada (as ababcbdbab)
+step 4. bcbcbcbcbc
+     if 1 ~ 3: swap D(2)
+        step 3: bdbcbcbcbc (as cbcbcbdbcb, read 6 7 8 9 10 1 2 3 4 5)
+     if 1 !~ 9: swap D(1)
+        E bdaddad: acbcacacbc, acbcacbcbc, acbcbcacbc, acbcbcbcbc
+     otherwise: swap D(10)
+        step 3: bcbcbcbcbd (as cbcbcbdbcb, read 6 5 4 3 2 1 10 9 8 7)
+symmetry
+6 7 8 9 10 1 2 3 4 5
+1 10 9 8 7 6 5 4 3 2
+6 5 4 3 2 1 10 9 8 7
+count
+List: 13 pairs, 1 colourings, 1 (no word is missing), 2 parts, 34 results, 21 words by symmetry, 3 of lemmas: 75
+Word by word: 13 pairs, 8 words that extend, 1 (no word is missing), 6 words of parts, 34 results, 21 words by symmetry, 3 of lemmas: 86
+kinder count: 13 pairs, 1 colourings, 1 (no word is missing), 15 lines, 21 words by symmetry, 2 lines of lemmas: 53
+lemmas Q6

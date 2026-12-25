@@ -1,0 +1,43 @@
+configuration 19
+ring 10
+merge {1, 3, 5, 7, 9}
+added edges none
+neighbours
+11: 13 14 15 16 17 12
+12: 2 13 11 17 1
+13: 2 3 14 11 12
+14: 3 4 5 15 11 13
+15: 5 6 7 16 11 14
+16: 7 8 9 17 11 15
+17: 12 11 16 9 10 1
+paths
+| 1, 3 merged (C4) | 1, 12, 13, 3 | ring 2; 11 |
+| 1, 5 merged (C4) | 1, 12, 11, 15, 5 | 13, 14; 16, 17 |
+| 1, 7 merged (C4) | 1, 17, 16, 7 | 11; ring 9 |
+| 1, 9 merged (C4) | 1, 17, 9 | 11; ring 10 |
+| 3, 5 merged (C4) | 3, 14, 5 | ring 4; 11 |
+| 3, 7 merged (C4) | 3, 14, 15, 7 | ring 5; 11 |
+| 3, 9 merged (C4) | 3, 13, 11, 16, 9 | 14, 15; 12, 17 |
+| 5, 7 merged (C4) | 5, 15, 7 | ring 6; 11 |
+| 5, 9 merged (C4) | 5, 15, 16, 9 | ring 7; 11 |
+| 7, 9 merged (C4) | 7, 16, 9 | ring 8; 11 |
+words
+abcbcbc  allows ad ad ad acd ad abd ad acd ad abd
+   adadadadad adadadadab adadadacad adadadacab adadabadad adadabadab adadabacad adadabacab adacadadad
+   adacadadab adacadacad adacadacab adacabadad adacabadab adacabacad adacabacab
+abcdbdc  allows ad ad ab abc ac acd ac abc ab abd
+   adabadabab adabadacad adabadacab adacadabab adacacacad adacacacab adacacabad adacacabab adabacabab
+   adabacacad adabacacab
+abcbdbd  allows ac ad ad acd ac abc ac acd ac abc
+   adadabadac adadacacac adadacacab adadabacac adacacadac adacacadab adacacacac adacabadac
+abcdcbc  allows ad ad ab abc ab abd ad acd ad abd
+   adabadadab adababadad adababacab
+abcbcdc  allows ad ad ad acd ad abd ab abc ab abd
+   adadadabab adadababad adacababab
+left over
+steps
+count
+List: 10 pairs, 5 colourings, 1 (no word is missing), 0 parts, 0 results, 0 words by symmetry, 0 of lemmas: 16
+Word by word: 10 pairs, 41 words that extend, 1 (no word is missing), 0 words of parts, 0 results, 0 words by symmetry, 0 of lemmas: 52
+kinder count: 10 pairs, 5 colourings, 1 (no word is missing), 0 lines, 0 words by symmetry, 0 lines of lemmas: 16
+lemmas none

@@ -608,7 +608,7 @@ check. By the standard set for this work they are candidates, not results. The n
   a candidate.
 - **567** (69, word by word 104), ring 10. It has one five more in its path than 324. The draft
   [L013](draft-L013-fans.md) has a shorter list for the same merge, with 60 (word by word 96). By the first count that is within
-  the limit, word by word it is not.
+  the limit, word by word it is not. (With another merge the later draft [L015](draft-L015-ring-10.md) has 63 and 100.)
 - **134** (66, word by word 150), ring 11. It came up in the search described at the end of section 4.
 - **236** (64, word by word 208) and **390** (78, word by word 215), ring 12. L010 (section 8) left them with 58 constant
   colourings that do not extend; here the merge {1, 5, 7, 9, 11} with the added edge 2–4 leaves 17.
@@ -659,6 +659,8 @@ found" is not "does not exist"**. Only the first table and what is said of 4 in 
 - **30, 31, 326, 333 and 569** came up in this search; the lists found give counts of 75 to 88, too many. For 16, 42, 44, 69,
   92, 93, 114, 115, 332, 408 and 574 with these reducers the lists found have 96 to 586 swaps, and for 11, 29, 43 and 442
   none was found. (92 and 93 have proofs in words in L010.)
+  (Later, for ring size 10: the draft [L015](draft-L015-ring-10.md) has case steps for 11, 28, 29, 30, 31, 325 and 326. By
+  the first count here 30 and 31 are within 60, with 54 and 43; word by word none is.)
 - **Contracts instead of merges with added edges.** All contracts tried were special cases of the drawings of section 1, with
   more words to check. For 3 the program was too slow and was stopped; for 25 and 324 it was not finished.
 - **Configuration 12** with a lemma on parts: 29 things to check, against 27 in L010, which stays the better proof.
