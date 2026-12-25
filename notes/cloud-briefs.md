@@ -240,6 +240,23 @@ and 5 the same search gave nothing that is really less to read, and nothing was 
 through 14 of the 20 lemmas of the new table by hand and refuted nothing. Nothing here is adopted or
 counted as coverage.
 
+`brief-30` (2026-12-25, no brief was written) adds the draft `notes/draft-L021b-foundation-for-lists.md`,
+the continuation of L021: Lemmas 7 to 12 on merges with added edges, parts, Rules P and R, places,
+symmetries, case steps and tables of sides. With them every list with at most 60 things to check by the
+column List in L012, L015 and L018 (57 files, 36 configurations) and the case tables of L014 rest on L021,
+L021b and their own lines, so on RSST's (2.1), and no longer on L004, L007, L008 and (3.3). No list and no
+line of one is changed. The statements are those of the earlier drafts, and no novelty is claimed. For 324
+and for one of the two reducers of 325 the contraction of L021 has no sets of vertices to work with; a
+second lemma, with a drawing, covers them. L012, L014, L015, L018 and L021 are not changed but for
+pointers; section 5 of L021b has tables of the passages that would change on adoption, and of those that
+can stay. `src/check_foundation_lists.py` (with `src/foundation_lists.py`) checks the finite conditions,
+every line of these lists and the quotations of section 5; `src/test_foundation_lists.py` damages them. One
+reader has gone through the proofs and refuted nothing; the eight corrections made after that, one of them
+for a gap in the proof of Lemma 7, have been read by nobody but the writer. In the proposal for an order in
+`notes/overview-of-proofs.md`, steps 8 and 9 now need L021b, and no step needs L007 or L008. L012's section
+4 (proofs in words) and the draft L013 were not gone through again for this. Nothing here is adopted or
+counted as coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort

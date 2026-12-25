@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV, PAGE, HAND = "results/overview.csv", "notes/overview-of-proofs.md", "results/overview_by_hand.csv"
 LIMIT, WIDTH = 60, 138
 ADOPTED = ("L002", "L003", "L005", "L006")
-BY = ", by L021"                                # ends the rows of the drafts whose foundation can be L021
+BY = (", by L021", ", by L021b")                # end the rows of the drafts whose foundation can be L021, or L021 with its continuation
 WORDS, SHORT, CASES = "words", "words and a list", "cases"
 
 
@@ -49,6 +49,13 @@ def read(path: str) -> str:
 # --------------------------------------------------------------------------
 # reading tables
 # --------------------------------------------------------------------------
+
+def draft_of(key: str) -> str:
+    """'L021b' and 'L014, Theorem T, by L021' begin with the name of a draft."""
+    found = re.match(r"L\d{3}b?(?!\w)", key)
+    need(found, "no draft:", key)
+    return found[0]
+
 
 def draft_path(name: str) -> str:
     found = sorted((ROOT / "notes").glob(f"draft-{name}-*.md"))
@@ -125,7 +132,7 @@ def section(text: str, name: str) -> str:
 def by_hand() -> dict[str, dict[str, dict]]:
     out: dict[str, dict] = {"members": {}, "rests": {}, "read": {}}
     for row in table(HAND):
-        name = row["key"][:4]
+        name = draft_of(row["key"])
         there = flat(section(read(draft_path(name)), row["section"]))
         quotes = row["quotes"].split(" || ")
         for q in quotes:
@@ -395,22 +402,22 @@ def csv_text(rows) -> str:
 # --------------------------------------------------------------------------
 
 def rests_on(hand) -> dict[str, dict]:
-    """For every row 'rests': what it names, all drafts behind it, and the statements of RSST behind it. A row "..., by L021" takes the
-    drafts that it names by their own rows "..., by L021", if there is one."""
+    """For every row 'rests': what it names, all drafts behind it, and the statements of RSST behind it. A row "..., by L021" or "..., by
+    L021b" takes the drafts that it names by their own rows of this kind, if there is one."""
     direct = {k: x["value"].split() for k, x in hand["rests"].items()}
     out = {}
     for k in direct:
         behind, todo, outside = set(), [k], set()
         while todo:
             for x in direct[todo.pop()]:
-                own = x + BY if k.endswith(BY) and x + BY in direct else x
+                own = next((x + by for by in BY if k.endswith(BY) and x + by in direct), x)
                 if x.startswith("("):
                     outside.add(x)
                 elif x not in behind:
                     behind.add(x)
                     if x in direct:
                         todo.append(own)
-        need(k[:4] not in behind, k, "rests on itself")
+        need(draft_of(k) not in behind, k, "rests on itself")
         need(all(x in direct or x == "L004" for x in behind), k, "rests on something without a row")
         out[k] = dict(adopted=[x for x in direct[k] if x == "L004"], drafts=[x for x in direct[k] if x in direct],
                       behind=sorted(x for x in behind if x in direct), outside=sorted(outside), note=hand["rests"][k]["note"])
@@ -504,17 +511,17 @@ def steps(rows, rest) -> list[list[str]]:
          "reader of L019 did all of it by hand"),
         ("**L010 in words**: Theorems A, B, C without lists", ["L010, by L021"], of("L010", WORDS),
          f"{own('L010', WORDS)}; L021: 6 lemmas, {chars(length('L021', ('## 1.', '## 5.')))}",
-         "with L021 in place of L004, L007 and (3.3). **L021 is the foundation of steps 4 to 7,** so it has to be read first; two readers, the second for the present wording"),
+         "with L021 in place of L004, L007 and (3.3). **L021 is the foundation of steps 4 to 9,** so it has to be read first; two readers, the second for the present wording"),
         ("**L010 with short lists**", ["L010, by L021"], of("L010", SHORT), own("L010", SHORT),
          "the same foundation; the lists are tables"),
         ("**L014, Theorem T**: a seven with a triangle behind it", ["L014, Theorem T, by L021"], of("L014", WORDS), own("L014", WORDS, "the rule of L011"),
          f"one argument for {len(nine)} configurations. By this count it is shorter than L010 for {names(fewer)}, and *not* shorter than L010 and L011 for {names(more)}"),
         ("**L011, Theorems E, F, G**", ["L011, by L021"], of("L011", WORDS), own("L011", WORDS), "F is needed only if Theorem T is not taken"),
-        ("**L012**: section 4 in words, and lists within 60 word by word", ["L012"],
-         lambda r: of("L012", WORDS)(r) or word(r), own("L012", WORDS),
-         "the first step that needs L007, parts (L008) and added edges; L021 does not cover added edges"),
-        ("**Lists within 60 by List only**: L012, L015, L018", ["L012", "L015", "L018"], lambda r: r.short,
-         "up to 60 by List, more word by word", "whether List is enough has to be decided first"),
+        ("**L012**: section 4 in words, and lists within 60 word by word", ["L012, by L021b"],
+         lambda r: of("L012", WORDS)(r) or word(r), f"{own('L012', WORDS)}; L021b: 6 lemmas, {chars(length('L021b', ('## 1.', '## 5.')))}",
+         "the first step with added edges and parts. L021b, the continuation of L021, stands in place of L004, L007, L008 and (3.3); one reader. It did not go through the arguments in words of L012 again"),
+        ("**Lists within 60 by List only**: L012, L015, L018", ["L012, by L021b", "L015, by L021b", "L018, by L021b"], lambda r: r.short,
+         "up to 60 by List, more word by word", "the same foundation; whether List is enough has to be decided first"),
         ("**L020**, and **L019, Theorems 2 to 5**", ["L020", "L019"],
          lambda r: of("L020", CASES)(r) or title("L019", *(f"Theorem {n}" for n in range(2, 6)))(r),
          f"L020: {cases[0]} rows, {cases[1]} lines; L019: {tables('2', '3', '4', '5')}",
@@ -524,13 +531,16 @@ def steps(rows, rest) -> list[list[str]]:
     need(not any(word(r) for r in rows.values() if r.short and not (r.adopted or r.proofs or r.best_word[2] == "L012")), "steps 8 and 9")
     done, settled, out = set(), {i for i, r in rows.items() if r.adopted}, []
     for n, (what, units, chosen, size, why) in enumerate(plan, 1):
-        needs = sorted({x for u in units for x in rest[u]["behind"]} - done - {u[:4] for u in units})
+        needs = sorted({x for u in units for x in rest[u]["behind"]} - done - {draft_of(u) for u in units})
         new = [i for i, r in rows.items() if chosen(r) and i not in settled]
         need(new, "step", n, "brings nothing")
-        need(n not in range(4, 8) or needs == ["L021"][n - 4:] and all(rest[u]["outside"] == ["(2.1)"] for u in units), "the sentences on L021", n, needs)
+        need(n not in range(4, 10) or needs == {4: ["L021"], 8: ["L021b"]}.get(n, []) and all(rest[u]["outside"] == ["(2.1)"] for u in units),
+             "the sentences on L021 and L021b", n, needs)
+        need(("(3.3)" in {x for u in units for x in rest[u]["outside"]}) == (n in (2, 3, 10, 11)), "the sentence on (3.3)", n)
         settled |= set(new)
-        done |= {u[:4] for u in units} | set(needs)
+        done |= {draft_of(u) for u in units} | set(needs)
         out.append([n, what, names(new), names(needs), size, why])
+    need(not {"L007", "L008"} & done, "the sentence that no step needs L007 or L008", done)
     return out
 
 
@@ -559,7 +569,7 @@ def page_text(rows, hand) -> str:
     need([r.index for r in none_small] == [36, 116, 334], "the sentences on 36, 116 and 334 are out of date")
 
     out = ["# Overview: what the drafts settle, and what could be adopted", ""]
-    out += wrap(f"""**Status:** a collection, not a proof. It is made by `python -m src.make_overview` from the tables of the drafts L007 to L021,
+    out += wrap(f"""**Status:** a collection, not a proof. It is made by `python -m src.make_overview` from the tables of the drafts L007 to L021 with L021b,
         and nothing here has been proved or checked again. **Nothing here is counted as coverage.** Coverage is decided in `lemmas/` and is now
         {len(adopted)} of {len(rows)}: configurations {names(adopted)}. **Whether anything is adopted, and in which order, is the
         collaborator's decision.** Section 6 is a proposal and nothing more.""")
@@ -642,9 +652,9 @@ def page_text(rows, hand) -> str:
         the definitions with it serves all. Readers are counted besides the writer; the column is shortened by hand from the paragraphs "Reading"."""), ""]
     body = []
     for k, x in rest.items():
-        first = not any(b[0].startswith(k[:4]) for b in body)
+        first = not any(draft_of(b[0]) == draft_of(k) for b in body)
         body.append([k, names(x["adopted"] + x["drafts"]), names(x["behind"]), " ".join(x["outside"]), x["note"],
-                     hand["read"][k[:4]]["note"] + "." if first else "see above"])
+                     hand["read"][draft_of(k)]["note"] + "." if first else "see above"])
     out += markdown(["Draft", "Names", "All drafts behind", "RSST", "Remark", "Readers, and what is unread"], body)
 
     out += ["", "## 6. A proposal for the order of adoption", "", *wrap("""**The decision is the collaborator's.** The rule of the proposal: first what is
@@ -652,7 +662,7 @@ def page_text(rows, hand) -> str:
         has. "Needs" are the drafts that no step before has, which would have to be read and adopted first."""), ""]
     plan = steps(rows, rest)
     out += markdown(["Step", "What", "New", "Needs", "Length", "Why here"], plan)
-    out += ["", *wrap("""**Are L016 and Theorem 1 of L019 the strongest?** L016: yes, by what it rests on (neither L004 nor (3.3); so do L017 and L020 through it, and steps 4 to 7 with L021) and by
+    out += ["", *wrap("""**Are L016 and Theorem 1 of L019 the strongest?** L016: yes, by what it rests on (neither L004 nor (3.3); so do L017 and L020 through it, and steps 4 to 9 with L021 and L021b) and by
         its readers. Theorem 1 of L019: only after L016. Its Lemma K is Lemma 3 of L016, and
         it brings only 344. **L009 is as strong as Theorem 1:** it needs no draft and is shorter than both, but it has had one reader, gives
         definitions of RSST from memory, and brings only 100; it can stand anywhere among the three.
@@ -661,8 +671,9 @@ def page_text(rows, hand) -> str:
     for x in (
             """*Before any step:* compare (2.1), (3.3) and the definitions with the paper of RSST, once for all. And let someone read the passages that are
             unread since the last corrections (section 5).""",
-            """*What L021 changes.* Steps 4 to 7 need L021 and (2.1) only; L007 is first needed at step 8. Without L021 the ways of section 5 remain: section 9 of L010 for
-            steps 4 and 5, L007 for 6 and 7. The steps, their order and what they bring are as before. Section 5 of L021 names the paragraphs that would change.""",
+            """*What L021 and L021b change.* Steps 4 to 9 rest on (2.1), L021 and, for 8 and 9, L021b, besides the drafts named there. **So no step needs L007 or L008,** and (3.3) is
+            needed only at 2, 3, 10 and 11, through L004. L013, which is in no step, still names L007 and L008. Without the two texts the ways of section 5 remain: section 9 of L010 for
+            steps 4 and 5, L007 for 6 and 7, L007 and L008 for 8 and 9. The steps, their order and what they bring are as before. Section 5 of L021 and of L021b names the passages that would change.""",
             """*A choice at step 9.* By the strict column all the new lists here are above 60. If only that column counts, step 9 brings nothing.""",
             """*L013, L017 and the case tables of L014* are in no step: L013's best list for 567 is longer than that of L018, L017 proves the theorem of L020 with more cases
             (both have had two readers), and the tables of L014 are longer by List than the lists of steps 8 and 9 or, for 26, than the candidate in L018."""):
@@ -677,9 +688,9 @@ def page_text(rows, hand) -> str:
     out += ["", *wrap("""*Corrected after one reading of the first version* (which confirmed its counts, dependencies and readers). (1) For Theorem T of L014 it had the lower of two counts, so that this looked shorter
         for 107 and 108. (2) It did not say that no program checks section 9 of L010. (3) It passed over the case tables of L014. (4) It called L009 "the shortest text", which it is not, and Theorem 1 of L019 "very short"
         at 28 thousand characters. (5) It left out earlier hand proofs for fans, and that some colour sets of L017 were left to a program. *Not taken over:* that 12 is a member of Theorem A of L010; that asks for an even
-        degree of the hub, and 12 has degree 5. *Later:* Franklin is credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021; the credit covers all drafts.""")]
+        degree of the hub, and 12 has degree 5. *Later:* Franklin is credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021, and 8 and 9 on L021b too; the credit covers all drafts.""")]
     text = "\n".join(out) + "\n"
-    need(text.count("\n") <= 230, "the page has", text.count("\n"), "lines")
+    need(text.count("\n") <= 240, "the page has", text.count("\n"), "lines")
     return text
 
 

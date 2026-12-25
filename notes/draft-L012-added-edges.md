@@ -18,6 +18,12 @@ Seymour and Thomas (RSST), *The Four-Colour Theorem*, J. Combin. Theory Ser. B 7
 this draft; both are used as L004 and L007 quote them. L008 says of itself that four of its insertions have had no
 second reader; the second reader of this text has read them since and found no gap. New here is Lemma 1.
 
+**It may rest on L021 and L021b instead of L004, L007, L008 and (3.3).** The later draft
+[L021](draft-L021-one-foundation.md) and its continuation [L021b](draft-L021b-foundation-for-lists.md) prove C1, C3, C4,
+(S1), (S3), the families of swaps, Lemma 1, Rule P and what section 2 says on parts and symmetries, from (2.1) alone. Of
+L010 only the terms are then needed, and for 48 in words its List Lemma, which is proved there. No list and no line of
+one changes; section 5 of L021b names the passages that would change.
+
 **What is claimed.** Hand proofs of 18 configurations, each with a list or an argument in words that a reader can go
 through. RSST's list has 15 configurations of ring size at most 9: 1 to 8, 12, 24 to 27, 38 and 324. (9, 10 and 11
 have ring size 10.) Proofs of 1, 2, 5 and 8 are adopted, 12 has one in L010, and nine more are here: 3, 4, 6, 7, 24, 25,

@@ -18,6 +18,11 @@ M with the Remark (section 8). Section 1 of the **draft** [L010](draft-L010-merg
 "standard form". Through these it rests on the adopted L004, the **drafts** L007 and L008, and the statements of Robertson, Sanders, Seymour
 and Thomas (RSST), *The Four-Colour Theorem*, J. Combin. Theory Ser. B 70 (1997), as those drafts quote them. The paper was not opened.
 
+**The derivations may rest on L021 and L021b instead of L004, L007, L008 and (3.3).** The later draft [L021](draft-L021-one-foundation.md)
+and its continuation [L021b](draft-L021b-foundation-for-lists.md) prove all rules that the derivations use, the Lemma on sides, Rule R and
+turned places included, from (2.1) alone. Of L012 and L015 the terms and the ways to count are then still used, of L010 the terms. No
+derivation changes; section 5 of L021b names the passages that would change. Section 7, on what cannot work, keeps its bases.
+
 *Words.* As in L012 and L015: K with its ring 1, …, r, word, S, extends, split, pattern, block, part, shape, S(L), drawable. A *reducer* is
 a merge together with its added edges; a word is *allowed* if it is constant on the blocks of the merge and has different colours at the
 ends of every added edge. A word is *settled* if a line shows that it is not in S. A *derivation* is a complete set of such lines, the

@@ -20,8 +20,12 @@ adopted L004 and the **draft** L007, and on the statements (2.1) and (3.3) of Ro
 
 **Theorem T may rest on L021 instead.** The later draft [L021](draft-L021-one-foundation.md) proves the facts that Theorem T takes from
 section 1 of L010, but for the Walk Lemma, which is proved there, from (2.1) alone. With it neither L004 nor L007 nor (3.3) is needed for
-Theorem T. Section 2 would stay word for word; section 5 of L021 names the paragraphs that would change. For sections 3 and 4 nothing
-changes, as Lemma 1 of L012 is not in L021.
+Theorem T. Section 2 would stay word for word; section 5 of L021 names the paragraphs that would change.
+
+**Sections 3 and 4 may rest on L021 and L021b instead of L004, L007 and (3.3).** The draft
+[L021b](draft-L021b-foundation-for-lists.md), which continues L021, proves Lemma 1 of L012 on added edges and the use of symmetries in
+section 3 from L021, so from (2.1) alone. Of L012 the terms *word* and *drawable* and the ways to count are then still used, of L010
+the terms. No table changes; section 5 of L021b names the passages that would change.
 
 **Later: L018.** The draft [L018](draft-L018-ring-11-and-shorter.md) has shorter derivations by both columns of L012 (List / Word by word) for 11,
 13, 14, 26, 29, 31, 33, 115, 325, 326, 329 (59 / 100) and 567 (59 / 93). 14, 31, 325, 326, 329 and 567 are within 60 by List there, none by Word

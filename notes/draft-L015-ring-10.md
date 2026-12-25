@@ -17,6 +17,12 @@ and (b), Rule P, section 2 on symmetries, and its two ways to count. Section 1 o
 **drafts** L007 and L008, and on the statements of Robertson, Sanders, Seymour and Thomas (RSST), *The Four-Colour
 Theorem*, J. Combin. Theory Ser. B 70 (1997), as those drafts quote them. The paper was not opened.
 
+**The derivations may rest on L021 and L021b instead of L004, L007, L008 and (3.3).** The later draft
+[L021](draft-L021-one-foundation.md) and its continuation [L021b](draft-L021b-foundation-for-lists.md) prove all rules that
+the derivations use, the case steps and the tables of two sides included, from (2.1) alone. Of L012 the terms and the
+ways to count are then still used, of L010 the terms. No derivation changes; section 5 of L021b names the passages that
+would change. Section 8, on what cannot work, keeps its bases.
+
 *Words used without repeating them.* From L010: minimal counterexample, ring, S, proper, non-crossing, safe, C1, C3
 and C4, change edge, split, pattern, block of a pattern, window. From L012: configuration K with ring 1, …, 10, word,
 block of a merge, drawable, added edge, part, shape, S(L), symmetry. A *reducer* is a merge together with its added

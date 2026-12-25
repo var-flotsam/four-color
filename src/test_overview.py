@@ -241,7 +241,7 @@ def damage_hand(truth) -> None:
         put(i, 4, "## Nothing", f"{kind} {key}: another section")
         for q in quotes.split(" || "):
             put(i, 5, quotes.replace(q, q[:-1] + "#"), f"{kind} {key}: {q}")
-            path = mo.draft_path(key[:4])
+            path = mo.draft_path(mo.draft_of(key))
             text = DISK(path)
             there = re.search(r"\s+".join(map(re.escape, q.split())), text)
             need(there, "test", "quotation not found", q)

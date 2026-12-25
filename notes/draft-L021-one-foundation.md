@@ -430,7 +430,8 @@ section 1 of L011. These paragraphs would change:
 - **L011:** "What it rests on" at the top, and "By hand only" in section 9. (Section 1 there sends the reader to
   section 1 of L010 and can stay.)
 - **L014:** "What it rests on" at the top and "By hand only" in section 7, both for Theorem T only. Sections 3 and 4
-  use Lemma 1 of L012 on added edges, and go on resting on what L012 rests on.
+  use Lemma 1 of L012 on added edges, and go on resting on what L012 rests on, or on this text and its continuation
+  [L021b](draft-L021b-foundation-for-lists.md).
 - **Two places that refer to section 9 of L010:** the item "The same for all divisions into classes (L010, section 9)"
   in section 9 of L011, and the sentence "The same for all divisions into classes that do not cross (L010, section 9)"
   in section 7 of L014. If that section goes, they go with it, or refer to the classes of section 4 here. The first
@@ -619,7 +620,8 @@ nothing else. Theorems with a free size rest on their text alone for sizes beyon
 For the lists a program has read every line; a reader has to do so too.
 
 *Not treated.* Sections 3 and 4 of L014 and the drafts L012, L013, L015 and L018 use merges with added edges (Lemma 1
-of L012). They are not covered by Lemma 4 as it stands.
+of L012). They are not covered by Lemma 4 as it stands. The draft [L021b](draft-L021b-foundation-for-lists.md) continues
+this text with Lemmas 7 to 12 for the lists of L012, L015 and L018 and the case tables of L014.
 
 ## Prior work
 
@@ -692,3 +694,5 @@ the merges here, and its proofs were not built or judged. L010 and L011 name tha
 - *What his false copies showed.* Of 30 false changes 25 were refused. The others were the two of (3) and three of the
   prose: hypothesis (iii) of Lemma 4 cut out, a bound in Lemma 3 lowered, and the column "Lemmas used" of section 10
   falsified. These three would be accepted still, as section 9 says.
+- *Later:* two pointers to the continuation L021b, in section 5 (item L014) and at the end of section 10. Nothing else
+  was changed.
