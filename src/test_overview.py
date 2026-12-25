@@ -21,7 +21,7 @@ from collections import Counter
 from . import make_overview as mo
 from .make_overview import Rejected, collect, marked, need, numbers, table
 
-FOLDERS = ("added_edges", "case_steps", "case_steps_11", "case_tables")
+FOLDERS = ("added_edges", "case_steps", "case_steps_11", "case_steps_12", "case_tables")
 DISK = mo.read
 
 
@@ -130,7 +130,8 @@ def damage_tables(truth) -> None:
              ("L018", "SHORTER", ("Configuration", "Ring", "List", "Word by word")),
              ("L018", "ONE", ("Configuration", "Ring", "List", "Word by word")), ("L019", "MEMBERS", ("Configuration", "Here")),
              ("L022", "COUNTS WORDS", ("Theorem", "Members among the 633", "Lemmas")),
-             ("L022", "COUNTS LONG", ("Theorem", "Members among the 633", "Lemmas")))
+             ("L022", "COUNTS LONG", ("Theorem", "Members among the 633", "Lemmas")),
+             ("L023", "HEAD", ("Configuration", "List", "Word by word")), ("L023", "NEAR", ("Configuration", "List", "Word by word")))
     for name, mark, columns in reads:
         path = mo.draft_path(name)
         text = DISK(path)

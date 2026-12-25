@@ -320,6 +320,24 @@ n + 3 have been read since). Out of date in the same way are above: in `brief-28
 has read that", in `brief-31` "Nobody but the writer has read the mended form", and in `brief-30` what is
 said of the corrections made last in L021b and L022.
 
+`brief-32` (2026-12-25, no brief was written) adds the draft `notes/draft-L023-ring-12.md`: derivations at
+ring size 12 with merges, added edges, tables of sides and case steps, on L021 and L021b. 12 of the 175
+configurations of this ring size have one with at most 60 things to check by the column List: 92, 93, 99,
+100, 109, 177, 236, 383, 390, 391, 392 and 393. For 109, 177, 236, 390, 391, 392 and 393 it is the first
+within the limit in these drafts; 391 and 393 are exactly at 60. None is within 60 by Word by word, and a
+hand proof shows that none can be with one merge and added edges. Seven more are candidates (69, 98, 176,
+375, 376, 491, 508). For 13 configurations no merge with added edges can lead to a proof by the rules used.
+The draft also ranks all 175 by the fewest allowed words that do not extend; that these are the fewest rests
+on two enumerations that are not in the repository. 99, 100 and 383 were reported earlier by the public
+repository `github.com/jepatti/four-color`, and so were 98, 360, 361, 409, 421, 430 and 633, which have no
+short list here. The files are in `results/case_steps_12/` and `results/case_steps_12.csv`;
+`src/check_ring12.py` checks them and the text, `src/test_ring12.py` follows them a second way and damages
+them, and `src/check_foundation_lists.py` now covers them too. One reader went through an earlier form with
+separate programs and refuted no derivation and no count; the file as it stands has been read by nobody but
+the writer, and nobody has followed a derivation by pencil. In `notes/overview-of-proofs.md` the seven join
+step 9; the order of the steps is the same. A second search at this ring size, with places and Rule R, was
+still running and may add lists. Nothing here is adopted or counted as coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort

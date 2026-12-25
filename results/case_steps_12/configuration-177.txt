@@ -1,0 +1,106 @@
+configuration 177
+ring 12
+merge {1, 5, 7, 9, 11}
+added edges 2-4
+neighbours
+13: 15 7 16 17 18 1 14
+14: 2 19 15 13 1
+15: 6 7 13 14 19 22 5
+16: 8 9 20 17 13 7
+17: 18 13 16 20 21
+18: 12 1 13 17 21 11
+19: 14 2 3 22 15
+20: 9 10 21 17 16
+21: 18 17 20 10 11
+22: 19 3 4 5 15
+paths
+| 5, 8 different (C3) | 5, 15, 13, 16, 8 | ring 6; 14 |
+| 1, 5 merged (C4) | 1, 13, 15, 5 | 14; 16 |
+| 1, 7 merged (C4) | 1, 13, 7 | 14; 16 |
+| 1, 9 merged (C4) | 1, 13, 16, 9 | 14; 17 |
+| 1, 11 merged (C4) | 1, 18, 11 | 13; ring 12 |
+| 5, 7 merged (C4) | 5, 15, 7 | ring 6; 13 |
+| 5, 9 merged (C4) | 5, 15, 13, 16, 9 | ring 7 and 8; 14, 17 |
+| 5, 11 merged (C4) | 5, 15, 13, 18, 11 | 16, 17; 14, 19 |
+| 7, 9 merged (C4) | 7, 16, 9 | ring 8; 13 |
+| 7, 11 merged (C4) | 7, 13, 18, 11 | 16; 14 |
+| 9, 11 merged (C4) | 9, 20, 21, 11 | ring 10; 13 |
+| 2, 4 different (C3) | 2, 19, 22, 4 | ring 3; 13 |
+| 2, 5 different (C3) | 2, 14, 15, 5 | 19; 13 |
+| 2, 7 different (C3) | 2, 14, 13, 7 | 15; 16 |
+| 2, 9 different (C3) | 2, 14, 13, 16, 9 | 15; 17 |
+| 2, 11 different (C3) | 2, 14, 13, 18, 11 | 15; ring 1 |
+condition (b)
+2-4 and {1, 5, 7, 9, 11}: 2
+sides
+cut 13
+side 14 15 19 22, arc 1 2 3 4 5 6 7
+row abacaba
+   b by part 19 22, colours 13 = b, 14 = d, 15 = c, ring 14 2 3 4 5 15 shows dbacac: P1 (as cacdba, read 4 5 6 1 2 3)
+   d by part 14 19 22, colours 13 = d, 15 = c, ring 13 1 2 3 4 5 15 shows dabacac: P4 (as acabadc, read 6 5 4 3 2 1 7)
+row abacaca
+   c with dbcd
+row abacada
+   c with dbcd
+row abcdaba
+   b with cdab
+row abcdaca
+   b with cdab
+row abcdada
+   b with dcab
+side 16 17 18 20 21, arc 7 8 9 10 11 12 1
+row abababa
+   b with caddc
+   c by part 17 20, colours 13 = c, 16 = d, 18 = d, 21 = c, ring 18 13 16 9 10 21 shows dcdabc: P1 (as abacdb)
+row ababaca
+   b with caddc
+   c with dabcd
+   d with cabdc
+row abacaba
+   b with cacbd
+   d with cacbd
+row abacaca
+   b with caddb
+   c with dabbd
+   d with cabbd
+row abacada
+   b with cacbd
+   c with dabbd
+   d with cabbd
+left over
+   abacabacacac abacacabacab abacacadacad abacadabacab abacadadacad abcdabacabac abcdabadabad abcdacacabac abcdacadabad abcdadacabac
+   abcdadadabad
+list
+part 17 20, colours 13 = b, 14 = d, 15 = a, 16 = a, 18 = a, 19 = c, 21 = b, 22 = b, ring 18 13 16 9 10 21 shows abacdb: P1
+ 1. abcacbacacac  as cbdcdbcdcdcd (helper)
+part 19 22, colours 13 = b, 14 = a, 15 = d, 16 = d, 17 = c, 18 = d, 20 = b, 21 = a, ring 14 2 3 4 5 15 shows abcdcd: P1 (as dcdabc, read 4 5 6 1 2 3)
+ 2. abacadabacab  as cbcdcacbcdcb
+ 3. abacadadacad  as cbcdcacacdca
+part 14 19, colours 13 = c, 15 = a, 16 = b, 17 = d, 18 = b, 20 = a, 21 = c, 22 = b, ring 3 22 15 13 1 2 shows abacdb: P1
+ 4. abcdabacabac  as dbacdbdadbda
+ 5. abcdabadabad  as dbacdbdcdbdc
+ 6. abcdadacabac  as dbacdcdadbda
+ 7. abcdadadabad  as dbacdcdcdbdc
+part 19 22, colours 13 = c, 14 = a, 15 = b, 16 = b, 17 = d, 18 = b, 20 = a, 21 = c, ring 14 2 3 4 5 15 shows abacdb: P1
+ 8. abcdacacabac  as dbacdadadbda
+ 9. abcdacadabad  as dbacdadcdbdc
+10. abacabacacac  split ac | bd, k = 2, window
+     2                        adacabacacac  E cbdbadcdbb
+     3 4 5                    abcacbacacac  entry 1
+11. abacacadacad  split ad | bc, cases
+     if 2 ~ 4: swap D(3)
+        E bcdcacabdb: abdcacadacad
+     if 3 ~ 5: swap D(4)
+        E dcbbacddbc: ababacadacad
+     if 7 ~ 11: swap D(10)
+        E cdbbabccdd: abacacadabad
+     otherwise: swap D(11)
+        E badcaccdbb: dbdcacadacda, dbacacadacda
+12. abacacabacab  split ac | bd, k = 3, window
+     2                        adacacabacab  entry 11 (as abacacadacad)
+     3 4 5 6 7                abcacacbacab  E bcddacabdb
+     8                        abacacadacab  E cdbbadcdbd
+count
+16 pairs, 20 cells, 1 (no word is missing), 14 lines, 6 lines of P1, P3, P4: 57
+word by word: 193
+word by word, colourings and cells in place of words: 62

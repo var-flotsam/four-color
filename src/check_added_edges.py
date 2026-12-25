@@ -185,7 +185,8 @@ def lines_of(text: str) -> list[str]:
     return [x for x in text.split("\n") if x.strip() and not x.startswith("#")]
 
 
-def read_proof(text: str) -> Proof:
+def read_proof(text: str, entries_of=read_entries) -> Proof:
+    """entries_of: the reader of the section "list"; only src/ring12_lists.py gives another one."""
     lines = lines_of(text)
     need(len(lines) > 5, "format", "too short")
     m = [re.fullmatch(p, x) for p, x in zip(
@@ -204,7 +205,7 @@ def read_proof(text: str) -> Proof:
             now.append(ln)
     need(list(sections) == [s for s in SECTIONS if s in sections]
          and set(SECTIONS) - set(sections) <= {"condition (b)", "by symmetry"}, "format", f"sections {list(sections)}")
-    entries, groups = read_entries(sections["list"], "")
+    entries, groups = entries_of(sections["list"], "")
     return Proof(int(m[0][1]), int(m[1][1]), merge, edges, sections, entries, groups)
 
 
@@ -437,9 +438,11 @@ def check_words(disc: Disc, words: list[str], lines, left) -> tuple[int, int]:
     return len(done), colourings
 
 
-def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool | None = None, paths=check_paths) -> dict:
+def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool | None = None, paths=check_paths,
+                step=check_step) -> dict:
     """Everything in a file. Returns the numbers for the table. candidate: is it said to have more than LIMIT things to
-    check? If this is not given, the lists CANDIDATES of L012 decide. paths: the check of the section "paths"."""
+    check? If this is not given, the lists CANDIDATES of L012 decide. paths: the check of the section "paths". step: the check
+    of one Kempe step of the list."""
     r, s = c.r, p.sections
     need(p.ring == r >= 6, "ring", str(p.index))
     lists = read_lists(s["neighbours"])
@@ -470,7 +473,7 @@ def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool |
             used |= lemmas[e.rule.lemma].uses
             in_groups += 1
         else:
-            check_step(disc, e, earlier, what)
+            step(disc, e, earlier, what)
             swaps += e.k
         need(e.helper == (e.word not in left), "helper", what)
         if not e.helper:

@@ -286,7 +286,10 @@ def compact_list(lines) -> list[str]:
         else:
             while j < len(lines) and lines[j].startswith("     "):
                 j += 1
-            out += wrapped([re.sub("  +", " -> ", x.strip()) for x in lines[i + 1:j]], re.sub("  +", " ", ln.strip()) + ": ", "      ")
+            if re.search(r", cases( \(helper\))?$", ln):       # a case step in a list, only in L023
+                out += compact_steps([re.sub("  +", " ", ln.strip()), *lines[i + 1:j]])
+            else:
+                out += wrapped([re.sub("  +", " -> ", x.strip()) for x in lines[i + 1:j]], re.sub("  +", " ", ln.strip()) + ": ", "      ")
         i = j
     return out
 

@@ -108,8 +108,12 @@ def follow_part(plane: Plane, text: str, library: dict, spots: dict | None = Non
     return set(part), colour, ring, word, name
 
 
-def follow_step(plane: Plane, words, body, target, library: dict, turns: bool = True) -> int:
-    """Follows a case step. Returns the number of results."""
+SPLITS = {"ab | cd": "abcd", "ac | bd": "acbd", "ad | bc": "adbc"}
+
+
+def follow_step(plane: Plane, words, body, target, library: dict, turns: bool = True, split: str = "ab | cd") -> int:
+    """Follows a case step. Returns the number of results. split: always ab | cd in L018, any of the three in L023."""
+    there, back = str.maketrans(SPLITS[split], "abcd"), str.maketrans("abcd", SPLITS[split])
     cases: list = []
     for ln in body:
         if ln.startswith("        "):
@@ -124,10 +128,10 @@ def follow_step(plane: Plane, words, body, target, library: dict, turns: bool = 
     right(cases and all(c[0][1] for c in cases[:-1]) and not cases[-1][0][1], "the last case, and only this one, has no condition")
     got, pairs = [set() for _ in cases], set()
     for w in words:
-        for p in second_patterns(w):
+        for p in second_patterns(w.translate(there)):
             for (m, blocks, _), some in zip(cases, got):
                 if not m[1] or (p[int(m[1]) - 1] == p[int(m[3]) - 1]) == (m[2] == "~"):
-                    v = exchanged(w, p, blocks)
+                    v = exchanged(w.translate(there), p, blocks).translate(back)
                     some.add(v)
                     pairs.add((w, form(v)))
                     break
@@ -151,9 +155,6 @@ def follow_step(plane: Plane, words, body, target, library: dict, turns: bool = 
                     said.append(w)
         right(some and sorted(said) == sorted(some), m[0], "results", sorted(set(said) ^ some))
     return len(pairs)
-
-
-SPLITS = {"ab | cd": "abcd", "ac | bd": "acbd", "ad | bc": "adbc"}
 
 
 def follow_swaps(plane: Plane, w: str, split: str, k: int, body, target) -> int:
@@ -367,7 +368,7 @@ def follow_file(cfgs, text: str, library: dict) -> dict:
         if head.startswith("part "):
             rule, parts = follow_part(plane, head[5:], library), parts + 1
             continue
-        m = re.fullmatch(r" ?(\d+)\. ([abcd]+)(?:  as ([abcd]+)|  split (.+), k = (\d+), (?:window|fan|tail family))?( \(helper\))?", head)
+        m = re.fullmatch(r" ?(\d+)\. ([abcd]+)(?:  as ([abcd]+)|  split (.+), (?:k = (\d+), (?:window|fan|tail family)|cases))?( \(helper\))?", head)
         right(m and int(m[1]) == len(known) + 1, head)
         w = m[2]
         right(form(w) == w and len(w) == q and not plane.extends(w) and all({w} != x for x in known.values()), head)
@@ -378,7 +379,7 @@ def follow_file(cfgs, text: str, library: dict) -> dict:
                     right(maps(library[name]["plane"].lists, lists, range(1, q + 1)), "shape", name)
                     return {library[name]["word"]}
                 return target(name)
-            lines += follow_swaps(plane, w, m[4], int(m[5]), body, to)
+            lines += follow_swaps(plane, w, m[4], int(m[5]), body, to) if m[5] else follow_step(plane, [w], body, target, library, True, m[4])
         else:
             right(rule and form(m[3] or w) == w and not body, head)
             settle(rule, m[3] or w)
@@ -658,7 +659,8 @@ def one_line(lines: list, i: int, new: str | None) -> str:
     return "\n".join(lines[:i] + ([] if new is None else [new]) + lines[i + 1:])
 
 
-def damage_file(cfgs, name: str, text: str, lemmas, library, rng, often: float) -> None:
+def damage_file(cfgs, name: str, text: str, lemmas, library, rng, often: float, check=main.check_file) -> None:
+    """check: the checker of the file; src/test_ring12.py gives its own."""
     lines = text.rstrip("\n").split("\n")
     section = "head"
     blind = {"paths", "condition (b)", "neighbours", "head"}
@@ -666,7 +668,7 @@ def damage_file(cfgs, name: str, text: str, lemmas, library, rng, often: float) 
         if ln in HEADS:
             section = ln
             t = one_line(lines, i, None)
-            refused(lambda: main.check_file(cfgs, name, t, lemmas), {"format", "words", "path", "count", "sides", "condition (b)", "index",
+            refused(lambda: check(cfgs, name, t, lemmas), {"format", "words", "path", "count", "sides", "condition (b)", "index",
                                                                     "colouring", "row", "neighbours", "pairs"},
                     f"{section}: name deleted: {name}")
             continue
@@ -674,10 +676,10 @@ def damage_file(cfgs, name: str, text: str, lemmas, library, rng, often: float) 
             if new == ln or section not in blind and rng.random() > often:
                 continue
             t = one_line(lines, i, new)
-            refused(lambda: main.check_file(cfgs, name, t, lemmas), reasons, f"{section}: {what}: {name}: {ln!r} -> {new!r}",
+            refused(lambda: check(cfgs, name, t, lemmas), reasons, f"{section}: {what}: {name}: {ln!r} -> {new!r}",
                     None if section in blind else lambda: follow_file(cfgs, t, library), rng.random() < 0.15)
     wrong = name.replace(re.search(r"\d{3}", name)[0], "001")
-    refused(lambda: main.check_file(cfgs, wrong, text, lemmas), {"format"}, f"head: name of the file: {name}")
+    refused(lambda: check(cfgs, wrong, text, lemmas), {"format"}, f"head: name of the file: {name}")
 
 
 def damage_library(text: str, read, rng, name: str) -> None:

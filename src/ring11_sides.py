@@ -179,15 +179,15 @@ def check_colourings(disc: Disc, lines, words, left) -> tuple[int, set]:
     return n, shown
 
 
-def check_sides(c: Config, text: str, lemmas) -> dict:
-    """Everything in a file with a table of sides."""
+def check_sides(c: Config, text: str, lemmas, entries_of=A.read_entries, step=A.check_step) -> dict:
+    """Everything in a file with a table of sides. entries_of, step: as in src/check_added_edges.py."""
     r = c.r
     need("\nsides\n" in text and "\nwords\n" not in text, "format", "sections")
     body, first = split_colourings(text.rstrip("\n"))
     body, _, kinder = body.rpartition("\n")
     need(m := re.fullmatch(re.escape(KINDER) + r"(\d+)", kinder), "format", kinder)
     kinder = int(m[1])
-    p = A.read_proof(body.replace("\nsides\n", "\nwords\n"))
+    p = A.read_proof(body.replace("\nsides\n", "\nwords\n"), entries_of)
     s = p.sections
     need(p.ring == r >= 6, "ring", str(p.index))
     lists = A.read_lists(s["neighbours"])
@@ -226,7 +226,7 @@ def check_sides(c: Config, text: str, lemmas) -> dict:
             used |= lemmas[e.rule.lemma].uses
             by_part += 1
         else:
-            A.check_step(disc, e, earlier, what)
+            step(disc, e, earlier, what)
             swaps += e.k
         need(e.helper == (e.word not in left), "helper", what)
         earlier[e.name] = e.word

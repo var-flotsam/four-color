@@ -1,17 +1,19 @@
-"""Check the finite steps of the draft L021b (notes/draft-L021b-foundation-for-lists.md): the lists of L012, L015 and L018 and the case
-tables of L014 rest on L021 and L021b.
+"""Check the finite steps of the draft L021b (notes/draft-L021b-foundation-for-lists.md): the lists of L012, L015 and L018, the case
+tables of L014 and the lists of L023 (ring size 12, results/case_steps_12) rest on L021 and L021b.
 
 Usage:
   python -m src.check_foundation_lists [part ...]     under a minute; without a name all parts in this order:
 
-  lists      (K1) to (K5) for the 633 free completions, and each is a shape; all 125 files with a complete list or case table: the rows of
-             paths, the conditions of Lemma 7, the smallest sets J of Lemma 8, and every line and every allowed word by Lemmas 10 and 11
-  real       Lemmas 7, 8 and 9 on 480 random triangulations in which these configurations appear (tests, not proofs)
+  lists      (K1) to (K5) for the 633 free completions, and each is a shape; all 125 files of L012, L014, L015 and L018 with a complete list or
+             case table, and then the 19 of L023: the rows of paths, the conditions of Lemma 7, the smallest sets J of Lemma 8, and every
+             line and every allowed word by Lemmas 10 and 11
+  real       Lemmas 7, 8 and 9 on 480 random triangulations in which these configurations appear, and on 144 for L023 (tests, not proofs)
   passages   section 5: every quotation stands in the draft named, and no paragraph that names an old base is missing
   credit     the paragraph "Prior work": members of families of the outside repository, from notes/outside-families.md
-  text       the tables of the draft between the marks BEGIN and END, and the numbers in it
+  text       the tables of the draft between the marks BEGIN and END, and the numbers in it; in L023 the table SETS and the numbers of
+             this program
 
-Exit code 0 only if all is right. The tools are in src/foundation_lists.py. Only the generator of triangulations and the reader of the
+The two groups are counted apart, so L021b keeps its numbers. Exit code 0 only if all is right. The tools are in src/foundation_lists.py. Only the generator of triangulations and the reader of the
 note are taken from src/foundation.py and src/check_foundation.py. The prose of the draft is read by no program, and Lemmas 7 to 12 are
 hand proofs.
 """
@@ -35,8 +37,11 @@ LIMIT = 60
 # folder of results/, name of its library
 FOLDERS = (("added_edges", "added"), ("case_steps", "steps10"), ("case_steps_11", "ring11"), ("case_steps_11/near", "near"),
            ("case_steps_11/steps", "steps11"))
+# the files of L023, counted apart; a further folder of lists of ring size 12 belongs here
+FOLDERS_12 = (("case_steps_12", "ring12"), ("case_steps_12/near", "near12"))
+TEXT_12 = REPO / "notes" / "draft-L023-ring-12.md"
 DRAFT = {"added_edges": "L012", "case_steps": "L015", "case_steps_11": "L018", "case_steps_11/near": "L018",
-         "case_steps_11/steps": "L018", "case_tables": "L014"}
+         "case_steps_11/steps": "L018", "case_tables": "L014", "case_steps_12": "L023", "case_steps_12/near": "L023"}
 DRAFTS = ("L012", "L014", "L015", "L018")
 FOUND: dict = {}                    # what the parts compute for the draft; part_text compares
 
@@ -44,7 +49,7 @@ FOUND: dict = {}                    # what the parts compute for the draft; part
 # ------------------------------------------------------------------------------------------------ the files of the lists
 def libraries():
     out = {}
-    for d, k in FOLDERS:
+    for d, k in FOLDERS + FOLDERS_12:
         out[k] = T.read_library((RES / d / "parts.txt").read_text(encoding="utf-8"))[0]
     out["L013"] = T.read_library((RES / "added_edges/L013-parts.txt").read_text(encoding="utf-8"), out["added"])[0]
     return out
@@ -57,6 +62,12 @@ def files():
                 yield d, ("L013" if f.name.startswith("L013") else k), f
     for f in sorted((RES / "case_tables").glob("*.txt")):
         yield "case_tables", None, f
+
+
+def files_12():
+    for d, k in FOLDERS_12:
+        for f in sorted((RES / d).glob("configuration-*.txt")):
+            yield d, k, f
 
 
 def printed_list_count(d, text):
@@ -126,23 +137,11 @@ def show(b):
     return "{" + ", ".join(map(str, b)) + "}"
 
 
-def part_lists(C):
-    for c in C.values():
-        T.check_completion(c)
-        T.completion(c).check()
-        check_links(c)
-    libs = libraries()
-    print("free completions: (K1) to (K5), and each is a shape:", len(C))
-    print("in all of them two neighbours of a vertex of K are adjacent only if they follow each other in its list")
-    print("lemmas on parts, all lines:", {k: len(v) for k, v in libs.items()})
-    # column D of the overview
-    over = (REPO / "notes" / "overview-of-proofs.md").read_text(encoding="utf-8")
-    listed = {int(m[1]): (int(m[2]), m[3]) for m in
-              re.finditer(r"^\| (\d+) \| \d+ \| [A-E] \|[^|]*\|[^|]*\| \*\*(\d+)\*\* \((L\d+)\) \|", over, re.M)}
-    need(len(listed) == 36, f"overview: {len(listed)}")
+def survey(C, libs, some):
+    """All files of one group: every row of paths, the conditions of Lemma 7, the sets J of Lemma 8, every line, every allowed word."""
     table, total, parts, twice, used = [], Counter(), set(), set(), Counter()
     have, none, other, turns = {}, [], [], set()
-    for d, k, f in files():
+    for d, k, f in some:
         text = f.read_text(encoding="utf-8")
         number, merge, edges, paths, ends = reducer_of(text)
         c, name = C[number], f"{d}/{f.name}"
@@ -162,14 +161,14 @@ def part_lists(C):
         else:
             none.append((number, name, n))
         more = extra_rows(c, merge, J, rows) if J else []
-        total.update({"files": 1, "rows": len(rows)})
+        total.update({"files": 1, "rows": len(rows), "case steps": book.cases, "sets J": bool(J), "asks for more": bool(more)})
         if n > LIMIT or d == "case_tables":
             continue
         if f.name.startswith("L013"):
             other.append((f.name, n, len(rows), words, {show(b): x for b, x in (J or {}).items()}, more))
             continue
         need(not more, f"{name}: Lemma 8 asks for pairs without a row: {more}")
-        total.update({"short": 1, "short rows": len(rows), "tests": tests, "words": words})
+        total.update({"short": 1, "short rows": len(rows), "tests": tests, "words": words, "short case steps": book.cases})
         used.update(book.used)
         for p in book.parts:
             parts.add((number, *p))
@@ -182,35 +181,72 @@ def part_lists(C):
             same[0][2].append(f"{DRAFT[d]} {n}")
         else:
             table.append((key, J, [f"{DRAFT[d]} {n}"]))
-    need(set(have) == set(listed), "the configurations of column D of the overview and of the files")
-    for number, x in listed.items():
-        need(min(have[number])[0] == x[0] and x in have[number], f"the overview and the files differ for {number}")
     own = {(number, frozenset(p)) for number, p, _ in parts}
-    print(f"files with a complete list, every line and every allowed word: {total['files']} with {total['rows']} rows of paths")
-    print(f"of these with at most {LIMIT} by List in L012, L015, L018: {total['short']} files, {len(have)} configurations, "
-          f"{total['short rows']} rows, {total['tests']} tests for two unmerged ends, {total['words']} allowed words")
-    print("uses of the rules in them:", dict(used))
+    print("uses of the rules in the lists within the limit:", dict(used))
     print(f"Rule P in them: {len(own)} different parts (configuration and set of vertices), {len(parts)} if a part counts again for each order in "
           f"which its ring is read; a ring that names a vertex twice: {len(twice)}")
-    print(f"a list of L013 with at most {LIMIT}, not counted above (file, List, rows, allowed words, sets J, pairs to add):", other)
-    need([x[:2] for x in other] == [("L013-567.txt", 60)] and other[0][4] and not other[0][5], "lists of L013 within the limit")
-    print(f"printed symmetries of the case tables and of the sections 'symmetry', all placings: {len(turns)} in {len({a for a, _ in turns})} files")
     print("no sets J for Lemma 8:", none)
+    return {"table": sorted(table, key=lambda x: x[0]), "total": total, "parts": parts, "own": own, "have": have, "none": none, "other": other,
+            "turns": turns}
+
+
+def sets_table(table):
     lines = ["| Configuration | Merge; added edges | Lists (draft, List) | Sets J of Lemma 8 |", "|---|---|---|---|"]
-    for (number, merge, edges), J, where in sorted(table, key=lambda x: x[0]):
+    for (number, merge, edges), J, where in table:
         red = ", ".join(map(show, merge)) + "; " + (", ".join(f"{x}–{y}" for x, y in edges) or "none")
         sets = "**none exist**" if J is None else "; ".join(
             (show(b) if len(b) > 1 else str(b[0])) + ": " + ", ".join(map(str, x)) for b, x in J.items())
         lines.append(f"| {number} | {red} | {', '.join(where)} | {sets} |")
-    FOUND["SETS"] = "\n".join(lines)
+    return "\n".join(lines)
+
+
+def part_lists(C):
+    for c in C.values():
+        T.check_completion(c)
+        T.completion(c).check()
+        check_links(c)
+    libs = libraries()
+    print("free completions: (K1) to (K5), and each is a shape:", len(C))
+    print("in all of them two neighbours of a vertex of K are adjacent only if they follow each other in its list")
+    print("lemmas on parts, all lines:", {k: len(v) for k, v in libs.items()})
+    # column D of the overview
+    over = (REPO / "notes" / "overview-of-proofs.md").read_text(encoding="utf-8")
+    listed = {int(m[1]): (int(m[2]), m[3]) for m in
+              re.finditer(r"^\| (\d+) \| \d+ \| [A-E] \|[^|]*\|[^|]*\| \*\*(\d+)\*\* \((L\d+)\) \|", over, re.M)}
+    x = survey(C, libs, files())
+    total, have, other, turns, table = (x[k] for k in ("total", "have", "other", "turns", "table"))
+    print(f"files with a complete list, every line and every allowed word: {total['files']} with {total['rows']} rows of paths")
+    print(f"of these with at most {LIMIT} by List in L012, L015, L018: {total['short']} files, {len(have)} configurations, "
+          f"{total['short rows']} rows, {total['tests']} tests for two unmerged ends, {total['words']} allowed words")
+    print(f"a list of L013 with at most {LIMIT}, not counted above (file, List, rows, allowed words, sets J, pairs to add):", other)
+    need([y[:2] for y in other] == [("L013-567.txt", 60)] and other[0][4] and not other[0][5], "lists of L013 within the limit")
+    print(f"printed symmetries of the case tables and of the sections 'symmetry', all placings: {len(turns)} in {len({a for a, _ in turns})} files")
+    FOUND["SETS"] = sets_table(table)
     FOUND["configurations"] = sorted(have)
     FOUND["numbers"] = [f"all {total['files']} files", f"All {total['rows']} rows", f"are {total['short']} files for the {len(have)} configurations",
                         f"{total['short rows']} rows", f"{total['tests']} tests for two unmerged ends", f"{total['words']} allowed words",
-                        f"{len(own)} different parts", f"({len(parts)} if a part counts again", f"The {len(turns)} printed symmetries",
+                        f"{len(x['own'])} different parts", f"({len(x['parts'])} if a part counts again", f"The {len(turns)} printed symmetries",
                         f"({len({a for a, _ in turns})} files)",
-                        "The unmerged carriers are " + ", ".join(f"{b[0]} in {k[0]}" for k, J, _ in sorted(table, key=lambda x: x[0]) for b in J or () if len(b) == 1) + ".",
-                        *(f"For {i} the other list ({where[0].split()[1]} by List) has sets J" for i in {x[0] for x in none if x[2] <= LIMIT}
+                        "The unmerged carriers are " + ", ".join(f"{b[0]} in {k[0]}" for k, J, _ in table for b in J or () if len(b) == 1) + ".",
+                        *(f"For {i} the other list ({where[0].split()[1]} by List) has sets J" for i in {y[0] for y in x["none"] if y[2] <= LIMIT}
                           for k, J, where in table if k[0] == i and J)]
+    print("-- the files of L023")
+    y = survey(C, libs, files_12())
+    total, new = y["total"], y["have"]
+    need(total["sets J"] == total["files"] and not total["asks for more"] and not y["turns"] and not y["other"], "L023: the sets J")
+    print(f"files, every line and every allowed word: {total['files']} with {total['rows']} rows of paths and {total['case steps']} case steps in a list; "
+          f"with at most {LIMIT} by List: {total['short']} files, {len(new)} configurations, {total['short rows']} rows, {total['tests']} tests for two "
+          f"unmerged ends, {total['words']} allowed words, {total['short case steps']} case steps")
+    FOUND["SETS 12"] = sets_table(y["table"])
+    FOUND["numbers 12"] = [f"all {total['files']} files", f"{total['rows']} rows of paths", f"{total['short']} files with at most {LIMIT} by List",
+                           f"{total['short rows']} rows", f"{total['tests']} tests for two unmerged ends", f"{total['words']} allowed words",
+                           f"{len(y['own'])} different parts", f"{total['short case steps']} case steps"]
+    # both groups against the overview
+    both = {i: have.get(i, []) + new.get(i, []) for i in {*have, *new}}
+    need(set(both) == set(listed), f"the configurations of column D of the overview and of the files: {sorted(set(both) ^ set(listed))}")
+    for number, z in listed.items():
+        need(min(both[number])[0] == z[0] and z in both[number], f"the overview and the files differ for {number}")
+    print(f"column D of the overview: the same {len(listed)} configurations with the same numbers")
 
 
 # ------------------------------------------------------------------------------------------------ real: tests on triangulations
@@ -389,10 +425,10 @@ def test_sets(c, s, ell, merge, edges, J):
     N["contractions with sets J"] += 1
 
 
-def part_real(C):
+def tests_on_triangulations(C, some):
     D, rng, seen = F.read_data(), random.Random(3), set()
     N.clear()
-    for d, _, f in files():
+    for d, _, f in some:
         text = f.read_text(encoding="utf-8")
         number, merge, edges, _, _ = reducer_of(text)
         if (number, merge, edges) in seen or printed_list_count(d, text) > LIMIT:
@@ -418,6 +454,12 @@ def part_real(C):
     print(", ".join(f"{k}: {v}" for k, v in N.items()))
     need(all(N[k] for k in ("orders at h", "blocks with a shared image", "merges in the hole", "contractions with sets J",
                           "parts with a shared image")), "a kind of test did not occur")
+
+
+def part_real(C):
+    tests_on_triangulations(C, files_12())
+    FOUND["real 12"] = [f"on {N['triangulations']} random triangulations", f"{N['with a shared image']} of them with ring vertices that share an image"]
+    tests_on_triangulations(C, files())
     FOUND["real"] = [f"on {N['triangulations']} random triangulations", f"{N['with a shared image']} of them with ring vertices that share an image",
                      f"for {N['parts placed']} placed parts, {N['parts with a shared image']} of them with a shared image",
                      f"in the {N['merges in the hole']} cases in which the images satisfy the conditions",
@@ -516,12 +558,17 @@ def compare_text(text, found):
         need((REPO / x).exists(), f"text: {x} does not exist")
 
 
+def found_12():
+    return {k.removesuffix(" 12"): v for k, v in FOUND.items() if k.endswith(" 12")}
+
+
 def part_text(C):
     for need_of, part in (("SETS", part_lists), ("real", part_real), ("CREDIT", part_credit)):
         if need_of not in FOUND:
             part(C)
     compare_text(TEXT.read_text(encoding="utf-8"), FOUND)
-    print("text: the tables SETS and CREDIT, the numbers and the names of files agree")
+    compare_text(TEXT_12.read_text(encoding="utf-8"), found_12())
+    print("text: the tables SETS and CREDIT, the numbers and the names of files agree; in L023 the table SETS and the numbers")
 
 
 PARTS = {"lists": part_lists, "real": part_real, "passages": part_passages, "credit": part_credit, "text": part_text}

@@ -613,6 +613,9 @@ count is larger than the number in L010. What L010 has rests on less: no added e
 349 and 350 (34 / 99 each; by List, Word by word the same) and 355 (45 / 111). It proves by hand that on a ring of 11 vertices no merge with added
 edges can stay within 60 word by word (its Lemma 2).
 
+**Later: L023.** The draft [L023](draft-L023-ring-12.md) has shorter derivations for two of ring size 12 that are only candidates here: 236 (58 / 202)
+and 390 (52 / 193). For 383 it has the same two counts as here.
+
 These lists are complete and checked line by line in the same way as those above, but they have more than about 60 things to
 check. By the standard set for this work they are candidates, not results. The numbers are the two counts.
 

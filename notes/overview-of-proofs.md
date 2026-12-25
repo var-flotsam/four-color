@@ -1,6 +1,6 @@
 # Overview: what the drafts settle, and what could be adopted
 
-**Status:** a collection, not a proof. It is made by `python -m src.make_overview` from the tables of the drafts L007 to L022 with L021b,
+**Status:** a collection, not a proof. It is made by `python -m src.make_overview` from the tables of the drafts L007 to L023 with L021b,
 and nothing here has been proved or checked again. **Nothing here is counted as coverage.** Coverage is decided in `lemmas/` and is now 7
 of 633: configurations 1, 2, 5, 8, 19, 77, 99. **Whether anything is adopted, and in which order, is the collaborator's decision.**
 Section 6 is a proposal and nothing more.
@@ -59,10 +59,10 @@ word by word" is the part of D that is within the limit by the stricter column t
 | 9 | 8 | – | 3 | 3 | 6 | 3 | 3 | 1 | – |
 | 10 | 31 | 2 | 6 | 4 | 14 | 3 | 6 | 14 | 1 |
 | 11 | 81 | – | 9 | 1 | 12 | – | 11 | 55 | 2 |
-| 12 | 175 | 1 | 3 | 1 | 1 | – | 4 | 2 | 164 |
+| 12 | 175 | 1 | 3 | 1 | 12 | – | 4 | 6 | 153 |
 | 13 | 194 | – | 3 | – | – | – | 4 | – | 187 |
 | 14 | 137 | – | – | – | – | – | – | – | 137 |
-| all | 633 | 7 | 27 | 10 | 36 | 9 | 31 | 72 | 491 |
+| all | 633 | 7 | 27 | 10 | 47 | 9 | 31 | 76 | 480 |
 
 ## 3. Every configuration with more than a candidate
 
@@ -125,14 +125,21 @@ the order of this page, from words to tables, and no verdict. Bold: at most 60.
 | 572 | 11 | E |  | L019 Theorem 5 | 71 (L018) | 139 (L018) |
 | 583 | 11 | D |  | L019 Theorem 2 | **49** (L018) | 141 (L018) |
 | 622 | 11 | B | L016 Theorem O |  | 100 (L018) | 154 (L013) |
-| 92 | 12 | B | L010 Theorem C [30]; L014 Theorem T [35]; L022 Theorem 3 |  |  |  |
-| 93 | 12 | B | L010 Theorem C [30]; L014 Theorem T [35]; L022 Theorem 2 |  |  |  |
-| 99 | 12 | A | L006 |  |  |  |
-| 100 | 12 | B | L009 |  |  |  |
+| 92 | 12 | B | L010 Theorem C [30]; L014 Theorem T [35]; L022 Theorem 3 |  | **51** (L023) | 184 (L023) |
+| 93 | 12 | B | L010 Theorem C [30]; L014 Theorem T [35]; L022 Theorem 2 |  | **50** (L023) | 184 (L023) |
+| 99 | 12 | A | L006 |  | **24** (L023) | 138 (L023) |
+| 100 | 12 | B | L009 |  | **33** (L023) | 142 (L023) |
+| 109 | 12 | D |  |  | **44** (L023) | 190 (L023) |
+| 177 | 12 | D |  |  | **57** (L023) | 193 (L023) |
+| 236 | 12 | D |  |  | **58** (L023) | 202 (L023) |
 | 366 | 12 | E |  | L022 Theorem 14 |  |  |
 | 383 | 12 | C |  | L010 Theorem D [59] | **38** (L012) | 181 (L012) |
+| 390 | 12 | D |  |  | **52** (L023) | 193 (L023) |
+| 391 | 12 | D |  |  | **60** (L023) | 200 (L023) |
+| 392 | 12 | D |  |  | **48** (L023) | 238 (L023) |
+| 393 | 12 | D |  |  | **60** (L023) | 200 (L023) |
 | 409 | 12 | E |  | L022 Theorem 12 |  |  |
-| 491 | 12 | E |  | L022 Theorem 20 |  |  |
+| 491 | 12 | E |  | L022 Theorem 20 | 65 (L023) | 268 (L023) |
 | 633 | 12 | E |  | L017 Theorem V; L020 Theorem V |  |  |
 | 107 | 13 | B | L011 Theorem F [46]; L014 Theorem T [48] |  |  |  |
 | 108 | 13 | B | L011 Theorem F [46]; L014 Theorem T [48] |  |  |  |
@@ -158,16 +165,18 @@ the order of this page, from words to tables, and no verdict. Bold: at most 60.
   440), 331 (173 / 259), 332 (272 / 399), 335 (229 / 315), 336 (128 / 219), 337 (184 / 280), 338 (388 / 510), 339 (177 / 260), 340 (267 /
   357), 341 (191 / 268), 342 (201 / 310), 402 (184 / 275), 403 (253 / 352), 404 (1044 / 1190), 427 (226 / 319), 568 (111 / 155), 570 (287
   / 379), 571 (299 / 362).
-- **Only a candidate, ring size 12** (L012): 236 (64 / 208), 390 (78 / 215).
+- **Only a candidate, ring size 12** (L023): 69 (86 / 273), 98 (72 / 178), 176 (100 / 229), 375 (100 / 232), 376 (98 / 233), 508 (96 /
+  295).
 - *Counts copied* means: the list is not in the repository, only its two counts are, so it cannot be read or checked from here (one reader
   of L018 had it). That is so for 57 configurations of ring size 11, the ones above and 17, 18, 405, 424, 425, for which section 3 gives
   the copied counts.
-- **Ring sizes 12 to 14** are nearly untouched: 488 of 506 configurations have only a long list, of at least 210 lines, and at ring size
-  14 all have. For 460 of the 491 in column G the list itself is not in the repository, only its row in the table. (That each is reducible
-  is confirmed apart from this by our own checker, `results/stage1.csv`.)
-- **Resting on one kind only:** 70, 92, 93, 100, 107, 108, 396, 622 have a proof in words but neither a short list nor an adopted lemma;
-  13, 17, 18, 78, 117, 130, 220, 333, 363, 366, 385, 386, 405, 409, 424, 425, 491, 492, 572, 633 have only a family by cases (and for some
-  a candidate).
+- **Ring sizes 12 to 14:** 477 of 506 configurations have only a long list, of at least 224 lines, and at ring size 14 all have. At ring
+  size 12 L023 has 12 lists within 60 by List; its section 7 says for 13 configurations what its means cannot do. Its searches go on, so
+  more may come. For 459 of the 480 in column G the list itself is not in the repository, only its row in the table. (That each is
+  reducible is confirmed apart from this by our own checker, `results/stage1.csv`.)
+- **Resting on one kind only:** 70, 107, 108, 396, 622 have a proof in words but neither a short list nor an adopted lemma; 13, 17, 18,
+  78, 117, 130, 220, 333, 363, 366, 385, 386, 405, 409, 424, 425, 491, 492, 572, 633 have only a family by cases (and for some a
+  candidate).
 
 ## 5. What rests on what, and who has read what
 
@@ -205,6 +214,7 @@ Readers are counted besides the writer; the column is shortened by hand from the
 | L021b | L021 | L021 | (2.1) | continues L021 for the lists of L012, L015 and L018 and the case tables of L014 | Two, line by line, with programs of their own for the lists within 60; the second read the proof of Lemma 7 as mended and followed three lists by pencil. The five corrections after that are unread. |
 | L022, Theorems 1 and 4 to 6 | L021 | L021 | (2.1) |  | Two, the first for an earlier form. The second read the general sections and Theorems 1 to 6 with all their lemmas by hand, and left the long lists of fronts and part of the colourings and paths to programs of his own. The seven corrections after that are unread. The tables of Theorems 7 to 20 have been followed by nobody. |
 | L022, Theorems 2, 3 and 7 to 20 | L021b, L021 | L021, L021b | (2.1) | Lemmas 7 and 8 of L021b; for Theorem 20 a lemma of its own on a new vertex | see above |
+| L023, by L021b | L021b, L021, L012, L015, L018, L010 | L010, L012, L015, L018, L021, L021b | (2.1) | the derivations; of L012, L015 and L018 the terms, the form of the files and the ways to count, of L010 the terms. Sections 4 and 7 keep L004 and section 8 of L015 | One, for an earlier form, with separate programs for all derivations; no derivation was gone through by pencil. The file as it stands is unread. |
 
 ## 6. A proposal for the order of adoption
 
@@ -222,7 +232,7 @@ step before has, which would have to be read and adopted first.
 | 6 | **L014, Theorem T**: a seven with a triangle behind it | 70, 71, 72, 107, 108 | none | 34 to 50 things to check, by the rule of L011 | one argument for 9 configurations. By this count it is shorter than L010 for 45, 46, and *not* shorter than L010 and L011 for 92, 93, 107, 108 |
 | 7 | **L011, Theorems E, F, G** | 105, 396 | none | 22 to 46 things to check, by its own count | F is needed only if Theorem T is not taken |
 | 8 | **L012**: section 4 in words, and lists within 60 word by word | 3, 4, 25, 349 | L021b | 22 to 26 things to check, by its own count; L021b: 6 lemmas, 29 thousand characters | the first step with added edges and parts. L021b, the continuation of L021, stands in place of L004, L007, L008 and (3.3); two readers. Neither proved the arguments in words of L012 again |
-| 9 | **Lists within 60 by List only**: L012, L015, L018 | 6, 7, 14, 30, 31, 113, 134, 202, 325, 326, 329, 355, 368, 567, 583 | none | up to 60 by List, more word by word | the same foundation; whether List is enough has to be decided first |
+| 9 | **Lists within 60 by List only**: L012, L015, L018, L023 | 6, 7, 14, 30, 31, 109, 113, 134, 177, 202, 236, 325, 326, 329, 355, 368, 390, 391, 392, 393, 567, 583 | none | up to 60 by List, more word by word | the same foundation; whether List is enough has to be decided first. 109, 177, 236, 390, 391, 392, 393 come from L023 (ring size 12), whose lists nobody has followed by pencil; they can stand apart from the others |
 | 10 | **L020**, and **L019, Theorems 2 to 5** | 572, 633 | none | L020: 34 rows, 264 lines; L019: 116 lemmas with 243 lines | they rest on little (L016, L004), but no person has gone through all the cases; L020 rather than L017, because it has fewer cases (476 lines there) |
 | 11 | **L019, Theorem 6** | 405 | none | 171 lemmas with 366 lines | very long for one configuration |
 | 12 | **L022, Theorems 7 to 20** | 13, 17, 18, 78, 117, 130, 220, 333, 363, 366, 385, 386, 409, 424, 425, 491, 492 | none | 1601 lemmas with 3778 lines | the only tables for these; nobody has followed one, not even the writer. They can be left aside until somebody finds shorter ones |
@@ -265,6 +275,6 @@ programs, not by this one.
 had the lower of two counts, so that this looked shorter for 107 and 108. (2) It did not say that no program checks section 9 of L010. (3)
 It passed over the case tables of L014. (4) It called L009 "the shortest text", which it is not, and Theorem 1 of L019 "very short" at 28
 thousand characters. (5) It left out earlier hand proofs for fans, and that some colour sets of L017 were left to a program. *Not taken
-over:* that 12 is a member of Theorem A of L010; that asks for an even degree of the hub, and 12 has degree 5. *Later:* Franklin is
-credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021, and 8 and 9 on L021b too; the credit covers all drafts;
-L022 is in, with step 12; the wheels of the outside repository are credited.
+over:* that 12 is a member of Theorem A of L010; that asks for an even degree of the hub, and 12 has degree 5. *Later:* L023 is in, at
+step 9; Franklin is credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021, and 8 and 9 on L021b too; the
+credit covers all drafts; L022 is in, with step 12; the wheels of the outside repository are credited.

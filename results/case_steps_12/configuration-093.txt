@@ -1,0 +1,103 @@
+configuration 93
+ring 12
+merge {1, 5, 7, 9, 11}
+added edges 2-4
+neighbours
+13: 15 5 16 17 18 1 14
+14: 2 19 15 13 1
+15: 5 13 14 19 4
+16: 6 20 17 13 5
+17: 18 13 16 20 22 21
+18: 12 1 13 17 21 11
+19: 14 2 3 4 15
+20: 6 7 22 17 16
+21: 18 17 22 9 10 11
+22: 21 17 20 7 8 9
+paths
+| 1, 5 merged (C4) | 1, 13, 5 | 14; 16 |
+| 1, 7 merged (C4) | 1, 13, 16, 20, 7 | 14, 15; 17, 18 |
+| 1, 9 merged (C4) | 1, 18, 21, 9 | 13; ring 11 |
+| 1, 11 merged (C4) | 1, 18, 11 | 13; ring 12 |
+| 5, 7 merged (C4) | 5, 16, 20, 7 | ring 6; 13 |
+| 5, 9 merged (C4) | 5, 13, 17, 21, 9 | 16, 20; 14, 15 |
+| 5, 11 merged (C4) | 5, 13, 18, 11 | 16; 14 |
+| 7, 9 merged (C4) | 7, 22, 9 | ring 8; 13 |
+| 7, 11 merged (C4) | 7, 22, 21, 11 | ring 9; 13 |
+| 9, 11 merged (C4) | 9, 21, 11 | ring 10; 13 |
+| 2, 4 different (C1) | common neighbour 19 | |
+| 2, 5 different (C3) | 2, 14, 13, 5 | 15; 16 |
+| 2, 7 different (C3) | 2, 14, 13, 16, 20, 7 | 15, 19; 17, 18 |
+| 2, 9 different (C3) | 2, 14, 13, 17, 21, 9 | 15, 16; 18, ring 1 |
+| 2, 11 different (C3) | 2, 14, 13, 18, 11 | 15; ring 1 |
+condition (b)
+2-4 and {1, 5, 7, 9, 11}: 2
+words
+abcbcbaaab  allows cd cd bcd bd d cd cd acd cd bcd cd acd
+   dcdbdcdcdcdc dcdbdcdcdcda dcdbdcdcdbdc dcdbdcdcdbda dcdbdcdadcdc dcdbdcdadcda dcdbdcdadbdc dcdbdcdadbda
+abcbdcaaab  allows d cd bcd bd d cd cd acd cd bcd bd abd
+   dcdbdcdcdcdb dcdbdcdcdbdb dcdbdcdadcdb dcdbdcdadbdb
+abcbdbaacb  allows cd cd bcd bd d cd cd acd ad abd ad acd
+   dcdbdcdcdadc dcdbdcdcdada dcdbdcdadadc dcdbdcdadada
+abcbdbaaac  allows cd cd bcd bd d cd bd abd bd bcd cd acd
+   dcdbdcdbdcdc dcdbdcdbdcda dcdbdcdbdbdc dcdbdcdbdbda
+abcbdcaaac  allows d cd bcd bd d cd bd abd bd bcd bd abd
+   dcdbdcdbdcdb dcdbdcdbdbdb
+abcbdcaabc  allows d cd bcd bd d cd bd abd ad acd ad abd
+   dcdbdcdbdadb dcdbdcdbdada dcdbdcdadadb
+abccdbaaab  allows cd cd bcd bd bd bd cd acd cd bcd cd acd
+   dcdbdbdcdcdc dcdbdbdcdcda dcdbdbdcdbdc dcdbdbdcdbda dcdbdbdadcdc dcdbdbdadcda dcdbdbdadbdc dcdbdbdadbda
+abccdcaaab  allows d cd bcd bd bd bd cd acd cd bcd bd abd
+   dcdbdbdcdcdb dcdbdbdcdbdb dcdbdbdadcdb dcdbdbdadbdb
+abccdbaacb  allows cd cd bcd bd bd bd cd acd ad abd ad acd
+   dcdbdbdcdadc dcdbdbdcdada dcdbdbdadadc dcdbdbdadada
+abccdbaaac  allows cd cd bcd bd bd bd bd abd bd bcd cd acd
+   dcdbdbdbdcdc dcdbdbdbdcda dcdbdbdbdbdc dcdbdbdbdbda
+abccbcaaac  allows d cd bcd bd bd bd bd abd bd bcd bd abd
+   dcdbdbdbdcdb dcdbdbdbdbdb
+abccdcaabc  allows d cd bcd bd bd bd bd abd ad acd ad abd
+   dcdbdbdbdadb dcdbdbdbdada dcdbdbdadadb
+abcbdbacab  allows cd cd bcd bd d ad ad acd cd bcd cd acd
+   dcdbdadcdcdc dcdbdadcdcda dcdbdadcdbdc dcdbdadcdbda dcdbdadadcdc dcdbdadadcda dcdbdadadbdc dcdbdadadbda
+abcbdcacab  allows d cd bcd bd d ad ad acd cd bcd bd abd
+   dcdbdadcdcdb dcdbdadcdbdb dcdbdadadcdb dcdbdadadbdb
+abcbdbacca  allows cd cd bcd bd d ad bd bcd bd abd ad acd
+   dcdbdadcdadc dcdbdadcdada dcdbdadbdbdc dcdbdadbdbda dcdbdadbdadc dcdbdadbdada
+abcbdcacba  allows d cd bcd bd d ad bd bcd cd acd ad abd
+   dcdbdadcdadb dcdbdadbdcdb dcdbdadbdcda dcdbdadbdadb
+abccdbabac  allows cd cd bcd bd bd ad ad abd bd bcd cd acd
+   dcdbdadbdcdc
+abccdcabac  allows d cd bcd bd bd ad ad abd bd bcd bd abd
+   dcdbdadbdbdb
+abcbdbaccb  allows cd cd bcd bd d ad ad acd ad abd ad acd
+   dcdbdadadadc dcdbdadadada
+abccdcabbc  allows d cd bcd bd bd ad ad abd ad acd ad abd
+   dcdbdadadadb
+abcbcbdaab  allows cd ac abc ab d cd cd acd cd bcd cd acd
+   dcabdcdcdcdc dcabdcdcdcda dcbadcdcdcda dcbadcdcdbdc dcbadcdcdbda dcabdcdcdbdc dcabdcdcdbda dcabdcdadcdc dcabdcdadcda dcabdcdadbdc
+   dcabdcdadbda dcbadcdadcdc dcbadcdadcda dcbadcdadbdc dcbadcdadbda dacbdcdadcda dacbdcdadcdc dacbdcdadbda dacbdcdadbdc dacbdcdcdcda
+   dacbdcdcdcdc dacbdcdcdbda dacbdcdcdbdc
+abcbdbdcab  allows cd ac abc ab d ad ad acd cd bcd cd acd
+   dacbdadadcdc dacbdadcdcda dacbdadcdcdc dcabdadcdcdc dcabdadcdcda dcabdadadcdc dcabdadadcda dcbadadcdcdc dcbadadcdcda dcbadadcdbdc
+   dcbadadcdbda dcbadadadcdc dcbadadadcda dcbadadadbdc dcbadadadbda
+abccdcdbac  allows d ac abc ab bd ad ad abd bd bcd bd abd
+   dacbdadadbdb dacbdadbdbda dacbdadbdbdb dcabdadadcdb dcabdadadbdb dcabdadbdcda dcabdadbdcdb dcabdadbdbda dcabdadbdbdb dcbadadbdcdb
+   dcbadadbdcda dcbadadbdbdb dcbadadbdbda dcbadadadcdb dcbadadadbdb
+abcbdcdaac  allows d ac abc ab d cd bd abd bd bcd bd abd
+   dcabdcdadcdb dcbadcdbdbda dcabdcdadbdb dcabdcdbdcda dcbadcdadbdb dcabdcdbdbda dacbdcdadcdb dacbdcdadbdb dacbdcdbdcda dacbdcdbdcdb
+   dacbdcdbdbda
+abccdbdaab  allows cd ac abc ab bd bd cd acd cd bcd cd acd
+   dcbadbdcdcda dcbadbdadcdc dcabdbdcdcda dacbdbdadcdc dacbdbdadbda dacbdbdadbdc dcabdbdadcdc dacbdbdcdcda dacbdbdcdbda dacbdbdcdbdc
+abccbcdaac  allows d ac abc ab bd bd bd abd bd bcd bd abd
+   dcbadbdbdbda dcbadbdadbdb dacbdbdadbdb dcabdbdadbdb dacbdbdbdbda dcabdbdbdbda dacbdbdbdbdb
+left over
+   abacababadac abacabacadab abacacabadac abacacacadab
+list
+part 13 14 15 19, colours 16 = a, 17 = b, 18 = a, 20 = d, 21 = c, 22 = a, ring 16 17 18 1 2 3 4 5 shows ababcbdb: P16
+ 1. abacababadac  as bcbdbcbcbabd
+ 2. abacabacadab  as bcbdbcbdbabc
+part 13 14 15 19, colours 16 = a, 17 = b, 18 = a, 20 = c, 21 = c, 22 = a, ring 16 17 18 1 2 3 4 5 shows ababcbdb: P16
+ 3. abacacabadac  as bcbdbdbcbabd
+ 4. abacacacadab  as bcbdbdbdbabc
+count
+15 pairs, 26 colourings, 1 (no word is missing), 2 lines, 6 lines of P15, P16: 50
+word by word: 184

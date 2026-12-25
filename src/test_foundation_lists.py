@@ -6,6 +6,7 @@ Usage: python -m src.test_foundation_lists [show]       (under a minute; exit co
 Rule R, turned places, lines by symmetry, tables of sides. 2. The sets J, the shapes, sets of vertices with two walks around them. 3. Single
 conditions of the tools, for paths, places and readings, that no change of a file shows. 4. The quotations in section 5 of the draft L021b.
 5. Its tables and numbers. The files on disk are not touched. Twelve changes of a list are true and are accepted; with "show" they are printed.
+6. The same for the files, the libraries, the table and the numbers of L023, counted apart; three changes there are true.
 """
 from __future__ import annotations
 
@@ -24,6 +25,9 @@ done, accepted = Counter(), {}
 # True changes. 10 rows of paths serve only the count of another path, and the program finds the pair again; at 2 tests for two unmerged ends
 # either end will do. 9 quotations stand in paragraphs that name no old base, or beside another quotation.
 MAY = {"row left out": 10, "two unmerged ends: the other end": 2, "passages: a quotation left out": 9}
+# The lists of L023: one such row (177: 5, 8) and one such end (392: 8-12), and one colour outside a part that can be another one as well
+# (93: 21 = d in place of c; its neighbours in K have the colours a and b, and those on the ring too).
+MAY_12 = {"row left out": 1, "two unmerged ends: the other end": 1, "Rule P: a colour": 1}
 
 
 def refused(kind, where, f, wanted=None):
@@ -41,8 +45,8 @@ def change_letter(x, i, rng):
     return x[:i] + rng.choice([y for y in "abcd" if y != x[i]]) + x[i + 1:]
 
 
-def lists(C, libs, rng):
-    for d, k, f in Ch.files():
+def lists(C, libs, rng, files):
+    for d, k, f in files:
         text = f.read_text(encoding="utf-8")
         if Ch.printed_list_count(d, text) <= Ch.LIMIT or (d == "case_tables" and "026" in f.name):
             one_list(C, libs, rng, d, k, f.name, text)
@@ -157,7 +161,7 @@ def one_list(C, libs, rng, d, k, name, text):
             refused("sets J: a common vertex", name, lambda: T.check_sets(c, merge, edges, {**J, next(iter(J)): tuple(c.K)}), "meet")
 
 
-def conditions(C, libs):
+def conditions(C, libs, files):
     """Conditions of the tools that no file shows, each by itself, on the first cases that there are."""
     # paths: a ring vertex whose image differs from that of one end only (C4); two ring vertices without a common neighbour (both)
     for kind, edges, name, limit in (("C4", 3, "path: a ring vertex that differs from one end only", 200),
@@ -186,8 +190,12 @@ def conditions(C, libs):
                             for y, z in combinations([y for y in ring if ends(y)], 2):
                                 if not set(c.nb[y]) & set(c.nb[z]) & set(c.K):
                                     refused(name, (c.number, path, y, z), lambda: T.check_printed(c, kind, path, [[y, z], inner]), "too few")
+    foreign_facts(C, libs, files)
+
+
+def foreign_facts(C, libs, files):
     # facts: one that is known at a place, cited at another place; a reading that is no symmetry, for a word that has the letters
-    for d, k, f in Ch.files():
+    for d, k, f in files:
         if d == "case_tables":
             continue
         text = f.read_text(encoding="utf-8")
@@ -219,6 +227,9 @@ def shapes(C, libs, rng):
                 new[i], new[(i + 1) % len(row)] = new[(i + 1) % len(row)], new[i]
                 refused("shape: two neighbours exchanged", lname, lambda: T.Shape(q, {**rows, x: new}).check(), "shape")
                 refused("shape: a neighbour left out", lname, lambda: T.Shape(q, {**rows, x: row[:i] + row[i + 1:]}).check(), "shape")
+
+
+def walks(C):
     # sets of vertices with two walks around them, for ring sizes up to 11: exactly those whose complement falls apart
     for c in C.values():
         if c.r > 11:
@@ -277,27 +288,63 @@ def text(C, rng):
                                                                            Ch.FOUND), "does not exist")
 
 
-def main(show):
-    C, rng = T.configurations(), random.Random(7)
-    libs = Ch.libraries()
-    try:
-        lists(C, libs, rng), conditions(C, libs), shapes(C, libs, rng), passages(), text(C, rng)
-    except Refused as e:
-        print("FAILED:", e)
-        return 1
+def text_12(rng):
+    """The table and the numbers of L023, section 3."""
+    whole, found = Ch.TEXT_12.read_text(encoding="utf-8"), Ch.found_12()
+    part = Ch.marked(whole, "SETS")
+    rows = part.split("\n")
+    for i, row in enumerate(rows):
+        put = lambda new: whole.replace(part, "\n".join(rows[:i] + new + rows[i + 1:]))
+        refused("text: a row less", row, lambda: Ch.compare_text(put([]), found), "SETS")
+        for m in rng.sample(there := list(re.finditer(r"\d", row)), min(3, len(there))):
+            new = row[:m.start()] + str((int(m[0]) + 1) % 10) + row[m.end():]
+            refused("text: a digit", row, lambda: Ch.compare_text(put([new]), found), "SETS")
+    t = Ch.flat(whole)
+    for kind in ("numbers", "real"):
+        for want in found[kind]:
+            for m in re.finditer(r"\d+", want):
+                new = want[:m.start()] + str(int(m[0]) + 1) + want[m.end():]
+                refused("text: a number", want, lambda: Ch.compare_text(t.replace(want, new), {kind: found[kind]}), "does not say")
+
+
+def outcome(may, show):
+    """Prints what was done since the last call; True if something is not as expected."""
     bad = False
     for kind, n in done.items():
         a = accepted.get(kind, [])
         print(f"{kind}: {n}, accepted {len(a)}")
-        wrong = len(a) != MAY.get(kind, 0)
+        wrong = len(a) != may.get(kind, 0)
         bad |= wrong
         for x in a if show or wrong else ():
             print("   ", x)
-    n = sum(map(len, accepted.values()))
-    if f"({sum(done.values())} tests, " not in Ch.TEXT.read_text(encoding="utf-8"):
-        print("the draft L021b, section 6, gives another number of tests")
-        bad = True
-    print(f"{sum(done.values())} tests, " + ("NOT all as expected" if bad else f"all as expected; {n} changes accepted, as listed in MAY"))
+    return bad
+
+
+def main(show):
+    C, rng = T.configurations(), random.Random(7)
+    every = Ch.libraries()
+    new = {k for _, k in Ch.FOLDERS_12}
+    libs, libs_12 = ({k: v for k, v in every.items() if (k in new) == b} for b in (False, True))
+    try:
+        files = list(Ch.files())
+        lists(C, every, rng, files), conditions(C, every, files), shapes(C, libs, rng), walks(C), passages(), text(C, rng)
+        print("== L012 to L018, L021b")
+        bad = outcome(MAY, show)
+        n, tests = sum(map(len, accepted.values())), sum(done.values())
+        if f"({tests} tests, " not in Ch.TEXT.read_text(encoding="utf-8"):
+            print("the draft L021b, section 6, gives another number of tests")
+            bad = True
+        done.clear(), accepted.clear()
+        files = list(Ch.files_12())
+        lists(C, every, rng, files), foreign_facts(C, every, files), shapes(C, libs_12, rng), text_12(rng)
+        print("== L023")
+        bad |= outcome(MAY_12, show)
+    except Refused as e:
+        print("FAILED:", e)
+        return 1
+    n_12 = sum(map(len, accepted.values()))
+    print(f"{tests} tests and {sum(done.values())} for L023, " +
+          ("NOT all as expected" if bad else f"all as expected; {n} and {n_12} changes accepted, as listed in MAY and MAY_12"))
     return int(bad)
 
 

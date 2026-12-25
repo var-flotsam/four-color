@@ -563,6 +563,9 @@ only with a common neighbour; that a fact at one place is not used at another; t
 *What this check does not see:* the parts "left over" of the files (`src/check_added_edges.py` and its sisters compare
 them), and a false letter in a cell of a table of sides that no allowed word needs.
 
+*Later: L023.* The draft [L023](draft-L023-ring-12.md) has lists for ring size 12 that rest on this text from the outset. The two programs
+follow and damage them too, counted apart; their numbers are in L023, not here.
+
 *By hand only:* the general statements of Lemmas 7 to 12, the two paragraphs on 324 and 325, the direction of the
 lists in *Symmetries in L014*, the table at the top, and the last columns of the tables in section 5. No program reads
 the prose, apart from the tables of section 1 and of the prior work, the quotations in section 5 and the numbers named

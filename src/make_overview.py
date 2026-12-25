@@ -340,6 +340,15 @@ def collect(hand) -> dict[int, Row]:
                 listed(int(i), int(a), int(b), "L018")
     need(second == [72], "L018: at its head, but in no table:", second)
 
+    # L023: ring size 12; the table at its head and that of its candidates
+    ring12 = marked("L023", "HEAD", "Configuration", "List", "Word by word"), marked("L023", "NEAR", "Configuration", "List", "Word by word")
+    for part, few in zip(ring12, (True, False)):
+        for x in part:
+            i = index_of(x["Configuration"])
+            need(rows[i].ring == 12 and not any(y[2] == "L023" for y in rows[i].lists), "L023:", i)
+            need((number(x["List"]) <= LIMIT) == few, "L023: in the wrong table:", i)
+            listed(i, number(x["List"]), number(x["Word by word"]), "L023")
+
     # L019
     where = {}
     for x in marked("L019", "MEMBERS", "Configuration", "Here"):
@@ -548,8 +557,10 @@ def steps(rows, rest) -> list[list[str]]:
         ("**L012**: section 4 in words, and lists within 60 word by word", ["L012, by L021b"],
          lambda r: of("L012", WORDS)(r) or word(r), f"{own('L012', WORDS)}; L021b: 6 lemmas, {chars(length('L021b', ('## 1.', '## 5.')))}",
          "the first step with added edges and parts. L021b, the continuation of L021, stands in place of L004, L007, L008 and (3.3); two readers. Neither proved the arguments in words of L012 again"),
-        ("**Lists within 60 by List only**: L012, L015, L018", ["L012, by L021b", "L015, by L021b", "L018, by L021b"], lambda r: r.short,
-         "up to 60 by List, more word by word", "the same foundation; whether List is enough has to be decided first"),
+        ("**Lists within 60 by List only**: L012, L015, L018, L023", ["L012, by L021b", "L015, by L021b", "L018, by L021b", "L023, by L021b"], lambda r: r.short,
+         "up to 60 by List, more word by word",
+         f"the same foundation; whether List is enough has to be decided first. {names(i for i, r in rows.items() if r.short and r.best[2] == 'L023' and not r.proofs and not r.adopted)} "
+         "come from L023 (ring size 12), whose lists nobody has followed by pencil; they can stand apart from the others"),
         ("**L020**, and **L019, Theorems 2 to 5**", ["L020", "L019"],
          lambda r: of("L020", CASES)(r) or title("L019", *(f"Theorem {n}" for n in range(2, 6)))(r),
          f"L020: {cases[0]} rows, {cases[1]} lines; L019: {tables('2', '3', '4', '5')}",
@@ -600,7 +611,7 @@ def page_text(rows, hand) -> str:
     need([r.index for r in none_small] == [36, 116, 334], "the sentences on 36, 116 and 334 are out of date")
 
     out = ["# Overview: what the drafts settle, and what could be adopted", ""]
-    out += wrap(f"""**Status:** a collection, not a proof. It is made by `python -m src.make_overview` from the tables of the drafts L007 to L022 with L021b,
+    out += wrap(f"""**Status:** a collection, not a proof. It is made by `python -m src.make_overview` from the tables of the drafts L007 to L023 with L021b,
         and nothing here has been proved or checked again. **Nothing here is counted as coverage.** Coverage is decided in `lemmas/` and is now
         {len(adopted)} of {len(rows)}: configurations {names(adopted)}. **Whether anything is adopted, and in which order, is the
         collaborator's decision.** Section 6 is a proposal and nothing more.""")
@@ -673,8 +684,9 @@ def page_text(rows, hand) -> str:
                         (" *Counts copied:* " + candidates(gone) + "." if gone else ""))
     out += item(f"""*Counts copied* means: the list is not in the repository, only its two counts are, so it cannot be read or checked from here (one reader of L018 had it). That is so
         for {len(copied)} configurations of ring size 11, the ones above and {names(r.index for r in copied if not r.only_candidate)}, for which section 3 gives the copied counts.""")
-    out += item(f"""**Ring sizes 12 to 14** are nearly untouched: {sum(r.ring > 11 for r in has["G"])} of {sum(r.ring > 11 for r in every)} configurations have only a long list, of at least {lines}
-        lines, and at ring size 14 all have. For {len(outside)} of the {len(has["G"])} in column G the list itself is not in the repository, only its row in
+    out += item(f"""**Ring sizes 12 to 14:** {sum(r.ring > 11 for r in has["G"])} of {sum(r.ring > 11 for r in every)} configurations have only a long list, of at least {lines}
+        lines, and at ring size 14 all have. At ring size 12 L023 has {sum(r.ring == 12 and r.short for r in every)} lists within {LIMIT} by List; its section 7 says for 13 configurations what its
+        means cannot do. Its searches go on, so more may come. For {len(outside)} of the {len(has["G"])} in column G the list itself is not in the repository, only its row in
         the table. (That each is reducible is confirmed apart from this by our own checker, `results/stage1.csv`.)""")
     out += item(f"""**Resting on one kind only:** {names(only_b)} have a proof in words but neither a short list nor an adopted lemma; {names(only_e)} have
         only a family by cases (and for some a candidate).""")
@@ -724,9 +736,9 @@ def page_text(rows, hand) -> str:
     out += ["", *wrap("""*Corrected after one reading of the first version* (which confirmed its counts, dependencies and readers). (1) For Theorem T of L014 it had the lower of two counts, so that this looked shorter
         for 107 and 108. (2) It did not say that no program checks section 9 of L010. (3) It passed over the case tables of L014. (4) It called L009 "the shortest text", which it is not, and Theorem 1 of L019 "very short"
         at 28 thousand characters. (5) It left out earlier hand proofs for fans, and that some colour sets of L017 were left to a program. *Not taken over:* that 12 is a member of Theorem A of L010; that asks for an even
-        degree of the hub, and 12 has degree 5. *Later:* Franklin is credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021, and 8 and 9 on L021b too; the credit covers all drafts; L022 is in, with step 12; the wheels of the outside repository are credited.""")]
+        degree of the hub, and 12 has degree 5. *Later:* L023 is in, at step 9; Franklin is credited for Fan2 with an even hub, no theorem of L019; steps 4 to 7 rest on L021, and 8 and 9 on L021b too; the credit covers all drafts; L022 is in, with step 12; the wheels of the outside repository are credited.""")]
     text = "\n".join(out) + "\n"
-    need(text.count("\n") <= 270, "the page has", text.count("\n"), "lines")
+    need(text.count("\n") <= 290, "the page has", text.count("\n"), "lines")
     return text
 
 

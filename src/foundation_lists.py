@@ -1,11 +1,11 @@
 """Tools for src/check_foundation_lists.py and src/test_foundation_lists.py, the checks of the draft L021b.
 
 Written from the text of the draft. Of the other modules in src/ only the names REPO, Refused and need are taken, from src/foundation.py, so
-that these checks are a second way beside those of L012, L014, L015 and L018. The files of the lists are only read.
+that these checks are a second way beside those of L012, L014, L015, L018 and L023. The files of the lists are only read.
 1. Configurations as lists of neighbours; (K1) to (K5) and Lemma 3 of L021; the sets J of Lemma 8; the conditions of Lemma 7.
 2. Shapes and placings (section 2 of the draft); patterns.
 3. Every line of a list, read as an instance of Lemma 10 or 11: Rules E, K, P, R, readings, turned places, case steps, tables of sides.
-4. A whole file: results/added_edges, results/case_steps, results/case_steps_11, results/case_tables.
+4. A whole file: results/added_edges, results/case_steps, results/case_steps_11, results/case_steps_12, results/case_tables.
 """
 from __future__ import annotations
 
@@ -550,6 +550,7 @@ class Book:
         self.places = {}                                     # number -> (shape, placing in top)
         self.local = {}                                      # name -> (place number, word): bad at that place
         self.used = {"E": 0, "K": 0, "P": 0, "R": 0, "reading": 0, "turned": 0, "cell": 0}
+        self.cases = 0                              # case steps that stand in a list (L023)
         self.parts = []                                      # (vertices, placing) of every use of Rule P
 
 
@@ -701,7 +702,10 @@ def split_results(text):
     return re.findall(r"[abcd]+(?: \([^)]*\))?", text)
 
 
-def check_case_step(book, where, words, lines):
+def check_case_step(book, where, words, lines, split="ab | cd"):
+    """Lemma 11 (a): every pattern of the split, and the first case that applies to it."""
+    need(split in SPLITS, f"split {split}")
+    first = SPLITS[split]
     cases = []
     for line in lines:
         if m := re.fullmatch(CASE, line):
@@ -719,14 +723,14 @@ def check_case_step(book, where, words, lines):
     need(cases and cases[-1][0][1] in ("always", "otherwise") and all(c[0][2] for c in cases[:-1]), "the last case")
     for w in words:
         need(is_word(w), f"{w} is no word")
-        for b in blocks(w, "ab"):
+        for b in blocks(w, first):
             def D(p):
                 return next(x for x in b if p in x)
             for m, ps, results in cases:
                 p, rel, z = m[2] and int(m[2]), m[3], m[4]
                 if not p or (rel == "~" and D(p) == D(int(z))) or (rel == "!~" and D(p) != D(int(z))) or \
                         (rel == "=" and w[p - 1] == z) or (rel == "!=" and w[p - 1] != z):
-                    new = swap(w, "ab", frozenset().union(*(D(x) for x in ps)))
+                    new = swap(w, first, frozenset().union(*(D(x) for x in ps)))
                     need(new in results, f"{w}: a pattern leads to {new}, which is not printed")
                     results[new] = True
                     break
@@ -982,7 +986,11 @@ def check_file(text, c, library):
     def finish():
         if pending:
             name, w, split, k, body = pending
-            check_list_step(book, w, split, k, body)
+            if k:
+                check_list_step(book, w, split, k, body)
+            else:
+                check_case_step(book, None, [w], body, split)
+                book.cases += 1
             book.main[name] = {standard(w)}
     for line in sec.get("list", []):
         if line.startswith("part "):
@@ -997,7 +1005,7 @@ def check_file(text, c, library):
             need(standard(w) == standard(m[2]), line)
             apply_part(S, rule, w)
             book.main[f"entry {m[1]}"] = {standard(w)}
-        elif m := re.fullmatch(r" ?(\d+)\. ([abcd]+)  split (.. \| ..), k = (\d+), (?:window|fan|tail family)(?: \(helper\))?", line):
+        elif m := re.fullmatch(r" ?(\d+)\. ([abcd]+)  split (.. \| ..), (?:k = (\d+), (?:window|fan|tail family)|cases)(?: \(helper\))?", line):
             finish()
             need(f"entry {m[1]}" not in book.main, line)
             pending = (f"entry {m[1]}", m[2], m[3], m[4], [])
