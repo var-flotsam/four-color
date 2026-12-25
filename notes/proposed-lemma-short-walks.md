@@ -2477,8 +2477,8 @@ This section and the box at the head go when the file is adopted. The collaborat
 
 1. read the text, or Part I alone, and compare with RSST's paper what is quoted: (2.1), and the words "configuration",
    "free completion" and "appears" in section 2 (nobody here opened the paper for this text);
-2. move the file to `lemmas/L023-short-walks.md` (L007 to L022 are names of drafts, and the other proposal asks for
-   L022; the program finds any `lemmas/L*-short-walks.md`), put the number into the title, set the status to "checked",
+2. move the file to `lemmas/L…-short-walks.md` with the next number that no lemma and no draft in `notes/` has (the
+   program finds any `lemmas/L*-short-walks.md`), put the number into the title, set the status to "checked",
    delete this section and the box, and mend what "Status" and "Record" say about adoption and about who has read it. In
    "Covers" some sentences are compared word by word: when they are changed, or when a number is adopted that is not in
    the program yet, `check_numbers` in `src/check_proposed_walks.py` has to be changed with them (the sentences that

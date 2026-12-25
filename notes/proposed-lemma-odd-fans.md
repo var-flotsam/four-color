@@ -931,8 +931,8 @@ This section and the box at the head go when the file is adopted. The collaborat
 
 1. read the text, and compare what is quoted of RSST with the paper: (2.1), (3.3), and the words "configuration" and
    "appears" under "Covers" (nobody here opened it for this text);
-2. move the file to `lemmas/L022-odd-fans.md` (L007 to L021 are names of drafts; the program finds any
-   `lemmas/L*-odd-fans.md`), put the number into the title, set the status to "checked", delete this section, the box,
+2. move the file to `lemmas/L…-odd-fans.md` with the next number that no lemma and no draft in `notes/` has (the
+   program finds any `lemmas/L*-odd-fans.md`), put the number into the title, set the status to "checked", delete this section, the box,
    and the sentence in brackets under "Covers", and mend what "Status" and "Record" say about who has read it;
 3. add a row to the index in `lemmas/README.md`; its last cell has to begin "configurations 324, 344 and 622 (",
    because 2 and 8 are covered already;
