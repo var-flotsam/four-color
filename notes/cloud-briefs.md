@@ -88,6 +88,16 @@ check the steps. It rests on L012 and what that rests on; two readers have gone 
 versions and a third through the one in the repository, and it is not adopted: nothing in it is
 counted as coverage.
 
+`brief-21` (2026-12-25, no brief was written) adds the draft
+`notes/draft-L014-two-fronts-and-tables.md`. Its Theorem T proves nine configurations with a
+hub in words (45, 46, 70, 71, 72, 92, 93, 107, 108); 70, 71 and 72 were only candidates
+before. For nine configurations without a hub (26 of ring size 9 and 11, 14, 30, 31, 33, 113,
+325, 326 of ring size 10) it has case tables, and for seven more candidates, all in
+`results/case_tables/`. The tables stay within 60 things to check only by a kind count; by the
+two counts of L012 only 14 does, and only by the first. `src/check_two_fronts.py` and
+`src/check_case_tables.py` check the steps. The draft rests on L010 and L012, two readers have
+gone through earlier versions, and it is not adopted: nothing in it is counted as coverage.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort

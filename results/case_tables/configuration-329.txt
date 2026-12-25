@@ -1,0 +1,98 @@
+configuration 329
+ring 10
+status candidate
+merge {1, 9} {2, 8} {3, 5}
+added edges 2-6
+symmetries none
+neighbours
+11: 2 3 12 13 14 15 16 1
+12: 3 4 5 13 11
+13: 12 5 6 14 11
+14: 13 6 7 15 11
+15: 14 7 17 16 11
+16: 15 17 9 10 1 11
+17: 15 7 8 9 16
+paths
+| 1, 3 different (C1) | common neighbour 11 | |
+| 1, 5 different (C3) | 1, 11, 12, 5 | ring 2; 13 |
+| 1, 8 different (C3) | 1, 16, 17, 8 | 11; ring 9 |
+| 2, 5 different (C3) | 2, 11, 12, 5 | ring 3; 13 |
+| 2, 6 different (C3) | 2, 11, 13, 6 | 12; 14 |
+| 2, 9 different (C3) | 2, 11, 16, 9 | 12; ring 1 |
+| 3, 8 different (C3) | 3, 11, 15, 17, 8 | 12; 16 |
+| 3, 9 different (C3) | 3, 11, 16, 9 | 12; ring 1 |
+| 5, 8 different (C3) | 5, 13, 14, 15, 17, 8 | ring 6 and 7; 11, 12 |
+| 5, 9 different (C3) | 5, 13, 11, 16, 9 | 14; 12 |
+| 6, 8 different (C3) | 6, 14, 15, 17, 8 | ring 7; 11 |
+| 1, 9 merged (C4) | 1, 16, 9 | 11; ring 10 |
+| 2, 8 merged (C4) | 2, 11, 15, 17, 8 | 12, 13; 16, ring 1 |
+| 3, 5 merged (C4) | 3, 12, 5 | ring 4; 11 |
+words that extend, 3 = a, 6 = b
+E bcdcdcb  if 1 ≠ b, c; 2 ≠ b; 4 ≠ c; 7 = a; 10 ≠ c
+E bcdcacb  if 1 ≠ b, c; 2 ≠ b; 4 ≠ c; 7 = d; 10 ≠ c
+E bcdcdab  if 1 ≠ a, b; 2 ≠ b; 4 ≠ c; 7 = a; 10 ≠ a
+E cbdabda  if 1 = b; 2 ≠ a, c; 4 ≠ b; 7 ≠ a, b; 10 ≠ d
+E bcdadab  if 1 ≠ a, b; 2 ≠ b; 4 ≠ c; 7 = c; 10 ≠ a
+E bcdadcb  if 1 ≠ b, c; 2 ≠ b; 4 ≠ c; 7 = c; 10 ≠ c
+E bcdacab  if 1 ≠ a, b; 2 ≠ b; 4 ≠ c; 7 = d; 10 ≠ a
+E bcdacdb  if 1 ≠ b, d; 2 ≠ b; 4 ≠ c; 7 = d; 10 ≠ d
+steps
+ 1. abcacbabac  split ad | bc
+    1 ≁ 7        D(1)           E abdcdbc
+    otherwise    D(2) ∪ D(6)    E dcabcbd
+ 2. abacabcbac  split ad | bc
+    5 ≁ 9        D(5)           E cbadabd
+    otherwise    D(2) ∪ D(10)   E bdcdacd
+ 3. abcacbcbac  split ac | bd
+    5 ≁ 7        D(4)           step 1, 2
+    otherwise    D(6)           E dbababd
+ 4. abcbcacbac  split ab | cd
+    3 ≁ 7        D(3)           E cabdabd
+    otherwise    D(4) ∪ D(6)    step 3
+ 5. abcacbcbab  split ac | bd
+    2 ~ 6        D(5)           E dbcabcd
+    otherwise    D(2)           E bdadacd or E bdadacb
+ 6. ababacabad  split ac | bd
+    4 ≁ 10       D(4)           E cbdbdbc
+    otherwise    D(7)           E cdbdabd
+ 7. ababacdbad  split ac | bd
+    7 ≁ 10       D(8)           E cbdadbc or E cdbadbc
+    otherwise    D(3) ∪ D(6)    E dabcabc
+ 8. abdbdadbab abdbdadbac abdbdcdbad abdcdadbab abdcdadbac abdcdadbad  split ac | bd
+    5 ≁ 8        D(8)           E cabdabc or E cabdadc
+    otherwise    D(6)           E cababdc or E cbababc or step 4
+ 9. abdadacbac abdadacbad abdadadbac abdadadbad  split ab | cd
+    3 ≁ 5        D(5)           E cbdbabd or E cbdbabc
+    otherwise    D(4)           E cabdabd or step 4, 8
+10. abdbdacbab abdcdacbab  split ad | bc
+    2 ≁ 10       D(10)          E cabdabd
+    otherwise    D(1)           E abcdbcd or E acbdbcd
+11. abcacacbab  split ab | cd
+    4 ≁ 6        D(4)           step 5, 8
+    otherwise    D(5)           E dbcbacd
+12. abcbcdabac  split ad | bc
+    4 ≁ 10       D(5)           E dacbcbd
+    otherwise    D(7)           E dabcabc
+13. abcacacdad  split ac | bd
+    2 ≁ 8        D(8)           step 9, 11
+    otherwise    D(7)           E cbdbdbc
+14. abcacabdad  split ad | bc
+    1 ≁ 6        D(8)           E abdcdbc
+    otherwise    D(7)           step 13
+15. abcacadbab  split ac | bd
+    2 ≁ 10       D(10)          step 9, 14
+    otherwise    D(4) ∪ D(9)    E cbdabda
+16. abacbdcbab  split ab | cd
+    always       D(6) ∪ D(10)   E cdbabdc or E cadabdc
+17. abacbdabab  split ac | bd
+    5 ≁ 10       D(5)           E cbadbdc
+    6 ≁ 8        D(6) ∪ D(9)    E cbadabd
+    otherwise    D(7)           step 16
+18. abadacabab  split ab | cd
+    always       D(4) ∪ D(9)    E cdadadc or step 17
+count
+14 pairs, 8 colourings, 1 (no word is missing), 45 cases: 68
+word and line: 76
+by the rule of L011: 93
+as in L012, list: 137
+as in L012, word by word: 164

@@ -438,7 +438,8 @@ search programs that are not in the repository; they were computed once and are 
   {1, 3, 5, 7}, {9, 11} (70), {1, 3, 5, 7}, {8, 10} (71) and {1, 6, 8, 10}, {2, 4} (72). Front arguments leave 7,
   7, 9 colourings over; together with short lists of windows, fans and tail families (33, 33 and 56 lines)
   everything is settled, but the count is above 60. Instead of the lists, single steps with at most 2 helpers each
-  also settle them.
+  also settle them. Theorem T of the later draft [L014](draft-L014-two-fronts-and-tables.md) proves all three in words,
+  and 107 and 108 once more.
 - **202, 390, 236** (rings 11, 12, 12): all constant colourings that do not extend are settled by front arguments
   of one step, but with 31 cases in 9 states (202, merge {1, 4, 6, 8, 10}), 31 cases in 12 states (390, merge {1,
   5, 7, 9, 11}, {2, 4}) and 19 cases in 8 states (236, merge {1, 5, 7, 9, 11}). These are too many cases to be read

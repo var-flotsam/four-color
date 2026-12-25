@@ -1,0 +1,106 @@
+configuration 10
+ring 10
+status candidate
+merge {1, 9} {4, 6}
+added edges 1-3, 1-4, 4-8
+symmetries (6 7 8 9 10 1 2 3 4 5)
+neighbours
+11: 13 6 14 15 1 12
+12: 2 16 13 11 1
+13: 5 6 11 12 16 4
+14: 7 17 15 11 6
+15: 10 1 11 14 17 9
+16: 12 2 3 4 13
+17: 14 7 8 9 15
+paths
+| 1, 3 different (C3) | 1, 12, 16, 3 | ring 2; 11 |
+| 1, 4 different (C3) | 1, 12, 16, 4 | ring 2; 11 |
+| 1, 6 different (C1) | common neighbour 11 | |
+| 3, 9 different (C3) | 3, 16, 12, 11, 15, 9 | 13, 14; ring 1 and 2 |
+| 4, 8 different (C3) | 4, 13, 11, 14, 17, 8 | ring 5 and 6; 12, 15 |
+| 4, 9 different (C3) | 4, 13, 11, 15, 9 | 14; 12 |
+| 6, 8 different (C3) | 6, 14, 17, 8 | ring 7; 11 |
+| 6, 9 different (C3) | 6, 14, 17, 9 | ring 7; 11 |
+| 1, 9 merged (C4) | 1, 15, 9 | 11; ring 10 |
+| 4, 6 merged (C4) | 4, 13, 6 | ring 5; 11 |
+words that extend, 1 = a, 4 = b
+E cbddbac  if 2 ≠ a, b; 3 ≠ a; 5 ≠ d; 7 ≠ c, d; 8 ≠ c; 10 ≠ b
+E cbdadab  if 2 ≠ a, b; 3 ≠ a; 5 ≠ d; 7 ≠ a, b; 8 ≠ b; 10 ≠ d
+E cdadbcc  if 2 ≠ c, d; 3 ≠ c; 5 ≠ a; 7 ≠ c, d; 8 ≠ c; 10 ≠ b
+steps
+ 1. abcbabcdab abcbabcdad abcbabdcab abcbabdcad  split ac | bd
+    2 ≁ 6        D(2)           E dbcacab or E dbcacad
+    otherwise    D(5)           E dcaacdb
+ 2. abcbadacad  split ab | cd
+    6 ≁ 10       D(10)          E bdccdab
+    otherwise    D(2) ∪ D(4)    E adcbcbd
+ 3. abcdcdcbab  split ad | bc
+    5 ≁ 10       D(5)           E bdcacad
+    otherwise    D(6) ∪ D(9)    E dcbbcaa
+ 4. abcbabdadb  split ac | bd
+    1 ≁ 5        D(1)           E daccadb
+    otherwise    D(2)           E dbcacab
+ 5. abdbabadab abdbabadad abdbcbadab  split ad | bc
+    2 ≁ 6        D(6)           E bcddcab or step 1, 2
+    otherwise    D(1) ∪ D(10)   E cadabcc or E abddbac
+ 6. abacdacbcd  split ab | cd
+    1 ≁ 6        D(6)           E dcaabdd
+    otherwise    D(5)           E cdbdbca
+ 7. abcbdababd  split ad | bc
+    6 ≁ 8        D(5)           E bdcacad or E bacacdd
+    otherwise    D(7)           step 6
+ 8. abacbabdbc  split ad | bc
+    3 ~ 6        D(5)           step 7
+    1 ≁ 6        D(1) ∪ D(3)    E bcddaac
+    otherwise    D(3)           E bcdcdaa
+ 9. abcababdbc  split ac | bd
+    3 ≁ 10       D(10)          E baccdda or step 8
+    otherwise    D(5) ∪ D(8)    E dcbcbda
+10. abcacacdcb  split ad | bc
+    1 ~ 4        D(2)           step 9
+    4 ≁ 8        D(4)           E cdbbdaa
+    otherwise    D(4) ∪ D(6)    E cdbadab
+11. abcbcbcdcb  split ab | cd
+    3 ≁ 9        D(9)           E dcaacdb
+    otherwise    D(1)           step 10
+12. abcbabadad  split ac | bd
+    2 ~ 10       D(1)           E adcdbac
+    2 ~ 6        D(7) ∪ D(9)    E adcdbaa
+    otherwise    D(2)           E dbccbad or E cbddbac or step 11
+13. abdbcbacab  split ab | cd
+    5 ≁ 8        D(8)           step 5, 12
+    otherwise    D(6)           step 9
+14. abcbabadab abcbdbadad  split ad | bc
+    5 ≁ 8        D(9)           step 4, 12, 13
+    otherwise    D(6)           E bcddcab or E bcadcdb
+15. abdbcbacad abdbdbacac  split ab | cd
+    3 ≁ 8        D(8)           E cdadbcc
+    5 ≁ 10       D(10)          step 14
+    otherwise    D(7) ∪ D(9)    E bcddcaa or E bdccdaa
+16. abcbcbdcac abcbdbdcac  split ad | bc
+    8 ≁ 10       D(8)           E dcaabdc or E dbaabdc
+    otherwise    D(9)           E dcacbda
+17. abcdbdabac abcdbdabad abcdbdbcac abcdcdacad  split ac | bd
+    1 ~ 3        D(2)           step 5, 13, 15, 16
+    1 ≁ 7        D(1)           E adccbad or E adbcbad
+    otherwise    D(4) ∪ D(6)    E dbccbad or step 16
+18. abdcbcabab abdcbcdbad  split ad | bc
+    2 ~ 5        D(3)           E dcabcdd or E dcaabdc
+    2 ≁ 8        D(2)           step 13, 14, 17
+    otherwise    D(7)           E dcabcdd or E bcaaddc
+by symmetry
+extend, read 6 7 8 9 10 1 2 3 4 5: abcbcbcdab abcbcbcdad abcbcbdcab abcbcbdcad abcbdbcdab abcbdbcdad abcbdbdcab abcbdbdcad
+step 1, read 6 7 8 9 10 1 2 3 4 5: abcdadabad abcdadacad abcdbdacad abcdcdabad
+step 5, read 6 7 8 9 10 1 2 3 4 5: abcbabacad abcbcbacab
+step 12, read 6 7 8 9 10 1 2 3 4 5: abcbcbadab
+step 13, read 6 7 8 9 10 1 2 3 4 5: abcbabadac
+step 14, read 6 7 8 9 10 1 2 3 4 5: abcbcbadac
+step 16, read 6 7 8 9 10 1 2 3 4 5: abcdcdacab abcdcdacac
+step 17, read 6 7 8 9 10 1 2 3 4 5: abcbabcdac abcbabdcac abcbdbcdac abcdcdbcab
+step 18, read 6 7 8 9 10 1 2 3 4 5: abcbcbcdac
+count
+10 pairs, 3 colourings, 1 (no word is missing), 56 cases, 1 symmetry: 71
+word and line: 85
+by the rule of L011: 99
+as in L012, list: 168
+as in L012, word by word: 199
