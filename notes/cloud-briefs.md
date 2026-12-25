@@ -212,8 +212,11 @@ is that of the drafts in another arrangement, with fewer cases in two lemmas; it
 differs. `src/check_proposed_lemmas.py` reads the lemmas and tables from the text and follows them on
 the matrices of the RSST file for the five configurations, for all sizes up to 17 ring vertices, and
 with a second proof for every size; `src/test_proposed_lemmas.py` has second ways and damage tests.
-Nobody but the writer has read this arrangement. **It is a proposal: nothing in it is adopted or
-counted as coverage.** Its first lines say what adopting it would take. The page
+Two readers went through its first form and refuted nothing. After their reports one ambiguous case
+(two blocks or one), a condition of two lemmas and some explanations were mended, Theorem B was stated by
+lists of neighbours, and the text was put in two parts, one for each theorem, with configuration 8 in
+full. Nobody but the writer has read that. **It is a proposal: nothing in it is adopted or
+counted as coverage.** Its last section says what adopting it would take. The page
 `notes/overview-of-proofs.md` names it at steps 1 and 3 of its proposal for an order, and a credit
 to Franklin there is mended.
 

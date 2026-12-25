@@ -5,20 +5,21 @@ Usage:
 
 The exit code is 0 only if all is right. The text is looked for in notes/, and after it has been moved as lemmas/L*-odd-fans.md.
 
-READ FROM THE TEXT: everything between marks BEGIN and END but the box at the head; of every lemma F1 to F14 and T1 to T5 the
-front, the labels, the split, the arcs, the condition of every case, the swap and every result "`front` -> ..."; the title line of
-Theorems A and B and the numbers under "Covers". NOT READ, so that a false change is accepted: all other prose, that is, the
-reasons in the cases, Lemmas 1 to 7 with their proofs, and the pictures but that of configuration 344. What the program knows of
-these lemmas is written once more below, by hand.
+READ FROM THE TEXT: everything between marks BEGIN and END but the box at the head and the last section; of every lemma F1 to F14 and
+T1 to T5 the front, the labels, the split, the arcs, the condition of every case, the swap and every result "`front` -> ..."; the
+paragraphs of Theorems A and B, word by word; the numbers under "Covers"; with rmax = 17 the number of pairs under "Check". NOT READ, so
+that a false change is accepted: all other prose, that is, the definitions, the reasons in the cases, Lemmas 1 to 7 with their proofs,
+the wording of (K) and (S1) to (S3), and the pictures but that of configuration 344. What the program knows of these is written once
+more below, by hand.
 
 What is done:
   1 configurations  For each number under "Covers" the configuration of data/rsst/unavoidable.conf is found to be Fan(k) or HexTail.
-                    The rest runs on the matrix of the RSST file: the merge of (S2) is safe by Lemma C of L004; every word that (S2)
-                    allows extends or belongs to a family; every word of every family, for every pattern, is led by the cases of the
+                    The rest runs on the matrix of the RSST file: the merge of (S2), (S3) is safe by Lemma C of L004; every word that
+                    these allow extends or belongs to a family; every word of every family, for every pattern, is led by the cases of the
                     text to a word that extends on this matrix (all colours tried) or to a family with a smaller number. Apart from
                     this the checker of Stage 1 (src/reducibility.py) is run: it has to find the configuration D-reducible.
   2 sizes           The same lemmas for every size up to rmax, with the claims E and R tested as the text defines them; the
-                    paths, trees and tables of sections 3 and 4; (P1) to (P3) and the pattern of Lemma 5 up to 14 arcs.
+                    circuits, paths, trees and tables of sections 3, 4, 11 and 12; (P1) to (P3) and the pattern of Lemma 3 up to 14 arcs.
   3 without a size  Second proofs of Lemmas F1 to F14 and T1 to T5 for ALL sizes at once: the program collects swaps that are right for
                     every set of labels, and makes the crossing test of notes/draft-L019-rows-of-fives.md, section 5. Its swaps are not
                     always those of the text. That this test is enough is a hand proof there.
@@ -152,6 +153,10 @@ def read_lemmas(text: str) -> dict[str, Lemma]:
             need(c, "lemma", m[1], "no condition", part)
             s = re.findall(r"Swap ([^:.]+):", part)
             found = [(r[1], r[2] or "to", r[3] or tuple(r[4].split(" or "))) for r in RESULT.finditer(part)]
+            for r in RESULT.finditer(part):
+                if r[2] == "R":                     # the colours e and g of Lemma 5; g is the only letter of a label that is not e
+                    c5 = re.match(r" \(e = ([bcd]), g = ([bcd])\)", part[r.end():])
+                    need(c5 and c5[1] == r[1][-1] and set(m[3].split(", ")) == {*c5.groups()} and r[1][0] not in c5.groups(), "lemma", m[1], "e and g", part)
             need(len(s) == 1 and found and len(found) == part.count("→"), "lemma", m[1], "swap or result not readable", part)
             cases.append(Case(c[1], s[0].split(" and "), found))
         need(cases[-1].condition == "Otherwise" and all(c.condition != "Otherwise" for c in cases[:-1]), "lemma", m[1], "the last case")
@@ -209,7 +214,7 @@ class Model:
         return self.known[w]
 
     def claim(self, u: str, kind: str, colours: str) -> bool:
-        """Whether E or R holds for the word u as section 7 defines them, and u then extends with these colours."""
+        """Whether E or R holds for the word u as sections 7 and 8 define them, and u then extends with these colours."""
         front, p = u[:self.d["s"]], u[0]
         if kind == "E":
             col = dict(zip(self.d["end"], colours), h="a")
@@ -223,7 +228,7 @@ class Model:
             return ok and self.colour(u, "a" + colours) is not None
         if self.kind != "F" or len(colours) != 2:
             return False
-        e = u[6]                                    # R: Lemma 7
+        e = u[6]                                    # R: Lemma 5
         at = next((i for i in range(7, len(u)) if u[i] not in ("a", e)), None)
         end = len(u) if at is None else at
         if e in ("a", p) or any(u[i] != ("a" if i % 2 else e) for i in range(5, end)) or at is not None and (at % 2 == 0 or set(u[at + 1::2]) != {"a"}):
@@ -246,8 +251,6 @@ class Pattern:
         self.at = {y: i for i, a in enumerate(arcs) for y in a}
 
     def place(self, name: str) -> int:
-        if name == "R":
-            return 6
         if name == "L":
             found = next((i for i in range(7, len(self.w), 2) if self.w[i] not in self.split[:2]), None)
             need(self.kind == "F" and found is not None, "case", self.w, "there is no label L")
@@ -331,13 +334,15 @@ def result(model: Model, lemmas, case: Case, u: str, claims: bool) -> int | tupl
 
 
 # --------------------------------------------------------------------------
-# the special form (S2)
+# the special forms (S2) and (S3)
 # --------------------------------------------------------------------------
 
 def check_reducers(text: str, models: list[Model]) -> None:
-    """The sets M and the trees of section 4."""
-    said = {r[0]: r[1:] for r in table(text, "REDUCERS", "| | M | Tree | |")}
-    need(set(said) == {"A", "B"} and said["A"][2] == "i = 3, 5, …, k" and said["B"][2] == "j = 1, 2, …, m", "tree", "table")
+    """The sets M and the trees of sections 4 and 12."""
+    said = {x: table(text, f"REDUCER-{x}", "| M | Tree | |") for x in "AB"}
+    need(all(len(rows_) == 1 for rows_ in said.values()), "tree", "table")
+    said = {x: rows_[0] for x, rows_ in said.items()}
+    need(said["A"][2] == "i = 3, 5, …, k" and said["B"][2] == "j = 1, 2, …, m", "tree", "table")
     for x in models:
         fan = x.kind == "F"
         run = range(3, 2 * x.m + 4, 2) if fan else range(1, x.m + 1)
@@ -378,11 +383,11 @@ def check_reducers(text: str, models: list[Model]) -> None:
         ring = {y for y in V if isinstance(y, int)}
         need(ring == {4, *range(x.d["s"], x.r + 1, 2)}, "tree", x.d["key"], x.m, "ring vertices of M", ring)
         near_ = {y for v in V if v in x.adj for y in x.adj[v] if isinstance(y, int)} - ring
-        need(near_ >= ({1, 2, 3} if fan else {1, 2, 3, 5, 6, 7}), "tree", x.d["key"], x.m, "(S2): neighbours of M", near_)
+        need(near_ >= ({1, 2, 3} if fan else {1, 2, 3, 5, 6, 7}), "tree", x.d["key"], x.m, "(S2), (S3): neighbours of M", near_)
 
 
 def allowed(x: Model) -> list[str]:
-    """The words that (S2) allows, with p = d, q = c for Theorem A and b, c at 1, 2 for Theorem B."""
+    """The words that (S2), (S3) allow, with p = d, q = c for Theorem A and b, c at 1, 2 for Theorem B."""
     s, out = x.d["s"], []
     first = "dc" if x.kind == "F" else "bc"
     for mid in itertools.product("bcd", repeat=s - 4 + x.m):
@@ -424,7 +429,7 @@ def tail_claim(d: dict, front: str, colours: str) -> bool:
 
 
 def check_special_form(x: Model, lemmas) -> tuple[int, int]:
-    """Every word that (S2) allows extends or belongs to F6 .. F14, or to T5."""
+    """Every word that (S2), (S3) allow extends or belongs to F6 .. F14, or to T5."""
     words = allowed(x)
     s, starts = x.d["s"], [L for L in lemmas.values() if L.kind == x.kind and (L.number >= 6 or L.name == "T5")]
     left = [w for w in words if not x.extends(w)]
@@ -445,7 +450,7 @@ def check_examples(text: str, fans: dict[int, Model], lemmas) -> int:
     left = {w for w, c in by.items() if c == "–"}
     count = 0
     head = "| Word | Split | When | Swap | New word | Then |"
-    for name, x, start in (("K3", fans[0], left), ("K5", fans[1], None)):
+    for name, x, start in (("K3", fans[0], left),):
         cases: dict[str, list] = {}
         for r in table(text, name, head):
             need(not cases or r[0] == list(cases)[-1] or r[0] not in cases, "example", name, "rows of one word stand together")
@@ -466,6 +471,43 @@ def check_examples(text: str, fans: dict[int, Model], lemmas) -> int:
                 need(new in order[order.index(w) + 1:] if then == "below" else len(then) == len(x.order) and x.colour(u, then), "example", name, w, new, then)
             need(len(hit) == len(lines), "example", name, w, "a row that is never used")
     return count
+
+
+def check_all_patterns(text: str, name: str, x: Model, lemmas, start: str) -> int:
+    """A table with one row for every pattern of its words, K7 or K8: the blocks, the case of the lemma, the swap, the new word."""
+    by: dict[str, list] = {}
+    for w, *r in table(text, name, "| Word | Split | Blocks | Case | Swap | New word | Then |"):
+        need(not by or w == list(by)[-1] or w not in by, "example", name, "rows of one word stand together")
+        by.setdefault(w, []).append(r)
+    order = list(by)
+    need(order[0] == start, "example", name, "the first word")
+    reached = {start}
+    for w, lines in by.items():
+        L = next((L for L in lemmas.values() if L.kind == x.kind and L.front == w[:x.d["s"]] and L.allows(w[x.d["s"]::2])), None)
+        need(L and w in reached and len(w) == x.r and all(r[0] == L.split for r in lines), "example", name, w, "word or split")
+        names = FAN_NAMES + [f"x{SUB[i]}" for i in range(4, 10)] if x.kind == "F" else "12345678"
+        said = {frozenset(frozenset(b.split(", ")) for b in re.findall(r"{([^{}]*)}", r[1])): r for r in lines}
+        need(all(r[1] == " ".join(re.findall(r"{[^{}]*}", r[1])) for r in lines), "example", name, w, "blocks not readable")
+        patterns_ = list(every_pattern(w, L.split, L.kind))
+        need(len(said) == len(lines) == len(patterns_), "example", name, w, "has", len(patterns_), "patterns")
+        for P in patterns_:
+            write = lambda b: frozenset("".join(names[y - 1] for y in P.arcs[i]) for i in b)
+            blocks = frozenset(write([i for i, y in enumerate(P.blocks) if y == b]) for b in set(P.blocks))
+            need(blocks in said, "example", name, w, "a pattern is left out:", *map(sorted, blocks))
+            _, _, case, swap, new, then = said[blocks]
+            n = next(i for i, c in enumerate(L.cases) if P.holds(c.condition))
+            need(case == f"{L.name} ({n + 1})", "example", name, w, "the case is", L.name, n + 1)
+            u, places = P.swap(L.cases[n].swap)
+            want = {write(P.block(y)) for y in L.cases[n].swap}
+            need(re.fullmatch(r"{[^{}]*}( and {[^{}]*})?", swap) and {frozenset(b.split(", ")) for b in re.findall(r"{([^{}]*)}", swap)} == want,
+                 "example", name, w, "the swap is", *map(sorted, want))
+            need(u == new, "example", name, w, "the new word is", u)
+            if then == "below":
+                need(new in order[order.index(w) + 1:], "example", name, w, new, "is not below")
+                reached.add(new)
+            else:
+                need(len(then) == len(x.order) and x.colour(u, then), "example", name, w, new, then)
+    return sum(map(len, by.values()))
 
 
 # --------------------------------------------------------------------------
@@ -589,9 +631,11 @@ def check(text: str, rmax: int = RMAX, say=print, configurations: bool = True, g
         L = lemmas[name]
         want = [L.front, ", ".join(L.labels) + (f", at least one {L.must}" if L.must else ""), L.split, ", ".join(L.leads_to)]
         need([front, labels, split, to] == want, "families", name, "the lemma has", want)
-    for s in ("Let k ≥ 3 be odd. No minimal counterexample has a vertex h of degree k + 3 with k consecutive neighbours of degree 5.",
-              "Let N ≥ 6 be even. The configuration HexTail with hub N (drawn in section 2) does not appear in a minimal counterexample."):
-        need(s in " ".join(text.split()), "statement", "changed:", s)
+    paragraphs = [" ".join(x.split()) for x in text.split("\n\n")]
+    for s in ("**Theorem A.** *Let k ≥ 3 be odd. No minimal counterexample has a vertex h of degree k + 3 with k consecutive neighbours of degree 5.*",
+              "**Theorem B.** *Let N ≥ 6 be even. No minimal counterexample contains HexTail with hub N, the configuration that section 10 describes by a "
+              "picture and by lists of neighbours.*"):
+        need([x for x in paragraphs if x.startswith(s[:14])] == [s], "statement", "changed:", s)
     fan, tail = fan_family(), hextail_family(text)
     fans, tails = {}, {}
     try:
@@ -603,26 +647,31 @@ def check(text: str, rmax: int = RMAX, say=print, configurations: bool = True, g
         near(tail)
         rows.compare(marked(text, "FIGURE 344"), "```\n" + rows.figure(tail, 1) + "\n```", "figure")
     except rows.Rejected as err:
-        raise Rejected(f"section 3: {err}") from err
+        raise Rejected(f"section 3 or 11: {err}") from err
     circuits = sum(odd.check_section_two(3 + 2 * m) for m in fans)
     if general:
         a, b = odd.check_arc_facts(14), odd.check_pattern_of_chains(14)
-        say(f"(P1), (P2), (P3) for {a} patterns, the pattern of Lemma 5 for {b} divisions")
+        say(f"(P1), (P2), (P3) for {a} patterns, the pattern of Lemma 3 for {b} divisions")
     check_reducers(text, [*fans.values(), *tails.values()])
-    say(f"sections 3 and 4: {circuits} circuits of Lemma 1, {paths} paths of Lemma 3, the sets M for rings up to {rmax}")
+    say(f"sections 3, 4, 11, 12: {circuits} circuits of Lemma 1, {paths} paths of Lemma 7, the sets M for rings up to {rmax}")
     check_fronts(text, fans[0], tails[0], lemmas)
-    say(f"the tables of fronts; the examples k = 3 and k = 5: {check_examples(text, fans, lemmas)} pairs of a word and a pattern")
+    count = (check_examples(text, fans, lemmas), check_all_patterns(text, "K7", fans[2], lemmas, "dcdadbabaca"),
+             check_all_patterns(text, "K8", tails[0], lemmas, "bcdacdba"))
+    say("the tables of fronts; the examples k = 3, k = 7 and configuration 8: %d, %d and %d pairs of a word and a pattern" % count)
     used, total = {}, 0
     for models in (fans, tails):
         for m, x in models.items():
             n, left = check_special_form(x, lemmas)
             words, pairs = follow(x, lemmas, used)
             total += pairs
+            loose = [w for L in lemmas.values() if L.kind == x.kind for w in L.words(m) if x.extends(w)]
+            need(loose == [lemmas[f].front + "ba" * m for f in ("F4", "F7", "F9") if x.kind == "F"], "families", "words that extend:", loose)
             say(f"{x.d['key']}, ring {x.r}: {n} words allowed, {left} do not extend; {words} words of the families, {pairs} pairs of a word and a pattern")
     for L in lemmas.values():
         for n, case in enumerate(L.cases):
             want = {(i, t) for i, (_, kind, to) in enumerate(case.results) for t in (to if kind == "to" else [kind])}
             need(used.get((L.name, n)) == want, "result", L.name, f"case {n + 1}: used are", used.get((L.name, n)), "not", want)
+    need(rmax != RMAX or f" {total} pairs" in " ".join(text.split()), "text", "the number of pairs is", total)
     say(f"the lemmas of the text: {total} pairs of a word and a pattern in all; every case and every result occurs")
     for d in (fan, tail):
         lines, choices = check_without_size(d, lemmas)
@@ -634,14 +683,14 @@ def check(text: str, rmax: int = RMAX, say=print, configurations: bool = True, g
 
 
 def near(tail: dict) -> None:
-    """Lemma 2 counts only neighbours of the vertices of the path in K."""
+    """Lemma 6 counts only neighbours of the vertices of the path in K."""
     x = Model(tail, 3).adj
     for name in ("RING", "ARMS", "BLOCKS"):
         for r in rows.cells(tail["sec"][name]):
             inner, *counted = r[-3:] if name != "ARMS" else (r[1] + ", f₂ⱼ", r[2], "1, 2")
             path = [rows.place(v, 8, 2) for v in rows.names(inner)]
             for v in rows.names(", ".join(counted)):
-                need(any(v in x[y] for y in path), "section 3", name, r, v, "is no neighbour of the path")
+                need(any(v in x[y] for y in path), "section 11", name, r, v, "is no neighbour of the path")
 
 
 def main(args: list[str]) -> int:

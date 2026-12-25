@@ -1,11 +1,11 @@
 """Second ways and damage tests for src/check_proposed_lemmas.py.
 
-Usage:  python -m src.test_proposed_lemmas        (a few minutes; exit code 0 only if all is right)
+Usage:  python -m src.test_proposed_lemmas        (about a minute; exit code 0 only if all is right)
 
 1. Second ways. (a) The families, splits and results of the text are those of the drafts from which it was made: Lemmas F1 to F14 of
    notes/draft-L016-odd-fans.md, T1 to T5 of results/row_families/hextail-even.txt. (b) Every pattern of every word of a
    family has a swap of blocks of one type that gives a word that extends or is in an earlier family; the patterns are made in the way
-   of src/test_odd_fans.py, and the cases of the text are not used. (c) Lemmas 6 and 7 against trying: whenever they say that a word
+   of src/test_odd_fans.py, and the cases of the text are not used. (c) Lemmas 4 and 5 against trying: whenever they say that a word
    extends, it does, for EVERY front and all labels, up to three couples.
 2. Damage. False changes of the text in all places that are read, and of the program, must be refused. A change that is accepted
    has to be named in HARMLESS below, with the reason. A program error is no refusal.
@@ -66,7 +66,7 @@ def by_all_swaps(lemmas, d: dict, m: int) -> int:
     return count
 
 
-def lemmas_6_and_7(fan: dict, tail: dict) -> tuple[int, int]:
+def lemmas_4_and_5(fan: dict, tail: dict) -> tuple[int, int]:
     """The conditions are written here once more, and `extends` tries all colours."""
     six = seven = 0
     for d, most in ((fan, 3), (tail, 2)):
@@ -86,7 +86,7 @@ def lemmas_6_and_7(fan: dict, tail: dict) -> tuple[int, int]:
                     if last - {"b"} or last and "b" in es:
                         six += 1
                         w = front + "".join(e + "a" for e in es)
-                        new.need(x.extends(w), "Lemma 6", w)
+                        new.need(x.extends(w), "Lemma 4", w)
     for m in range(4):
         x = new.Model(fan, m)
         for p, q, t, x0, x1, e in itertools.product("abcd", repeat=6):
@@ -101,7 +101,7 @@ def lemmas_6_and_7(fan: dict, tail: dict) -> tuple[int, int]:
                     if any(v1 not in ("a", t, x0, x1) and v2 not in ("a", x1, v1, L) for v1 in "bcd" for v2 in "bcd"):
                         seven += 1
                         w = front + ("a" + e) * run + "".join(y + "a" for y in es)
-                        new.need(len(w) == x.r and x.extends(w), "Lemma 7", w)
+                        new.need(len(w) == x.r and x.extends(w), "Lemma 5", w)
     return six, seven
 
 
@@ -114,16 +114,14 @@ HARMLESS = {
     *((f"T{i}", "labels b, c, d") for i in (1, 2)),  # these two lemmas hold for the label b too
     ("F4", "case 2: swap x₂ for x₀"),               # x₂ is in the block of x₀ there
     *(("BLOCKS", f"2 -> 3 in '1, 2' of | 4 | {x} | 1, 2 |") for x in ("8 | x, h, u | w, y", "8 + 2j | x, h, f₂ⱼ | u, y")),  # 3 is there too
+    ("K8", "a -> d in 'abcadb' of | bcbdcdba | ad ∣ bc | {123, 7} {4, 6} {5} {8} | T1 (2) | {123, 7} | cbcdcdca | abcadb |"),  # d fits for h too
     *((name, f"{change} of | {row} |") for name, change, row in (  # another name for the same arc
         ("K3", "q -> t in 'x₂ with q'", "dcbadca | ad ∣ bc | x₂ with q | x₀, x₁ | dcbdaca | acdb"),
         ("K3", "p -> q in 'x₁ with p'", "dcbadba | ab ∣ cd | x₁ with p | x₂, x₃ | dcbadab | acbc"),
         ("K3", "₀ -> ₁ in 'x₀ alone'", "dcdacda | ac ∣ bd | x₀ alone | x₀, x₁ | dcdcada | abcb"),
         ("K3", "₀ -> ₁ in 'x₀ with q'", "dcdacda | ac ∣ bd | x₀ with q | t | dcbacda | adbc"),
         ("K3", "₁ -> ₂ in 'x₁ with q'", "dcbacba | ad ∣ bc | x₁ with q | x₀ | dcbdcba | below"),
-        ("K3", "q -> t in 'x₁ with q'", "dcbacba | ad ∣ bc | x₁ with q | x₀ | dcbdcba | below"),
-        ("K5", "₂ -> ₃ in 'x₂ alone and x₁ with p'", "dcdadbaca | ab ∣ cd | x₂ alone and x₁ with p | x₂, x₃ | dcdadabca | acbcdb"),
-        ("K5", "p -> q in 'x₂ alone and x₁ with p'", "dcdadbaca | ab ∣ cd | x₂ alone and x₁ with p | x₂, x₃ | dcdadabca | acbcdb"),
-        ("K5", "p -> q in 'x₁ with p'", "dcdadbaca | ab ∣ cd | x₁ with p | x₄ | dcdadbada | abcdbc")))}
+        ("K3", "q -> t in 'x₁ with q'", "dcbacba | ad ∣ bc | x₁ with q | x₀ | dcbdcba | below")))}
 
 
 def refused(run, what: str) -> bool:
@@ -150,10 +148,12 @@ def changes_of_lemmas(text: str):
     for m in re.finditer(r"^\*\*Lemma ([FT]\d+)\.\*\*.*?∎", text, re.S | re.M):
         name, body, a = m[1], m[0], m.start()
         put = lambda i, j, by: text[:a + i] + by + text[a + j:]
-        for r in re.finditer(r"`([abcd]+)`(?: → [ER] ([abcd]+))?", body):         # every letter of fronts and colours
+        for r in re.finditer(r"`([abcd]+)`(?:\s+→\s+[ER]\s+([abcd]+))?", body):         # every letter of fronts and colours
             for g in (1, 2):
                 for i in range(r.start(g), r.end(g)) if r[g] else ():
                     yield name, f"letter {i - r.start(g) + 1} of {r[g]}", put(i, i + 1, turned(body[i]))
+        for r in re.finditer(r"(?<=[eg] = )[bcd]", body):                         # the colours e and g after R
+            yield name, f"{body[r.start() - 4]} = {turned(r[0])}", put(r.start(), r.end(), turned(r[0]))
         head = body.split("\n")[0]
         for r in re.finditer(r"(?<=labels )[bcd](?:, [bcd])*", head):
             for less in ("b, c", "c, d", "b, c, d", "b"):
@@ -186,9 +186,9 @@ def changes_of_lemmas(text: str):
         for n, r in enumerate(re.finditer(r"(?<=Swap )([^:]+)(?=:)", body), 1):
             for by in ("x₀", "x₁", "x₂", "q", "t") if name[0] == "F" else "1246":
                 arc = next((x for x in arcs if by in x), "")          # another name for the same arc says the same
-                if r[0] not in arc and not (r[0] == "R" and "x₂" in arc):
+                if r[0] not in arc:
                     yield name, f"case {n}: swap {by} for {r[0]}", put(r.start(), r.end(), by)
-        for r in re.finditer(r"→ ([FT])(\d+)", body):
+        for r in re.finditer(r"→\s+([FT])(\d+)", body):
             for by in (int(r[2]) + 1, int(r[2]) - 1):
                 yield name, f"leads to {r[1]}{by}", put(r.start(2), r.end(2), str(by))
 
@@ -196,7 +196,7 @@ def changes_of_lemmas(text: str):
 def changes_of_tables(text: str):
     """Every row left out, and every cell of a row changed at one place."""
     for name in re.findall(r"<!-- BEGIN (\S.*?) -->", text):
-        if name in ("BOX", "FIGURE 344"):
+        if name in ("BOX", "ADOPTION", "FIGURE 344"):
             continue
         part = new.marked(text, name)
         at = text.index(part, text.index(f"<!-- BEGIN {name} -->"))
@@ -206,9 +206,9 @@ def changes_of_tables(text: str):
             for c in re.finditer(r"(?<=\| )[^|]+(?= \|)", r[0]):
                 cell = c[0]
                 spots = [m for m in re.finditer(r"[a-d](?![₀-₉])|[ptq](?![a-z])|\d|[₀-₉]|always|below|with|∅|–(?!\d|[a-zf])", cell)]
-                if name == "K3-WORDS" and cell == "–" or name in ("REDUCERS", "FAMILIES") and not spots:
+                if name == "K3-WORDS" and cell == "–" or name in ("REDUCER-A", "REDUCER-B", "FAMILIES") and not spots:
                     spots = []
-                for m in spots[:12]:
+                for m in spots:
                     x = m[0]
                     by = turned(x) if x in "abcd" else {"p": "q", "q": "t", "t": "p", "always": "never", "below": "acdb", "with": "not with",
                                                        "∅": "{b}", "–": "= "}.get(x) or (str((int(x) + 1) % 10) if x in "0123456789" else new.SUB[(new.SUB.index(x) + 1) % 10])
@@ -233,7 +233,8 @@ def damage_text(text: str) -> list[str]:
     n = 0
     for old, by in (("2, 324, 622 (Theorem A", "2, 324, 633 (Theorem A"), ("2, 324, 622 (Theorem A", "2, 324, 567 (Theorem A"), ("324, 622 (Theorem A, k = 3, 5, 7", "622, 324 (Theorem A, k = 3, 5, 7"),
                     ("8, 344 (Theorem B", "8, 38 (Theorem B"), ("8, 344 (Theorem B", "5, 344 (Theorem B"), ("8, 344 (Theorem B", "8, 329 (Theorem B"),
-                    ("k = 3, 5, 7)", "k = 3, 5, 9)"), ("Let k ≥ 3 be odd", "Let k ≥ 3"), ("Let N ≥ 6 be even", "Let N ≥ 6")):
+                    ("k = 3, 5, 7)", "k = 3, 5, 9)"), ("Let k ≥ 3 be odd", "Let k ≥ 3"), ("Let N ≥ 6 be even", "Let N ≥ 6"),
+                    ("**Theorem A.** *Let", "**Theorem A.** *It is false that: Let"), ("lists of neighbours.*", "lists of neighbours, but for N = 8.*")):
         new.need(text.count(old) == 1, "test", old, "is not there once")
         new.need(refused(lambda: new.check(text.replace(old, by), SHORT, say=lambda s: None, general=False), by), "test", "accepted:", by)
         n += 1
@@ -252,7 +253,8 @@ PROGRAM = [
     ("return (other in self.block(m[1])) != bool(m[2])", "return (other in self.block(m[1])) == bool(m[2])"),
     ("return self.block(m[1]) == {self.at[self.place(m[1])], other}", "return other in self.block(m[1])"),
     ("(colours[-1] != p or p in tail[::2])", "colours[-1] != p"),
-    ("            return 6\n", "            return 5\n"),
+    ("for i, y in enumerate(P.blocks) if y == b]) for b", "for i, y in enumerate(P.blocks) if y <= b]) for b"),
+    ("need(case == f\"{L.name} ({n + 1})\"", "need(case == f\"{L.name} ({n})\""),
     ('hub=[1, 2, 3, "v1", "v2", "u"], hub_ring=[1, 2, 3]', 'hub=[1, 2, "v1", "v2", "u"], hub_ring=[1, 2]'),
     ('"v2": ["h", "v1", 5, 6, "u"]', '"v2": ["h", "v1", 5, 7, "u"]'),
     ("ring == {4, *range(x.d[\"s\"], x.r + 1, 2)}", "ring == {4, *range(x.d[\"s\"] + 2, x.r + 1, 2)}"),
@@ -284,7 +286,7 @@ def main() -> int:
         fan, tail = new.fan_family(), new.hextail_family(text)
         for d, most in ((fan, 4), (tail, 3)):
             print(f"{d['key']}: {[by_all_swaps(lemmas, d, m) for m in range(most + 1)]} words for m = 0 to {most} refuted by trying all swaps; {time.time() - t:.0f} s", flush=True)
-        print("Lemmas 6 and 7: %d and %d words tried; %.0f s" % (*lemmas_6_and_7(fan, tail), time.time() - t), flush=True)
+        print("Lemmas 4 and 5: %d and %d words tried; %.0f s" % (*lemmas_4_and_5(fan, tail), time.time() - t), flush=True)
         damage_program(text)
         said = damage_text(text)
         flat = " ".join(text.split())

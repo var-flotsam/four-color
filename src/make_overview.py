@@ -566,7 +566,7 @@ def page_text(rows, hand) -> str:
         earlier, for every size and as checked by the Lean kernel, by the public repository `github.com/jepatti/four-color` (commit c7883e4 of
         2026-12-24, MIT licence); its page names Jeff Patti, with an AI assistant, as authors. The statements of L016, L017, L019 and L020 are there,
         and the reducers of L016 and L017 and of Theorems 0 to 3 of L019 as well. For fans of single sizes the repository names earlier
-        hand proofs by Franklin, Winn and Chojnacki, and for every even hub of Theorem 0 of L019 one by Franklin (see L016 and L019; the papers were not opened). Its proofs were not built or judged here. See the drafts.""")
+        hand proofs by Franklin, Winn and Chojnacki, and for Fan2 with an even hub, which is not a theorem of L019, one by Franklin (see L016 and L019; the papers were not opened). Its proofs were not built or judged here. See the drafts.""")
 
     out += ["", "## 1. The kinds of evidence", ""]
     for x in (
@@ -652,7 +652,7 @@ def page_text(rows, hand) -> str:
         its readers; it is not the shortest. Theorem 1 of L019: only after L016. Its Lemma K is Lemma 3 of L016, so an error there would hit both, and
         it brings only 344, because 8 is adopted. **L009 is as strong as Theorem 1:** it needs no draft and is shorter than both, but it has had one reader, gives
         some definitions of RSST from memory, and brings only 100. So these three come first, L016 before Theorem 1; L009 can stand anywhere among them.
-        **For steps 1 and 3 there is one text in the form of a lemma,** `notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; read by nobody but its writer).""")]
+        **For steps 1 and 3 there is one text in the form of a lemma,** `notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; two readers of its first form, none of the mended one).""")]
     out += [""]
     for x in (
             """*Before any step:* compare (2.1), (3.3) and the definitions with the paper of RSST, once for all. And let someone read the passages that are
@@ -676,7 +676,7 @@ def page_text(rows, hand) -> str:
         section on 100; it called Theorem 1 of L019 "very short" beside a length of 28 thousand. (5) It left out the earlier hand proofs for fans, and that some colour sets were left to a program
         when 33 rows of L017 were followed. *Not taken over:* that 12 is a member of Theorem A of L010. The theorem is stated for an even degree of the hub, at least 6, and 12 has degree 5; but the name
         "Theorem A" in its row was misleading, and so was "Theorem B" for 38. Both now have the number of the section.
-        *Later:* the credit to Franklin is moved from Theorem 1 of L019 to Theorem 0.""")]
+        *Later:* the credit to Franklin belongs to no theorem of L019, but to Fan2 with an even hub.""")]
     text = "\n".join(out) + "\n"
     need(text.count("\n") <= 230, "the page has", text.count("\n"), "lines")
     return text
