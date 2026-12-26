@@ -299,7 +299,7 @@ coverage.** Its last section says what adopting it would take; only moving the f
 copy. The page
 `notes/overview-of-proofs.md` names it at its proposal for an order.
 
-`brief-33` (2026-12-26, no brief was written) mends the two proposals of `brief-28` and `brief-31` and the
+`brief-31b` (2026-12-26, no brief was written) mends the two proposals of `brief-28` and `brief-31` and the
 drafts they lean on, after two more independent readings. One reader went through sections 1 to 8 and 15
 of `notes/proposed-lemma-short-walks.md`; the other through `notes/proposed-lemma-odd-fans.md`, two
 passages each of L021b and L022, and section 5 of `notes/outside-families.md`. Neither found a false
@@ -316,7 +316,9 @@ nothing is adopted or counted as coverage. Out of date since: the last sentence 
 `brief-29` above (the proposal on odd fans names no number for a lemma any more), and in
 `notes/overview-of-proofs.md`, which was not touched, the remark that no reader has seen the mended form
 of the two proposals, and those that the last corrections of L021b and L022 are unread (Lemma 7, (P2) and
-n + 3 have been read since).
+n + 3 have been read since). Out of date in the same way are above: in `brief-28` "Nobody but the writer
+has read that", in `brief-31` "Nobody but the writer has read the mended form", and in `brief-30` what is
+said of the corrections made last in L021b and L022.
 
 ## Which kind of session
 

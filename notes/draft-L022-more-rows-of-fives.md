@@ -12,7 +12,8 @@ m, he read sections 1 to 4 with Lemma N, the proof of Theorem 1, and all 26 lemm
 arcs, the lists behind "with", the sentences "it keeps … apart from …" and the sets of labels. The long lists of fronts,
 part of the colourings and part of the rows of paths he left to programs of his own, which passed all 23 files. He asked
 for seven corrections, the heaviest of them on the credit; they are in the record at the end. **Read by nobody but the
-writer:** these last corrections, but for the proof of (P2) and the paragraph on n + 3 labels in section 4.
+writer:** these last corrections, but for the proof of (P2) and the paragraph on n + 3 labels in section 4,
+which a third reader has read; one sentence of that paragraph was mended afterwards, see the end of the record.
 
 A *hub* is a vertex h of any degree N. Round it stand an *end piece*, which is fixed, and a *row* of 2m vertices of
 degree 5 (*fives*), which gets longer with N. In the draft [L019](draft-L019-rows-of-fives.md) the row lies between the
@@ -301,7 +302,7 @@ order r, the front, s, and then in turn a label of the other type and an arc of 
 *How many labels of the other type?* The numbers 0 and 1 are tested by themselves (0 only if the lemma allows it; then
 s, …, r is one arc). For the others n + 3 is enough if the lemma has n lines. Let there be M such labels L₁, …, L_M, and
 choose for every line one of its chords so that no two of different type cross. The arc X of a line is never a label of
-the other type nor an arc of the row; so each chord has at most one end among the labels Lⱼ and the arcs of the row.
+the other type nor an arc of the row; so each chord has at most one end among the labels L_j and the arcs of the row.
 *From M to M + 1, if M ≥ 2:* put a new label and a new arc of the row behind the first arc of the row. L₁ stays the
 first label and L_M the last, all chords are still allowed, and no new crossing arises. *From M to M − 1, if M ≥ n + 3:*
 among the M − 2 ≥ n + 1 pairs of L_j and the arc behind it, 2 ≤ j ≤ M − 1, there is one at which no chord ends; leave it

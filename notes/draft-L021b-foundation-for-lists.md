@@ -135,9 +135,9 @@ besides, if you like, some unmerged ring vertices x, as blocks {x}. Suppose*
 *Then S contains a word as in Lemma 7.*
 
 *Proof.* For a carrier β let M be its set J together with the images of its ring vertices. By (ii) and (iii) the sets
-M of different carriers have no common vertex. In T delete the vertices of K that are in no J. The edges with an end
-in J connect M; choose a tree of such edges in M, and delete all other edges that have an end in J and both ends in M.
-All further edges stay. Contract the trees.
+M of different carriers have no common vertex. In T delete the vertices of K that are in no J. The edges with one
+end in J and the other in M connect M; choose a tree of such edges with exactly the vertices of M, and delete all other
+edges that have an end in J and both ends in M. All further edges stay. Contract the trees.
 
 *There is no loop.* It would come from an edge that is left, is in no tree, and has both ends in one M. Then it has no
 end in K, so it joins two images of ring vertices of one block. This is excluded by (i).

@@ -511,8 +511,8 @@ last one is 4 alone. So this line is
 ### 6. Hubs and walks
 
 In this text a *hub* is a vertex h of K that sees no ring vertex. (The proposal on odd fans uses the word more widely:
-its hub has three ring neighbours, and Lemma 8 does not speak about it.) Its neighbours in cyclic order form a circuit,
-the *rim*. A ring vertex v is *shared* by two consecutive rim vertices R, R′ if there is a region with the corners v, R,
+its hub has three ring neighbours, and Lemma 8 does not speak about it.) The neighbours of h in cyclic order form a
+circuit, the *rim*. A ring vertex v is *shared* by two consecutive rim vertices R, R′ if there is a region with the corners v, R,
 R′. The vertices of K that are neither the hub nor on the rim lie *behind* the rim, on the side away from the hub; such
 a vertex is behind a vertex of the rim if it is adjacent to it, and behind an edge of the rim if it is adjacent to both
 ends. In configuration 21 nothing is behind the rim. The hub is 12, and 2 is shared by 13 and 14, 4 by 14 and 15, …, 10

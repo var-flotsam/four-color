@@ -928,7 +928,7 @@ lemmas F and the 5 lemmas T with every case, and the tables RING, ARMS and BLOCK
 tables, the lemmas F for k up to 11, and the lemmas T for m up to 3. He found no false step and no false entry. Wrong,
 or not said, and mended: "appears" under "Covers" left out the mirror image; the steps for an adoption held only if this
 file is adopted before the proposal on short walks, and left out some links; the word constant on the set M of Theorem B
-was called (S3), which is the name of the Kempe step in that proposal, and is (S2′) now. The numbers (S1), (S2) and
+was called (S3), which is the name of the Kempe step in that proposal, and is (S2′) now. The number (S2) and
 those of the lemmas still have other meanings there, so they have to be cited with the file.
 
 **Length.** Both are proofs in words for whole families. They have no list, so no value in the columns "List" and "Word
