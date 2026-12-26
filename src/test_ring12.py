@@ -248,6 +248,10 @@ def damage_draft(state: dict, text: str, rng) -> None:
         for old, new in ((f"{i} ({name})", f"{int(i) + 1} ({name})"), (f"{i} ({name})", f"{i} (F1)")):
             changed = text.replace("**Credit.**" + credit, "**Credit.**" + credit.replace(old, new))
             refused(lambda: draft.check_credit(state, changed), {"credit"}, f"draft: credit: {old} -> {new}")
+    for i in {x["index"] for x in state["rows"]} & set(draft.wheels()):
+        for new in ("", f"**{i + 1}** is a wheel"):
+            changed = text.replace(f"**{i}** is a wheel", new)
+            refused(lambda: draft.check_credit(state, changed), {"credit"}, f"draft: credit: the wheel {i} -> {new!r}")
     refused(lambda: draft.check_draft(state, text.replace("`src/ring12_lists.py`", "`src/ring12_list.py`")), {"draft"}, "draft: name of a file")
     for i, said in draft.EARLIER.items():
         if said and "parts only" not in said:

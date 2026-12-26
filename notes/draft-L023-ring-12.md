@@ -6,9 +6,11 @@ Nothing here is counted as coverage: that is decided in `lemmas/`. "Not found" n
 *Reading.* An earlier form of this text, with the same derivations, was read by one reader besides the writer. That reader followed every
 line and count of the 12 derivations and of the 7 candidates with a program written separately, repeated the enumeration behind section 4
 and the numbers of section 7 with another, and read the Lemma of section 7 line by line. No derivation and no count was refuted; seven
-faults in the text around them were found and mended (section 10). **What has been read by nobody but the writer:** this file as it
-stands, its section 3, the numbers of pairs in section 4 and the programs of section 8. **Nobody has gone through the derivations by
-pencil.**
+faults in the text around them were found and mended (section 10). A second reader read this file, but for the corrections listed last
+in section 10: all 19 derivations with another separate program, the tables and most numbers of the text with it, the Lemma of section 7
+line by line, and **the derivations of 109 and 236 by pencil from beginning to end** (Lemma 6 of L021 was used, not proved again). No
+derivation and no count was refuted, and nothing in the ranking. **Read by nobody but the writer:** those last corrections. **Nobody has
+gone through the other ten derivations by pencil.**
 
 **What it rests on.** The derivations rest on the draft [L021](draft-L021-one-foundation.md) and its continuation
 [L021b](draft-L021b-foundation-for-lists.md), which prove all rules used here, and through them on one statement of Robertson, Sanders,
@@ -54,9 +56,10 @@ table of sides settles some of them. "Long list" is the smallest number of lines
   single Kempe step, and an argument in words for 236 that was sketched and not finished. L011, section 5, reports arguments by fronts for
   390 with 31 cases and for 236, there with the merge {1, 5, 7, 9, 11} used here, with 19 cases, too many to be read as words. **109:**
   L011, section 5, for another merge: all but one colouring by 7 cases, the last one by three steps. L010, section 8, also reports lists
-  for 236 (88 lines) and 109 (140 lines) that a search found; they were not kept. L022 (end of section 10) only names 177, 391, 392 and
-  393 among the cases left for later. *Added:* the later draft [L024](draft-L024-hub-takes-the-label.md) has a proof in words for the
-  family of 392, for every size, and names tables for those of 177, 391 and 393.
+  for 236 (88 lines) and 109 (140 lines) that a search found; they were not kept, and no checker has read them. **All numbers of cases and
+  lines in this item come from searches outside the repository** and are only copied from L010 and L011. L022 (end of section 10) only
+  names 177, 391, 392 and 393 among the cases left for later. *Added:* the later draft [L024](draft-L024-hub-takes-the-label.md) has a
+  proof in words for the family of 392, for every size, and names tables for those of 177, 391 and 393.
 - **Reported outside before:** 99, 100 and 383, see "Credit" at the end of section 9.
 - **391 and 393 are exactly at 60**, and 92 / 93 and 391 / 393 are pairs of much alike configurations. A reader who counts by other rules
   may get more. Without case steps in the list, which count one for each result (section 2), 177 and 236 were above 60 (section 9). 177,
@@ -440,7 +443,8 @@ at most 24 colourings. So there are at least 2916 / 24 = 121.5 words, that is, a
 Word by word counts every allowed word at least once. **So no derivation from one merge with added edges on a ring of 12 vertices has at
 most 60 by Word by word**; the smallest possible value is above 122, as the pairs count too. A program went through all 4213 proper
 non-crossing merges, each with all largest sets of added edges (sets to which no edge can be added), 794,520 pairs of a merge and such a
-set: the fewest words are 122, for example for {1, 3, 5, 7, 9, 11}, and the next number is 162.
+set: the fewest words are 122, for example for {1, 3, 5, 7, 9, 11}, and the next number is 162. (One of the 4213 has no block at all; the
+other 4212 have 777,724 of these pairs.)
 
 **Thirteen configurations out of reach.** No word of M can be settled by words that extend, the Kempe rule, Rule P and symmetries (L015,
 section 8, Remark), so a reducer that allows a word of M is of no use with these rules. For 137, 139, 141, 142, 145, 146, 246, 354, 356,
@@ -476,14 +480,15 @@ Python 3 and `numpy`.
   derivation, and that no lemma and no cell is without use; every row of `results/case_steps_12.csv` but for the column "search_total";
   that no word that is settled, that a lemma is about or that a reducer allows lies in M; the Lemma of section 7 by all merges, and 137 as
   the first of the 13 configurations; and that all that stands between the marks BEGIN and END here (SETS excepted), the sentences with
-  the main numbers, and the members in "Credit" are as computed. For the other 12 of section 7 it tests only that the merge named allows
-  as many words of M as is said. With the word `reach` (about four minutes) it goes through all merges for all 13.
+  the main numbers (at the head also which are the first within 60, which are exactly at 60, and the 13 without a merge), and the members
+  in "Credit", 100 as a wheel included, are as computed. For the other 12 of section 7 it tests only that the merge named allows as many
+  words of M as is said. With the word `reach` (about four minutes) it goes through all merges for all 13.
 - `python -m src.test_ring12` (about four minutes): the second way. All derivations and lemmas are followed by the program of
   `src/test_ring11.py`, which shares no code with the checker; the rows of paths, those that were written for the ranking included, by the
   tools of `src/foundation_lists.py`; the numbers of the csv and M by a third small program. Then it changes single places of the files,
-  the csv and this text; each change must be refused, or the second way must accept it as well. Results of 2026-12-25: 7980 changes
-  refused, 13 accepted by both. With the word `largest` it computes M for all 175 by the third program; this takes about an hour and **has
-  not been run**: M was compared for 20, 354 and all shapes of the libraries.
+  the csv and this text; each change must be refused, or the second way must accept it as well. Results of 2026-12-26: 8004 changes
+  refused, 13 accepted by both. With the word `largest` it computes M for all 175 by the third program; this takes about an hour and
+  **has not been run**: M was compared for 20, 354 and all shapes of the libraries.
 - `python -m src.check_foundation_lists` and `python -m src.test_foundation_lists`: section 3. For the files here the second makes 1998
   changes; all are refused but three, which are true (a row for 177 that serves only the count of another path, the other end of 8–12 for
   392, and another colour outside a part for 93).
@@ -494,9 +499,9 @@ Python 3 and `numpy`.
 **By hand only:** the Lemma of section 7 (its number 122 is confirmed by program); that more added edges allow fewer words; and what is
 taken from L021, L021b, L004, L015 and RSST.
 
-**What no program in the repository checks:** the column "Smallest total of a search" and all numbers of searches in sections 4, 5 and 9;
-that the reducers of section 4 are the best within the limits; what the column "Earlier drafts" says beyond the names of the drafts; the
-prose. That a derivation is shortest is not claimed anywhere.
+**What no program in the repository checks:** the column "Smallest total of a search" and all numbers of searches at the head and in
+sections 4, 5 and 9; that the reducers of section 4 are the best within the limits; what the column "Earlier drafts" says beyond the names
+of the drafts; the prose. That a derivation is shortest is not claimed anywhere.
 
 ## 9. How the search went, and credit
 
@@ -561,3 +566,25 @@ section 4 (the earlier list of reducers had its own rows of paths, 27 of them wi
 and the programs of section 8. Errors on the way: the csv at first had no row for 76, and the second count of the largest sets of added
 edges at first gave 79,177, because a region was taken to have as many corners as ring edges; both were found by the comparisons and
 mended.
+
+**What the second reader found, 2026-12-26,** none of it in a derivation, a count or the ranking; each was tested, and each was right.
+
+1. L021b still spoke of the 36 configurations of column D of the overview, and of its table of sets J as if it had every list within 60.
+2. Section 8 gave 7980 changes refused by the damage test. The draft L024 had added entries under "Earlier drafts", and with these it was
+   7987. The number depends on the text and grows with it.
+3. An earlier form said of the numbers taken from L010 and L011 that they come from searches outside the repository and that no checker
+   has read the lists. This had been lost.
+4. Four false changes of main sentences were accepted: which are exactly at 60, which are the first within 60, the number 13 at the head,
+   and the credit for 100. All four are refused now. Other prose is still read by no program; six more false changes there were accepted.
+5. The 4213 merges of section 7 count the one without a block.
+6. Three things of the older record were missing. *An earlier damage test* made 400 changes; the two checkers of that time refused 370 and
+   350, and 29 were accepted by both: lines in another order, one change that changed nothing, and four numbers that give another true
+   line. *The first reader's checker* accepted 14 of 1500 changes: 13 name another vertex on the right side of a path, and one another
+   position in a case step; **this one was not followed up.** *A first full run* of the older checks stopped at an option that could not
+   write its output; the option was given up.
+7. "Nobody has gone through the derivations by pencil" no longer holds for 109 and 236.
+
+*What this reader did not check:* that the ranking is best within its limits, that no smaller number of pairs will do, that the sets J are
+the smallest, and the unchecked numbers of searches. For 48,162,486 the log that is left lacks the configurations 236, 383 and 390, so this
+sum could not be confirmed; 48,219,100 is the sum in its log. Of 25 damaged derivations and libraries 24 were refused by the program here
+and by the reader's; the one accepted by both is true (in entry 14 of 236 a block may be named by another of its positions).

@@ -333,9 +333,10 @@ on two enumerations that are not in the repository. 99, 100 and 383 were reporte
 repository `github.com/jepatti/four-color`, and so were 98, 360, 361, 409, 421, 430 and 633, which have no
 short list here. The files are in `results/case_steps_12/` and `results/case_steps_12.csv`;
 `src/check_ring12.py` checks them and the text, `src/test_ring12.py` follows them a second way and damages
-them, and `src/check_foundation_lists.py` now covers them too. One reader went through an earlier form with
-separate programs and refuted no derivation and no count; the file as it stands has been read by nobody but
-the writer, and nobody has followed a derivation by pencil. In `notes/overview-of-proofs.md` the seven join
+them, and `src/check_foundation_lists.py` now covers them too. Two readers, the first for an earlier form,
+went through all derivations with separate programs and refuted no derivation and no count; the second also
+followed those of 109 and 236 by pencil, and nobody has followed the other ten so. The corrections after
+that have been read by nobody but the writer. In `notes/overview-of-proofs.md` the seven join
 step 9; the order of the steps is the same. A second search at this ring size, with places and Rule R, was
 still running and may add lists. Nothing here is adopted or counted as coverage.
 
@@ -350,10 +351,10 @@ are only named, and no program here checks them. The statement of Theorem 1 (a w
 363 (F12) and 572 (HexFan) were reported earlier by `github.com/jepatti/four-color`, and so was the idea of
 swapping both types. `src/check_hub_label.py`, on the extended `src/check_more_rows.py`, checks the tables
 without a size and the text; `src/test_hub_label.py` tries them on the configurations up to ring 16 (at
-random up to 20), compares the crossing test with all patterns and damages everything. One reader went
-through an earlier form, refuted no theorem and no table, and found a hole in the crossing test, which is
-mended; what was changed after that has been read by nobody but the writer, and nobody has followed a long
-table. In `notes/overview-of-proofs.md` the tables join step 12. Nothing here is adopted or counted as
+random up to 20), compares the crossing test with all patterns and damages everything. Two readers refuted
+no theorem and no table. The first, for an earlier form, found a hole in the crossing test, which is mended;
+the second read sections 1 to 3 and the lemmas of Theorems 1 to 5 by hand. The small corrections after that
+have been read by nobody but the writer, and nobody has followed a long table. In `notes/overview-of-proofs.md` the tables join step 12. Nothing here is adopted or counted as
 coverage.
 
 ## Which kind of session

@@ -283,8 +283,17 @@ def damage_draft(fams, tallies, rng, say) -> None:
             need(M.refused(H.check_draft, text[:at + i] + new + text[at + i + 1:], fams, tallies, found), "damage", "draft", name, part[max(0, i - 30):i + 20])
         n += 1
         need(M.refused(H.check_draft, text.replace(f"<!-- END {name} -->", ""), fams, tallies, found), "damage", "draft, mark", name)
+    part = re.search(r"these\s+are\s+all:\s+(.*?\d)\.\n", text, re.S)
+    for x in re.finditer(r"\d+", part[1]):
+        i, n = part.start(1) + x.start(), n + 1
+        need(M.refused(H.check_draft, text[:i] + str(int(x[0]) + 1) + text[i + len(x[0]):], fams, tallies, found), "damage", "results that cannot occur", x[0])
+    for a, b in (("words (L009, L019, L022)", "words (L009, L022)"), ("words (L012, L014)", "words (L012)"), ("words (L012); 34", "34")):
+        n += 1
+        need(a in text and M.refused(H.check_draft, text.replace(a, b, 1), fams, tallies, found), "damage", "a proof in words left out", a)
     old, k = C.DRAFT.read_text(encoding="utf-8"), 0
     H.check_l022(fams, old)
+    for a, b in (("three in L024", "four in L024"), ("Theorems 6, 7 and 10.", "Theorems 6, 7 and 11.")):
+        need(a in old and M.refused(H.check_l022, fams, old.replace(a, b)), "damage", "L022", a)
     for ln in re.findall(r"^\| \d+ \| .*(?:\*\*replaced\*\*|\| L024, Theorem).*$", old, re.M):
         cell = ln.split(" | ")
         for c in (1, 2, 4) if "replaced" in ln else (1, 6):
@@ -294,7 +303,7 @@ def damage_draft(fams, tallies, rng, say) -> None:
                 bad = [*cell[:c], cell[c][:i] + ("7" if cell[c][i] != "7" else "8") + cell[c][i + 1:], *cell[c + 1:]]
                 k += 1
                 need(M.refused(H.check_l022, fams, old.replace(ln, " | ".join(bad))), "damage", "L022", cell[c], i)
-    say(f"damage: {n} false changes of the draft between its marks refused, and {k} in the rows of L022 that name a table of L024")
+    say(f"damage: {n} false changes of the draft between its marks and in what else is compared refused, and {k} in the rows of L022 that name a table of L024")
 
 
 # --------------------------------------------------------------------------

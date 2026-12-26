@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import csv
 import re
+from math import comb
 from pathlib import Path
 
 from .added_edges_draft import braces, compare, table
@@ -147,6 +148,25 @@ def everything(state: dict) -> dict[str, list[str]]:
 # sentences with numbers, names, credit
 # --------------------------------------------------------------------------
 
+def overview() -> dict[int, dict]:
+    with open(ROOT / "results" / "overview.csv", encoding="utf-8", newline="") as f:
+        return {int(x["configuration"]): x for x in csv.DictReader(f)}
+
+
+def first_within(short: list[dict]) -> list[int]:
+    """Those of the configurations for which the drafts before L023 have nothing adopted, no proof in words, with or without a list, and
+    no list within the limit."""
+    over, later = overview(), ("L023", "L024")
+    before = lambda text: [x for x in text.split("; ") if x and not x.startswith(later)]
+    return sorted(x["index"] for x in short if not (o := over[x["index"]])["adopted_lemma"] and not before(o["proofs_in_words"])
+                  and not before(o["proofs_in_words_and_a_list"]) and all(int(y.split()[1]) > LIMIT for y in before(o["lists"])))
+
+
+def joined(some) -> str:
+    *most, last = map(str, some)
+    return f"{', '.join(most)} and {last}"
+
+
 def sentences(state: dict) -> list[str]:
     """Numbers in the prose that are computed; each of these has to stand in the text once or more."""
     rows, few = state["rows"], state["fewest"]
@@ -155,12 +175,17 @@ def sentences(state: dict) -> list[str]:
     near = [x for x in results(rows) if x["total"] > LIMIT]
     star = [x for x in of["fewest"] if x["largest"]]
     lowest = min(x["pairs"] for x in of["more pairs"])
+    alone = comb(20, 10) // 11                                   # the largest sets with no block: triangulations of a polygon with 12 corners
     return [f"RSST's list has {len(of['fewest']) + len(of['none'])} configurations of ring size 12.",
             f"**{len(short)} of them** have a derivation here with at most 60 by List",
             f"{len(near)} more have complete derivations that are too long",
             f"{len(of['tried'])} of the {len(of['fewest'])} configurations with a reducer",
             f"For {len(of['more pairs'])} there are reducers with fewer words, and all of these need at least {lowest} pairs",
             f"all {few['merges']} proper non-crossing merges", f"{few['sets']:,} pairs of a merge and such a set",
+            f"One of the {few['merges']} has no block at all; the other {few['merges'] - 1} have {few['sets'] - alone:,} of these pairs.",
+            f"For **{joined(first_within(short))}** this is, as far as",
+            f"**{joined(sorted(x['index'] for x in short if x['total'] == LIMIT))} are exactly at {LIMIT}**",
+            f"For {len(of['none'])} configurations no merge with added edges, safe or not,",
             f"the fewest words are {few['low'][0]}", f"the next number is {few['low'][1]}",
             f"For the other {len(star)} configurations with a star",
             "For " + ", ".join(str(x["index"]) for x in of["none"]) + " a program"]
@@ -188,12 +213,18 @@ def families() -> dict[str, list[int]]:
     return out
 
 
+def wheels() -> list[int]:
+    """The wheels with sixes and fives only among the 633, from the note."""
+    said = re.search(r"are wheels with sixes and fives only \([^)]*\): ([\d, and]+) without an odd run, ([\d and]+) with one",
+                     flat(OUTSIDE.read_text(encoding="utf-8")))
+    need(said, "credit", "the wheels of the note")
+    return sorted(int(i) for i in re.findall(r"\d+", said[1] + " " + said[2]))
+
+
 def check_credit(state: dict, text: str, over: dict[int, dict] | None = None) -> int:
     """Every draft that the overview has for a configuration with a row "tried" is in EARLIER; every member of an outside family among
-    the configurations of ring size 12 is named with its family in the paragraph "Credit"."""
-    if over is None:
-        with open(ROOT / "results" / "overview.csv", encoding="utf-8", newline="") as f:
-            over = {int(x["configuration"]): x for x in csv.DictReader(f)}
+    the configurations of ring size 12 is named with its family in the paragraph "Credit", and so is every wheel."""
+    over = overview() if over is None else over
     for x in of_kind(state["rows"], "tried"):
         o = over[x["index"]]
         for d in {*o["drafts"].split(), *o["adopted_lemma"].split()} - {"L023"}:
@@ -204,6 +235,8 @@ def check_credit(state: dict, text: str, over: dict[int, dict] | None = None) ->
     mine = [(i, name) for name, some in families().items() for i in some if i in ring]
     for i, name in mine:
         need(re.search(rf"\b{i} \({name}\)", part), "credit", f"{i} ({name}) is not named")
+    for i in ring & set(wheels()):
+        need(f"**{i}** is a wheel" in part, "credit", f"{i} is not named as a wheel")
     need("github.com/jepatti/four-color" in part and "c7883e4" in part and "`Wheels.reducible_pair`" in part, "credit", "the source")
     return len(mine)
 

@@ -2,15 +2,17 @@
 
 **Status:** draft, a continuation of [L022](draft-L022-more-rows-of-fives.md). Theorems 1 to 5 are proofs in words for
 every size; Theorems 6 to 19 are proofs by long tables that are the same for every size. A search program found all
-tables, programs check them, and **no person has followed the tables of Theorems 2 to 19 from beginning to end.** Not
-adopted; not formalized. Nothing here is counted as coverage: that is decided in `lemmas/`.
+tables, programs check them, and **nobody has followed the tables of Theorems 6 to 19 by hand.** Not adopted; not
+formalized. Nothing here is counted as coverage: that is decided in `lemmas/`.
 
-*Reading.* One reader besides the writer went through an earlier form of this text: the hand proofs of sections 1 to
-3, and all 28 tables of section 8 with programs of their own that read the printed text, one of them for rows of any
-length and one on the configurations with rings up to 20. No theorem and no table was refuted. **The reader found a
-hole in the crossing test** and gaps in the credit; both are mended (section 9). **Read by nobody but the writer:**
-what was changed after that, the present wording on the foundation L021 and L021b, the short form of the files, and
-the programs of section 7. The writer has followed Theorem 1 by hand.
+*Reading.* Two readers besides the writer, one after the other. The first went through an earlier form of this text:
+the hand proofs of sections 1 to 3, and all 28 tables of section 8 with programs of their own that read the printed
+text, one of them for rows of any length and one on the configurations with rings up to 20. No theorem and no table
+was refuted. **This reader found a hole in the crossing test** and gaps in the credit; both are mended (section 9).
+The second read the text as mended: sections 1 to 3 and all 38 lemmas of Theorems 1 to 5 by hand, but the fronts that
+always extend, part of the results behind "with" and part of the pairs only by programs of their own; these also went
+through Theorems 6 to 19. Nothing was refuted in a theorem, a table, a lemma or a count. **Read by nobody but the
+writer:** the corrections after that, listed at the end of section 9. The writer has followed Theorem 1 by hand.
 
 Two things are new against L022:
 
@@ -237,14 +239,23 @@ that extends or a word of an earlier lemma. So no word of any lemma is in S. ∎
 
 *From m = 1 on.* If the theorem is asked for from m = 1 on only, every word has at least one label, so the empty set
 of labels never has to be settled. Four tables of L022 were made for m = 0 as well (its Theorems 7, 9, 14 and 20); a
-part of what is gained here for 363, 130, 366 and 491 comes from this. The sizes m = 0 left out are configurations 12,
-27, 13 and 344; they keep the proofs that they have (13 that of Theorem 14 of L022).
+part of what is gained here for 363, 130, 366 and 491 comes from this. The sizes m = 0 left out of these four are
+configurations 12, 27, 13 and 344. The tables for 572 and 367 leave out m = 0 as well, that is 27 once more and 14.
+All of these keep the proofs that they have (13 that of Theorem 14 of L022).
 
 ## 4. Theorems 1 to 5 in words
 
 In all five U = u and V = v are vertices of the end piece. The figures show the end piece with the first and the last
 five of the row; **h is left out: it is joined to every vertex of the first line.** A vertex drawn long, like
 `====x====`, is one vertex. Results are written as in section 2 of L022, those with case R_L as in section 1.
+
+*Some printed results cannot occur.* For each line all results are printed that it has for some pattern to which it
+applies, without asking whether a line before it applies too. In Lemma 3 of Theorem 5, for example, the second line is
+used only if a chord goes from 3 to 5. It separates 4 from 2, so "with 2" does not occur there. A reader may pass over
+such a result; it is right, but nothing needs it. By a program, for up to six labels of the other type, these are all:
+Theorem 2, Lemma 2: with 6; Theorem 3, Lemma 2: with 6 and with 1, 6; Theorem 3, Lemma 4: with 56 and with 1, 56;
+Theorem 3, Lemma 6: no other arc and with 8; Theorem 3, Lemma 8: with 8; Theorem 4, Lemma 2: with 4 and with 4, 8;
+Theorem 4, Lemma 4: with 34 and with 34, 8; Theorem 5, Lemma 3: with 2; Theorem 5, Lemma 6: with 6.
 
 ### Theorem 1
 
@@ -320,7 +331,8 @@ The hub gets b. Then v, x, u = d, c, d is proper: v sees a, b, a; x sees a, b, a
 (d, d) is not (a, c), so R_L applies. For m = 1 it reads: f₁ sees c and b on the ring and U = d, so it gets a; f₂ sees
 b and a, so it can be c or d, and as V is d it gets c. For the second swap: a chord from 6 to r, 2, 4 or the row has 5
 on one side and the first label on the other. The block of 5 may contain other labels than the first, which become d;
-b stays among the labels, and so E* applies to `dadada` with b at both ends.
+b stays among the labels, and so E* applies to `dadada` with b at both ends. (That the block of 6 must not meet r need
+not be asked: 6 is s here, there is a label b, and a line that would swap both r and s is never used.)
 
 ### Theorem 2
 
@@ -983,7 +995,8 @@ sections 1 and 2:
 - *for m₀ to m₀ + 3:* (K1) to (K5); the members among the 633; every row of [PATHS], and that all pairs are there; the
   drawing with the new vertex;
 - everything between the marks BEGIN and END in this text, the proofs in words and the figures included; for the table
-  of section 8 with the limits named there; the rows of L022 that name a theorem here.
+  of section 8 with the limits named there; the rows of L022 that name a theorem here, and its sentence
+  on the new vertices.
 
 `src/test_hub_label.py` does it a second way:
 
@@ -1000,7 +1013,8 @@ sections 1 and 2:
 - *Three labels are enough:* for the 202 lines with both types in lemmas with labels of the other type a fourth label
   brings no new result.
 - *The sentences* "Otherwise a chord goes …" and "It keeps … apart from …" of all lemmas are read from the text and
-  asked of every pattern with 0, or 1 to 3, labels.
+  asked of every pattern with 0, or 1 to 3, labels. The list in section 4 of results that cannot occur is computed and
+  compared, for up to 6 labels.
 - *Merges:* the test of L004 for three sizes; blocks, edges and new vertex are drawn into the disc for eight sizes.
 - *Damage* to files, lines, this text and the rows of L022 is refused. Two removed arcs and one changed arc were
   accepted (a line may name an arc more than it needs); on the configurations these three damaged lemmas are right as
@@ -1022,7 +1036,7 @@ have a table now:** numbers 1 to 16 and 19 below. The other eleven came from a s
 | No. | End piece | Hub N | Members | Lemmas | Lines | R_L | both | Here | Before | Reported outside |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 6 6 6 6 6 | 5 + 2m, m ≥ 1 | 100 | 1 | 2 | 1 | 0 | – | words (L009); 33 / 142 (L023) | all, `Wheels.reducible_pair` |
-| 2 | 6 6 6 | 3 + 2m, m ≥ 1 | 8 | 1 | 2 | 1 | 0 | Theorem 1, `wheel-666.txt` | adopted (L005); words (L009, L022) | all, `Wheels.reducible_pair`; 8 in HexTail |
+| 2 | 6 6 6 | 3 + 2m, m ≥ 1 | 8 | 1 | 2 | 1 | 0 | Theorem 1, `wheel-666.txt` | adopted (L005); words (L009, L019, L022) | all, `Wheels.reducible_pair`; 8 in HexTail |
 | 3 | 6 7 6 / 5 5 5 | 3 + 2m, m ≥ 1 | 45 | 4 | 11 | 1 | 2 | Theorem 2, `rim-676.txt` | words (L012, L014); 21 / 68 (L012) | – |
 | 4 | 7 6 6 / 5 5 5 | 3 + 2m, m ≥ 1 | 46 | 8 | 16 | 1 | 0 | – | words (L014); 36 / 74 (L012) | – |
 | 5 | 8 6 6 / 5 5 5 | 3 + 2m, m ≥ 1 | 350 | 8 | 16 | 2 | 0 | Theorem 4, `rim-866-350.txt` | words (L012); 34 / 99 (L018) | – |
@@ -1055,6 +1069,7 @@ have a table now:** numbers 1 to 16 and 19 below. The other eleven came from a s
 members had in this repository before this draft: the drafts with a proof in words, "List / Word by word" of a draft
 with a list, the lemmas of a table for the family. **"Long lists only"** means that there was nothing of the kind,
 only the lists of steps for a program of L007 and L008; the two numbers are their lines, counted by other rules.
+Proofs in words that need a list besides are not named; L010 has such proofs for 45, 46 and 350.
 
 **Only the 19 rows with an entry under "Here" can be checked with this repository.** The other nine tables were
 checked by the programs of the search and by those of the reader, not by the ones here, and are only named, because
@@ -1064,8 +1079,9 @@ for this member that L022 names as number 18 of its section 10; this is no clear
 
 *Compared by program:* in the rows with a file all but the column "Before"; in all rows the numbers and their order,
 the last column with the note on the outside families, and under "Before" the counts of lists, of long lists and of
-tables of L022, and that the drafts named have a proof in words, by the [overview](overview-of-proofs.md). *Not
-compared:* the counts in the nine rows without a file; that nothing is missing under "Before".
+tables of L022, and that the drafts named after "words" are all those with a proof in words, by the
+[overview](overview-of-proofs.md). *Not compared:* the counts in the nine rows without a file; that nothing else is
+missing under "Before".
 
 ## 9. The search, and what failed
 
@@ -1111,3 +1127,23 @@ compared:* the counts in the nine rows without a file; that nothing is missing u
    search; rows of paths that are not needed were looked for, and none was found. The checks were written anew, on the
    programs of L022, and gave the same numbers of lemmas and lines. The first version of the short files was refused,
    because sets of labels stood in another order than the one that the reading asks for.
+
+**What the second reader found, 2026-12-26.** Nothing in a theorem, a table, a lemma, a count or the credit was refuted.
+Programs of this reader's own, which share no code with those here, gave the same numbers: for rings up to 16 the 38383
+words and 2397173 pairs of section 7, for rings up to 18 118209 words and 17804930 pairs, and the 191 and 42 lines of
+section 2. Not checked by this reader: the search and its numbers, the nine tables without a file, the outside
+repository. Each remark was tested, each was right, and all are taken up:
+
+1. L022 said, since this draft, that four theorems here have a new vertex. They are three (6, 7 and 10).
+2. In row 2 of section 8 Theorem 1 of L019 was missing under "Before". While this was tested it was seen that rows 3 to 5
+   leave out proofs of L010 in words with a list, and that no program looked for missing names. Both are said now, and the
+   drafts with a proof in words are compared.
+3. In Theorem 1 the arc r among those that 6 must not meet is not needed. The table is unchanged; a remark says so. With
+   r removed the lemma passes the checks as well.
+4. In two lemmas of Theorem 5 results are printed that cannot occur. A program found more, in Theorems 2 to 4 as well;
+   section 4 lists them.
+5. Section 3 named the sizes m = 0 left out for four tables only.
+
+*On record from this reading:* of 846 changes to the tables this reader's checker accepted 88, 14 of them in rows of
+paths, for which it shows less than the program here; the lemmas of all 88 are right on the configurations. The program
+here accepted 4 of 27 damaged copies, all four with a change in the prose outside the marks, which it does not read.

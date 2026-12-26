@@ -158,8 +158,9 @@ sets 15 and 16, and the ring vertex 5 with the set {10, 14}. Three trees are con
 ```
 
 **For which reducers is this enough?** The table has every reducer (merge with added edges) of a list with at most 60
-by List, with the smallest sets J. No pair is asked for that the printed table of paths does not have. The unmerged
-carriers are 5 in 6, 9 in 27, 6 in 30, 2 in 46, 8 in 71, 2 in 113, 2 in 326, 1 in 383, 6 in 583.
+by List in L012, L015 and L018, with the smallest sets J. (The later lists of ring size 12 have a table of their own,
+in section 3 of [L023](draft-L023-ring-12.md).) No pair is asked for that the printed table of paths does not have.
+The unmerged carriers are 5 in 6, 9 in 27, 6 in 30, 2 in 46, 8 in 71, 2 in 113, 2 in 326, 1 in 383, 6 in 583.
 
 <!-- BEGIN SETS -->
 | Configuration | Merge; added edges | Lists (draft, List) | Sets J of Lemma 8 |
@@ -520,12 +521,12 @@ included:
   by vertex; every place with its shape; Rule R with all words above; tables of sides by writing down the full
   colouring for every word. The libraries with all their lines and shapes.
 
-**The lists with at most 60 by List** in L012, L015 and L018 are 57 files for the 36 configurations of column D of the
-overview (the case tables of L014 have 61 or more by List). They have 621 rows, 19 tests for two unmerged ends, 3682
-allowed words and 125 different parts, a part being a set of vertices in a configuration (152 if a part counts again
-for each order in which its ring is read). **For none of them does a condition of Lemma 7, 9, 10 or 11 fail.** Lemma 8
-fails for 324 and for one of the two reducers of 325 (section 1), and among the candidates only for the same reducer
-of 325.
+**The lists with at most 60 by List** in L012, L015 and L018 are 57 files for the 36 configurations that column D of
+the [overview](overview-of-proofs.md) had before L023 (the case tables of L014 have 61 or more by List). They have 621
+rows, 19 tests for two unmerged ends, 3682 allowed words and 125 different parts, a part being a set of vertices in a
+configuration (152 if a part counts again for each order in which its ring is read). **For none of them does a
+condition of Lemma 7, 9, 10 or 11 fail.** Lemma 8 fails for 324 and for one of the two reducers of 325 (section 1),
+and among the candidates only for the same reducer of 325.
 
 *One more list has 60 by List,* and is not among the 57: `results/added_edges/L013-567.txt`, from the draft L013, for
 567 with the merge {1, 3, 5}, {7, 10} and no added edges. It is among the 125 files and passes the same checks. Lemma
@@ -652,3 +653,5 @@ judged. That the others are in none of the 17 families of the note says nothing 
 - *Later.* An independent reader went through two passages of section 1, step 3 of the proof of Lemma 7 and "The form
   with images", and found both right. One wording is mended: the blocks whose images are different are those of the
   merge (elsewhere in that section the block of an unmerged x is {x}).
+- *2026-12-26.* A reader of L023 found that sections 1 and 6 still spoke as if there were no lists within 60 but those of
+  L012, L015 and L018, and as if column D of the overview had 36 configurations; since L023 it has 47. Both places say so now.

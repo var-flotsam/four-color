@@ -574,7 +574,7 @@ def steps(rows, rest) -> list[list[str]]:
         ("**Lists within 60 by List only**: L012, L015, L018, L023", ["L012, by L021b", "L015, by L021b", "L018, by L021b", "L023, by L021b"], lambda r: r.short,
          "up to 60 by List, more word by word",
          f"the same foundation; whether List is enough has to be decided first. {names(i for i, r in rows.items() if r.short and r.best[2] == 'L023' and not r.adopted and all(p.draft == 'L024' for p in r.proofs))} "
-         "come from L023 (ring size 12), whose lists nobody has followed by pencil; they can stand apart from the others"),
+         "come from L023 (ring size 12), where a reader has followed 109 and 236 by pencil and nobody the others; they can stand apart"),
         ("**L020**, and **L019, Theorems 2 to 5**", ["L020", "L019"],
          lambda r: of("L020", CASES)(r) or title("L019", *(f"Theorem {n}" for n in range(2, 6)))(r),
          f"L020: {cases[0]} rows, {cases[1]} lines; L019: {tables('2', '3', '4', '5')}",

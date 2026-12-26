@@ -228,7 +228,8 @@ contains s, s + 2, …, r, and its colour is called a. Some reducers also give d
   an edge of T that is left over.
 - **Theorems 12 to 19** use Lemma 7 of L021b, which draws the blocks and added edges anew into the place of K and needs
   no sets J.
-- **Lemma N** below is for reducers that also have a new vertex. No theorem with a table here has one now; four in L024 do.
+- **Lemma N** below is for reducers that also have a new vertex. No theorem with a table here has one now;
+  three in L024 do, its Theorems 6, 7 and 10.
 
 Both ways need the same facts on images: (i) ℓ(x) and ℓ(y) are *not adjacent* for x, y in one block (C4); (ii) they are
 *different* for x, y in different blocks (C1 or C3); (iv) for an added edge x–y they are different for all vertices of
@@ -1301,7 +1302,8 @@ the seventeen. No table here uses it.
   mirror images of the form in which they were found. The checks here were written anew; they gave the same numbers of
   lemmas, lines and results as the programs of the search.
 - *Six tables replaced, 2026-12-25.* The files for 78, 130, 220, 363, 491 and 492 are those of L024 now. The numbers in
-  section 10 are those of the tables that stood here before, and so is what the readers said of them.
+  section 10 are those of the tables that stood here before, and so is what the readers said of them. Section 3 then said that
+  four theorems of L024 use Lemma N. A reader of L024 found that they are three; a program compares it now.
 - *Later.* An independent reader went through two passages of section 4, the proof of (P2) and the paragraph on n + 3
   labels. Both are right, but for one sentence of the second: it said that behind the front each chord has at most one
   end. This is false for lines at the arc of r, since that arc and the row are both behind the front. What the count

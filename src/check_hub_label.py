@@ -38,6 +38,7 @@ LONG = {
     "367": ("long-367.txt", 15, {1: 367}), "78": ("long-78.txt", 16, {0: 78}), "491": ("long-491.txt", 17, {1: 491}),
     "485": ("long-485.txt", 18, {1: 485}), "482": ("long-482.txt", 19, {1: 482})}
 FILES = {**WORDS, **LONG}
+MANY = 6
 SPECIAL = {"any label": "any", "L₁": "L1", "last label": "LM"}
 
 
@@ -164,7 +165,34 @@ def check_draft(text: str, fams: dict, tallies: dict, found: dict) -> None:
         compare(marked(text, k), x, "draft", k)
     C.check_theorems(marked(text, "THEOREMS"), fams, tallies, found, FILES, LONG)
     check_statements(marked(text, "STATEMENTS"), fams, tallies, found)
+    need(f"these are all: {tallies['never']}." in " ".join(text.split()), "draft", "results that cannot occur")
     C.check_links(text)
+
+
+def never(fams: dict) -> str:
+    """The results printed in Theorems 1 to 5 that occur in no pattern in which the lines before have failed, for up to MANY labels of the other
+    type (a set of further arcs for each)."""
+    out = []
+    for k in WORDS:
+        for L in fams[k]["lemmas"]:
+            arcs, other = L["arcs"], [set(O) & set(SPLITS[L["split"]][1]) for O in L["labels"]]
+            all_, real = [set() for _ in L["lines"]], [set() for _ in L["lines"]]
+            for M in range(0 if not all(other) else 1, MANY + 1 if any(other) else 1):
+                for p in C.patterns(len(arcs), M):
+                    first = True
+                    for i, li in enumerate(L["lines"]):
+                        if any(C.stopped(L, li, M, p)):
+                            continue
+                        swapped = {p[0][q] for q in li["swap"]}
+                        more = tuple(q for q in range(len(arcs)) if p[0][q] in swapped and q not in li["swap"])
+                        all_[i].add(more)
+                        if first:
+                            real[i].add(more)
+                        first = False
+            lost = [x for a, b in zip(all_, real) for x in sorted(a - b, key=lambda x: (len(x), x))]
+            if lost:
+                out.append(f"Theorem {FILES[k][1]}, Lemma {L['n']}: {' and '.join('with ' + ', '.join(C.name(arcs[q]) for q in x) if x else 'no other arc' for x in lost)}")
+    return "; ".join(out)
 
 
 def check_statements(part: str, fams: dict, tallies: dict, found: dict) -> None:
@@ -191,6 +219,8 @@ def check_statements(part: str, fams: dict, tallies: dict, found: dict) -> None:
                 need(f"{draft} {a} / {b}" in known[who]["lists"].split("; "), "draft", "STATEMENTS", "counts of a list", r)
             for draft in ", ".join(re.findall(r"words \(([^)]*)\)", r[9])).split(", "):
                 need(not draft or re.search(rf"\b{draft}\b", known[who]["proofs_in_words"]), "draft", "STATEMENTS", "a proof in words", draft, r)
+            have, named = set(re.findall(r"L0\d\d", known[who]["proofs_in_words"])) - {"L024"}, " ".join(re.findall(r"words \(([^)]*)\)", r[9]))
+            need(have <= set(re.findall(r"L0\d\d", named)), "draft", "STATEMENTS", "a draft with a proof in words is missing", who, have)
             need("adopted" not in r[9] or f"adopted ({known[who]['adopted_lemma']})" in r[9], "draft", "STATEMENTS", "adopted", r)
             for a, b in re.findall(r"long lists only, (\d+) and (\d+|none)", r[9]):
                 need((known[who]["long_list_L007"], known[who]["long_list_L008"] or "none") == (a, b), "draft", "STATEMENTS", "long lists", r)
@@ -217,6 +247,8 @@ def check_l022(fams: dict, text=None) -> None:
             need(m[3].startswith(f", for m ≥ 1; m = 0 is configuration {old[3].split(', ')[0]}, Theorem ") if both else m[3] == "", "L022", "THEOREMS", r)
             n += 1
     need(n == len(here) == 6, "L022", "rows that name L024", n, len(here))
+    need(C.join([str(f[1]) for k, f in FILES.items() if fams[k]["new"]], "and") == "6, 7 and 10" and
+         "three in L024 do, its Theorems 6, 7 and 10." in " ".join(text.split()), "L022", "the theorems with a new vertex")
 
 
 def check(text, fams: dict, more: int, say=print) -> dict:
@@ -230,6 +262,7 @@ def check(text, fams: dict, more: int, say=print) -> dict:
         t["R_L"], t["both"] = new_things(d)
         say(f"{FILES[k][0]}: m = {d['m0']} to {d['m0'] + more}: reducer right, {n} paths for the last; without a size: {t['lemmas']} lemmas, {t['lines']} lines, "
             f"{t['outcomes']} swaps with sets of labels, {t['choices']} choices of chords; members {found[k]}")
+    tallies["never"] = never(fams)
     if text is not None:
         check_draft(text, fams, tallies, found)
         check_l022(fams)
