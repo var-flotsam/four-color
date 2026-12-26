@@ -131,6 +131,8 @@ def damage_tables(truth) -> None:
              ("L018", "ONE", ("Configuration", "Ring", "List", "Word by word")), ("L019", "MEMBERS", ("Configuration", "Here")),
              ("L022", "COUNTS WORDS", ("Theorem", "Members among the 633", "Lemmas")),
              ("L022", "COUNTS LONG", ("Theorem", "Members among the 633", "Lemmas")),
+             ("L024", "COUNTS WORDS", ("Theorem", "Members among the 633", "Lemmas")),
+             ("L024", "COUNTS LONG", ("Theorem", "Members among the 633", "Lemmas")),
              ("L023", "HEAD", ("Configuration", "List", "Word by word")), ("L023", "NEAR", ("Configuration", "List", "Word by word")))
     for name, mark, columns in reads:
         path = mo.draft_path(name)
@@ -164,6 +166,7 @@ def damage_heads(truth) -> None:
             (mo.draft_path("L019"), "| Theorem | Family, hub N: not in a minimal counterexample | Members among the 633 | Lemmas | Kind of proof |",
              ("Theorem", "Members among the 633"), ("in words", "table")),
             (mo.draft_path("L022"), mo.L022_HEAD, ("Theorem", "Members among the 633", "Lemmas"), ("in words", "table")),
+            (mo.draft_path("L024"), mo.L022_HEAD, ("Theorem", "Members among the 633", "Lemmas"), ("in words", "table")),
             ("lemmas/README.md", "| Lemma | Status | Covers |", ("Covers",), ("checked", "formalized"))):
         lines = DISK(path).split("\n")
         need(first in lines, "test", path, "has no table", first)

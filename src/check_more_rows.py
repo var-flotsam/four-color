@@ -26,6 +26,7 @@ import re
 import sys
 import textwrap
 import time
+from functools import lru_cache
 
 from src import foundation
 from src.check_foundation import NOTE, read_table
@@ -44,12 +45,11 @@ WORDS = {
 WHEELS = {
     "6666": ("wheel-6666.txt", 1, {1: 19}), "655666": ("wheel-655666.txt", 1, {0: 19}), "665566": ("wheel-665566.txt", 1, {0: 19}),
     "65566": ("wheel-65566.txt", 1, {0: 8})}
-LONG = {
-    "363": ("long-363.txt", 7, {0: 12, 1: 363}), "220": ("long-220.txt", 8, {1: 220}), "130": ("long-130.txt", 9, {0: 27, 1: 130}),
-    "492": ("long-492.txt", 10, {1: 492}), "78": ("long-78.txt", 11, {0: 78}), "409": ("long-409.txt", 12, {0: 326, 1: 409}),
-    "117": ("long-117.txt", 13, {0: 117}), "13": ("long-13-366.txt", 14, {0: 13, 1: 366}), "17": ("long-17-385.txt", 15, {0: 17, 1: 385}),
-    "424": ("long-424.txt", 16, {0: 424}), "333": ("long-333.txt", 17, {0: 333}), "18": ("long-18-386.txt", 18, {0: 18, 1: 386}),
-    "425": ("long-425.txt", 19, {0: 425}), "491": ("long-491.txt", 20, {0: 344, 1: 491})}
+LONG = {                                                         # shorter tables than those of Theorems 7 to 11 and 20 are in L024
+    "409": ("long-409.txt", 12, {0: 326, 1: 409}), "117": ("long-117.txt", 13, {0: 117}), "13": ("long-13-366.txt", 14, {0: 13, 1: 366}),
+    "17": ("long-17-385.txt", 15, {0: 17, 1: 385}), "424": ("long-424.txt", 16, {0: 424}), "333": ("long-333.txt", 17, {0: 333}),
+    "18": ("long-18-386.txt", 18, {0: 18, 1: 386}), "425": ("long-425.txt", 19, {0: 425})}
+REPLACED = (7, 8, 9, 10, 11, 20)
 FILES = {**WHEELS, **WORDS, **LONG}
 PARTS = ("END", "REDUCER", "PATHS", "SETS", "FRONTS", "LEMMAS")
 SPECIAL = ("any label", "L₁", "last label")
@@ -103,7 +103,8 @@ def show_blocks(blocks, s: int) -> str:
     return " and ".join("{" + ", ".join(map(str, b)) + (f", {s + 2}, …, r" if s in b else "") + "}" for b in blocks)
 
 
-def read_file(key: str, text: str) -> dict:
+def read_file(key: str, text: str, files=None, draft="L022") -> dict:
+    """`files` and `draft`: the draft L024 (src/check_hub_label.py) has files of the same form"""
     parts = re.split(r"^\[([A-Z]+)\]\n", text, flags=re.M)
     sec = {k: v.strip("\n") for k, v in zip(parts[1::2], parts[2::2])}
     need(tuple(parts[1::2]) == tuple(p for p in PARTS if p in sec) and set(PARTS) - set(sec) <= {"SETS"}, "sections", key, parts[1::2])
@@ -117,9 +118,9 @@ def read_file(key: str, text: str) -> dict:
     need(list(red) == ["one colour", "different ends", "new vertex joined to"], "reducer", key)
     edges = [] if red["different ends"] == "–" else [tuple(map(int, e.split("–"))) for e in red["different ends"].split(", ")]
     new = [] if red["new vertex joined to"] == "–" else names(red["new vertex joined to"])
-    need(f"\n# Theorem {FILES[key][1]} of the draft L022 (" in parts[0], "number of the theorem", key)
+    need(f"\n# Theorem {(files or FILES)[key][1]} of the draft {draft} (" in parts[0], "number of the theorem", key)
     need(m[1] == "End piece " + end_piece(end, hub[:-3], int(m[5])), "end piece in the head", key, m[1], "is", end_piece(end, hub[:-3], int(m[5])))
-    return dict(key=key, title=m[1], s=s, N0=int(m[3]), m0=int(m[5]), end=end, hub=hub[:-3], U=hub[-4], V=hub[0], sec=sec,
+    return dict(key=key, draft=draft, title=m[1], s=s, N0=int(m[3]), m0=int(m[5]), end=end, hub=hub[:-3], U=hub[-4], V=hub[0], sec=sec,
                 merge=read_blocks(red["one colour"], s), edges=edges, new=new, paths=cells(sec["PATHS"]),
                 sets=cells(sec["SETS"]) if "SETS" in sec else [], lemmas=read_lemmas(sec["LEMMAS"]))
 
@@ -131,8 +132,9 @@ def end_piece(end: dict, hub: list, m0: int) -> str:
     return " ".join(str(len(end[v])) if v in end else "·" for v in hub) + (" / " + " ".join(str(len(end[v])) for v in behind) if behind else "")
 
 
-def read_tables() -> dict:
-    return {k: read_file(k, (TABLES / f[0]).read_text(encoding="utf-8")) for k, f in FILES.items()}
+def read_tables(files=None, draft="L022") -> dict:
+    files = files or FILES
+    return {k: read_file(k, (TABLES / f[0]).read_text(encoding="utf-8"), files, draft) for k, f in files.items()}
 
 
 # --------------------------------------------------------------------------
@@ -320,6 +322,7 @@ def check_sets(d: dict, m: int, different: set) -> None:
 class Family:
     def __init__(self, d: dict):
         self.d, self.s, self.end, self.known = d, d["s"], d["end"], {}
+        self.wide = d["draft"] != "L022"                         # with case R_L and lines for both types: section 1 and 2 of L024
         self.hub_ring = [x for x in d["hub"] if isinstance(x, int)]
         self.first: dict = {}
         for L in d["lemmas"]:
@@ -371,6 +374,13 @@ class Family:
     def ending(self, front, last, L):
         return next(("R′ " + c for (x, p), c in self.pairs(front, "a", last).items() if p == L and x != last), None)
 
+    def label_hub(self, front, last, O, L):
+        """cases R_L and R_L′ of L024: L is the only label, the hub gets it, and just one pair of colours at U and V is of no use"""
+        if not self.wide or O != L:
+            return None
+        bad = last, front[-1]                                    # (a, e) with e at s, (e, a) with e at r
+        return next((f"R_L{'′' * (last != 'a')}, hub {L}, " + c for q, c in self.pairs(front, L, last).items() if q != bad), None)
+
     def earlier(self, front, O, n):
         """a lemma before n with this front and set of labels, after a renaming of b, c, d with as few changes as possible"""
         found = []
@@ -396,6 +406,9 @@ def outcomes(F: Family, L: dict, li: dict, O: str):
     ops, avoid = set(li["swap"]), {y for y in li["avoid"] if isinstance(y, int)}
     flags, other = set(li["avoid"]) - avoid, [x for x in O if x in B]
     is_row = min(ops) % 2 == 0
+    if F.wide and len({q % 2 for q in ops}) == 2:
+        yield from outcomes_of_both_types(F, L, li, O)
+        return
     need(last % 2 == 0 and all((q % 2 == 0) == is_row for q in ops | avoid) and not avoid & ops and not (is_row and flags), "line", F.d["key"], L["n"], li)
     ends = {0, last}
     if is_row and not other:                                     # s, …, r is one arc, with those of s and of r
@@ -424,27 +437,104 @@ def outcomes(F: Family, L: dict, li: dict, O: str):
                 yield more, g, O, "W, " + res if res and res != "–" else res
             elif not Q & ends:
                 yield more, new, O, F.settle(new, O, L["n"])
-            elif ends <= Q:
-                yield more, new, O, None                         # never used: both ends of the row, and a label between them
+            elif ends <= Q:                                      # never used: both ends of the row, and a label between them
+                if not F.wide:
+                    yield more, new, O, None                     # in L022 the forbidden arcs of the line have to exclude it
             else:
                 for x in other:
-                    yield (more, new, "first " + x, F.beginning(new, x)) if last in Q else (more, new, "last " + x, F.ending(new, t["a"], x))
+                    yield (more, new, "first " + x, F.beginning(new, x) or F.label_hub(new, "a", O, x)) if last in Q else \
+                        (more, new, "last " + x, F.ending(new, t["a"], x) or F.label_hub(new, t["a"], O, x))
+
+
+@lru_cache(None)
+def matchings(n: int) -> tuple:
+    """the points 0 .. n − 1 on a circle joined in pairs by chords that do not cross"""
+    return ((),) if not n else tuple(((0, k),) + tuple((a + 1, b + 1) for a, b in A) + tuple((a + k + 1, b + k + 1) for a, b in B)
+                                     for k in range(1, n, 2) for A in matchings(k - 1) for B in matchings(n - k - 1))
+
+
+@lru_cache(None)
+def patterns(n: int, M: int) -> list[tuple]:
+    """All patterns of the arcs 0 .. n − 1 of a front (0 is the arc of r, n − 1 that of s), M labels of the other type and the arcs of the row
+    between them, made from the chords of L021 between change edges.  For each: the blocks of the front arcs, of the labels, of the row."""
+    N, out = n + 2 * M - 1 if M else n - 1, []                   # M = 0: the arcs of r and of s are one
+    for chords in matchings(N):
+        side = [(i % 2, tuple(a <= i < b for a, b in chords)) for i in range(N)]
+        B = [side.index(x) for x in side]
+        out.append((tuple(B[:n]) if M else (*B, B[0]), tuple(B[n + 2 * j] for j in range(M)), tuple(B[n + 2 * j + 1] for j in range(M - 1))))
+    return out
+
+
+def stopped(L: dict, li: dict, M: int, pattern) -> tuple[bool, bool]:
+    """does this pattern stop the line: by an arc that must not be met; because r and s would both be swapped"""
+    front, labels, row = pattern
+    S = {front[q] for q in li["swap"]}
+    met = bool(S & set(row)) or any(S & ({front[y]} if isinstance(y, int) else set(labels) if y == "any label" else
+                                         set(labels[-1:] if y == "last label" else labels[:1])) for y in li["avoid"])
+    return met, bool(M) and front[0] in S and front[-1] in S
+
+
+def outcomes_of_both_types(F: Family, L: dict, li: dict, O: str):
+    """The same as `outcomes` for a line that swaps blocks of both types.  Blocks of different types do not cross, so the patterns are formed.
+    Three labels of the other type are enough: the lemma in section 2 of L024."""
+    A, B = SPLITS[L["split"]]
+    arcs, front, last = L["arcs"], L["front"], len(L["arcs"]) - 1
+    t = {A[0]: A[1], A[1]: A[0], B[0]: B[1], B[1]: B[0]}
+    ops, other = set(li["swap"]), [x for x in O if x in B]
+    types = {q % 2 for q in ops}
+    need(not ops & set(li["avoid"]) and all((y % 2 if isinstance(y, int) else 1) in types for y in li["avoid"]), "line", F.d["key"], L["n"], li)
+    seen = set()
+    for M in (1, 2, 3) if other else (0,):
+        for p in patterns(last + 1, M):
+            if not any(stopped(L, li, M, p)):
+                S = {p[0][q] for q in ops}
+                inside = [x in S for x in p[1]]
+                seen.add((frozenset(q for q in range(last + 1) if p[0][q] in S), any(inside), *((inside[0], inside[-1]) if M else (False, False))))
+    for Q, some, first_in, last_in in sorted(seen, key=lambda z: (len(z[0]), sorted(z[0]), z[1:])):
+        more = tuple(sorted(Q - ops))
+        new = "".join(t[x] if any(i in arcs[q] for q in Q) else x for i, x in enumerate(front, 1))
+        if not other and 0 in Q:                                 # the whole row is swapped: a is renamed back
+            g = "".join({A[0]: A[1], A[1]: A[0]}.get(x, x) for x in new)
+            res = F.settle(g, O, L["n"])
+            yield more, g, O, "W, " + res if res and res != "–" else res
+        elif other and last in Q:
+            for x in (t[x] if first_in else x for x in other):
+                yield more, new, "first " + x, F.beginning(new, x) or (None if some else F.label_hub(new, "a", O, x))
+        elif other and 0 in Q:
+            for x in (t[x] if last_in else x for x in other):
+                yield more, new, "last " + x, F.ending(new, t["a"], x) or (None if some else F.label_hub(new, t["a"], O, x))
+        elif not some:
+            yield more, new, O, F.settle(new, O, L["n"])
+        else:
+            for im in itertools.product(*([{x}, {t[x]}, {x, t[x]}] for x in other)):
+                if not (first_in and last_in) and not any(x in i for i, x in zip(im, other)):
+                    continue                                     # one label at least is not swapped
+                N = "".join(sorted({x for x in O if x in A}.union(*im)))
+                yield more, new, N, F.settle(new, N, L["n"])
 
 
 def crosses(L: dict, M: int, who="") -> int:
-    """the crossing test with M labels of the other type behind the front; the number of choices looked at"""
+    """The crossing test with M labels of the other type behind the front; the number of choices looked at.  A reason why a line does not apply is
+    one chord to an arc that must not be met; or, with a label of the other type, a chord to r and one to s from arcs of the line, the same or two
+    (section 2 of L024; in L022 the forbidden arcs contain r or s wherever this could happen, so nothing is added there)."""
     k, chords = len(L["arcs"]), []
     one = lambda q: 0 if not M and q == k - 1 else q             # without such labels the arcs of s and of r are one
     for li in L["lines"]:
         c, never = set(), False
+        rows = {one(q) for q in li["swap"] if q % 2 == 0}
         for q in map(one, li["swap"]):
             for y in li["avoid"]:
+                if (y % 2 if isinstance(y, int) else 1) != q % 2:
+                    continue                                     # a chord joins arcs of one type
                 for x in ([one(y)] if isinstance(y, int) else [k + 2 * j for j in range(M)] if y == "any label" else
                           [k + 2 * (M - 1) if y == "last label" else k][:M]):
                     never |= x == q
-                    c.add((q, x, q % 2))
+                    c.add(((q, x, q % 2),))
             if q % 2 == 0:
-                c |= {(q, k + 2 * j + 1, 0) for j in range(M - 1)}
+                c |= {((q, k + 2 * j + 1, 0),) for j in range(M - 1)}
+        if M:
+            never |= {0, k - 1} <= rows
+            c |= {tuple((q, e, 0) for q, e in ((x, 0), (y, k - 1)) if q != e) for x in rows for y in rows}
         if not never:
             chords.append(sorted(c))
     count = 0
@@ -457,8 +547,8 @@ def crosses(L: dict, M: int, who="") -> int:
         need(i < len(chords), "crossing test: no two chords cross", who, L["n"], "labels of the other type:", M, "chords", chosen)
         for c in chords[i]:
             count += 1
-            if not any(crossing(c, x) for x in chosen):
-                go(i + 1, chosen + [c])
+            if not any(crossing(z, x) for z in c for x in chosen):
+                go(i + 1, chosen + list(c))
     go(0, [])
     return count
 
@@ -570,35 +660,49 @@ def join(x: list[str], word: str) -> str:
     return x[0] if len(x) == 1 else ", ".join(x[:-1]) + f" {word} " + x[-1]
 
 
+def only_both_ends(L: dict, li: dict) -> bool:
+    """can it happen that nothing stops this line but that r and s would both be swapped?  Never in L022"""
+    return any(x in SPLITS[L["split"]][1] for O in L["labels"] for x in O) and any(q % 2 == 0 for q in li["swap"]) and \
+        any(stopped(L, li, M, p) == (False, True) for M in (1, 2, 3) for p in patterns(len(L["arcs"]), M))
+
+
 def in_words(d: dict) -> str:
     """the lemmas of a table as they stand in the draft, wrapped at 118 signs"""
     F, out = Family(d), []
     said = {"any label": "a label of the other type", "L₁": "the first label of the other type", "last label": "the last label of the other type"}
+    both_swapped = "r and s would both be swapped"
     for L in d["lemmas"]:
         arcs, n = L["arcs"], len(L["lines"])
         labels = re.sub(r"(?<=[bcd]), (?=[bcd][,}])", "", show_labels(L["labels"])) if "sets" in show_labels(L["labels"]) else show_labels(L["labels"])
         t = f"**Lemma {L['n']}.** `{L['front']}`, {labels}. *Proof.* Split {L['split']}; the arcs are {join([name(a) for a in arcs], 'and')}."
+        before: list = []                                        # for each line so far: how it can fail, and whether by both ends of the row only
         for i, li in enumerate(L["lines"]):
             ops = [name(arcs[q]) for q in li["swap"]]
-            avoid = [name(arcs[y]) if isinstance(y, int) else said[y] for y in li["avoid"]] + ["the row"] * (li["swap"][0] % 2 == 0)
-            single = len(ops) == 1
-            block, it = ("the block of " + ops[0], "it") if single else ("the blocks of " + join(ops, "and"), "them")
+            part = [[y for y in li["avoid"] if (y % 2 if isinstance(y, int) else 1) == k] for k in (0, 1)]
+            to = lambda k: [name(arcs[y]) if isinstance(y, int) else said[y] for y in part[k]] + ["the row"] * (k == 0)
+            types = sorted({q % 2 for q in li["swap"]})
+            avoid = [name(arcs[y]) if isinstance(y, int) else said[y] for y in li["avoid"]] + ["the row"] * (types[0] == 0)
+            single, mixed = len(ops) == 1, len(types) == 2
+            block, it = ("the block of " + ops[0], "it") if single else ("the blocks of " + join(ops, "and") + " (both types)" * mixed, "them")
             res = "; ".join((f"with {', '.join(name(arcs[q]) for q in more)} " if more else "") + re.sub(r"\bL(\d+)", r"Lemma \1", show_result(new, g))
                             for more, new, g in results(F, L, li, dict(outcomes=0, fronts=0))) + "."
             free = (f"meet{'s' * single} neither {join(avoid, 'nor')}" if len(avoid) > 1 else f"do{'es' * single} not meet {avoid[0]}") if avoid else ""
+            one_end = ", and r and s are not both swapped" if n > 1 and only_both_ends(L, li) else ""
             if n > 1 and i == 0:
                 t += f" If {block} {free}, swap {it}: {res}"
             elif i < n - 1:
                 t += f" Otherwise, if {block} {free}, swap {it}: {res}"
             elif not avoid:
+                need(not one_end, "a sentence is missing", d["key"], L["n"])
                 t += f" {'Otherwise swap' if i else 'Swap'} {block}: {res}"
             elif i == 1:
-                t += f" Otherwise a chord goes from {was[0]} to {was[1]}. It keeps {join(ops, 'and')} apart from {join(avoid, 'and')}. Swap {block}: {res}"
+                t += f" Otherwise a chord goes {before[0][0]}" + (f", or {both_swapped}. Each of these keeps" if before[0][1] else ". It keeps") + \
+                     f" {join(ops, 'and')} apart from {join(avoid, 'and')}{one_end}. Swap {block}: {res}"
             else:
-                t += " Otherwise chords go from " + ", and from ".join(f"{a} to {b}" for a, b in before) + \
-                    f". They do not cross if their types differ, and so they keep {join(ops, 'and')} apart from {join(avoid, 'and')}. Swap {block}: {res}"
-            was = join(ops, "or"), join(avoid, "or")
-            before = (before if i else []) + [was]
+                t += " Otherwise chords go " + ", and ".join(x + f" (or {both_swapped})" * y for x, y in before) + \
+                    f". They do not cross if their types differ, and so they keep {join(ops, 'and')} apart from {join(avoid, 'and')}{one_end}. Swap {block}: {res}"
+            how = [f"from {join([name(arcs[q]) for q in li['swap'] if q % 2 == k], 'or')} to {join(to(k), 'or')}" for k in types if to(k)]
+            before.append(("either " * (len(how) > 1) + ", or ".join(how), only_both_ends(L, li)))
         out.append(textwrap.fill(t.replace(" ∣ ", "~∣~") + " ∎", 118, break_long_words=False, break_on_hyphens=False).replace("~∣~", " ∣ "))
     return "\n\n".join(out)
 
@@ -626,9 +730,9 @@ LAYOUT = {
 }
 
 
-def figure(d: dict) -> str:
+def figure(d: dict, layout=None) -> str:
     """the end piece with the first and the last five of the row; h, joined to the whole first line, is left out"""
-    at, s = LAYOUT[d["key"]], d["s"]
+    at, s = (layout or LAYOUT)[d["key"]], d["s"]
     pairs = {frozenset((v, x)) for v, l in d["end"].items() for x in l if x != "h"} | {frozenset((i, i + 1)) for i in range(1, s)}
     pairs |= {frozenset(p) for p in ((1, "r"), ("f₁", s), ("f₂ₘ", "r"))}
     need(set().union(*pairs) == set(at), "figure", d["key"], "vertices")
@@ -682,7 +786,7 @@ def show_counts(fams: dict, tallies: dict, found: dict, keys) -> str:
                    f"{t['lemmas']} | {t['lines']} | {t['fronts']} | {t['allowed']} |")
     if keys is LONG:
         n = [sum(tallies[k][x] for k in keys) for x in ("lemmas", "lines", "fronts")]
-        out.append(f"| 7 to 20 | {len(keys)} files | | | {len({no for k in keys for no in found[k].values()})} configurations | {n[0]} | {n[1]} | {n[2]} | |")
+        out.append(f"| 12 to 19 | {len(keys)} files | | | {len({no for k in keys for no in found[k].values()})} configurations | {n[0]} | {n[1]} | {n[2]} | |")
     return "\n".join(out)
 
 
@@ -711,17 +815,24 @@ def check_draft(text: str, fams: dict, tallies: dict, found: dict) -> None:
     said = re.search(r"17 of their members had, .*? These are ([\d,\s]+) and (\d+)\.", text, re.S | re.M)
     need(said, "draft", "section 7: the 17 members")
     check_statements(marked(text, "STATEMENTS"), fams, tallies, found, {int(x) for x in re.findall(r"\d+", said[1] + " " + said[2])})
+    check_links(text)
+
+
+def check_links(text: str) -> None:
     for x in re.findall(r"`((?:src|results|notes)/[\w/.-]+)`", text) + ["notes/" + x for x in re.findall(r"\]\(([\w.-]+\.md)\)", text)]:
         need((ROOT / x).exists(), "draft", f"{x} does not exist")
 
 
-def check_theorems(part: str, fams: dict, tallies: dict, found: dict) -> None:
-    """the table at the top: end pieces, hubs, members, lemmas and kind of proof"""
+def check_theorems(part: str, fams: dict, tallies: dict, found: dict, files=FILES, long=LONG) -> None:
+    """The table at the top: end pieces, hubs, members, lemmas and kind of proof.  The rows of L022 whose tables L024 has replaced are compared
+    with the files there by src/check_hub_label.py."""
     rows = {}
-    for k, (_, no, _) in FILES.items():
+    for k, (_, no, _) in files.items():
         rows.setdefault(no, []).append(k)
     table = {int(r[0].strip("*")): r for r in cells(part)}
-    need(list(table) == list(rows) and len(cells(part)) == len(rows), "draft", "THEOREMS", "numbers")
+    gone = [no for no, r in table.items() if r[4].startswith("**replaced** by Theorem ") and r[3] == "–"]
+    need(gone == (list(REPLACED) if files is FILES else []) and list(table) == sorted([*rows, *gone]) and len(cells(part)) == len(table),
+         "draft", "THEOREMS", "numbers")
     for no, keys in rows.items():
         hubs: dict = {}
         for k in keys:
@@ -731,7 +842,7 @@ def check_theorems(part: str, fams: dict, tallies: dict, found: dict) -> None:
         r = table[no]
         need(r[1] == "; ".join(" and ".join(x) + ", " + hub for hub, x in hubs.items()), "draft", "THEOREMS", "end piece and hub", r)
         need(r[2] == who and r[3] == ", ".join(str(tallies[k]["lemmas"]) for k in keys), "draft", "THEOREMS", "members or lemmas", r)
-        need(r[4].startswith("table, section 7") if keys[0] in LONG else r[4].startswith("**in words**, section"), "draft", "THEOREMS", "kind of proof", r)
+        need(r[4].startswith("table, section 7" if files is FILES else "table, section 5") if keys[0] in long else r[4].startswith("**in words**, section"), "draft", "THEOREMS", "kind of proof", r)
 
 
 def outside_wheel(piece: str) -> str:

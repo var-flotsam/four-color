@@ -1,0 +1,42 @@
+# End piece 6 7 6 / 5 5 5: s = 8, N = 3 + 2m, r = 8 + 2m, m ≥ 1
+# Theorem 2 of the draft L024 (notes/draft-L024-hub-takes-the-label.md), section 6 of which says how this file is read.
+# Checked by src/check_hub_label.py and src/test_hub_label.py.
+# Fronts and results are left out here: `python -m src.check_hub_label show 45` prints them.
+
+[END]
+| vertex | neighbours in cyclic order |
+|---|---|
+| v | h, f₂ₘ, r, 1, 2, x |
+| x | h, v, 2, y, z, 6, u |
+| u | h, x, 6, 7, 8, f₁ |
+| y | x, 2, 3, w, z |
+| z | x, y, w, 5, 6 |
+| w | y, 3, 4, 5, z |
+| h | v, x, u, f₁, …, f₂ₘ |
+
+[REDUCER]
+| the reducer gives | at |
+|---|---|
+| one colour | {2, 6, 8, 10, …, r} |
+| different ends | 3–5 |
+| new vertex joined to | – |
+
+[PATHS]
+| pair | images | path between them | on one side | on the other side |
+|---|---|---|---|---|
+| 3, 6 | different | y, x | z | v |
+| 3, 8 | different | y, x, u | z | v |
+| 1, s + 2j (j < m) | different | v, h, f₂ⱼ | x | f₂ⱼ₊₁ |
+| 3, s + 2j | different | y, x, h, f₂ⱼ | u, z | v, 2 |
+| 2, 6 | not adjacent | x | y | v |
+| 2, 8 | not adjacent | x, u | y | v |
+| 6, 8 | not adjacent | u | 7 | v |
+| 2, s + 2j (j < m) | not adjacent | v, h, f₂ⱼ | x, u | 1, f₂ⱼ₊₁ |
+| 2, s + 2j (j = m) | not adjacent | v | x | 1 |
+| 6, s + 2j | not adjacent | x, h, f₂ⱼ | u, f₂ⱼ₋₁ | v, y |
+
+[SHORT]
+1. bacacaba [d bd] ab|cd: 4; 3 not 5
+2. bacababa [d bd] ad|bc: 5 not 1 3 7 any; 7 not 1 3 5; 4 not r 2 8; 6 7 not r 2 3 8
+3. bacababa [b] ad|bc: r not 2 6; 1 3 5 not LM; 1 not 3 5 7
+4. babacaba [b d bd] ad|bc: 7 not 3 5; 5 6 not r 2 8

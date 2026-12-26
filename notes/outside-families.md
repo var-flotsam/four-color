@@ -149,7 +149,7 @@ every size of the hub and are reported as checked by the Lean kernel (`lean/Extr
 
 | Name there | Neighbours of the hub | Credited there to | Here |
 |---|---|---|---|
-| `Wheels.reducible_pair` | sixes and pairs of fives in any order, at least one pair | Franklin 1922: one pair, even hub; he said that the odd case "could easily" be shown. No earlier proof known there of the odd case for every order | [L009](draft-L009-wheels.md); Theorem 1 of L022 |
+| `Wheels.reducible_pair` | sixes and pairs of fives in any order, at least one pair | Franklin 1922: one pair, even hub; he said that the odd case "could easily" be shown. No earlier proof known there of the odd case for every order | [L009](draft-L009-wheels.md); Theorem 1 of L022; Theorem 1 of [L024](draft-L024-hub-takes-the-label.md) |
 | `Wheels.reducible_one` | the same and one more five, so that just one run is odd | Winn 1938 for an even hub; the odd hub is their own as far as they know | even hub: Theorem A of [L010](draft-L010-merge-and-walk.md); odd hub, two sixes on each side of the single five and then a run of 2m fives: Theorem 6 of L022 |
 | `Wheels.reducible_six` | an even number of sixes | Birkhoff 1913 | L009 |
 | `Wheels.reducible_twoSix` | two sixes between two odd runs | Winn 1938 | – |

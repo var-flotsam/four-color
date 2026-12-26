@@ -38,7 +38,7 @@ word none is within 60, and none can be with one merge and added edges (section 
 | 383 | 9 | {2, 4, 6, 8, 10}; 1–11 | 162 / 11 / 11 | **38** | 181 |  |  | 196 | L012 38 / 181; L010 Theorem D (words and a list, 59) |
 | 390 | 11 | {1, 5, 7, 9, 11}; 2–4 | 162 / 17 / 10 | **52** | 193 |  | yes | 209 | L012 78 / 215 (candidate); parts only: L010, L011 |
 | 391 | 11 | {1, 3, 5, 7}, {8, 12}; 8–10 | 162 / 11 / 11 | **60** | 200 |  |  | 302 |  |
-| 392 | 11 | {1, 3, 5, 7}; 8–10, 8–12, 10–12 | 216 / 16 / 0 | **48** | 238 |  | yes | 268 |  |
+| 392 | 11 | {1, 3, 5, 7}; 8–10, 8–12, 10–12 | 216 / 16 / 0 | **48** | 238 |  | yes | 268 | later L024 Theorem 5 (words) |
 | 393 | 11 | {1, 7, 9, 11}, {2, 6}; 2–4 | 162 / 11 / 11 | **60** | 200 |  |  | 210 |  |
 <!-- END HEAD -->
 
@@ -55,7 +55,8 @@ table of sides settles some of them. "Long list" is the smallest number of lines
   390 with 31 cases and for 236, there with the merge {1, 5, 7, 9, 11} used here, with 19 cases, too many to be read as words. **109:**
   L011, section 5, for another merge: all but one colouring by 7 cases, the last one by three steps. L010, section 8, also reports lists
   for 236 (88 lines) and 109 (140 lines) that a search found; they were not kept. L022 (end of section 10) only names 177, 391, 392 and
-  393 among the cases left for later.
+  393 among the cases left for later. *Added:* the later draft [L024](draft-L024-hub-takes-the-label.md) has a proof in words for the
+  family of 392, for every size, and names tables for those of 177, 391 and 393.
 - **Reported outside before:** 99, 100 and 383, see "Credit" at the end of section 9.
 - **391 and 393 are exactly at 60**, and 92 / 93 and 391 / 393 are pairs of much alike configurations. A reader who counts by other rules
   may get more. Without case steps in the list, which count one for each result (section 2), 177 and 236 were above 60 (section 9). 177,
@@ -226,7 +227,7 @@ checked. The merge, the added edges and the numbers are in the csv too (rows "tr
 | 376 | 10 | {1, 3, 11}, {4, 6, 8}; 3–9 | 98 | 98 / 233 | 314 |  |
 | 375 | 10 | {1, 3}, {4, 6, 8}, {10, 12}; 3–9 | 100 | 100 / 232 | 364 |  |
 | 175 | 10 | {1, 11}, {6, 8, 10}; 2–5, 2–10, 3–5 | 101 |  | 351 |  |
-| 94 | 10 | {1, 9, 11}, {2, 5, 7}; none | 105 |  | 283 |  |
+| 94 | 10 | {1, 9, 11}, {2, 5, 7}; none | 105 |  | 283 | later L024 Theorem 10 (cases) |
 | 389 | 9 | {1, 3, 9, 11}, {5, 7}; 4–8 | 108 |  | 404 |  |
 | 388 | 9 | {1, 3, 5, 7, 11}; 7–9 | 111 |  | 303 |  |
 | 409 | 10 | {1, 3, 7, 9}; 4–6, 9–11 | 118 |  | 373 | L022 Theorem 12 (cases) |
@@ -235,10 +236,10 @@ checked. The merge, the added edges and the numbers are in the csv too (rows "tr
 | 97 | 8 | {2, 4, 6, 8, 10, 12}; none | 136 |  | 224 | parts only: L011 |
 | 371 | 9 | {1, 7, 9, 11}, {3, 5}; 1–5 | 139 |  | 4032 |  |
 | 591 | 9 | {1, 9, 11}, {3, 5}, {6, 8}; 2–8 | 143 |  | 391 |  |
-| 174 | 10 | {1, 5, 7}, {9, 11}; 2–4, 8–12 | 146 |  | 338 |  |
-| 173 | 10 | {1, 5, 7, 9}; 2–4, 10–12 | 148 |  | 532 |  |
+| 174 | 10 | {1, 5, 7}, {9, 11}; 2–4, 8–12 | 146 |  | 338 | later L024 Theorem 7 (cases) |
+| 173 | 10 | {1, 5, 7, 9}; 2–4, 10–12 | 148 |  | 532 | later L024 Theorem 6 (cases) |
 | 387 | 9 | {3, 5, 7}, {8, 12}; 2–12, 8–10 | 158 |  | 381 |  |
-| 485 | 9 | {1, 3, 5, 7, 9, 11}; none | 168 |  | 285 |  |
+| 485 | 9 | {1, 3, 5, 7, 9, 11}; none | 168 |  | 285 | later L024 Theorem 18 (cases) |
 | 362 | 8 | {1, 9, 11}, {4, 6, 8}; 2–8 | 175 |  | 4168 |  |
 | 523 | 9 | {1, 7, 9, 11}, {4, 6}; 1–3 | 184 |  | 318 |  |
 | 633 | 9 | {1, 11}, {4, 6, 8, 10}; 2–10 | 187 |  | 285 | L017 and L020, Theorem V (cases) |
@@ -254,12 +255,12 @@ checked. The merge, the added edges and the numbers are in the csv too (rows "tr
 | 352 | 9 | {1, 3, 6, 8}, {10, 12}; none | 296 |  | 466 |  |
 | 150 | 8 | {3, 5, 7, 9, 11}; 1–11 | 298 |  | 382 |  |
 | 624 | 8 | {4, 6, 8, 10, 12}; 2–12 | 308 |  | 726 |  |
-| 367 | 8 | {3, 5, 7, 9, 11}; 1–11 | 334 |  | 538 |  |
+| 367 | 8 | {3, 5, 7, 9, 11}; 1–11 | 334 |  | 538 | later L024 Theorem 15 (cases) |
 | 68 | 9 | {1, 9}, {4, 6}; 1–6, 2–6, 6–8, 9–11 | 408 |  | 704 |  |
 | 442 | 10 | {3, 5, 10, 12}, {7, 9}; none | 430 |  | 545 |  |
-| 482 | 9 | {1, 3, 5}, {7, 9, 11}; 6–12 | 439 |  | 354 |  |
+| 482 | 9 | {1, 3, 5}, {7, 9, 11}; 6–12 | 439 |  | 354 | later L024 Theorem 19 (cases) |
 | 131 | 9 | {1, 3, 5}, {10, 12}; 5–7, 5–8, 5–9 | 508 |  | 842 |  |
-| 366 | 8 | {4, 6, 8, 12}; 2–12, 8–10 | 516 |  | 673 | L022 Theorem 14 (cases) |
+| 366 | 8 | {4, 6, 8, 12}; 2–12, 8–10 | 516 |  | 673 | L022 Theorem 14 (cases); later L024 Theorem 14 (cases) |
 | 408 | 9 | {1, 3, 9}, {6, 8}; 3–5, 9–11 | 542 |  | 691 |  |
 | 423 | 8 | {3, 5}, {6, 8, 10, 12}; 2–12 | 580 |  | 587 |  |
 | 353 | 9 | {3, 5, 7, 10, 12}; none | 894 |  | 744 |  |
@@ -268,7 +269,8 @@ checked. The merge, the added edges and the numbers are in the csv too (rows "tr
 
 - **Nothing found within the limits:** 76. Every reducer that was tried for it left a word that windows, fans, tail families and parts
   with at most six vertices did not settle. This says nothing about longer searches.
-- *Earlier drafts.* L022 has tables for 491 (Theorem 20), 409 (Theorem 12) and 366 (Theorem 14), and L017 and L020 have a proof by cases
+- *Earlier drafts.* L022 had tables for 491 (Theorem 20), 409 (Theorem 12) and 366 (Theorem 14); that for 491 has given way to a shorter
+  one in the later draft L024, which also has tables for 94, 173, 174, 366, 367, 482 and 485. Besides, L017 and L020 have a proof by cases
   for 633 (Theorem V in both), each as a member of a family for every size; none has a count by List. For 98 and 97 L011, section 5,
   reports parts of an argument.
 - The search was stopped early where the first total was far above 60. Only the ones near the limit got more time.
@@ -288,7 +290,7 @@ Nothing is known here about these but the ranking.
 <!-- BEGIN NEAR -->
 | Configuration | Vertices | Merge; added edges | Words / not extending / left over | List | Word by word | Case steps | Table of sides | Long list | Earlier drafts |
 |---|---|---|---|---|---|---|---|---|---|
-| 491 | 10 | {1, 11}, {3, 5, 7}; 1–8, 2–8, 8–10 | 216 / 9 / 9 | 65 | 268 | 1 |  | 388 | L022 Theorem 20 (cases) |
+| 491 | 10 | {1, 11}, {3, 5, 7}; 1–8, 2–8, 8–10 | 216 / 9 / 9 | 65 | 268 | 1 |  | 388 | L022 Theorem 20, later replaced by L024 Theorem 17 (cases) |
 | 98 | 8 | {1, 9, 11}, {2, 4, 6, 8}; none | 122 / 20 / 20 | 72 | 178 | 5 |  | 212 | parts only: L011 |
 | 69 | 9 | {1, 5, 7, 11}; 1–3, 7–9 | 216 / 42 / 10 | 86 | 273 | 5 | yes | 303 |  |
 | 508 | 9 | {1, 3, 9, 11}; 3–5, 3–6, 3–7 | 216 / 23 / 23 | 96 | 295 | 8 |  | 559 |  |

@@ -1,8 +1,10 @@
 # L022 — More families with a hub and a row of fives, for every size
 
-**Status:** draft. Theorems 1 to 6 are hand proofs in words for every size. Theorems 7 to 20 are proofs by long tables
+**Status:** draft. Theorems 1 to 6 are hand proofs in words for every size. Theorems 12 to 19 are proofs by long tables
 that are the same for every size: a search program found them, programs check them, and **no person has followed any of
-them.** Not adopted; not formalized. Nothing here is counted as coverage: that is decided in `lemmas/`.
+them.** Theorems 7 to 11 and 20 had tables here too; the later draft [L024](draft-L024-hub-takes-the-label.md) has shorter
+ones, which have taken their place. Not adopted; not formalized. Nothing here is counted as coverage: that is decided in
+`lemmas/`.
 
 *Reading.* Two readers besides the writer, one after the other. The first went through an earlier form of this text,
 with all tables of section 10, and tested every table with programs of their own that read the printed text, on rings up
@@ -13,7 +15,8 @@ arcs, the lists behind "with", the sentences "it keeps … apart from …" and t
 part of the colourings and part of the rows of paths he left to programs of his own, which passed all 23 files. He asked
 for seven corrections, the heaviest of them on the credit; they are in the record at the end. **Read by nobody but the
 writer:** these last corrections, but for the proof of (P2) and the paragraph on n + 3 labels in section 4,
-which a third reader has read; one sentence of that paragraph was mended afterwards, see the end of the record.
+which a third reader has read (one sentence of that paragraph was mended afterwards, see the end of the record); and the
+changes made when L024 took over six tables. ("All 23 files" are those of that time; 17 of them are left.)
 
 A *hub* is a vertex h of any degree N. Round it stand an *end piece*, which is fixed, and a *row* of 2m vertices of
 degree 5 (*fives*), which gets longer with N. In the draft [L019](draft-L019-rows-of-fives.md) the row lies between the
@@ -33,11 +36,11 @@ numbers of the configurations are those of the list of Robertson, Sanders, Seymo
 | **4** | 6 5 5 7 6 / 6 6, N = 5 + 2m | 77 | 5 | **in words**, section 6 |
 | **5** | 6 5 5 7 6 / 5, N = 5 + 2m | 38 | 6 | **in words**, section 6 |
 | **6** | 6 6 5 6 6, N = 5 + 2m | 12 | 6 | **in words**, section 6; a wheel; reported outside before |
-| 7 | 6 5 6 · · · / 5 6, N = 6 + 2m | 12, 363 | 38 | table, section 7 |
-| 8 | 7 7 6 6 / 5 6, N = 4 + 2m, m ≥ 1 | 220 | 60 | table, section 7 |
-| 9 | 5 7 · · · / 5 6 5, N = 5 + 2m | 27, 130 | 64 | table, section 7 |
-| 10 | 6 6 8 7 / 5 5, N = 4 + 2m, m ≥ 1 | 492 | 79 | table, section 7 |
-| 11 | 5 6 7 6 6 / 5 6, N = 5 + 2m | 78 | 83 | table, section 7 |
+| 7 | 6 5 6 · · · / 5 6, N = 6 + 2m | 12, 363 | – | **replaced** by Theorem 8 of [L024](draft-L024-hub-takes-the-label.md), 30 lemmas, for m ≥ 1; m = 0 is configuration 12, Theorem 6 |
+| 8 | 7 7 6 6 / 5 6, N = 4 + 2m, m ≥ 1 | 220 | – | **replaced** by Theorem 11 of [L024](draft-L024-hub-takes-the-label.md), 57 lemmas |
+| 9 | 5 7 · · · / 5 6 5, N = 5 + 2m | 27, 130 | – | **replaced** by Theorem 12 of [L024](draft-L024-hub-takes-the-label.md), 57 lemmas, for m ≥ 1; m = 0 is configuration 27, Theorem 5 of L019 |
+| 10 | 6 6 8 7 / 5 5, N = 4 + 2m, m ≥ 1 | 492 | – | **replaced** by Theorem 13 of [L024](draft-L024-hub-takes-the-label.md), 71 lemmas |
+| 11 | 5 6 7 6 6 / 5 6, N = 5 + 2m | 78 | – | **replaced** by Theorem 16 of [L024](draft-L024-hub-takes-the-label.md), 78 lemmas |
 | 12 | 5 8 · · · / 5 5 5 5 5, N = 5 + 2m | 326, 409 | 107 | table, section 7 |
 | 13 | 6 5 5 · · / 7 7 5, N = 5 + 2m | 117 | 127 | table, section 7 |
 | 14 | 6 5 · · 6 6 / 5, N = 6 + 2m | 13, 366 | 128 | table, section 7 |
@@ -46,22 +49,23 @@ numbers of the configurations are those of the list of Robertson, Sanders, Seymo
 | 17 | 5 5 8 · · / 5 5 5 6 5, N = 5 + 2m | 333 | 144 | table, section 7 |
 | 18 | 6 6 6 · 5 6 / 5, N = 6 + 2m | 18, 386 | 145 | table, section 7 |
 | 19 | 6 7 8 5 5 / 5 5, N = 5 + 2m | 425 | 154 | table, section 7 |
-| 20 | 5 8 · · · / 5 5 6 5 6, N = 5 + 2m | 344, 491 | 195 | table, section 7 |
+| 20 | 5 8 · · · / 5 5 6 5 6, N = 5 + 2m | 344, 491 | – | **replaced** by Theorem 17 of [L024](draft-L024-hub-takes-the-label.md), 147 lemmas, for m ≥ 1; m = 0 is configuration 344, Theorem 1 of L019 |
 <!-- END THEOREMS -->
 
 Each theorem holds **for every m ≥ 0**, or m ≥ 1 where this is said. The exact end pieces are in the tables of sections
-5 and 6 and in the files. In Theorems 9, 11, 12, 16, 17, 19 and 20 fives at an end of the end piece stand next to the
+5 and 6 and in the files. (Of 363, 130 and 491 the shorter tables begin at m = 1; the one size that is missing there has the
+proof named in the row.) In Theorems 9, 11, 12, 16, 17, 19 and 20 fives at an end of the end piece stand next to the
 row; if it is one five, the number of fives in a line is odd, and the theorem is about that parity.
 
 **What is worth a reader's time.** Theorems 1 to 6, with sections 1 to 4. All their members had a proof already,
 adopted, in words, or by a short list; what is new is one short proof *for every size*. **The honest finding on the
 search is that short tables came out only for members that have a short proof already** (section 10). The long tables
-are the only proofs in this project, beyond long lists for a program, for 220, 366, 385, 386, 409, 491 and 492; for ten
-more members there was only a list above 60. They are recorded so that they are not lost, not as something to be read.
+here are the only proofs in this project, beyond long lists for a program, for 385, 386 and 409, and those of L024 for 220,
+366 and 492; for the other members there was only a list above 60. They are recorded so that they are not lost, not as something to be read.
 
 **What it rests on.** Theorems 1 and 4 to 6 rest on the draft [L021](draft-L021-one-foundation.md) only (Lemmas 1, 3, 4
 and 5, with (S1) and what is said there on patterns), and through it on one statement of RSST, their (2.1), there called
-(∗). Theorems 2, 3 and 7 to 20 use besides its continuation [L021b](draft-L021b-foundation-for-lists.md): Lemma 8 for
+(∗). Theorems 2, 3 and 12 to 19 use besides its continuation [L021b](draft-L021b-foundation-for-lists.md): Lemma 8 for
 Theorems 2 and 3, Lemma 7 for the long tables. Everything else is proved here. In an earlier form the text rested on
 L004 and on the drafts L010, L012 and L013; none of them is needed now. Of L019 the ideas of the Row Lemma and of lines
 are taken over, but no statement: they are proved here again, for a row with two ends.
@@ -86,7 +90,7 @@ proof for a whole family and has **no list, so it has no value in either column*
 <!-- END COUNTS WORDS -->
 
 ("Lines" are the swaps that are named. "New fronts" are the results that a reader has to look at. "Fronts allowed" are
-those that the reducer leaves. The same table for Theorems 7 to 20 is in section 7.)
+those that the reducer leaves. The same table for Theorems 12 to 19 is in section 7.)
 
 **Prior work.** The public repository `github.com/jepatti/four-color` (commit c7883e4 of 2026-12-24, MIT licence) states
 for 17 families with a row of fives that they are reducible for every size from a stated size on, and reports this as
@@ -222,9 +226,9 @@ contains s, s + 2, …, r, and its colour is called a. Some reducers also give d
   set J of vertices of K that sees every vertex of the block. The tables [SETS] name J.
 - **Theorems 2 and 3** have one added edge. Lemma 8 of L021b does this with one more set J for one ring vertex, and with
   an edge of T that is left over.
-- **Theorems 7 to 20** use Lemma 7 of L021b, which draws the blocks and added edges anew into the place of K and needs
+- **Theorems 12 to 19** use Lemma 7 of L021b, which draws the blocks and added edges anew into the place of K and needs
   no sets J.
-- **Theorem 20** also has a new vertex; for this there is Lemma N below.
+- **Lemma N** below is for reducers that also have a new vertex. No theorem with a table here has one now; four in L024 do.
 
 Both ways need the same facts on images: (i) ℓ(x) and ℓ(y) are *not adjacent* for x, y in one block (C4); (ii) they are
 *different* for x, y in different blocks (C1 or C3); (iv) for an added edge x–y they are different for all vertices of
@@ -275,8 +279,7 @@ block if no chord separates them. So some chord separates A from B. It separates
 and A′ lie on one side of it, and B and B′ on the other. ∎
 
 *From here on a chord joins two arcs of one block,* as in L019: "a chord goes from A to A′" says that A and A′ are in
-one block. (The chords of L021, between change edges, do not occur again in this text; those of section 3, and of
-Theorem 20 in section 7, join ring vertices in the drawing of the reducer.) So (P2) says that the chords of two
+one block. (The chords of L021, between change edges, do not occur again in this text; those of section 3 join ring vertices in the drawing of the reducer.) So (P2) says that the chords of two
 different blocks do not cross.
 
 By Lemma 5 of L021 there is, for a word of S and a split, a pattern such that every swap of blocks gives a word of S
@@ -1078,26 +1081,26 @@ chord goes from 2345 to r, 7, 9 or the row. It keeps 6 apart from 1. Swap the bl
 
 By the plan of section 4 this proves the theorem. ∎
 
-## 7. Theorems 7 to 20: long tables
+## 7. Theorems 12 to 19: long tables
 
-**These are proofs by table, and they are long.** A theorem here has 38 to 195 lemmas; each lemma is of the same kind as
+**These are proofs by table, and they are long.** A theorem here has 107 to 154 lemmas; each lemma is of the same kind as
 those of section 6. **Nobody has followed any of these tables by hand**, neither the writer nor a reader; they were
 found by a program and are checked by programs (section 9). For comparison: Theorems 2 to 6 have 4 to 6 lemmas each.
 
-They are here for one reason: 17 of their members had, in this project, neither an adopted proof, nor one in words, nor
+**Theorems 7 to 11 and 20 are not in the table below.** They had 38, 60, 64, 79, 83 and 195 lemmas here. L024 has tables
+with 30, 57, 57, 71, 78 and 147, found with one more case of the Row Lemma and with lines for both types; they stand in
+`results/row_families/` in place of the longer ones. Theorem 14 keeps its table, because it is the only proof of 13; for
+366 alone L024 has a shorter one (71 lemmas).
+
+Both groups are kept for one reason: 17 of their members had, in this project, neither an adopted proof, nor one in words, nor
 a list with at most 60 entries by the column "List", nor a table for a whole family in L019. These are 13, 17, 18, 78,
-117, 130, 220, 333, 363, 366, 385, 386, 409, 424, 425, 491 and 492. For each there is exactly one table, the shortest
-one known to us. Seven of them, 220, 366, 385, 386, 409, 491 and 492, had only the long lists of steps for a program
+117, 130, 220, 333, 363, 366, 385, 386, 409, 424, 425, 491 and 492. For each but 366 there is exactly one table, here or
+in L024. Seven of them, 220, 366, 385, 386, 409, 491 and 492, had only the long lists of steps for a program
 (L007, L008).
 
 <!-- BEGIN COUNTS LONG -->
 | Theorem | File | s | Hub N | Members among the 633 | Lemmas | Lines | New fronts | Fronts allowed |
 |---|---|---|---|---|---|---|---|---|
-| 7 | `long-363.txt` | 9 | 6, 8, … | 12 (m = 0), 363 (m = 1) | 38 | 81 | 147 | 36 |
-| 8 | `long-220.txt` | 11 | 6, 8, … | 220 (m = 1) | 60 | 131 | 333 | 81 |
-| 9 | `long-130.txt` | 9 | 5, 7, … | 27 (m = 0), 130 (m = 1) | 64 | 144 | 262 | 36 |
-| 10 | `long-492.txt` | 11 | 6, 8, … | 492 (m = 1) | 79 | 169 | 415 | 81 |
-| 11 | `long-78.txt` | 11 | 5, 7, … | 78 (m = 0) | 83 | 182 | 440 | 81 |
 | 12 | `long-409.txt` | 10 | 5, 7, … | 326 (m = 0), 409 (m = 1) | 107 | 259 | 634 | 72 |
 | 13 | `long-117.txt` | 10 | 5, 7, … | 117 (m = 0) | 127 | 289 | 530 | 96 |
 | 14 | `long-13-366.txt` | 10 | 6, 8, … | 13 (m = 0), 366 (m = 1) | 128 | 323 | 658 | 72 |
@@ -1106,29 +1109,21 @@ one known to us. Seven of them, 220, 366, 385, 386, 409, 491 and 492, had only t
 | 17 | `long-333.txt` | 11 | 5, 7, … | 333 (m = 0) | 144 | 352 | 826 | 108 |
 | 18 | `long-18-386.txt` | 11 | 6, 8, … | 18 (m = 0), 386 (m = 1) | 145 | 363 | 855 | 108 |
 | 19 | `long-425.txt` | 11 | 5, 7, … | 425 (m = 0) | 154 | 357 | 886 | 81 |
-| 20 | `long-491.txt` | 10 | 5, 7, … | 344 (m = 0), 491 (m = 1) | 195 | 460 | 998 | 90 |
-| 7 to 20 | 14 files | | | 21 configurations | 1601 | 3778 | 8486 | |
+| 12 to 19 | 8 files | | | 12 configurations | 1082 | 2611 | 5891 | |
 <!-- END COUNTS LONG -->
 
-**Theorems 7 to 20.** *For the end piece in the file, and for every m from the smallest one named there on, the
+**Theorems 12 to 19.** *For the end piece in the file, and for every m from the smallest one named there on, the
 configuration does not appear in a minimal counterexample.*
 
-*Proof.* As in section 4, with Lemma 7 of L021b, and with Lemma N for Theorem 20; the pairs, fronts and lemmas are in
-the file. ∎
-
-*The new vertex of Theorem 20.* The blocks are {3, 5, 7} and {10, 12, …, r}, the added edges 8–10 and 3–10, and the new
-vertex is joined to 1, 2, 3 and 10. The chord 3–10 and, for m ≥ 1, the chord 10–r cut off a region with r, 1, 2, 3 and
-10 on its border; 3 and 10 are the ends of an added edge, and no block has two of the four. So Lemma N applies, for
-every m. (An earlier form joined it to 7 in place of 3. That line crosses 3–10. Since 3 and 7 are in one block, the
-fronts and lemmas are the same.)
+*Proof.* As in section 4, with Lemma 7 of L021b; the pairs, fronts and lemmas are in the file. ∎
 
 *Not replaced:* for HexFan with an odd hub (27, 572) L019 has a table with 38 lemmas, and the search here found one with
-37. That is no real difference, and L019 keeps its own.
+37. That is no real difference, and L019 keeps its own. (L024 has one with 37 lemmas and two lines less, for 572 only.)
 
 ## 8. The files
 
 The tables are in `results/row_families/`, beside those of L019: the four `wheel-` files (Theorem 1), the five `rim-`
-files (Theorems 2 to 6) and the fourteen `long-` files, which are named after the members that they were made for. The
+files (Theorems 2 to 6) and eight `long-` files, which are named after the members that they were made for. The
 form is that of section 8 of L019, with these changes:
 
 | Part | What it is | Difference from L019 |
@@ -1158,11 +1153,13 @@ there are the part [LEMMAS], written out by a program.
   figures included; for the table of section 10 with the limits named below;
 - in the first lines of the files the end piece, s, N, r, the smallest m and the number of the theorem.
 
-*The table of section 10.* For the 23 rows with a file here: end piece, hub, members, lemmas, lines and theorem. For all
+*The table of section 10.* For the 17 rows with a file here: end piece, hub, members, lemmas, lines and theorem. For all
 rows: the numbers and their order; that the members without a short proof before are the 17 named in section 7, each in
-a row with a file; and that the last column names every one of the 17 families of the note
+a row with a file here or in L024; and that the last column names every one of the 17 families of the note
 [outside-families.md](outside-families.md) that has a member of the row, no other, and the theorem on wheels where the
-row is a wheel. *Not compared:* the other columns of the 41 rows without a file; that the 17 members had no short proof
+row is a wheel. The six rows that name a theorem of L024 are compared with its
+files by `src/check_hub_label.py` (end piece; more lemmas here than there); their numbers of lemmas and lines are those of
+the tables that stood here. *Not compared:* the other columns of the 41 rows without a file; that the 17 members had no short proof
 before (the second reader compared this with the [overview](overview-of-proofs.md) as it was then); and that a family
 named without a number is the same family and does not only share members with it.
 
@@ -1177,7 +1174,7 @@ number of labels of the other type from 1 to n + 5, and damages the files and th
 prose outside the marks is read by no program, but for the list of the 17 members in section 7. That includes the
 statements of Theorems 1 to 6 in sections 5 and 6 with their degrees: a false degree there is accepted.
 
-**For Theorems 7 to 20 nobody has seen why the tables work.** That they are tables of this form is checked; an idea
+**For Theorems 12 to 19 nobody has seen why the tables work.** That they are tables of this form is checked; an idea
 behind them is not known.
 
 ## 10. All statements that were found
@@ -1185,7 +1182,7 @@ behind them is not known.
 A search looked at every place in every one of the 633 configurations where a hub has a row of an even number of fives,
 possibly none, took the row out and asked for which end pieces there is a reducer and a table without a size. It made 68
 tables. They prove the 64 different statements below, shortest first (the other four say the same as one of these, or
-less). **Only the 23 with an entry under "Here" are in this repository and can be checked with it.** The other 41 tables
+less). **Only the 23 with an entry under "Here" can be checked with this repository,** six of them with the shorter tables of L024. The other 41 tables
 were checked by the programs of that search and by those of the reader, not by the ones here, and are only named; most
 are longer proofs for members that have a shorter one. Numbers 5, 8, 36, 39, 46 and 50 are the families of Theorems 0,
 1, 3, 2, 4 and 5 of L019, with tables of their own.
@@ -1248,11 +1245,11 @@ this member also belongs to Fan3; "all, `Wheels…`" is a theorem on wheels that
 | 48 | 6 5 5 · · / 7 6 5 5 5 | 5 + 2m, m ≥ 0 | 45 | 32 | 75 | – | – | – |
 | 49 | 5 6 6 · · · / 5 6 6 | 6 + 2m, m ≥ 0 | 19, 383 | 34 | 79 | – | – | F19 |
 | 50 | 5 5 5 6 · · · / 5 | 7 + 2m, m ≥ 0 | 27, 572 | 37 | 75 | – | – | HexFan; 27 in Heptagon |
-| 51 | 6 5 6 · · · / 5 6 | 6 + 2m, m ≥ 0 | 12, 363 | 38 | 81 | Theorem 7, `long-363.txt` | 363 | F12 |
-| 52 | 7 7 6 6 / 5 6 | 4 + 2m, m ≥ 1 | 220 | 60 | 131 | Theorem 8, `long-220.txt` | 220 | – |
-| 53 | 5 7 · · · / 5 6 5 | 5 + 2m, m ≥ 0 | 27, 130 | 64 | 144 | Theorem 9, `long-130.txt` | 130 | 27 in Heptagon, HexFan |
-| 54 | 6 6 8 7 / 5 5 | 4 + 2m, m ≥ 1 | 492 | 79 | 169 | Theorem 10, `long-492.txt` | 492 | – |
-| 55 | 5 6 7 6 6 / 5 6 | 5 + 2m, m ≥ 0 | 78 | 83 | 182 | Theorem 11, `long-78.txt` | 78 | – |
+| 51 | 6 5 6 · · · / 5 6 | 6 + 2m, m ≥ 0 | 12, 363 | 38 | 81 | L024, Theorem 8 | 363 | F12 |
+| 52 | 7 7 6 6 / 5 6 | 4 + 2m, m ≥ 1 | 220 | 60 | 131 | L024, Theorem 11 | 220 | – |
+| 53 | 5 7 · · · / 5 6 5 | 5 + 2m, m ≥ 0 | 27, 130 | 64 | 144 | L024, Theorem 12 | 130 | 27 in Heptagon, HexFan |
+| 54 | 6 6 8 7 / 5 5 | 4 + 2m, m ≥ 1 | 492 | 79 | 169 | L024, Theorem 13 | 492 | – |
+| 55 | 5 6 7 6 6 / 5 6 | 5 + 2m, m ≥ 0 | 78 | 83 | 182 | L024, Theorem 16 | 78 | – |
 | 56 | 5 8 · · · / 5 5 5 5 5 | 5 + 2m, m ≥ 0 | 326, 409 | 107 | 259 | Theorem 12, `long-409.txt` | 409 | F326 |
 | 57 | 6 5 5 · · / 7 7 5 | 5 + 2m, m ≥ 0 | 117 | 127 | 289 | Theorem 13, `long-117.txt` | 117 | – |
 | 58 | 6 5 · · 6 6 / 5 | 6 + 2m, m ≥ 0 | 13, 366 | 128 | 323 | Theorem 14, `long-13-366.txt` | 13, 366 | 13 in F53 |
@@ -1261,7 +1258,7 @@ this member also belongs to Fan3; "all, `Wheels…`" is a theorem on wheels that
 | 61 | 5 5 8 · · / 5 5 5 6 5 | 5 + 2m, m ≥ 0 | 333 | 144 | 352 | Theorem 17, `long-333.txt` | 333 | 333 in F326 |
 | 62 | 6 6 6 · 5 6 / 5 | 6 + 2m, m ≥ 0 | 18, 386 | 145 | 363 | Theorem 18, `long-18-386.txt` | 18, 386 | – |
 | 63 | 6 7 8 5 5 / 5 5 | 5 + 2m, m ≥ 0 | 425 | 154 | 357 | Theorem 19, `long-425.txt` | 425 | – |
-| 64 | 5 8 · · · / 5 5 6 5 6 | 5 + 2m, m ≥ 0 | 344, 491 | 195 | 460 | Theorem 20, `long-491.txt` | 491 | 344 in HexTail |
+| 64 | 5 8 · · · / 5 5 6 5 6 | 5 + 2m, m ≥ 0 | 344, 491 | 195 | 460 | L024, Theorem 17 | 491 | 344 in HexTail |
 <!-- END STATEMENTS -->
 
 **The finding.** *All 50 statements with at most 37 lemmas are about members that have a short proof already* (572 had
@@ -1275,18 +1272,16 @@ no reducer, or was not run, for lack of time: all fronts with s ≥ 13, nearly a
 reducer" speaks about the rules of the search only, and it is no evidence against a family: it also occurred next to
 families that the outside repository reports as reducible.
 
-<!-- LATER: tables for further families -->
-**A further case, left for later.** After a swap at s or at r the search knew only a hub of colour a. If all labels are
-one colour L, the hub can also be L. Seventeen of the pairs without a reducer have one with this case; among their
-members are 94, 173, 174, 177, 391, 392 and 393, which have no short proof here. No table with this case is in this
-text. Nothing is claimed about them here; they would be added here, with the next numbers, and would need this
-case in section 2 and in `src/check_more_rows.py`.
+**A further case.** After a swap at s or at r the search knew only a hub of colour a. If all labels are one colour L, the
+hub can also be L. Seventeen of the pairs without a reducer have one with this case; among their members are 94, 173, 174,
+177, 391, 392 and 393. The draft [L024](draft-L024-hub-takes-the-label.md) proves the case and has a table for each of
+the seventeen. No table here uses it.
 
 ## Record
 
 - *Errors on the way.* (1) The first version of the search counted some fronts as settled that never can be, when it
   shortened a set of steps; the program that makes the tables noticed it, and those results were not used. (2) The new
-  vertices of two reducers, Theorem 20 and number 32 of section 10, were joined to ring vertices that cannot be reached
+  vertices of two reducers, that of the table of Theorem 20 which stood here and number 32 of section 10, were joined to ring vertices that cannot be reached
   in the drawing; the reader found it. Now the drawing is tested. (3) The case with hub L was forgotten, and a sentence
   said that no rule of this kind settles more; that was wrong. (4) The first version named 363 and 409 as new without
   credit, and 572 as new although L019 has it. (5) Two pairs of counts mixed two different lists (325, 622).
@@ -1305,6 +1300,8 @@ case in section 2 and in `src/check_more_rows.py`.
   for; one row turned out not to be needed. The end pieces are written beginning behind the row, so some stand here as
   mirror images of the form in which they were found. The checks here were written anew; they gave the same numbers of
   lemmas, lines and results as the programs of the search.
+- *Six tables replaced, 2026-12-25.* The files for 78, 130, 220, 363, 491 and 492 are those of L024 now. The numbers in
+  section 10 are those of the tables that stood here before, and so is what the readers said of them.
 - *Later.* An independent reader went through two passages of section 4, the proof of (P2) and the paragraph on n + 3
   labels. Both are right, but for one sentence of the second: it said that behind the front each chord has at most one
   end. This is false for lines at the arc of r, since that arc and the row are both behind the front. What the count

@@ -22,9 +22,11 @@ PRINTED = (99, 236)
 EARLIER = {
     69: "", 92: "L010 Theorem C, L014 Theorem T, L022 Theorem 3 (words)", 93: "L010 Theorem C, L014 Theorem T, L022 Theorem 2 (words)",
     98: "parts only: L011", 99: "adopted (L006)", 100: "L009 (words)", 109: "parts only: L010, L011",
-    236: "L012 64 / 208 (candidate); parts only: L010, L011", 366: "L022 Theorem 14 (cases)",
+    236: "L012 64 / 208 (candidate); parts only: L010, L011", 366: "L022 Theorem 14 (cases); later L024 Theorem 14 (cases)",
     383: "L012 38 / 181; L010 Theorem D (words and a list, 59)", 390: "L012 78 / 215 (candidate); parts only: L010, L011",
-    409: "L022 Theorem 12 (cases)", 491: "L022 Theorem 20 (cases)", 633: "L017 and L020, Theorem V (cases)", 97: "parts only: L011"}
+    409: "L022 Theorem 12 (cases)", 491: "L022 Theorem 20, later replaced by L024 Theorem 17 (cases)", 633: "L017 and L020, Theorem V (cases)", 97: "parts only: L011",
+    392: "later L024 Theorem 5 (words)", 94: "later L024 Theorem 10 (cases)", 173: "later L024 Theorem 6 (cases)", 174: "later L024 Theorem 7 (cases)", 367: "later L024 Theorem 15 (cases)",
+    482: "later L024 Theorem 19 (cases)", 485: "later L024 Theorem 18 (cases)"}
 
 
 def earlier(i: int) -> str:

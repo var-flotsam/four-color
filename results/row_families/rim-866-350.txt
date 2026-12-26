@@ -1,0 +1,51 @@
+# End piece 8 6 6 / 5 5 5: s = 9, N = 3 + 2m, r = 9 + 2m, m ≥ 1
+# Theorem 4 of the draft L024 (notes/draft-L024-hub-takes-the-label.md), section 6 of which says how this file is read.
+# Checked by src/check_hub_label.py and src/test_hub_label.py.
+# Fronts and results are left out here: `python -m src.check_hub_label show 350` prints them.
+
+[END]
+| vertex | neighbours in cyclic order |
+|---|---|
+| v | h, f₂ₘ, r, y, z, w, 5, x |
+| x | h, v, 5, 6, 7, u |
+| u | h, x, 7, 8, 9, f₁ |
+| y | v, r, 1, 2, z |
+| z | v, y, 2, 3, w |
+| w | v, z, 3, 4, 5 |
+| h | v, x, u, f₁, …, f₂ₘ |
+
+[REDUCER]
+| the reducer gives | at |
+|---|---|
+| one colour | {1, 4} and {5, 7, 9, 11, …, r} |
+| different ends | – |
+| new vertex joined to | – |
+
+[PATHS]
+| pair | images | path between them | on one side | on the other side |
+|---|---|---|---|---|
+| 1, 5 | different | y, v | z | x |
+| 1, 7 | different | y, v, x | z | u |
+| 1, 9 | different | y, v, h, f₁ | x, u | f₂ₘ, r |
+| 2, 4 | different | z, w | 3 | v |
+| 4, 7 | different | w, v, x | 5 | u |
+| 4, 9 | different | w, v, x, u | 5, 7 | y, z |
+| 6, 9 | different | x, u | 7 | v |
+| 1, s + 2j (j < m) | different | y, v, h, f₂ⱼ | x, u | f₂ⱼ₊₁, f₂ₘ |
+| 4, s + 2j | different | w, v, h, f₂ⱼ | x, u | y, z |
+| 1, 4 | not adjacent | y, v, w | z, 2 | x, u |
+| 5, 7 | not adjacent | x | 6 | v |
+| 5, 9 | not adjacent | x, u | 6 | v |
+| 7, 9 | not adjacent | u | 8 | v |
+| 5, s + 2j | not adjacent | v, h, f₂ⱼ | x, u | y, z |
+| 7, s + 2j | not adjacent | x, h, f₂ⱼ | u, f₂ⱼ₋₁ | v, y |
+
+[SHORT]
+1. bacbababa [b d bd] ad|bc: 5 not r 2 7 9; 6 not 3
+2. bcabababa [b d bd] ad|bc: 3 not r 7 9; 1 not 6
+3. bcdbacaca [c d cd] ad|bc: 5 not r 3 7 9; 6 not 4
+4. bcdbadada [c d cd] ac|bd: 2 not r 7 9; 1 not 6
+5. bacbadada [b bd] ad|bc: 5 not 2; 3 not L1
+6. bacbadada [d] ab|cd: r not 4 7; 3 not LM
+7. bcabadada [b bd] ad|bc: r not 3; 1 not LM
+8. bcabadada [d] ab|cd: r not 3 7; 2 not LM

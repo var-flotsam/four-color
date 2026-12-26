@@ -263,7 +263,8 @@ that may lie between any two vertices, each for every size, on L021 and L021b. T
 written out in words with 0 to 6 lemmas each (members 8, 12, 19, 38, 77, 92, 93, all of which had a
 proof before). Theorems 7 to 20 are long tables in `results/row_families/` (38 to 195 lemmas, 1601
 together) for 17 members that had no short proof, among them 220, 366, 385, 386, 409, 491 and 492, which
-had only the long lists for a program. Nobody has followed the long tables. The finding is that short
+had only the long lists for a program. (Six of these tables have since given way to shorter ones of L024,
+see `brief-32`; Theorems 12 to 19 are left.) Nobody has followed the long tables. The finding is that short
 tables came out only for members that have a short proof already. Two of the families, F12 and F326, and
 the members 13, 333, 363 and 409 were reported earlier by the public repository
 `github.com/jepatti/four-color`, and so were Theorems 1 and 6 as a whole, as cases of its theorems on wheels
@@ -337,6 +338,23 @@ separate programs and refuted no derivation and no count; the file as it stands 
 the writer, and nobody has followed a derivation by pencil. In `notes/overview-of-proofs.md` the seven join
 step 9; the order of the steps is the same. A second search at this ring size, with places and Rule R, was
 still running and may add lists. Nothing here is adopted or counted as coverage.
+
+It also adds the draft `notes/draft-L024-hub-takes-the-label.md`, a continuation of L022 with two new
+means: the hub may take the colour that all labels have (case R_L, with a hand proof), and a line may swap
+blocks of both types. Theorems 1 to 5 are in words, each for every size (members 8, 45, 349, 350 and 392,
+with 1 to 17 lemmas); for 392 it is the first proof in words. Theorems 6 to 19 are long tables in
+`results/row_families/` (21 to 183 lemmas, 1078 together). For 94, 173, 174, 367, 482 and 485 there were
+only long lists for a program before; those for 78, 130, 220, 363, 491 and 492 take the place of longer
+tables of L022, those for 366 and 572 stand beside older ones. Of the 28 statements that were found nine
+are only named, and no program here checks them. The statement of Theorem 1 (a wheel) and the families of
+363 (F12) and 572 (HexFan) were reported earlier by `github.com/jepatti/four-color`, and so was the idea of
+swapping both types. `src/check_hub_label.py`, on the extended `src/check_more_rows.py`, checks the tables
+without a size and the text; `src/test_hub_label.py` tries them on the configurations up to ring 16 (at
+random up to 20), compares the crossing test with all patterns and damages everything. One reader went
+through an earlier form, refuted no theorem and no table, and found a hole in the crossing test, which is
+mended; what was changed after that has been read by nobody but the writer, and nobody has followed a long
+table. In `notes/overview-of-proofs.md` the tables join step 12. Nothing here is adopted or counted as
+coverage.
 
 ## Which kind of session
 

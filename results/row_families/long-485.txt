@@ -1,0 +1,228 @@
+# End piece 6 8 7 / 6 5 5: s = 10, N = 3 + 2m, r = 10 + 2m, m ≥ 1
+# Theorem 18 of the draft L024 (notes/draft-L024-hub-takes-the-label.md), section 6 of which says how this file is read.
+# Checked by src/check_hub_label.py and src/test_hub_label.py.  Nobody has followed this table by hand.
+# Fronts and results are left out here: `python -m src.check_hub_label show 485` prints them.
+
+[END]
+| vertex | neighbours in cyclic order |
+|---|---|
+| v | h, f₂ₘ, r, 1, 2, x |
+| x | h, v, 2, 3, 4, y, z, u |
+| u | h, x, z, 8, 9, 10, f₁ |
+| y | x, 4, 5, 6, w, z |
+| z | x, y, w, 8, u |
+| w | y, 6, 7, 8, z |
+| h | v, x, u, f₁, …, f₂ₘ |
+
+[REDUCER]
+| the reducer gives | at |
+|---|---|
+| one colour | {2, 4, 8, 10, 12, …, r} |
+| different ends | 5–7 |
+| new vertex joined to | – |
+
+[PATHS]
+| pair | images | path between them | on one side | on the other side |
+|---|---|---|---|---|
+| 2, 5 | different | x, y | 3 | v |
+| 5, 7 | different | y, w | 6 | v |
+| 5, 8 | different | y, z | w | v |
+| 5, 10 | different | y, x, u | z | v |
+| 1, s + 2j (j < m) | different | v, h, f₂ⱼ | x | f₂ⱼ₊₁ |
+| 2, s + 2j | different | v, h, f₂ⱼ | x | 1 |
+| 5, s + 2j | different | y, x, h, f₂ⱼ | u, z | v, 4 |
+| 9, s + 2j | different | u, h, f₂ⱼ | 10 | v |
+| 10, s + 2j | different | u, h, f₂ⱼ | f₂ⱼ₋₁ | v |
+| 2, 4 | not adjacent | x | 3 | v |
+| 2, 8 | not adjacent | x, u | y | v |
+| 2, 10 | not adjacent | x, u | y | v |
+| 4, 8 | not adjacent | x, u | y | v |
+| 4, 10 | not adjacent | x, u | y | v |
+| 8, 10 | not adjacent | u | 9 | v |
+| 2, s + 2j (j < m) | not adjacent | v, h, f₂ⱼ | x, u | 1, f₂ⱼ₊₁ |
+| 2, s + 2j (j = m) | not adjacent | v | x | 1 |
+| 4, s + 2j | not adjacent | x, h, f₂ⱼ | u, y | v, 2 |
+| 8, s + 2j | not adjacent | u, h, f₂ⱼ | 9, 10 | v, x |
+
+[SHORT]
+1. babacbacba [d bd cd bcd] ad|bc: 5 not 8; 7 not r 2 4 10
+2. babacbadba [c bc] ab|cd: 6 not r; 5 not 8 L1
+3. babcbcacda [b d bc bd cd bcd] ab|cd: 5 not r 10; 4 not 8
+4. babcbcdaba [cd bcd] ac|bd: 4 6 not r 2 10; 7 9 not 3
+5. babcdababa [c bc cd bcd] ad|bc: 8 not r 2 10; 9 not 1 3; 3 not 9 any
+6. babcdacaba [d bd cd bcd] ac|bd: 4 6 not r 2 10; 9 not 3 5; 5 6 not 1 3 4 10; 3 4 not r 5 6 10
+7. babcdacdca [b c d bc bd cd bcd] ad|bc: 5 not r 2 8 10; 8 not r 2 5 10; 7 not 1 3 9; 3 not 1 7 9
+8. babcdadada [c bc cd bcd] ab|cd: 6 not r 8 10; 4 not 7
+9. bacacababa [b c d bc bd cd bcd] ad|bc: 7 not 1 3; 4 6 not r 2 8 10; 9 not 1 5; 8 not r 2 4 6 10
+10. bacacadada [b c d bc bd cd bcd] ab|cd: 8 not r 4 10; 5 not 9
+11. bacadababa [b d bd] ac|bd: 8 not r 2 6 10; 1 not 7; 9 not 1 5
+12. bacadcadba [c bc] ac|bd: 5 not 8; 6 not r 2 10
+13. bacbabcaba [b] ad|bc: 3 6 9 not LM; r 2
+14. bacbdababa [b] ad|bc: r not 5 8; r 5 8; 3 9 not LM
+15. bacbdabdba [c bc cd bcd] ad|bc: 5 not r 2 8 10; 1 not 7 9; 7 not 3 9 any; 3 not 7 9 any
+16. bacbdacaba [b] ad|bc: 3 9 not L1; 10 not 5 8; 8 10 not 2
+17. bacbdadada [c bc cd bcd] ac|bd: 4 not 7; 6 not r 2 8 10
+18. bacbdcacda [c bc cd bcd] ab|cd: 4 not r 10; 3 not 8
+19. bacdacbcda [b c d bc bd cd bcd] ad|bc: 4 not r 2 9; 6 not 3
+20. bacdbadbda [b c d bc bd cd bcd] ab|cd: 5 not r 8 10; 3 not 7
+21. bacdbcacba [b c d bc bd cd bcd] ad|bc: 4 not r 10; 8 not 1 3
+22. bacdbcacda [b c d bc bd cd bcd] ac|bd: 6 not r 10; 9 not 1 4
+23. bacdcacada [c bc cd bcd] ad|bc: 5 not 3 7; 4 not r 2 6 8; 6 not r 4 8
+24. bacdcadada [b d bd] ad|bc: 3 not 5; 4 not r 2
+25. bacdcadbda [c d bc bd cd bcd] ad|bc: 4 not r 2 6 9; 5 not 3 8; 6 not r 2 4 9
+26. bcababcaba [b c bc] ac|bd: 2 not r 5 7 10; 1 not 4 6; 2 4 not r 1 7 10
+27. bcabcbcaba [cd bcd] ac|bd: 2 not r 7 10; 1 not 4 6
+28. bcacbadaba [b] ab|cd: 8 not 3; 4 not 2
+29. bcacdbcada [bc cd bcd] ac|bd: 2 not r 10; 5 not 1
+30. bcbcbcbaba [c bc cd] ac|bd: 2 not r 4 6 8 10; 1 not 3 7; 2 4 6 not r 8 10
+31. bcbcbdbaba [c bc cd bcd] ac|bd: 2 not r 4 8 10; 1 not 3
+32. bcbcdacbda [bc cd bcd] ac|bd: 2 not r 10; 1 not 3 5 8
+33. bcdacababa [d bd cd bcd] ad|bc: 3 6 not r 8 10; 7 not 1
+34. bcdbcbcaba [cd bcd] ad|bc: 3 not r 8 10; 1 not 4
+35. bcdcabdaba [bd bcd] ad|bc: 5 not r 7 10; 6 not 1 4
+36. babcbacdca [b c bc bd cd bcd] ac|bd: 4 not r 2 9; 6 not r 2 9; 5 not 3 8
+37. babcbcadba [cd bcd] ad|bc: 7 not r 2 10; 9 not 1 3; 3 not 9 any
+38. bacbcababa [b d bd] ab|cd: 3 not 5 L1; 4 not r
+39. bacbdabcba [d bd] ab|cd: 3 5 not 8 L1; 4 not r; 3 6 not r 8 L1
+40. bacbdcacba [c bc] ac|bd: 6 not r 2 10; 4 not 9
+41. bacdcacbda [c bc cd bcd] ab|cd: 8 not r 6 10; 7 not 3 9; 3 6 not r 9 10
+42. bcacdbcbda [bc cd bcd] ab|cd: 3 6 not r 8 10; 8 not r 3 6 10; 7 not 2 9
+43. bcacdbcdba [bc] ac|bd: 8 not 1 5; 2 not r 7 10; 5 7 not r 1 10
+44. babababcba [d bd cd bcd] ac|bd: 6 not r 2 4 8 10; 7 not 1 5 any; 8 not r 2 4 6 10; 3 7 not 9
+45. babababcba [b] ac|bd: 7 10 not 1 2 4 5 6 any; 6 10 not 2 4 8; 8 10 not 2 4 6; 1 7 not 5 9; 1 5 9 not L1; 2 4 8 not r 6; 7 9 not 1 5
+46. babcbabdba [c bc cd bcd] ac|bd: 4 not r 2 6 10; 3 not 5
+47. babcbabdba [b] ac|bd: 4 not r 2 6; 3 not 1 5; 2 not 4 10
+48. bcadabcaba [bd cd bcd] ac|bd: 5 not r 7 10; 6 not 1 4
+49. bababacada [b bd] ad|bc: 8 not 2 4; 5 7 not L1
+50. bababacada [d] ad|bc: 8 not 2 4; 1 not 5
+51. bacbdcbaba [d bd] ac|bd: 6 8 not r 2 10; 4 not 9
+52. bacbdcbaba [b] ad|bc: r not 2 5 8; 1 not LM
+53. babcbacaba [cd bcd] ac|bd: 3 not 5 9; 4 not r 2 10
+54. babcbacaba [b] ac|bd: 3 not 5 9; r 2 not 4 6; 4 6 9 not 2 10 LM; 4 5 not r 6 9
+55. babcbacdba [cd bcd] ad|bc: 8 not r 2 6 10; 9 not 1 3 7; 7 not 1 3 9 any; 3 6 not 1 2 9 any
+56. bababcadba [cd bcd] ac|bd: 4 not r 2 10; 3 not 5 8
+57. bcadbababa [bd bcd] ac|bd: 6 not r 8 10; 7 not 1 4
+58. bacadbcaba [d bd] ac|bd: 2 not r 7 10; 5 not 1
+59. bacadbcaba [b] ad|bc: 6 9 not L1; 10 not 2 4
+60. bacadbcada [b d bd] ac|bd: 7 not r 2 10; 5 not 9
+61. bcacdbcaba [b bc] ac|bd: 2 not r 10; 5 not 1
+62. bcbcdacaba [b] ab|cd: 8 not 3 6; 2 not 7
+63. babacababa [c bc] ad|bc: 8 not r 2 4 10; 9 not 3 5 7; 5 7 not 9 any
+64. babacababa [b] ad|bc: r 5 7 not 2 8 9 any; 9 not 3 5 7; r 8 not 2 4; 1 5 7 not LM; r 2 4 not 8
+65. babcbabaca [b bc] ac|bd: 5 not 3 7; 6 not r 2 4 8; 4 5 not 2 6 7
+66. babcbabaca [c] ac|bd: 6 not r 2 4; 2 5 8 not 7
+67. babcbabdca [b c bc] ad|bc: 8 not r 2 6 10; 9 not 1 3 7; 7 not 1 3 9; 3 6 not 1 2 9 10
+68. bcbdbcbaba [c] ab|cd: 4 not 2 LM; 5 7 not 3; 2 3 not 5 L1
+69. bacdbababa [b c bc cd bcd] ac|bd: 6 not r 2 8 10; 7 not 1 4; 4 not 7 9 any
+70. bacdbababa [d bd] ac|bd: 6 not r 8 10; 7 not 1 4
+71. bcdcbababa [d bd cd bcd] ad|bc: 6 not r 8 10; 7 not 1 4
+72. bcdcbababa [c bc] ab|cd: 5; 2 not L1
+73. bcdcbacaba [b bc] ad|bc: 6 not r 8 10; 8 not r 6 10; 7 not 1 4 9
+74. bacacdbaba [b c d bc bd cd bcd] ad|bc: 5 7 not 3 9; 4 not r 2 6 8 10; 5 6 not r 3 8 10; 7 8 not r 1 2 4 10
+75. bacadcbaba [b c d bc bd cd bcd] ab|cd: 4 not r 7; 5 not 3
+76. bacbcdbaba [d bd] ab|cd: 4 not r 7; 3 not 5
+77. bcbcbacaba [b] ac|bd: 2 not r 4 6 10; 3 not 1 5 9; 5 not 1 3 9 any; 3 4 not 1 2 6
+78. bcdcabcaba [bc] ab|cd: 2 not 7 L1; 5 7
+79. bacabcbcba [b c d bc bd cd bcd] ac|bd: 7 not 5 9; 6 not r 2 8 10; 1 2 8 not r 9 10; 5 8 not r 1 2 9 10
+80. bcacabcaba [bc] ad|bc: 3 not r 5 8 10; 5 not r 3 10; 4 not 1 6 9
+81. bcadabcaba [bc] ab|cd: 8 not 3; 2 4 7 not L1; 4 not 2 7 any; 5 not r 3
+82. bcabcdcada [bc cd bcd] ac|bd: 2 5 7 not r 10; 4 not 1 6; 2 not r 5 7 10; 1 5 not r 6 7 9 10
+83. bcdbcdcada [bc cd bcd] ad|bc: 3 not r 6 8; 1 not 4
+84. bacabdbdba [d bd] ad|bc: 1 not 5 9; 4 6 8 not r 10; 6 not r 2 4 8 10; 7 not 1 3 5
+85. bacabdbdba [b] ad|bc: 10 not 2 4 6 8; 6 8 10 not 2 4; 5 9 not L1
+86. bacabcbdba [b c d bc bd cd bcd] ab|cd: 7 not r 4 9; 6 not 8
+87. bacabcdbda [b c d bc bd cd bcd] ac|bd: 6 not r 10; 7 not 1 5
+88. bacabdbcba [b c d bc bd cd bcd] ab|cd: 7 not r 4 9; 6 not 8
+89. bacabdcbca [b d bc bd cd bcd] ad|bc: 6 not r 10; 7 not 1 3 5
+90. bacabcdada [b c d bc bd cd bcd] ab|cd: 8 not r 4 10; 6 not 9
+91. bacabcdcda [b d bd] ac|bd: 9 not 5 7; 8 not r 2 10
+92. bacadcdcda [b c d bc bd cd bcd] ac|bd: 7 not 5 9; 6 not r 2 10; 8 9 not r 2 5 10
+93. bacbacdcda [b d bd] ab|cd: 4 not r 10; 6 not 3
+94. bacbdcdcda [b c d bc bd cd bcd] ab|cd: 4 not r 10; 5 not 3
+95. bacadbdcda [b c d bc bd cd bcd] ad|bc: 7 not r 2 4 9; 8 not 3 6; 6 not 1 8
+96. bacadbcdca [b c d bc bd cd bcd] ab|cd: 6 not r 10; 7 not 3 5
+97. bacadbcaca [b c d bc bd cd bcd] ad|bc: 8 not r 2 4 10; 9 not 1 3; 6 not 1 9
+98. bacabdcaca [b d bc bd cd bcd] ab|cd: 8 not r 4 10; 6 not 9
+99. bacabdcaca [c] ab|cd: r 4 not 8; 6 not LM
+100. bcbcdbdaba [c bc cd bcd] ac|bd: 2 not r 4 8 10; 1 not 3
+101. bcbdcbcaba [cd bcd] ac|bd: 2 not r 5 10; 1 not 3 6 9; 3 not 1 6 9 any
+102. bcbcdbcaba [c bc cd bcd] ac|bd: 2 not r 7 10; 1 not 3 5
+103. bcbcdbcaba [d bd] ac|bd: 2 4 7 not r 10; 2 9 not r 1 4 10; 1 not 3 5; 3 not 1 9 any
+104. bacacbdaba [c d bc bd cd bcd] ad|bc: 4 not r 2 7 10; 5 not 1 3; 2 3 not r 1 7 10
+105. bacbcadaba [d bd] ab|cd: 3 not 5 7 L1; 4 not r
+106. bcbdcbcaba [bd] ab|cd: 3 not 6; 2 not 4 L1; 4 not 2 7
+107. bcbdcbcaba [c] ab|cd: 6 8 not 3; 4 not 2 LM; 2 3 not 6 L1
+108. bababacaba [b] ad|bc: 10 not 2 4 6; 5 7 9 not L1; 8 10 not 2 4
+109. babacadaba [b] ad|bc: 9 not 1; 5 not 1 any; 2 4 not r 6
+110. babacbdaba [b] ac|bd: 6 9 not L1; 10 not 2 4
+111. bacacbdaba [b] ad|bc: 4 not r 2 7 10; 5 not 1 3; 3 not 5 9 any
+112. bacbcadaba [b] ab|cd: 8 not 4; 3 not 5 7
+113. bcacbacaba [bc] ab|cd: 5 not r 3 8; 7 8 not 3 any; 4 not L1
+114. bcacbacaba [b] ab|cd: 2 5 8
+115. bcacbacaba [c] ab|cd: r not 5; 4 not LM
+116. bcacbababa [bc] ad|bc: 6 not r 8 10; 8 not r 6 10; 7 not 1 4 9
+117. bcadbababa [bc] ab|cd: 2 4 not L1; 5 not 3; 4 not any
+118. bcadbcbaba [bc] ac|bd: 6 not r 8 10; 7 not 1 4
+119. bcbdbcbaba [bc] ab|cd: 4 6 not 2 LM; 4 not 2 any; 2 3 not 5
+120. babacbdaca [b] ac|bd: 8 not 2 4; 6 not L1
+121. bacacdbaca [d bd cd bcd] ad|bc: 8 not r 2 4 10; 5 7 not 1 3; 9 not 1 3 5 7; 3 4 not 1 2 9 10
+122. bababacaca [d bd cd bcd] ad|bc: 4 6 not r 2 8 10; 3 not 7
+123. bababacaca [b c bc] ad|bc: 8 not r 2 4 10; 9 not 5 7
+124. bababcdaca [d bd cd bcd] ad|bc: 5 not 3; 4 not r 2 7 10
+125. bacacbdada [c bc cd bcd] ab|cd: 3 not 5 7; 4 not r 6 8 10; 4 5 not r 3 8 10
+126. bacacdbada [c bc cd bcd] ab|cd: 4 not r 7 10; 5 not 3
+127. bacdbabada [c bc cd bcd] ad|bc: 7 not 3 5; 5 6 not r 2 8
+128. bacdbabcda [c bc cd bcd] ac|bd: 9 not 4; 1 4 8 not r 2 10
+129. babcbadada [c bc cd bcd] ac|bd: 5 not 3 9; 5 7 not 1 3; 4 not r 2 6 10; 2 3 not r 1 6 8 10
+130. bacdbdbcda [c bc cd bcd] ad|bc: 6 not r 2 9; 7 not 3 5
+131. bacdbdbcda [b bd] ad|bc: 4 6 not r 2; 7 not 3 5; 3 6 not r 4 5 9 any; 1 3 6 not 4 5 9 L1
+132. bacdbdbcda [d] ad|bc: 2 not 4 6; 3 6 not r 1 4 5; 7 not 3 5
+133. bacdbcbcda [b c d bc bd cd bcd] ab|cd: 5 not r 7 10; 7 not r 5 10; 6 not 3 8
+134. bacbdcbcda [b c d bc bd cd bcd] ac|bd: 6 not r 2 8 10; 7 not 1 4 9; 4 not 1 7 9; 8 not r 2 6 10
+135. bacbdcbdca [b c bc] ab|cd: 8 not 3 5; 3 7 8 not r 10
+136. bacdbabada [b d bd] ac|bd: 6 8 not r 2 10; 7 8 not r 4 6 10; 7 not 1 4; 9 not 1 4; 4 6 not 1 2 9 10
+137. bacdcabada [b d bd] ad|bc: 5 not 1 3; 3 not 5 7; 4 not r 2 6
+138. bacacdbada [b d bd] ad|bc: 3 not 5 7; 4 not r 2 8
+139. bacbcadada [b d bd] ac|bd: 5 8 not r 2 10; 9 not 4
+140. bacacbdada [b d bd] ab|cd: 3 not 5 7; 6 not r 8 10; 4 7 not r 3 8 10
+141. bacacbdaca [b c d bc bd cd bcd] ab|cd: 8 not r 4 10; 9 not 5 7
+142. bababcdaca [b bc] ac|bd: 8 not 2 4; 5 7 not L1
+143. bababcdaca [c] ac|bd: 1 not 5 7; 8 not 2 4
+144. babacbdaca [c bc] ad|bc: 4 not r 2 7 10; 7 not r 2 4 10; 5 not 3 9
+145. babcdadaca [b c bc] ac|bd: 7 not 3 5; 5 6 not r 2 8
+146. babcbadada [d] ad|bc: 1 2
+147. babcbadada [b bd] ad|bc: 1 3 not L1; 6 not 2; 3 not any
+148. babcbcdcda [b d bc bd cd bcd] ac|bd: 4 not r 2 8 10; 3 9 not 5 7; 8 not r 2 4 10
+149. bacacdbaca [b c bc] ad|bc: 8 not r 2 4 10; 5 7 not 1 3; 9 not 1 3 5 7; 1 4 9 not 2 3 10
+150. bababcdada [b c d bc bd cd bcd] ac|bd: 5 7 not 3 9; 4 not r 2 8 10; 8 not r 2 4 10
+151. babacbdada [b c d bc bd cd bcd] ad|bc: 4 not r 2 7; 3 not 5
+152. babcacdcda [b d bc bd cd bcd] ab|cd: 5 not r 10; 6 not 4
+153. babcbababa [d bd] ac|bd: 7 9 not 1 3 5; 3 not 1 5 9; 4 not r 2 6 10; 4 8 not r 2 10; 5 6 9 not r 2 3 10
+154. babcbdbaba [d bd] ad|bc: 2 not r 6 8 10; 6 not r 2 8 10; 3 not 7 9; 1 not 7 9
+155. babcacbaba [d bd cd bcd] ac|bd: 9 not 3 7; 3 4 not r 8 10; 7 8 not r 1 2 3 10
+156. babcadbaba [d bd] ab|cd: 5 6 not 7; 6 not 4 LM
+157. bcacbadada [d bd] ab|cd: 9 not 4 LM; 8 not 3 10; 4 not 2 9
+158. bcacbadada [b] ab|cd: 8 not 3; 4 not 2 9
+159. bcacdadaba [d bd] ac|bd: 5 not 1 7; 2 not r 6 10; 6 not r 2 8 10
+160. bcbdcbdaba [d bd] ab|cd: 4 6 not r 7 8; 2 not 4 7; 3 not 6 8
+161. bacbdcbdba [c bc] ad|bc: 9 not 1 6; 6 not 3 9 any; 3 6 8 not r 5 10
+162. bacbdcadba [c bc] ab|cd: 4 not r 7 9; 7 not r 4 9; 5 not 3 8 L1; 8 not 3 5 any
+163. bacbdcdaba [c bc] ad|bc: 7 not r 2 5 10; 9 not 1 6; 6 not 9 any
+164. bacbdadaba [c bc] ac|bd: 6 not r 2 8 10; 7 not 4
+165. bcbcdbdaba [d] ab|cd: 2 not 7 L1; 4 not 7 any; 3 4 7 not r 6
+166. bcbcdbdaba [bd] ab|cd: 3 not 6 8; 7 not 2 LM; 4 not any
+167. babcdbdaba [d bd] ac|bd: 2 not r 4 8 10; 1 not 3
+168. babcdadaba [d bd] ab|cd: 6 7 not 8; 7 not 4 LM
+169. babacacaba [c bc] ad|bc: 4 not r 2 6 8 10; 9 not 1 7; 5 not 9 any; 7 8 not r 2 3 4 10
+170. babacadaba [c bc] ab|cd: 8 not 6; 7 not any; 5 7 not L1
+171. babcdadaba [c bc] ad|bc: 5 not r 2 10; 9 not 1 3; 3 not 9 any
+172. bababacaba [d bd] ac|bd: 6 not r 2 4 10; 5 not 9
+173. babacdbaba [d bd] ac|bd: 4 not r 2 8 10; 6 not 3
+174. babacdbaba [b] ac|bd: 2 4 not 8 10; 6 not 1
+175. bababcdaba [cd bcd] ad|bc: 7 not r 2 4 10; 5 not 9
+176. babacdbaba [cd bcd] ad|bc: 4 not r 2 8 10; 5 7 not 9 any; 3 not 5 7 9
+177. babacdbaba [c bc] ab|cd: r; 5 not LM
+178. bababcdaba [d bd] ac|bd: 8 not r 2 4 10; 9 not 5 7
+179. bababcdaba [c bc] ac|bd: 3 not 5 7; 6 not r 2 4 8 10; 4 5 not r 2 7 8 10
+180. bababcdaba [b] ac|bd: 5 7 not L1; 8 10 not 2 4
+181. babacbdaba [c bc] ad|bc: 7 not r 2 4 10; 5 not 9

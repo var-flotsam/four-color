@@ -1,0 +1,75 @@
+# End piece 5 5 5 6 · · · / 5: s = 9, N = 7 + 2m, r = 9 + 2m, m ≥ 1
+# Theorem 9 of the draft L024 (notes/draft-L024-hub-takes-the-label.md), section 6 of which says how this file is read.
+# Checked by src/check_hub_label.py and src/test_hub_label.py.  Nobody has followed this table by hand.
+# Fronts and results are left out here: `python -m src.check_hub_label show 572` prints them.
+
+[END]
+| vertex | neighbours in cyclic order |
+|---|---|
+| v | h, f₂ₘ, r, 1, w |
+| w | h, v, 1, 2, x |
+| x | h, w, 2, z, y |
+| y | h, x, z, 4, 5, 6 |
+| z | x, 2, 3, 4, y |
+| h | v, w, x, y, 6, 7, 8, f₁, …, f₂ₘ |
+
+[REDUCER]
+| the reducer gives | at |
+|---|---|
+| one colour | {2, 5, 9, 11, …, r} |
+| different ends | 5–7 |
+| new vertex joined to | – |
+
+[PATHS]
+| pair | images | path between them | on one side | on the other side |
+|---|---|---|---|---|
+| 2, 7 | different | x, h | y | v |
+| 5, 7 | different | y, h | 6 | x |
+| 6, 9 | different | h, f₁ | 7 | x |
+| 7, 9 | different | h, f₁ | 8 | x |
+| 6, s + 2j | different | h, f₂ⱼ | 7 | x |
+| 7, s + 2j | different | h, f₂ⱼ | 8 | x |
+| 2, 5 | not adjacent | x, y | z | v |
+| 2, 9 | not adjacent | x, h, f₁ | y, z | v, w |
+| 5, 9 | not adjacent | y, h, f₁ | 6, 7 | x, z |
+| 2, s + 2j | not adjacent | x, h, f₂ⱼ | y, z | v, w |
+| 5, s + 2j | not adjacent | y, h, f₂ⱼ | 6, 7 | x, z |
+
+[SHORT]
+1. bcadabcba [b c d bc bd cd bcd] ac|bd: 2 not r 5 7 9; 4 not 1
+2. bacbacbda [b c d bc bd cd bcd] ab|cd: 6 not 3; 4 not r 7 9
+3. babcabdba [b c d bc bd cd bcd] ac|bd: 4 not r 2 9; 6 not 3
+4. babcabcba [b c d bc bd cd bcd] ac|bd: 4 not r 2 7 9; 3 not 6
+5. bacdacdba [b c d bc bd cd bcd] ad|bc: 4 not r 2 7 9; 3 not 6
+6. babcabcda [b c d bc bd cd bcd] ac|bd: 4 not r 2 7 9; 6 not 3
+7. bcadabdba [b d bc bd cd bcd] ac|bd: 2 not r 5 9; 1 not 4
+8. bacbcbcba [b c d bc bd cd bcd] ab|cd: 4 not r 6 8; 3 not 5
+9. bacbacdba [b c d bc bd cd bcd] ab|cd: 4 not r 8; 6 not 3
+10. babcbcbca [b d bd] ad|bc: 2 not r 9; 3 not 1
+11. bcacabdba [b d bc bd cd bcd] ab|cd: 3 not r 5 8; 4 not 2 any; 2 not 4 7
+12. bcacabdba [c] ab|cd: 3 not r; 2 not 4 7
+13. bcacadbda [b c bc] ac|bd: 2 not r 9; 6 not 1
+14. bcdcadbda [b c bc] ad|bc: 3 not r 5 8; 1 not 4
+15. bcadadcda [d bd cd bcd] ac|bd: 2 not r 5 7 9; 4 not 1
+16. bcadadcda [c bc] ab|cd: r; 2 4 6 not LM
+17. bacdadcda [b c bc] ac|bd: 2 not r 5 7 9; 1 not 4
+18. bcdabdcda [d bd cd bcd] ac|bd: 2 not r 4 7 9; 1 not 3
+19. bcdabdcda [c bc] ab|cd: r; 2 6 not LM
+20. bacabcdca [b d bd] ad|bc: 2 not r 4 7 9; 3 not 1
+21. bacbacdca [b c d bc bd cd bcd] ab|cd: 4 not r 9; 6 not 3
+22. babcabdca [b c d bc bd cd bcd] ad|bc: 2 not r 5 7 9; 1 not 3
+23. babcacdca [b d bd] ad|bc: 2 not r 5 7 9; 3 not 1
+24. bacdacbca [c bc cd bcd] ad|bc: 4 not r 2 9; 3 not 6
+25. bacdacbca [b d bd] ad|bc: 2 not r 4 9; 3 not 1
+26. bacdadbda [c bc] ab|cd: r not 5 7; 3 not 8; 6 8 not LM
+27. bacdadbda [b] ab|cd: 3 5 7
+28. bacdacdca [c bc cd bcd] ad|bc: 4 not r 2 7 9; 3 not 6
+29. bacdacdca [d bd] ab|cd: r not 5; 3 not LM
+30. bacdacdca [b] ab|cd: 3 5
+31. bacdacbda [d bd cd bcd] ad|bc: 4 not r 2 8; 3 not 6
+32. bacdacbda [c bc] ab|cd: r not 5 7; 3 not LM
+33. bacdacbda [b] ab|cd: 5 7 8
+34. babcadbca [b d bd] ac|bd: 4 not r 2 8; 6 not 3
+35. bacdabcda [b c bc] ad|bc: 4 not r 2 8; 3 not 6
+36. babcacbca [b d bd] ab|cd: 5 not r 7 9; 6 not 4
+37. bacbacbca [b c d bc bd cd bcd] ad|bc: 2 not r 5 9; 1 not 3

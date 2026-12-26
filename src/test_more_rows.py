@@ -16,6 +16,7 @@ are made here in another way, or taken from src/test_row_families.py.
   4 numbers  The crossing test with every number of labels of the other type from 1 to n + 5, for a lemma with n lines (the draft says why
              n + 3 is enough).
   5 damage   False changes of the files, of the lemmas and of the draft are refused.
+src/test_hub_label.py uses the functions of 1, 3 and 5 for the draft L024; `A` is then src/check_hub_label.py.
 """
 from __future__ import annotations
 
@@ -101,10 +102,11 @@ def check_words(d, m, lemmas=None, rng=None, sample=None) -> tuple:
         lines = []
         for li in L["lines"]:
             ops = set().union(*(where(q) for q in li["swap"]))
-            no = set(row) if w[min(i for i in range(r) if of[i] in ops)] in pair else set()
+            no = set(row) if any(of[i] in ops and w[i] in pair for i in range(r)) else set()
             for y in li["avoid"]:
                 no |= where(y) if isinstance(y, int) else set(labels) if y == "any label" else set(labels[:1]) if y == "L₁" else set(labels[-1:])
             lines.append((ops, no))
+        ends = {of[r - 1], of[s - 1]} if d["draft"] != "L022" and labels else ()        # L024, section 2: never both, if there is such a label
         seen: dict = {}
         other = "".join(x for x in "abcd" if x not in pair)
         turn = str.maketrans(pair + other, pair[::-1] + other[::-1])
@@ -114,7 +116,7 @@ def check_words(d, m, lemmas=None, rng=None, sample=None) -> tuple:
             for ops, no in lines:
                 got = {P[a] for a in ops}
                 block = frozenset(a for a in range(len(cuts)) if P[a] in got)
-                if block & no:
+                if block & no or ends and ends <= block:
                     continue
                 some = True
                 if block not in seen:
@@ -224,7 +226,7 @@ def lemma_alone(F, L) -> None:
             C.crosses(L, M)
 
 
-def damage_lemmas(fams, rng, say) -> None:
+def damage_lemmas(fams, rng, say, A=C) -> None:
     lines = arcs = harmless = 0
     for k, d in fams.items():
         F = C.Family(d)
@@ -232,7 +234,7 @@ def damage_lemmas(fams, rng, say) -> None:
         for L in chosen:
             lemma_alone(F, L)                                               # undamaged it passes
             i = rng.randrange(len(L["lines"]))
-            for i in range(len(L["lines"])) if k not in C.LONG else [i]:
+            for i in range(len(L["lines"])) if k not in A.LONG else [i]:
                 li = L["lines"][i]
                 lines += 1
                 bad = dict(L, lines=L["lines"][:i] + L["lines"][i + 1:])
@@ -252,8 +254,8 @@ def damage_lemmas(fams, rng, say) -> None:
         "harmless on the configurations too, m0 and m0 + 1")
 
 
-def whole_file(key, text, members) -> None:
-    d = C.read_file(key, text)
+def whole_file(key, text, members, A=C) -> None:
+    d = A.read_file(key, text)
     for m in range(d["m0"], d["m0"] + 3):
         C.check_configuration(d, m)
         C.check_reducer(d, m)
@@ -261,26 +263,26 @@ def whole_file(key, text, members) -> None:
     need(d["m0"] <= members[0] and C.canonical(C.build(d, members[0])[0]) == members[1], "members")
 
 
-def damage_files(fams, rng, say) -> None:
+def damage_files(fams, rng, say, A=C) -> None:
     n = 0
     for key, d in fams.items():
-        text = (C.TABLES / C.FILES[key][0]).read_text(encoding="utf-8")
-        m = next(iter(C.FILES[key][2]))
+        text = (C.TABLES / A.FILES[key][0]).read_text(encoding="utf-8")
+        m = next(iter(A.FILES[key][2]))
         members = m, C.canonical(C.build(d, m)[0])
-        whole_file(key, text, members)
-        many = key not in C.LONG
-        if "[LEMMAS]\n1." in text or "[FRONTS]" in text:
+        whole_file(key, text, members, A)
+        many = key not in A.LONG
+        if "[LEMMAS]\n1." in text or "[FRONTS]" in text or "[SHORT]" in text:
             spots = list(re.finditer(r"(?<=[`abcd])[abcd](?=[`abcd])", text))
             for m in rng.sample(spots, min(len(spots), FILES if many else 6)):
                 new = rng.choice([x for x in "abcd" if x != m[0]])
                 n += 1
-                need(refused(whole_file, key, text[:m.start()] + new + text[m.end():], members), "damage", "a colour", key, text[m.start() - 30:m.end() + 10])
+                need(refused(whole_file, key, text[:m.start()] + new + text[m.end():], members, A), "damage", "a colour", key, text[m.start() - 30:m.end() + 10])
         first, second = [i for i, x in enumerate(text) if x == "\n"][:2]
         for i in [i for i in range(second) if text[i].isdigit() and (i < first or text[first:i].endswith(("Theorem ", "Theorem 1", "Theorem 2")))]:
             n += 1                                                          # a digit of the end piece, s, N, r, m or the number of the theorem
-            need(refused(whole_file, key, text[:i] + str((int(text[i]) + 1) % 10) + text[i + 1:], members), "damage", "the head", key, text[:second], i)
+            need(refused(whole_file, key, text[:i] + str((int(text[i]) + 1) % 10) + text[i + 1:], members, A), "damage", "the head", key, text[:second], i)
         body = text.index("[REDUCER]")
-        rows = [m for m in re.finditer(r"^\| (?!vertex|pair|the reducer|block|---).*\|$", text[:text.index("[FRONTS]")], re.M)]
+        rows = [m for m in re.finditer(r"^\| (?!vertex|pair|the reducer|block|---).*\|$", text[:re.search(r"\[(FRONTS|SHORT)\]", text).start()], re.M)]
         for m in rows if many else rng.sample(rows, 6):                     # one entry of a cell left out
             row = m[0].strip("| ").split(" | ")
             for i, c in enumerate(row):
@@ -296,12 +298,12 @@ def damage_files(fams, rng, say) -> None:
                     continue
                 new = text[:m.start()] + "| " + " | ".join(row[:i] + [cut] + row[i + 1:]) + " |" + text[m.end():]
                 n += 1
-                if not refused(whole_file, key, new, members):              # an entry more than needed was named, or another one does as well
+                if not refused(whole_file, key, new, members, A):              # an entry more than needed was named, or another one does as well
                     need(row[1] in (C.APART, C.DIFFER) or "…" in row[0], "damage", "an entry changed", key, m[0], "->", cut)
                     n -= 1
         for m in rng.sample([m for m in rows if m.start() > text.index("[PATHS]") and not m[0].startswith("| {")], 5 if many else 2):
             n += 1                                                          # a row of PATHS removed
-            need(refused(whole_file, key, text[:m.start()] + text[m.end() + 1:], members), "damage", "a path removed", key, m[0])
+            need(refused(whole_file, key, text[:m.start()] + text[m.end() + 1:], members, A), "damage", "a path removed", key, m[0])
     say(f"damage: {n} false changes of the files refused")
 
 
@@ -314,11 +316,12 @@ def damage_draft(fams, tallies, rng, say) -> None:
         part = C.marked(text, name)
         spots = [m.start() for m in re.finditer(r"[a-d0-9h-z|/\\]", part)]
         if name in ("STATEMENTS", "THEOREMS"):      # of a row without a file here only the number and the last two columns are compared
+            # (rows with a table of L024: src/test_hub_label.py)
             spots, start = [], 0
             for ln in part.split("\n"):
                 bars = [i for i, x in enumerate(ln) if x == "|"]
                 if re.match(r"\| \**\d", ln):
-                    for c in range(4) if name == "THEOREMS" else range(9) if "| Theorem" in ln else (0, 7, 8):
+                    for c in (0,) if "**replaced**" in ln else range(4) if name == "THEOREMS" else range(9) if "| Theorem" in ln else (0, 7, 8):
                         spots.append([start + i for i in range(bars[c], bars[c + 1]) if ln[i].isdigit()])
                 start += len(ln) + 1
             spots = [i for x in spots for i in x] if name == "THEOREMS" else [i for x in spots for i in rng.sample(x, min(1, len(x)))]
