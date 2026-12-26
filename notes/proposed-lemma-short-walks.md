@@ -7,8 +7,9 @@
 
 **Status:** draft (hand proofs; the finite steps are read from this text and followed by a program, see "Check"; not
 formalized). The mathematics was read in earlier texts, see "Record". Two readers have gone through the first form of
-this text and found no false step; it was mended after that, see "Corrected after two readings", and the mended passages
-have been read by nobody but their writer.
+this text and found no false step; it was mended after that, see "Corrected after two readings". A third has gone
+through sections 1 to 8 and 15 of the mended form and found no false theorem; it was mended again, see "Corrected after
+a third reading". These last corrections have been read by nobody but their writer.
 
 **What it rests on.** The statement (2.1) of Robertson, Sanders, Seymour and Thomas (RSST), *The Four-Colour Theorem*,
 J. Combin. Theory Ser. B 70 (1997), quoted as (∗) in section 1; their definitions, as sections 1 and 2 give them; and
@@ -179,6 +180,9 @@ The ring vertices are not vertices of T, for S₀ is a drawing of its own. But e
                  x                                              x
 ```
 
+We turn S₀ over, if necessary, so that K lies in S₀ and in T in the same sense and not as a mirror image; this holds
+from now on.
+
 **Lemma 1 (images).** *There is a map ℓ from the ring vertices to the vertices of H with this property: write down, for
 any x in K, its neighbours in S₀ in clockwise order, and replace every ring vertex i by ℓ(i); the result is the
 clockwise list of the neighbours of x in T. Moreover:*
@@ -186,10 +190,9 @@ clockwise list of the neighbours of x in T. Moreover:*
 - *(a) if two ring vertices have a common neighbour in K, their images are different;*
 - *(b) if i and i+1 follow each other on the ring, ℓ(i) and ℓ(i+1) are different and joined by an edge of H.*
 
-*Proof.* Turn S₀ over, if necessary, so that K lies in S₀ and in T in the same sense and not as a mirror image. Let O be
-the outer region of K. All ring vertices lie in O. Every edge of T at x ∈ K that is not in K runs into O, because the
-inner regions of K are regions of T. A *corner* at x is a place in O between two consecutive edges of K at x; if x has
-only one edge in K, the corner is all around it.
+*Proof.* Let O be the outer region of K. All ring vertices lie in O. Every edge of T at x ∈ K that is not in K runs into
+O, because the inner regions of K are regions of T. A *corner* at x is a place in O between two consecutive edges of K
+at x; if x has only one edge in K, the corner is all around it.
 
 *Each corner contains an edge of T that is not in K.* This is clear if x has only one edge in K, as its degree is at
 least 5. Otherwise let xy and xy′ be the edges at the corner, and suppose there is none between them. Then a region of T
@@ -235,9 +238,8 @@ are the same and its ends are ℓ(u) and ℓ(v). To get a circuit of T we close 
       . - - -  q  - - - .                              l(q)  one side
       |                 |
       u -- x1 -- x2 --- v                    l(u) --- x1 --- x2 --- l(v)
-      |                 |                      \                    /
+      |                 |                      \       l(q')        /       other side, or on R
       . - - -  q' - - - .                       `--- R, in H ------´
-                                                       l(q')  other side, or on R
 ```
 
 **Lemma 2 (sides).** *Let P be a K-path from u to v, and let R be a path in H from ℓ(u) to ℓ(v); if ℓ(u) = ℓ(v), it is
@@ -324,10 +326,11 @@ deleted.
 ```
 
 *Proof.* For each merged set β let M consist of its set J and the images of its ring vertices. By (iii) and Lemma 1 the
-edges of T with an end in J connect M; choose among them a *tree* (a connected graph without circuits) that connects all
-of M. By (ii) and (iii) the sets M of different merged sets are disjoint. In T delete all vertices of K that are in no
-J, and all edges at vertices of the sets J that are not in the trees. Then contract the trees, that is, shrink each of
-them until it is one vertex. The new graph T′ is planar. Its edges are the edges of H.
+edges of T with one end in J and the other in M connect M; choose among them a *tree* (a connected graph without
+circuits) with exactly the vertices of M. By (ii) and (iii) the sets M of different merged sets are disjoint. In T
+delete all vertices of K that are in no J, and all edges at vertices of the sets J that are not in the trees. Then
+contract the trees, that is, shrink each of them until it is one vertex. The new graph T′ is planar. Its edges are the
+edges of H.
 
 *T′ has no loop.* A loop would come from an edge of H between two different vertices of one M, so between different
 images of two ring vertices of β. This is excluded by (i).
@@ -371,12 +374,11 @@ All its arcs have one type. Ring vertices with the same image are in one class.
 ```
       Why two classes do not cross: i and i' are in one class, j and j' in another.
 
-      S₀:       j                      T:            l(j)
-             .------.                          .------------.
-           i -- x -- x' -- i'           l(i) -- x ------ x' -- l(i')      P, inner vertices in K
-             `------´                       \                 /
-                j'                           `-- o --- o ----´           R, in the chain of i and i'
-                                                    l(j')
+      S₀:  . - - -  j  - - - .         T:            l(j)
+           |                 |
+           i --- x --- x' -- i'         l(i) -- x ------ x' -- l(i')      P, inner vertices in K
+           |                 |              \       l(j')     /
+           . - - -  j' - - - .               `-- o --- o ----´           R, in the chain of i and i'
 
       P and R form a circuit C. The images of j and j' are on different sides of it. Their chain would have to
       cross C, and it cannot.
@@ -508,11 +510,13 @@ last one is 4 alone. So this line is
 
 ### 6. Hubs and walks
 
-A *hub* is a vertex h of K that sees no ring vertex. Its neighbours in cyclic order form a circuit, the *rim*. A ring
-vertex v is *shared* by two consecutive rim vertices R, R′ if there is a region with the corners v, R, R′. The vertices
-of K that are neither the hub nor on the rim lie *behind* the rim, on the side away from the hub; a vertex is behind an
-edge or a vertex of the rim if it is adjacent to it. In configuration 21 nothing is behind the rim. The hub is 12, and 2
-is shared by 13 and 14, 4 by 14 and 15, …, 10 by 17 and 18, 1 by 18 and 13.
+In this text a *hub* is a vertex h of K that sees no ring vertex. (The proposal on odd fans uses the word more widely:
+its hub has three ring neighbours, and Lemma 8 does not speak about it.) Its neighbours in cyclic order form a circuit,
+the *rim*. A ring vertex v is *shared* by two consecutive rim vertices R, R′ if there is a region with the corners v, R,
+R′. The vertices of K that are neither the hub nor on the rim lie *behind* the rim, on the side away from the hub; such
+a vertex is behind a vertex of the rim if it is adjacent to it, and behind an edge of the rim if it is adjacent to both
+ends. In configuration 21 nothing is behind the rim. The hub is 12, and 2 is shared by 13 and 14, 4 by 14 and 15, …, 10
+by 17 and 18, 1 by 18 and 13.
 
 **Lemma 8 (rim).** *Let two different ring vertices u and v each be shared by two consecutive rim vertices of a hub h of
 degree at least 5. Then their images are different. If they do not follow each other on the ring, Lemma 3 (b) applies to
@@ -660,11 +664,11 @@ proves Theorem 1. ∎
 
 **Rows of units.** Let h be a hub, and let x₁, …, x_m be consecutive rim vertices that form a *row of units*: each unit
 is a *six*, or a *pair* of neighbouring fives, and m counts the vertices, so a pair counts 2; and each x_j sees in K
-only h and its two neighbours on the rim. We write 6 for a six and P for a pair, so 66P6 is a row with m = 5. Let v_j be
-the ring vertex shared by x_j and x_{j+1}, if there is one. The vertices x_j, x_{j+1} of a pair share a ring vertex too,
-but this one is their label. So each x_j sees exactly one ring vertex n_j, its *label*, besides the shared ones at the
-ends of its unit: the middle one of the three that a six sees, or the one that the two fives of a pair share. We write
-n_j also for its colour.
+only h and its two neighbours on the rim. We write 6 for a six and P for a pair, so 66P6 is a row with m = 5. If x_j and
+x_{j+1} are in different units, let v_j be the ring vertex that they share. The two vertices of a pair share a ring
+vertex too, but this one is their label. So each x_j sees exactly one ring vertex n_j, its *label*, besides the shared
+ones at the ends of its unit: the middle one of the three that a six sees, or the one that the two fives of a pair
+share. We write n_j also for its colour.
 
 ```
         six:   x_{j-1} --- x_j --- x_{j+1}            pair:   x_{j-1} --- x_j --- x_{j+1} --- x_{j+2}
@@ -824,15 +828,15 @@ colours fit. D(2) has the type bd, so 3 stays c, which fits with y₃ = a. The l
 unchanged. So the new walk from d is the old one with b and d exchanged up to time i − 1, and there it is at the colour
 of Q: step i is free. By Lemma 9 (a) some walk ends in a colour other than d.
 
-*C2.* The stretch Z from o to the ring vertex before Q has only the colours a and c, so it is one arc. Between 2 and Q
-lie the arc {3}, the arc Y that consists of 4 (and 5), and Z. If 2 ~ 4, then {3} and Z are blocks by Lemma 6 (b); if
-not, {3} ∪ Z is a block by Lemma 6 (c). In both cases D(o) consists of Z and perhaps 3. So 3 is a or c after the swap,
-and both fit with y₃ = d. After the swap o and the vertices of B before Q are c, and the labels before Q are a. So x_j
-with j < i sees a and c and is b or d; x_i sees c, Q and h = a, so it is β, and this is not x_{i−1}, because the
-alternation now starts with f = d and not with b. (If i = 1, there is no x_j before x_i, β is b, and x₁ = b differs from
-f = d.) From β we go on along n_{i+1}, …, n_m. If the walk from β were forced to d, compare it with the old walk, which
-goes from c to b, forced, along the same labels: by Lemma 9 (b) the ends {b, d} would be the starts {c, β}, which is
-false. So there is a walk that does not end in d.
+*C2.* Let Z consist of the ring vertices from o to the one before Q. It has only the colours a and c, so it is one arc.
+Between 2 and Q lie the arc {3}, the arc Y that consists of 4 (and 5), and Z. If 2 ~ 4, then {3} and Z are blocks by
+Lemma 6 (b); if not, {3} ∪ Z is a block by Lemma 6 (c). In both cases D(o) consists of Z and perhaps 3. So 3 is a or c
+after the swap, and both fit with y₃ = d. After the swap o and the vertices of B before Q are c, and the labels before Q
+are a. So x_j with j < i sees a and c and is b or d; x_i sees c, Q and h = a, so it is β, and this is not x_{i−1},
+because the alternation now starts with f = d and not with b. (If i = 1, there is no x_j before x_i, β is b, and x₁ = b
+differs from f = d.) From β we go on along n_{i+1}, …, n_m. If the walk from β were forced to d, compare it with the old
+walk, which goes from c to b, forced, along the same labels: by Lemma 9 (b) the ends {b, d} would be the starts {c, β},
+which is false. So there is a walk that does not end in d.
 
 *C3.* Between 3 and 5 lies only 4, so {4} is a block. If the walk from d were forced to d, then by Lemma 9 (b), applied
 to the starts b and d, all labels would be c and m would be even. This is the word W, which was excluded.
@@ -910,12 +914,13 @@ that fits, and then only the rows named there are used.** Among them A0 is asked
 | A6 | second kind, n₁ = d | ab ∣ cd | 5 ≁ n₁ | D(5) | an a-word with n₁ = c, after the exchange of the names c and d | |
 <!-- END CASES A -->
 
-*A0.* {3} is a block by Lemma 6 (b), and no c-word is in S. *A1.* After the swap 2 = d, and 1, 3, 4, 5, o have the
-colours they had; so the five colours fit. The labels c have stayed c. If n₁ = c, the first step of the walk from c is
-free; if n_m = c, no walk ends in c. *A2.* Under ad ∣ bc the only arc between 4 (or 5) and n₁ is {o}. *A3.* Between 2
-and n₁ lie the arcs {3}, {4} (or {4, 5}) and {o}; as 2 ≁ 4, the set {3, o} is a block by Lemma 6 (c). In A2 and A3 the
-vertex x₁ sees d, b and h = a. *A5.* The only arc between 5 and n₁ is {o}. Here x₁ sees b, d and a. In A2, A3 and A5 the
-walk goes on from x₁ = c along n₂, …, n_m and must not end in n₁. There is such a walk, because (1) is false.
+*A0.* {3} is a block by Lemma 6 (b). Under ad ∣ bc 3 becomes d, and we exchange the names c and d. No c-word is in S.
+*A1.* After the swap 2 = d, and 1, 3, 4, 5, o have the colours they had; so the five colours fit. The labels c have
+stayed c. If n₁ = c, the first step of the walk from c is free; if n_m = c, no walk ends in c. *A2.* Under ad ∣ bc the
+only arc between 4 (or 5) and n₁ is {o}. *A3.* Between 2 and n₁ lie the arcs {3}, {4} (or {4, 5}) and {o}; as 2 ≁ 4, the
+set {3, o} is a block by Lemma 6 (c). In A2 and A3 the vertex x₁ sees d, b and h = a. *A5.* The only arc between 5 and
+n₁ is {o}. Here x₁ sees b, d and a. In A2, A3 and A5 the walk goes on from x₁ = c along n₂, …, n_m and must not end in
+n₁. There is such a walk, because (1) is false.
 
 *First kind.* By the choice of the names the first two lines of the table on the split take every a-word. So all are
 settled, and with 8.1 no word that is constant on the merge is in S, against (S2).
@@ -940,21 +945,22 @@ Take ac ∣ bd. By A0 we may assume 2 ≁ 4. All labels stand on the ring betwee
 | B5 | n_m ~ 2 ≁ n₁ and n₁ = b | {1} ∪ D(2) | a, c, d, a, b | walk from b along n₁, …, n_{m−1}, end not d; x_m = d |
 <!-- END CASES B -->
 
-*B1.* The new word is an a-word with n₁ = n_m, so (1) fails for it and it is settled by A1 to A6. *B2.* No label is in
-D(2): if n_m ~ 4, all labels up to n_m lie between 4 and n_m, and 2 does not, so by Lemma 6 (d) 2 is in one block with
-none of them; if n_m ~ n₁, the same holds with n₁ in place of 4. So the labels are unchanged, and by (2) there is a
+*B1.* The new word is an a-word with n₁ = n_m, so (1) fails for it and it is settled by A0 and A2 to A6. *B2.* No label
+is in D(2): if n_m ~ 4, all labels up to n_m lie between 4 and n_m, and 2 does not, so by Lemma 6 (d) 2 is in one block
+with none of them; if n_m ~ n₁, the same holds with n₁ in place of 4. So the labels are unchanged, and by (2) there is a
 walk. *B3.* The only vertex of type bd between 2 and n₁ is 4, and 4 ≁ 2; so {4} is a block. The labels are unchanged,
 and by (2) there is a walk. *B4, B5.* The only arc between n_m and 2 is {1}, so it is a block. After its swap 1 = c.
 *B4.* Now n₁ = d, n_m = b. In (1) x_m = n₁ = d; it sees n_m = b, 1 = c and h = a. And x₁ = c differs from f = b. *B5.*
 Now n₁ = b and n_m = d, and n_m becomes b, while n₁ is unchanged. The first step from b is free, so by Lemma 9 (a) a
 walk along n₁, …, n_{m−1} can end in a colour other than d. Then x_m = d sees b, c and a.
 
-*There is no circle:* A6 and A4 lead to A1 or a c-word, B1 to A1 to A6, and c-words lead only to c-words with 5 = d,
-which lead nowhere further. So no word that is constant on the merge is in S, against (S2). This proves Theorem 2. ∎
+*There is no circle:* A6 and A4 lead to A1 or a c-word, B1 to A0 and A2 to A6, and c-words lead only to c-words with 5 =
+d, which lead nowhere further. So no word that is constant on the merge is in S, against (S2). This proves Theorem 2. ∎
 
 **The nine configurations.** "K" gives the vertices h; f; y₁, y₂, y₃; x₁, …, x_m, and "Ring" the ring vertices that play
 the parts of 1, 2, …, r. With these numbers the table of the front becomes the lists of neighbours, as was done for 45
-above; so the reader can write down the others, and compare them with RSST's file.
+above; so the reader can write down the others, and compare them with RSST's file. (The printed lists go round in the
+opposite sense to the tables of the fronts, which only turns the picture over.)
 
 <!-- BEGIN MEMBERS 2 -->
 | Configuration | Kind | Row | K | Ring |
@@ -1055,7 +1061,8 @@ Ring: 1 to 11
 ```
 <!-- END LISTS 105 -->
 
-These are the lists of configuration 105, which has the row 666; the numbers are explained at the end of the section.
+These are the lists of configuration 105, which has the row 666; the numbers are explained at the end of the section. As
+for 45, the lists go round in the opposite sense to the table of the front.
 
 **Theorem 3** says: *if m ≥ 3 is odd, K does not appear in T.*
 
@@ -1190,7 +1197,8 @@ Ring: 1 to 13
 ```
 <!-- END LISTS 396 -->
 
-These are the lists of configuration 396, which has the row 6666.
+These are the lists of configuration 396, which has the row 6666. Again they go round in the opposite sense to the
+table.
 
 **Theorem 4** says: *if m ≥ 4 is even, K does not appear in T.*
 
@@ -2087,8 +2095,8 @@ ring vertex, and each other vertex has one run: g {u, p, t}, w {q}, f {o, q}, z 
 <!-- END MEMBERS 5 -->
 
 **The merge.** B is the set of ring vertices shared by neighbours among f, x₁, …, x_m, g, so it contains o and t. B ∪
-{u} is one merged set, {q, q₂} the other. In numbers, with the lists of neighbours, the sets J, and the pairs that Lemma
-8 does not settle (q is shared by w and f):
+{u} is one merged set, {q, q₂} the other. In numbers, with the lists of neighbours (again in the opposite sense to the
+table), the sets J, and the pairs that Lemma 8 does not settle (q is shared by w and f):
 
 *Configuration 383.*
 
@@ -2377,8 +2385,8 @@ tests:
 **Not checked by any program,** so by hand only: (∗) is quoted; the definitions, and that they are RSST's; Lemmas 1 to
 10 as general statements; the wording of (S1), (S2) and (S3); the reasons given in the cases; the examples in words; the
 two families of their own in section 15 as an argument, with their two small tables (that the swaps serve for every
-pattern is checked); the pictures in sections 2 to 6 but that of 21; Theorems 2, 3 and 4 for more ring vertices. A false
-change there is accepted.
+pattern is checked); the pictures in sections 2 to 6 but that of 21, and the sketch of a six and a pair in section 8;
+Theorems 2, 3 and 4 for more ring vertices. A false change there is accepted.
 
 (For a reader of this file alone: "Stage 1", "D-reducible" and "Lemma C of L004" are names from other texts of this
 repository and of RSST. They occur only in this section and are not needed for the proofs.)
@@ -2460,12 +2468,31 @@ mended:
   for them now. The description of the second program said that its second ways share nothing with the first, which is
   not true of all.
 
+**Corrected after a third reading.** An independent reader followed sections 1 to 8 and 15 of the mended form by hand,
+with the pictures of the later sections, and tested with programs of his own the printed lists of neighbours, the ten
+lists of words, Lemmas 6 and 7, Theorem 2 up to 13 ring vertices and section 15. He found no false theorem, lemma, table
+entry or line. He did not read closely the proofs of sections 9 to 11 and the rules, merges and paths of sections 13 and
+14. What was wrong, or said badly, and is mended:
+
+- *Two wrong pictures.* In those of Lemma 2 and of Lemma 5 both images stood outside the circuit C, so on the same side,
+  though the lemmas say that they are on different sides. No program reads these pictures.
+- *Lemma 4.* The tree was to be chosen among all edges with an end in J. Such an edge can lead to a vertex outside M,
+  and then the next sentences fail. Now both ends are in M.
+- *Lemma 1.* That S₀ is turned over, if necessary, was said only in the proof, and is used in later sections too.
+- *Section 8.* B1 was said to lead to A1 to A6; it leads to A0 and A2 to A6. A0 did not say that c and d are exchanged
+  under ad ∣ bc. In C2 a "stretch" contained one of its ends, against section 5. v_j was not said to belong to different
+  units.
+- *Printed lists.* Those of 45, 105, 396, 383 and 344 go round in the opposite sense to the tables of the fronts; this
+  was not said.
+- *Words.* "Behind an edge" was not defined, and "hub" means more in the other proposal. "Not checked by any program"
+  left out the sketch in section 8.
+
 *Left as it was:* for eight members of Theorem 2 the lists of neighbours are not printed; they come from the table of
 the front, as is shown for 45. Configuration 12 has no picture of its own. The letters A and B are both merged sets and
 names of cases.
 
-**Length.** Part I has about 56 thousand characters, Part II 15 and Part III 43, with pictures, tables and lists; the
-other proposal has 60 in all. Sections 1 to 7 are meant for one sitting, section 8 for another; the reader who worked as
+**Length.** Part I has about 57 thousand characters, Part II 15 and Part III 43, with pictures, tables and lists; the
+other proposal has 61 in all. Sections 1 to 7 are meant for one sitting, section 8 for another; the reader who worked as
 a student found Theorem 2 the heaviest part. Part II is easier after it, and the lists of Part III are long but not
 hard. Theorems 2, 3 and 4 and the cases D1 to D4 are proofs in words for tables of cases; the lists have 288 lines
 together, 19 of them in Part I.

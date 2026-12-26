@@ -9,12 +9,12 @@ READ FROM THE TEXT: everything between marks BEGIN and END but the box at the he
 T1 to T5 the front, the labels, the split, the arcs, the condition of every case, the swap and every result "`front` -> ..."; the
 paragraphs of Theorems A and B, word by word; the numbers under "Covers"; with rmax = 17 the number of pairs under "Check". NOT READ, so
 that a false change is accepted: all other prose, that is, the definitions, the reasons in the cases, Lemmas 1 to 7 with their proofs,
-the wording of (K) and (S1) to (S3), and the pictures but that of configuration 344. What the program knows of these is written once
+the wording of (K) and (S1) to (S2′), and the pictures but that of configuration 344. What the program knows of these is written once
 more below, by hand.
 
 What is done:
   1 configurations  For each number under "Covers" the configuration of data/rsst/unavoidable.conf is found to be Fan(k) or HexTail.
-                    The rest runs on the matrix of the RSST file: the merge of (S2), (S3) is safe by Lemma C of L004; every word that
+                    The rest runs on the matrix of the RSST file: the merge of (S2), (S2′) is safe by Lemma C of L004; every word that
                     these allow extends or belongs to a family; every word of every family, for every pattern, is led by the cases of the
                     text to a word that extends on this matrix (all colours tried) or to a family with a smaller number. Apart from
                     this the checker of Stage 1 (src/reducibility.py) is run: it has to find the configuration D-reducible.
@@ -334,7 +334,7 @@ def result(model: Model, lemmas, case: Case, u: str, claims: bool) -> int | tupl
 
 
 # --------------------------------------------------------------------------
-# the special forms (S2) and (S3)
+# the special forms (S2) and (S2′)
 # --------------------------------------------------------------------------
 
 def check_reducers(text: str, models: list[Model]) -> None:
@@ -383,11 +383,11 @@ def check_reducers(text: str, models: list[Model]) -> None:
         ring = {y for y in V if isinstance(y, int)}
         need(ring == {4, *range(x.d["s"], x.r + 1, 2)}, "tree", x.d["key"], x.m, "ring vertices of M", ring)
         near_ = {y for v in V if v in x.adj for y in x.adj[v] if isinstance(y, int)} - ring
-        need(near_ >= ({1, 2, 3} if fan else {1, 2, 3, 5, 6, 7}), "tree", x.d["key"], x.m, "(S2), (S3): neighbours of M", near_)
+        need(near_ >= ({1, 2, 3} if fan else {1, 2, 3, 5, 6, 7}), "tree", x.d["key"], x.m, "(S2), (S2′): neighbours of M", near_)
 
 
 def allowed(x: Model) -> list[str]:
-    """The words that (S2), (S3) allow, with p = d, q = c for Theorem A and b, c at 1, 2 for Theorem B."""
+    """The words that (S2), (S2′) allow, with p = d, q = c for Theorem A and b, c at 1, 2 for Theorem B."""
     s, out = x.d["s"], []
     first = "dc" if x.kind == "F" else "bc"
     for mid in itertools.product("bcd", repeat=s - 4 + x.m):
@@ -429,7 +429,7 @@ def tail_claim(d: dict, front: str, colours: str) -> bool:
 
 
 def check_special_form(x: Model, lemmas) -> tuple[int, int]:
-    """Every word that (S2), (S3) allow extends or belongs to F6 .. F14, or to T5."""
+    """Every word that (S2), (S2′) allow extends or belongs to F6 .. F14, or to T5."""
     words = allowed(x)
     s, starts = x.d["s"], [L for L in lemmas.values() if L.kind == x.kind and (L.number >= 6 or L.name == "T5")]
     left = [w for w in words if not x.extends(w)]

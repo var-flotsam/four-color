@@ -299,6 +299,25 @@ coverage.** Its last section says what adopting it would take; only moving the f
 copy. The page
 `notes/overview-of-proofs.md` names it at its proposal for an order.
 
+`brief-33` (2026-12-26, no brief was written) mends the two proposals of `brief-28` and `brief-31` and the
+drafts they lean on, after two more independent readings. One reader went through sections 1 to 8 and 15
+of `notes/proposed-lemma-short-walks.md`; the other through `notes/proposed-lemma-odd-fans.md`, two
+passages each of L021b and L022, and section 5 of `notes/outside-families.md`. Neither found a false
+theorem, lemma, table entry or line of a list. Each finding was tested before anything was changed. Wrong
+were the pictures of Lemma 2 and Lemma 5 in the text on short walks, that of Lemma 2 also in L021, which
+showed two vertices on the same side of a circuit that the lemmas put on different sides; a sentence in
+the proof of Lemma 4 (there and in L021) that allowed a tree with vertices outside the set that is
+contracted; where case B1 leads; a sentence of L022 on the crossing test; and the steps for an adoption of
+the text on odd fans, which held only if it is adopted first. The rest are wordings; the mirror image is
+now named before Lemma 1 (there and in L021) and in "appears" in the text on odd fans and in L009. The
+special word of HexTail there is (S2′) now and no longer (S3). Each text with a record says there what was
+mended; nobody but the writer has read these corrections. No table, list or theorem is changed, and
+nothing is adopted or counted as coverage. Out of date since: the last sentence of the first paragraph on
+`brief-29` above (the proposal on odd fans names no number for a lemma any more), and in
+`notes/overview-of-proofs.md`, which was not touched, the remark that no reader has seen the mended form
+of the two proposals, and those that the last corrections of L021b and L022 are unread (Lemma 7, (P2) and
+n + 3 have been read since).
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort

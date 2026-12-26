@@ -8,7 +8,7 @@ lists with at most 60 things to check with programs of their own. No lemma, no f
 was refuted. The first asked for eight corrections, one of them for a gap in the proof of Lemma 7. The second read the
 present proofs, that correction included, and followed three lists by pencil, those of 25, 113 and 325 (57 by List). He
 asked for five more corrections. All are in the record at the end; the last five have been read by nobody but the
-writer.
+writer, except the one on Lemma 7, which a later reader has read.
 
 **What it rests on.** The draft [L021](draft-L021-one-foundation.md), whose lemmas are numbered 1 to 6 and are
 continued here, and through it one statement of Robertson, Sanders, Seymour and Thomas (RSST), their (2.1), there
@@ -107,11 +107,11 @@ vertex of H the colour of the vertex that it has become part of. As all edges of
 4-colouring of H, and the word that it shows has the two properties. ∎
 
 *The form with images.* Of (i), (ii) and (iv) the proof uses only what they say about images: two images of one block
-are never different and adjacent; images of different blocks are different; and in (iv) the images that "differ" are
-different. So the lemma holds if just this is known, in whatever way. That there are at most r added edges is then no
-condition either: an added edge between neighbours on the ring can be left out, since their images are adjacent in H,
-and so can a second copy of an edge; and at most r − 3 chords between ring vertices that are not neighbours can be drawn
-in a circle without a crossing.
+are never different and adjacent; images of different blocks of the merge are different; and in (iv) the images that
+"differ" are different. So the lemma holds if just this is known, in whatever way. That there are at most r added
+edges is then no condition either: an added edge between neighbours on the ring can be left out, since their images
+are adjacent in H, and so can a second copy of an edge; and at most r − 3 chords between ring vertices that are not
+neighbours can be drawn in a circle without a crossing.
 
 In this form it is Lemma 1 of L012, with (a) and (b) there for (iv). Lemma 7 as stated above asks for more, namely for
 reasons by C1, C3 and C4, because these are what the lists give. L012 has an example that the second half of (iv) is
@@ -646,3 +646,6 @@ judged. That the others are in none of the 17 families of the note says nothing 
   corrections left them; new are the pointers, the credit, and the names of the programs. The last sentence of a
   paragraph at the head of L014, that nothing changes for its sections 3 and 4, was replaced by its pointer; so it is
   no longer in the table of section 5.
+- *Later.* An independent reader went through two passages of section 1, step 3 of the proof of Lemma 7 and "The form
+  with images", and found both right. One wording is mended: the blocks whose images are different are those of the
+  merge (elsewhere in that section the block of an unmerged x is {x}).

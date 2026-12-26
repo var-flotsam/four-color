@@ -6,7 +6,8 @@ not formalized). Nothing here is counted as coverage: that is decided in `lemmas
 **Reading.** Two readers besides the writer went through Lemmas 1 to 6 line by line, the first in an earlier wording,
 the second in the present one, and tested the finite steps with programs of their own. Neither found a wrong step. The
 second also followed every use of the lemmas in the three drafts. He asked for seven corrections; they are in the
-record at the end, and have been read by nobody but the writer.
+record at the end, and so are those that came later from a reader of the proposal on short walks. They have been read
+by nobody but the writer.
 
 **What it rests on.** One statement of Robertson, Sanders, Seymour and Thomas (RSST), *The Four-Colour Theorem*, J.
 Combin. Theory Ser. B 70 (1997), namely (2.1), quoted as (∗) in section 1; their definitions; and the usual facts
@@ -97,6 +98,9 @@ there.
                  x                                              x
 ```
 
+We turn S₀ over, if necessary, so that K lies in S₀ and in T in the same sense and not as a mirror image; this holds
+from now on.
+
 **Lemma 1 (images).** *There is a map ℓ from the ring vertices to the vertices of H with this property: write down,
 for any x in K, its neighbours in S₀ in clockwise order, and replace every ring vertex i by ℓ(i); the result is the
 clockwise list of the neighbours of x in T. Moreover:*
@@ -160,9 +164,8 @@ vertices are the same and its ends are ℓ(u) and ℓ(w). To get a circuit of T 
       . - - -  y  - - - .                              l(y)  one side
       |                 |
       u -- x1 -- x2 --- w                    l(u) --- x1 --- x2 --- l(w)
-      |                 |                      \                    /
+      |                 |                      \       l(y')        /       other side, or on R
       . - - -  y' - - - .                       `--- R, in H ------´
-                                                       l(y')  other side, or on R
 ```
 
 **Lemma 2 (sides).** *Let P be a K-path from u to w, and let R be a path in H from ℓ(u) to ℓ(w); if ℓ(u) = ℓ(w), it is
@@ -241,10 +244,10 @@ at 9, 10, 11, 12 are deleted.
 ```
 
 *Proof.* For each block β let M consist of its set J and the images of its ring vertices. By (iii) and Lemma 1 the
-edges of T with an end in J connect M; choose a tree of such edges that connects all of M. By (ii) and (iii) the sets
-M of different blocks are disjoint. In T delete all vertices of K that are in no J, and all edges at vertices of the
-sets J that are not in the trees. Then contract the trees, that is, shrink each of them until it is one vertex. The
-new graph T′ is planar. Its edges are the edges of H.
+edges of T with one end in J and the other in M connect M; choose a tree of such edges with exactly the vertices of M.
+By (ii) and (iii) the sets M of different blocks are disjoint. In T delete all vertices of K that are in no J, and all
+edges at vertices of the sets J that are not in the trees. Then contract the trees, that is, shrink each of them until
+it is one vertex. The new graph T′ is planar. Its edges are the edges of H.
 
 *T′ has no loop.* A loop would come from an edge of H between two different vertices of one M, so between different
 images of two ring vertices of β. This is excluded by (i).
@@ -299,11 +302,11 @@ same image are in one class.
 ```
       Why two classes do not cross: i and i' are in one class, j and j' in another.
 
-      S₀:         j                           T:   P and the path R in the chain of i and i'
-              .-------.                            form a circuit C; the images of j and j' are
-           i ---- P ---- i'                        on different sides of it; their chain would
-              `-------´                            have to cross C, and it cannot.
-                  j'
+      S₀:  . - - - j - - - .                  T:   P and the path R in the chain of i and i'
+           |               |                       form a circuit C; the images of j and j' are
+           i ----- P ----- i'                      on different sides of it; their chain would
+           |               |                       have to cross C, and it cannot.
+           . - - - j' - - -.
 ```
 
 **Lemma 5 (consistency).** *Take a word of S and a split.*
@@ -700,3 +703,9 @@ the merges here, and its proofs were not built or judged. L010 and L011 name tha
   correction in section 5, asked for by a reader of L021b: it had put the sets J into the paragraph of L010 that says
   what "safe" is. Lemma 1 of L012 uses that word, and would then not speak of 324. Now they are a condition of (S2)
   only. Nothing else was changed.
+- *After a reading of the proposal on short walks.* An independent reader went through sections 1 to 8 and 15 of [that
+  text](proposed-lemma-short-walks.md), which has Lemmas 1 to 6 with nearly the same words, and not through this one.
+  Three of the defects found there stood here too and are mended. (1) In the picture of Lemma 2 both images stood
+  outside the circuit C, so on the same side. (In that of Lemma 5 the ring, which was not joined to the four vertices
+  on it, is drawn anew.) (2) In Lemma 4 the tree was to be chosen among all edges with an end in J, which can lead out
+  of M; now both ends are in M. (3) That S₀ is turned over if K appears as a mirror image was not said before Lemma 1.

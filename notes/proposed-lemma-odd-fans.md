@@ -7,7 +7,8 @@
 
 **Status:** draft (hand proofs for every size; the finite steps are read from this text and followed by a program, see
 "Check"; not formalized). Two readers went through the first form of this text and refuted nothing. It was mended and
-arranged anew after their reports, and that has been read by nobody but its writer.
+arranged anew after their reports. A third has gone through the new form and refuted nothing either; what was mended
+after that, see the end of "Record", has been read by nobody but its writer.
 
 **What it rests on.** The statement (2.1) of Robertson, Sanders, Seymour and Thomas (RSST), *The Four-Colour Theorem*,
 J. Combin. Theory Ser. B 70 (1997), quoted as (∗) in section 1, and the usual facts about curves in the plane.
@@ -40,9 +41,9 @@ RSST configuration numbers: 2, 324, 622 (Theorem A, k = 3, 5, 7) and 8, 344 (The
 (While this file is in `notes/` it covers nothing. 2 and 8 are covered already, by L003 and L005.)
 
 *Why the theorems say this about RSST's configurations.* In RSST a configuration K is a plane graph with a degree for
-each of its vertices. It *appears* in T if it is a part of T such that every edge of T between two vertices of K is in
-K, every finite region of K is a region of T, and every vertex of K has the given degree in T. (This is said from
-memory, as in the draft L009, and has to be compared with the paper.)
+each of its vertices. It *appears* in T if it, or its mirror image, is a part of the drawing of T such that every edge
+of T between two vertices of K is in K, every finite region of K is a region of T, and every vertex of K has the given
+degree in T. (This is said from memory, as in the draft L009, and has to be compared with the paper.)
 
 - *2, 324, 622.* K is a vertex h of degree k + 3 with k fives v₁, …, v_k, and its finite regions are the triangles
   h vᵢ vᵢ₊₁. If they are regions of T, then vᵢ and vᵢ₊₁ follow each other around h in T. So T has a vertex h as in
@@ -744,7 +745,7 @@ We use Lemma 2 with this set.
 That no other edge with both ends in M has an end in K is seen from the lists, and no two ring vertices in M are
 adjacent by Lemma 7. So:
 
-> **(S3)** S contains a word with **a at 4, 8, 10, …, r** and not at 1, 2, 3, 5, 6, 7 (they are neighbours of h, x or
+> **(S2′)** S contains a word with **a at 4, 8, 10, …, r** and not at 1, 2, 3, 5, 6, 7 (they are neighbours of h, x or
 > z).
 
 **The row of couples** is as in section 7, with these names:
@@ -759,7 +760,7 @@ true for HexTail with these names, with the same proof:** both fives of a couple
 on the ring, and the last five also sees the vertex 1. For u the neighbours f₁ and 1 are not looked at. Lemma 5 is not
 needed here. After E stand the colours of x y z w u.
 
-Take a word as in (S3), and name the colours so that the vertices 1 and 2 have b and c; so p = b. Then 3 is b or d, and
+Take a word as in (S2′), and name the colours so that the vertices 1 and 2 have b and c; so p = b. Then 3 is b or d, and
 there are 12 choices for 5, 6, 7. Of these 24 fronts 23 always extend, by Lemma 4 with these colours of x y z w u; the
 last letter is never b.
 
@@ -850,7 +851,7 @@ How to run it: `python -m src.check_proposed_lemmas` (about 15 seconds) and `pyt
 a minute). Both find this file in `notes/` or, once it is moved, in `lemmas/`.
 
 **For each configuration under "Covers"** the first program finds in the file of RSST that it is the member of the
-family named here. On the matrix of that file it then confirms: the merge of (S2) or (S3) is safe by Lemma C of L004;
+family named here. On the matrix of that file it then confirms: the merge of (S2) or (S2′) is safe by Lemma C of L004;
 every word that they allow extends (all colours tried) or is in a family; for every word of every family of that size
 and *every* pattern the case of the text leads to a word that extends or is in a family above. Apart from this proof,
 the checker of Stage 1 finds each of the five D-reducible.
@@ -874,7 +875,7 @@ results.
   accepted and listed there.
 
 **Not checked by any program,** so by hand only: (∗) and (3.3) are quoted; the paragraph under "Covers" on RSST's words;
-the definitions; Lemmas 1 to 7 as general statements; the wording of (K), (S1), (S2) and (S3); the reasons given in the
+the definitions; Lemmas 1 to 7 as general statements; the wording of (K), (S1), (S2) and (S2′); the reasons given in the
 cases and in the examples; all pictures but that of HexTail; everything for larger sizes but the crossing test. A false
 change there is accepted.
 
@@ -917,9 +918,18 @@ Theorem B needed L004. Mended after their reports:
 - *Theorem B* was stated with words of RSST that were not explained. It is stated by lists of neighbours now, and what
   is needed for RSST's words is under "Covers". For the fans that paragraph had no reason.
 
-New since then, and read by nobody but the writer: the order in two parts; section 8 with its table for k = 7 (instead
-of one for k = 5); section 13 with its table; the picture in Lemma 3; the proofs of (P1), Lemma 3 (ii) and (iii), and
-Lemma 4 in more words; the statement of Theorem B and the paragraph under "Covers"; the names of Lemmas 2 to 7.
+New since then, and read besides the writer only by the third reader: the order in two parts; section 8 with its table
+for k = 7 (instead of one for k = 5); section 13 with its table; the picture in Lemma 3; the proofs of (P1), Lemma 3
+(ii) and (iii), and Lemma 4 in more words; the statement of Theorem B and the paragraph under "Covers"; the names of
+Lemmas 2 to 7.
+
+**A third reader,** independent of the first two, went through this form: by hand section 1, Lemmas 1 to 7, the 14
+lemmas F and the 5 lemmas T with every case, and the tables RING, ARMS and BLOCKS; with programs of his own the other
+tables, the lemmas F for k up to 11, and the lemmas T for m up to 3. He found no false step and no false entry. Wrong,
+or not said, and mended: "appears" under "Covers" left out the mirror image; the steps for an adoption held only if this
+file is adopted before the proposal on short walks, and left out some links; the word constant on the set M of Theorem B
+was called (S3), which is the name of the Kempe step in that proposal, and is (S2′) now. The numbers (S1), (S2) and
+those of the lemmas still have other meanings there, so they have to be cited with the file.
 
 **Length.** Both are proofs in words for whole families. They have no list, so no value in the columns "List" and "Word
 by word" of the draft L012.
@@ -938,12 +948,15 @@ This section and the box at the head go when the file is adopted. The collaborat
    because 2 and 8 are covered already;
 4. change `README.md`: coverage from 7 to 10, "Covered so far", and the certificate lines still unread from
    1,274,780,385 to 1,274,664,727 (`results/stage2_closure.csv`; the line below it, an estimate, was not computed
-   again);
+   again). (Steps 3 and 4 are for the case that this file is adopted before the proposal on short walks. If Part III of
+   that one is adopted already, 344 is covered too, and only 324 and 622 are new; the numbers for every order are in the
+   last section of that proposal);
 5. in `src/make_overview.py` add the number to `ADOPTED`, take steps 1 and 3 out of the list in `steps` (they would
    bring nothing new, and the program refuses such a step), mend the sentences of its section 6 that name steps by
    number or this file, and run it; in `src/test_overview.py` leave out the new number where the adopted lemmas are
    compared with the files in `lemmas/certificates/` (this proof has no such file);
-6. mend the links to this file in the heads of the drafts L016 and L019, and write the entry in `notes/log.md`.
+6. mend the links to this file in the drafts L016, L019 and L021 and in the proposal on short walks, and write the entry in
+   `notes/log.md`.
 
 Steps 2, 3 and 5 but for the sentences were tried on a copy: the programs then pass, and count 10 of 633.
 <!-- END ADOPTION -->

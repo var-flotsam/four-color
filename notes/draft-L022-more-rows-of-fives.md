@@ -2,8 +2,7 @@
 
 **Status:** draft. Theorems 1 to 6 are hand proofs in words for every size. Theorems 7 to 20 are proofs by long tables
 that are the same for every size: a search program found them, programs check them, and **no person has followed any of
-them.** Not adopted; not formalized. Nothing here is counted as coverage: that is decided in `lemmas/`. (The proposal
-[proposed-lemma-odd-fans.md](proposed-lemma-odd-fans.md) names L022 as a number for a *lemma*; that is another text.)
+them.** Not adopted; not formalized. Nothing here is counted as coverage: that is decided in `lemmas/`.
 
 *Reading.* Two readers besides the writer, one after the other. The first went through an earlier form of this text,
 with all tables of section 10, and tested every table with programs of their own that read the printed text, on rings up
@@ -13,7 +12,7 @@ m, he read sections 1 to 4 with Lemma N, the proof of Theorem 1, and all 26 lemm
 arcs, the lists behind "with", the sentences "it keeps … apart from …" and the sets of labels. The long lists of fronts,
 part of the colourings and part of the rows of paths he left to programs of his own, which passed all 23 files. He asked
 for seven corrections, the heaviest of them on the credit; they are in the record at the end. **Read by nobody but the
-writer:** these last corrections.
+writer:** these last corrections, but for the proof of (P2) and the paragraph on n + 3 labels in section 4.
 
 A *hub* is a vertex h of any degree N. Round it stand an *end piece*, which is fixed, and a *row* of 2m vertices of
 degree 5 (*fives*), which gets longer with N. In the draft [L019](draft-L019-rows-of-fives.md) the row lies between the
@@ -301,13 +300,13 @@ order r, the front, s, and then in turn a label of the other type and an arc of 
 
 *How many labels of the other type?* The numbers 0 and 1 are tested by themselves (0 only if the lemma allows it; then
 s, …, r is one arc). For the others n + 3 is enough if the lemma has n lines. Let there be M such labels L₁, …, L_M, and
-choose for every line one of its chords so that no two of different type cross. Behind the front each chord has at most
-one end. *From M to M + 1, if M ≥ 2:* put a new label and a new arc of the row behind the first arc of the row. L₁ stays
-the first label and L_M the last, all chords are still allowed, and no new crossing arises. *From M to M − 1, if M ≥ n +
-3:* among the M − 2 ≥ n + 1 pairs of L_j and the arc behind it, 2 ≤ j ≤ M − 1, there is one at which no chord ends;
-leave it out. So if there is a choice without a crossing for some M ≥ 2, there is one for n + 3. In the proofs in words
-the test is the sentence "It keeps 3 apart from 1": the chord named before separates 3 from 1, so 3 and 1 are not in one
-block.
+choose for every line one of its chords so that no two of different type cross. The arc X of a line is never a label of
+the other type nor an arc of the row; so each chord has at most one end among the labels Lⱼ and the arcs of the row.
+*From M to M + 1, if M ≥ 2:* put a new label and a new arc of the row behind the first arc of the row. L₁ stays the
+first label and L_M the last, all chords are still allowed, and no new crossing arises. *From M to M − 1, if M ≥ n + 3:*
+among the M − 2 ≥ n + 1 pairs of L_j and the arc behind it, 2 ≤ j ≤ M − 1, there is one at which no chord ends; leave it
+out. So if there is a choice without a crossing for some M ≥ 2, there is one for n + 3. In the proofs in words the test
+is the sentence "It keeps 3 apart from 1": the chord named before separates 3 from 1, so 3 and 1 are not in one block.
 
 *Example.* Theorem 5, Lemma 1: `bacbacaca`, split ad ∣ bc. If the block of 5 meets r, 7, 9 or the row, then the arc of 6
 lies on one side of this chord and the arc 34 on the other; so the block of 6 does not meet 34 and can be swapped.
@@ -1305,3 +1304,7 @@ case in section 2 and in `src/check_more_rows.py`.
   for; one row turned out not to be needed. The end pieces are written beginning behind the row, so some stand here as
   mirror images of the form in which they were found. The checks here were written anew; they gave the same numbers of
   lemmas, lines and results as the programs of the search.
+- *Later.* An independent reader went through two passages of section 4, the proof of (P2) and the paragraph on n + 3
+  labels. Both are right, but for one sentence of the second: it said that behind the front each chord has at most one
+  end. This is false for lines at the arc of r, since that arc and the row are both behind the front. What the count
+  needs is said now. The remark at the head on the number of the proposal on odd fans was out of date and is gone.

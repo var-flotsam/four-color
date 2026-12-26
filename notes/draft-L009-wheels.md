@@ -49,7 +49,7 @@ two ends of every edge have different colours.
 which the number of vertices plus the number of edges is as small as possible.
 
 **Configurations.** A *configuration* is a connected plane graph K together with a number for each vertex, the
-*degree* prescribed for it. K *appears* in a triangulation T if
+*degree* prescribed for it. K *appears* in a triangulation T if, for K or its mirror image,
 
 - K is an *induced subgraph* of T: its vertices and edges are vertices and edges of T, and every edge of T
   between two vertices of K belongs to K;
@@ -548,3 +548,5 @@ lemma rests on the written proof alone.
   is now said) and that only the marked passages of the section on configuration 100 are compared with the
   program (the counts at its end were then put between marks). The proof and the statement of L009 are the same
   as before the reading.
+- *Later.* The definition of "appears" left out the mirror image, as a reader of the proposal on odd fans noticed for the
+  same sentence there. Added. A wheel and its mirror image are treated by the same proof, so nothing else changes.

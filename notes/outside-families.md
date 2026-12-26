@@ -141,9 +141,10 @@ argument, for every even N, and Theorems 2 and 3 there treat the other two famil
 ## 5. Wheels of sixes and fives, outside the 17 families
 
 *(Added on 2026-12-25, after a reader of the draft [L022](draft-L022-more-rows-of-fives.md) had found that this was
-missing; read by nobody but the writer.)* The same repository has theorems on wheels, a hub with all its neighbours and
-nothing behind them, where every neighbour is a six or a five. A *run* is a longest row of fives round the hub. The first
-four are for every size of the hub and are reported as checked by the Lean kernel (`lean/Extras/Wheels`; the table is that of
+missing. An independent reader has compared this section with the pages of the repository and the five members with the
+633, and found it right.)* The same repository has theorems on wheels, a hub with all its neighbours and nothing behind
+them, where every neighbour is a six or a five. A *run* is a longest row of fives round the hub. The first four are for
+every size of the hub and are reported as checked by the Lean kernel (`lean/Extras/Wheels`; the table is that of
 `lean/Extras/README.md`, the remarks on history are from there and from `docs/lemmas.html`).
 
 | Name there | Neighbours of the hub | Credited there to | Here |
