@@ -725,8 +725,8 @@ def page_text(rows, hand) -> str:
         its readers. Theorem 1 of L019: only after L016. Its Lemma K is Lemma 3 of L016, and
         it brings only 344. **L009 is as strong as Theorem 1:** it needs no draft and is shorter than both, but it has had one reader, gives
         definitions of RSST from memory, and brings only 100; it can stand anywhere among the three.
-        **For steps 1 and 3 there is one text in the form of a lemma,** `notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; two readers of its first form, none of the mended one).
-        **For what steps 4 to 7 bring there is another,** `notes/proposed-lemma-short-walks.md` (a proposal, not adopted; two readers of its first form, none of the mended one): the 20 configurations of these steps, and 344 of step 3, in three parts, the first of which stands alone.""")]
+        **For steps 1 and 3 there is one text in the form of a lemma,** `notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; two readers of its first form, a third of the mended one).
+        **For what steps 4 to 7 bring there is another,** `notes/proposed-lemma-short-walks.md` (a proposal, not adopted; two readers of its first form, a third of sections 1 to 8 and 15 of the mended one): the 20 configurations of these steps, and 344 of step 3, in three parts, the first of which stands alone.""")]
     out += [""]
     for x in (
             """*Before any step:* compare (2.1), (3.3) and the definitions with the paper of RSST, once for all. And let someone read the passages that are

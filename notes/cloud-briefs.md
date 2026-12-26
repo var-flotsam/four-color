@@ -315,8 +315,7 @@ special word of HexTail there is (S2′) now and no longer (S3). Each text with 
 mended; nobody but the writer has read these corrections. No table, list or theorem is changed, and
 nothing is adopted or counted as coverage. Out of date since: the last sentence of the first paragraph on
 `brief-29` above (the proposal on odd fans names no number for a lemma any more), and in
-`notes/overview-of-proofs.md`, which was not touched, the remark that no reader has seen the mended form
-of the two proposals, and those that the last corrections of L021b and L022 are unread (Lemma 7, (P2) and
+`notes/overview-of-proofs.md` the remarks (of the two proposals the page names the new readers since `brief-32`) that the last corrections of L021b and L022 are unread (Lemma 7, (P2) and
 n + 3 have been read since). Out of date in the same way are above: in `brief-28` "Nobody but the writer
 has read that", in `brief-31` "Nobody but the writer has read the mended form", and in `brief-30` what is
 said of the corrections made last in L021b and L022.
