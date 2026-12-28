@@ -10,6 +10,8 @@ Usage: python -m src.test_second_search        (about a minute; exit code 0 only
    place, or the second way has to accept the new file as well; then it is counted as harmless.
 3. Changes that aim at the lines on places: a line that is known on one place used on another, a place left out, a reading through a
    symmetry on a place, a place that does not lie in the larger one.
+4. True but useless additions, with all counts mended: a row of paths, and a part printed twice. The second way accepts them, since every
+   line is true; the checker has to refuse them.
 """
 from __future__ import annotations
 
@@ -73,13 +75,34 @@ def aimed(cfgs, texts, lemmas, library) -> int:
     return len(some)
 
 
+def useless(cfgs, texts, lemmas, found, library) -> int:
+    """True lines that nothing needs, with the counts mended: only the checker looks for these."""
+    row, name, n = "| 4, 7 different (C3) | 4, 14, 15, 7 | ring 5; 11 |", main.name_of(326), 0
+    old = texts[name]
+    count = "9 pairs, 4 colourings, 1 (no word is missing), 34 lines, 3 lines of P1: 51\nword by word: 106"
+    part = next(ln for ln in old.split("\n") if ln.startswith("part 12 13, "))
+    for edits in (((" 7. abacadabdb", f"{part}\n 7. abacadabdb"), (count, count.replace("34 lines", "35 lines").replace(": 51", ": 52"))),
+                  (("| 5, 9 different", f"{row}\n| 5, 9 different"), (count, count.replace("9 pairs", "10 pairs").replace(": 51", ": 52").replace("106", "107")))):
+        t = old
+        for a, b in edits:
+            need(t.count(a) == 1, "test", f"useless: {a!r} stands there {t.count(a)} times")
+            t = t.replace(a, b)
+        x = second.follow_file(cfgs, t, library)
+        need(x["total"] == 52, "test", f"useless: the second way counts {x['total']}")
+        lines, _, ends = t.split("\npaths\n")[1].split("\nwords\n")[0].partition("\ncondition (b)\n")
+        follow_paths(T.configurations()[326], found[326]["merge"], found[326]["edges"], lines.split("\n"), ends.split("\n") if ends else [])
+        refused(lambda: main.check_file(cfgs, name, t, lemmas), {"superfluous"}, f"useless: 326: {edits[0][1]!r}")
+        n += 1
+    return n
+
+
 def damage_draft(texts, lemmas, found, rng) -> None:
     text, pointer = main.DRAFT.read_text(encoding="utf-8"), main.POINTER.read_text(encoding="utf-8")
     start = text.index(main.SECTION)
     check = lambda new, there=pointer: main.check_draft(texts, lemmas, found, new, there)
     check(text)
     # every number of the table SECOND, and of the columns that are compared in the other two
-    for mark, columns in (("SECOND", None), ("ONLY COPIED", (0, 3)), ("NOT IMPROVED", (0, 1, 2))):
+    for mark, columns in (("SECOND", None), ("ONLY COPIED", (0, 1, 2, 3)), ("NOT IMPROVED", (0, 1, 2))):
         a, b = text.index(f"<!-- BEGIN {mark} -->"), text.index(f"<!-- END {mark} -->")
         lines = text[a:b].split("\n")
         for j, ln in enumerate(lines):
@@ -88,7 +111,7 @@ def damage_draft(texts, lemmas, found, rng) -> None:
             cells = ln.split("|")
             for k in range(1, len(cells) - 1):
                 if (columns is None or k - 1 in columns) and not (k == 1 and "not tried" in ln):   # its number is only copied
-                    for m in re.finditer(r"\d+", cells[k]):
+                    for m in re.finditer(r"\d+", cells[k].split(" (second: ")[0]):   # the second reducer of 242 is only copied
                         new = "|".join([*cells[:k], put(cells[k], m, str(int(m[0]) + 1)), *cells[k + 1:]])
                         t = text[:a] + "\n".join([*lines[:j], new, *lines[j + 1:]]) + text[b:]
                         refused(lambda: check(t), {"draft"}, f"draft: {mark}: {ln} -> {new}", None)
@@ -98,7 +121,7 @@ def damage_draft(texts, lemmas, found, rng) -> None:
                 refused(lambda: check(t), {"draft"}, f"draft: {mark}: row deleted: {ln}")
         refused(lambda: check(text.replace(f"<!-- END {mark} -->", "")), {"draft"}, f"draft: {mark}: mark")
     flat = text[:start] + main.SECTION + "\n" + " ".join(text[start + len(main.SECTION):].split())
-    for said in main.sentences(lemmas, found):
+    for said in [*main.sentences(lemmas, found), main.not_tried(text[start:])]:
         for m in re.finditer(r"\d+", said):
             # the sentences only: the tables need their lines
             wrong = put(said, m, str(int(m[0]) + 1))
@@ -121,6 +144,7 @@ def run() -> int:
     library = second_ways(cfgs, texts, found)
     said(f"second way: {len(found)} derivations and {len(library)} lemmas, the same counts; paths by the tools of L021b; M")
     said(f"{aimed(cfgs, texts, lemmas, library)} changes that aim at places, refused by both ways")
+    said(f"{useless(cfgs, texts, lemmas, found, library)} true but useless additions, accepted by the second way and refused by the checker")
     for _ in range(3):
         second.damage_library(texts["parts.txt"], read_parts, rng, "second")
     for i in found:

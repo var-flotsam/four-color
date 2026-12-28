@@ -9,7 +9,9 @@
 formalized). The mathematics was read in earlier texts, see "Record". Two readers have gone through the first form of
 this text and found no false step; it was mended after that, see "Corrected after two readings". A third has gone
 through sections 1 to 8 and 15 of the mended form and found no false theorem; it was mended again, see "Corrected after
-a third reading". These last corrections have been read by nobody but their writer.
+a third reading". A fourth has gone through sections 9 to 14, the lists partly by program only, and found no false
+theorem, rule or line; five wordings were mended, see "Corrected after a fourth reading". The last corrections have been
+read by nobody but their writer.
 
 **What it rests on.** The statement (2.1) of Robertson, Sanders, Seymour and Thomas (RSST), *The Four-Colour Theorem*,
 J. Combin. Theory Ser. B 70 (1997), quoted as (∗) in section 1; their definitions, as sections 1 and 2 give them; and
@@ -498,11 +500,12 @@ arcs.
 
 *How the lists name a family.* "Fan from 4|5": e is the ring edge between 4 and 5, and the sets begin at 5 and go on
 upwards; "fan from 5|4": they begin at 4 and go downwards. "Tail family from 6 to 2": A₁ is the arc that begins with the
-ring vertex 6, and A_k the one that begins with 2; the arcs are taken in the direction in which the lines show them. A
-window needs no name, as its lines are neighbouring arcs. Where a set was replaced as in the last remark, the line ends
-with "for" and the set of the family. For example, in entry 3 of the list of 12 the word is bacacbcbc, with the split
-ab ∣ cd and the fan from 4|5. Its k = 4 sets are 5; 5 6 7; 5 6 7 8 9; and 5 6 7 8 9 1 2 3. The rest of the ring for the
-last one is 4 alone. So this line is
+ring vertex 6, and A_k the one that begins with 2, where an arc begins with its first vertex going upwards on the ring;
+the arcs are taken in the direction in which the lines show them. (Only in entry 6 of the list of 48 do they go
+downwards: A₁ = 9 10 1, and then 7, 5, 3.) A window needs no name, as its lines are neighbouring arcs. Where a set was
+replaced as in the last remark, the line ends with "for" and the set of the family. For example, in entry 3 of the list
+of 12 the word is bacacbcbc, with the split ab ∣ cd and the fan from 4|5. Its k = 4 sets are 5; 5 6 7; 5 6 7 8 9; and 5
+6 7 8 9 1 2 3. The rest of the ring for the last one is 4 alone. So this line is
 
 ```
       4          bacbcbcbc  E bcdada  for 1 2 3 5 6 7 8 9
@@ -1259,9 +1262,9 @@ rule or is of state II.
 
 *G7.* After the swap q = d, and p = s = b are kept. If the new walk from b is forced, then by (Q2) it agrees with the
 old one from x_Q on and ends in c. Exchange the names c and d, so that q = c again: the walk from b is not forced to c.
-This is state III. There is no circle, because G5 and G6 lead only to words that extend or are of state II. *G8.* By
-(Q3) I is a block. After its swap y sees b, c. As in E2 all x_j can keep the colours of the old walk from b, which ends
-in c ≠ d.
+This is state III. There is no circle: if the new word does not extend at once, IV leads to III by G7, III to II by G6
+and II to I by G4, and words of state I are settled by G1 and G2. *G8.* By (Q3) I is a block. After its swap y sees b,
+c. As in E2 all x_j can keep the colours of the old walk from b, which ends in c ≠ d.
 
 So no word that is constant on the merge is in S, against (S2). This proves Theorem 4. ∎
 
@@ -1469,7 +1472,7 @@ Names: 2 = a, 9 = b, 1 = c. Row: 15, 16, 17 with labels at 3, 5, 7.
 <!-- END LIST 82 -->
 
 If 10 = d, the vertices 13 and 14 have the colours b and d in either order, so by Lemma 9 (c) there is always a walk as
-wanted.
+wanted. The same holds for 38 below, if 8 = d, with 11 and 12.
 
 *Configuration 38.* The hub is 10, the rim 11, 12, 13, 14, 15, the five behind it 16.
 
@@ -1913,10 +1916,10 @@ Names: 2 = a, 1 = b, the first of 7, 9 that is not b is c. Row: 13, 14 with labe
 <!-- END LIST 48 -->
 
 *Configuration 350.* **The hub is the five 17,** with the rim 12, 16, 19, 20, 18. One rim vertex, 12, is an eight, and
-behind it lie three fives in a row, 13, 14, 15. In the rule 12 and 17 are coloured first. Then 16, 19, 20, 18, the rest
-of the rim, form a walk that starts at 12 and has to come back to 12: 16 must differ from 12, and so must 18. Their
-labels are at 7, 7, 9, 11, because 16 and 19 both see 7 (they are a pair of fives), 20 sees 9 and 18 sees 11. The first
-row of the paths is used in later ones: 4 is counted for the pair 2, 5.
+behind it lie three fives in a row, 13, 14, 15. In the rule 12, 17 and the three fives 13, 14, 15 are coloured first.
+Then 16, 19, 20, 18, the rest of the rim, form a walk that starts at 12 and has to come back to 12: 16 must differ from
+12, and so must 18. Their labels are at 7, 7, 9, 11, because 16 and 19 both see 7 (they are a pair of fives), 20 sees 9
+and 18 sees 11. The first row of the paths is used in the second: 4 is counted for the pair 2, 5.
 
 <!-- BEGIN LISTS 350 -->
 ```
@@ -2472,7 +2475,7 @@ mended:
 with the pictures of the later sections, and tested with programs of his own the printed lists of neighbours, the ten
 lists of words, Lemmas 6 and 7, Theorem 2 up to 13 ring vertices and section 15. He found no false theorem, lemma, table
 entry or line. He did not read closely the proofs of sections 9 to 11 and the rules, merges and paths of sections 13 and
-14. What was wrong, or said badly, and is mended:
+14; the fourth reader did. What was wrong, or said badly, and is mended:
 
 - *Two wrong pictures.* In those of Lemma 2 and of Lemma 5 both images stood outside the circuit C, so on the same side,
   though the lemmas say that they are on different sides. No program reads these pictures.
@@ -2490,6 +2493,25 @@ entry or line. He did not read closely the proofs of sections 9 to 11 and the ru
 *Left as it was:* for eight members of Theorem 2 the lists of neighbours are not printed; they come from the table of
 the front, as is shown for 45. Configuration 12 has no picture of its own. The letters A and B are both merged sets and
 names of cases.
+
+**Corrected after a fourth reading,** 2026-12-28. Another independent reader went through sections 9 to 14. *By hand:*
+Lemma 10 and (Q1) to (Q3); Theorem 3 for every odd m and Theorem 4 for every even m, with every case; every row of the
+rules of sections 13 and 14; and of the lists all entries of 12 and 38 and some of each of 82, 24, 27, 48 and 350. *By
+programs of his own,* which use nothing of this repository: these seven configurations completely, with every entry of
+their lists; the tables of cases of Theorem 3 for all rows with m = 3 and 5 and of Theorem 4 for all with m = 4 and 6,
+and for seven rows with m = 7. Larger rows rest on the proof by hand. He found no false theorem, lemma, case, merge,
+path, rule or line. What was said badly, and is mended:
+
+- *Section 5.* The name "tail family from 9 to 3" in entry 6 of the list of 48 had two readings, since this family alone
+  goes downwards and its first arc is 9 10 1. Now it is said where an arc begins.
+- *Section 11.* In G7 the reason why there is no circle left out the states II and IV.
+- *Section 13.* That both choices of two colours lead to a walk was said for 82 and not for 38.
+- *Section 14.* For 350 it was not said that the rule colours 13, 14 and 15 before the walk; and the first row of the
+  paths was said to be used in "later ones", but it is used in the second only.
+
+*Not checked by him:* (∗) and the definitions against the paper; section 15; the pictures of 38, 82, 48 and 350, and at
+those of sections 10 and 11 and of 24 and 27 he only looked. By program only: the printed paths of sections 13 and 14,
+the entries not read by hand, and, but for 12 and 24, which words the rules leave over.
 
 **Length.** Part I has about 57 thousand characters, Part II 15 and Part III 43, with pictures, tables and lists; the
 other proposal has 61 in all. Sections 1 to 7 are meant for one sitting, section 8 for another; the reader who worked as

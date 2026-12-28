@@ -5,9 +5,11 @@ Usage:
   python -m src.check_second_search print      the tables of the section, as computed
 
 236 (ring size 12), 326 and 567 (10) and 368 (11), each with at most 60 things to check by List, and their library parts.txt. Checked are
-every line, both counts, that no lemma, helper, place or line on a place is without use, that no word settled lies in the largest consistent
-set M, and in the draft the table SECOND, the known counts in the two tables of what is not in the repository, and the names of files.
-The new counts in those two tables are only copied. The exit code is 0 only if all is right. Do not run with python -O.
+every line, both counts, that no row of paths, lemma, helper, place or line on a place is without use, that no part settles only words that
+parts before it settle, that no word settled lies in the largest consistent set M, and in the draft the table SECOND, what was known before
+in the two tables of what is not in the repository (of the 17 candidates also the ring size, and that the reducer stands in a table of L015
+or L018), the sentences on what was not tried and on the gains, and the names of files. The new counts in those two tables are only copied,
+and so is the second reducer of 242. The table SETS SECOND is checked by src/check_foundation_lists.py. The exit code is 0 only if all is right. Do not run with python -O.
 The reader of the files is src/second_lists.py; the second way is src/test_second_search.py.
 """
 from __future__ import annotations
@@ -113,11 +115,20 @@ def known_counts() -> dict[int, tuple[int, int]]:
                 if x["smallest_list"]}
 
 
+def rows_of_drafts() -> str:
+    """The lines of L015 and L018, where the known reducers of the 17 candidates stand in tables."""
+    return "\n".join((ROOT / "notes" / x).read_text(encoding="utf-8") for x in ("draft-L015-ring-10.md", "draft-L018-ring-11-and-shorter.md"))
+
+
 def check_outside(text: str, before: str) -> tuple[int, int]:
     """The two tables of what is not in the repository. Compared are the counts known before; the new ones are copied by hand, and here only
     their form is read: the new List is below the known one and above the limit. before: the sections before this one, with those not tried."""
-    known, seen = known_counts(), []
-    for i, old, new in ((int(x[0]), x[3], x[4]) for x in rows_between(text, "ONLY COPIED")):
+    known, seen, rings, drafts = known_counts(), [], {c.index: c.r for c in parse()}, rows_of_drafts()
+    for i, ring, red, old, new in ((int(x[0]), *x[1:]) for x in rows_between(text, "ONLY COPIED")):
+        need(ring == str(rings.get(i)), "draft", f"{i}: ring size {rings.get(i)}, not {ring}")
+        first = red.split(" (second: ")[0]           # only 242 has a second one, which stands in no draft
+        need((first == red) == (i != 242) and re.search(rf"^\| {i}(?: \*)? \|.*\| {re.escape(first)} \|", drafts, re.M), "draft",
+             f"{i}: the reducer {red} is in no table of L015 or L018")
         need(i in known and old == "{} / {}".format(*known[i]), "draft", f"{i}: known are {known.get(i)}, not {old}")
         need((m := re.fullmatch(r"(\d+) / (\d+)(?:; (\d+) / (\d+))?", new)) and LIMIT < int(m[1]) < known[i][0], "draft", f"{i}: {new}")
         seen.append(i)
@@ -135,10 +146,33 @@ def check_outside(text: str, before: str) -> tuple[int, int]:
     return len(seen), len(tried)
 
 
+def not_tried(part: str) -> str:
+    """The sentence on the configurations of ring sizes 9 to 11 that the second search left out. Those tried are read from the section, the
+    lists from results/overview.csv."""
+    flat = " ".join(part.split())
+    a = re.search(r"best totals without gain were: ([\d, ]+);", flat)
+    b = re.search(r"For (\d+) \(\d+, known \d+\), (\d+) \(\d+\) and (\d+) \(\d+\) the totals are smaller", flat)
+    need(a and b, "draft", "the totals without gain at ring sizes 9 to 11")
+    known, rings = known_counts(), {c.index: c.r for c in parse() if 9 <= c.r <= 11}
+    some = [int(x.split()[0]) for x in a[1].split(", ")] + [int(x) for x in b.groups()]
+    some += [int(x[0]) for x in rows_between(part, "ONLY COPIED")] + [i for i in WHO if i in rings]
+    need(len(some) == len(set(some)) and set(some) <= set(rings), "draft", f"tried at ring sizes 9 to 11: {sorted(some)}")
+    above = [i for i in rings if i in known and known[i][0] > LIMIT]
+    out, short = [i for i in above if i not in some], [i for i in rings if i in known and known[i][0] <= LIMIT and i not in some]
+    need({rings[i] for i in out} == {11}, "draft", "ring sizes of those left out")
+    near = ", ".join(f"{i} ({known[i][0]})" for i in sorted(short, key=lambda i: (-known[i][0], i)) if known[i][0] >= 50)
+    none = sorted(i for i in rings if i not in known)
+    return (f"At ring sizes 9 to 11 it tried {len(some)} configurations. **It did not try {len(out)} of the {len(above)} there whose shortest list is above "
+            f"{LIMIT};** these {len(out)} have ring size 11 and at least {min(known[i][0] for i in out)} by List. Nor did it try {len(short)} whose list is within "
+            f"{LIMIT}, among them some near the limit: {near}; nor {', '.join(map(str, none[:-1]))} and {none[-1]}, which have no list of this form.")
+
+
 def sentences(library, found) -> list[str]:
     lemmas, shapes = len(library), len({x.shape for x in library.values()})
     return [f"`results/case_steps_second/parts.txt` has {shapes} shapes with {lemmas} lemmas and {sum(x.lines for x in library.values())} lines",
-            *(f"**{i}** went from {counts_of(BEFORE[i])[0]} to {n['total']}" for i, n in found.items())]
+            *(f"**{i}** went from {counts_of(BEFORE[i])[0]} to {n['total']}" for i, n in found.items()),
+            "Only for {} is the gain more than two.".format(", ".join(str(i) for i, n in found.items() if counts_of(BEFORE[i])[0] - n["total"] > 2)),
+            "By Word by word {} stays the same.".format(", ".join(str(i) for i, n in found.items() if counts_of(BEFORE[i])[1] == n["by_word"]))]
 
 
 def check_draft(texts, library, found, text: str | None = None, pointer: str | None = None) -> tuple[int, int]:
@@ -148,7 +182,7 @@ def check_draft(texts, library, found, text: str | None = None, pointer: str | N
     before, part = text.split("\n" + SECTION + "\n")
     compare(part, "SECOND", second_table(texts, found))
     flat = " ".join(part.split())
-    for said in sentences(library, found):
+    for said in [*sentences(library, found), not_tried(part)]:
         need(said in flat, "draft", f"it does not say: {said}")
     for name in re.findall(r"`((?:src|results|notes)/[\w/.-]*)`", part):
         need((ROOT / name).exists(), "draft", f"{name} does not exist")
@@ -168,12 +202,13 @@ def main(args: list[str]) -> int:
         for i, n in found.items():
             print(f"{i}: {n['words']} words, {n['left']} left over; List {n['total']}, Word by word {n['by_word']}; {', '.join(n['forms'])}")
         if args:
-            print("\n".join([*second_table(texts, found), *sentences(library, found)]))
+            part = DRAFT.read_text(encoding="utf-8").split("\n" + SECTION + "\n")[1]
+            print("\n".join([*second_table(texts, found), *sentences(library, found), not_tried(part)]))
             return 0
         print(f"{check_largest_sets(cfgs, library, found)} words are not in the largest consistent set; {time.time() - t:.0f} s", flush=True)
         a, b = check_draft(texts, library, found)
         print(f"draft: the table SECOND as computed; the counts known before of {a} candidates and of {b} configurations of ring size 12 as in the "
-              "csv files. The new counts of these are only copied")
+              "csv files, and ring size and reducer of the first. The new counts of these are only copied")
     except Rejected as err:
         print("REJECTED", err)
         return 1

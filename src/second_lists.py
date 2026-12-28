@@ -16,18 +16,20 @@ and what L023 has in "list" (src/ring12_lists.py):
     part 12 13 14, colours ..., ring ... shows ababcbdadc: Q2      Rule P for K with a line on a place
 
 A line on a place counts like a line on the ring of K: one for each swap, one for each result of a case step, one for each word above with
-Rule R, one for a part. No symmetry is used in a place. Failures raise Rejected.
+Rule R, one for a part. No symmetry is used in a place. A row of paths that is not needed, and a part whose words are all settled by parts
+before it, are refused. Failures raise Rejected.
 """
 from __future__ import annotations
 
 import re
+from itertools import permutations
 
 from . import check_added_edges as A
 from . import ring11_places as places
 from . import ring11_sides as sides
 from . import ring12_lists as lists
 from .added_edges import Disc, is_ring_colouring, standard
-from .merge_walk import need
+from .merge_walk import Rejected, need
 from .rsst_format import Config
 
 PLACE = re.compile(r"place (\d+): ([\d ]+), ring ([\d ]+)")
@@ -54,6 +56,25 @@ def kempe_step(disc: Disc, lines: list, earlier: dict, what: str):
     A.check_word(disc, some[0].word, earlier.values(), what)
     lists.check_step(disc, some[0], earlier, what)
     return some[0]
+
+
+def check_paths(c: Config, merge, edges, rows, ends_b) -> int:
+    """The paths, and that every row is needed: if one row is left out, the others are not enough."""
+    tests = sides.check_paths(c, merge, edges, rows, ends_b)
+    for i, row in enumerate(rows):
+        try:
+            sides.check_paths(c, merge, edges, rows[:i] + rows[i + 1:], ends_b)
+        except Rejected:
+            continue
+        need(False, "superfluous", f"{c.index}: a row of paths: {row}")
+    return tests
+
+
+def check_parts_needed(groups: list, what: str) -> None:
+    """groups: for each part in the list its rule, its line and its words. The parts before it must not settle all its words."""
+    for i, (_, head, words) in enumerate(groups):
+        as_named = lambda w: (dict(enumerate(w.translate(str.maketrans("abcd", "".join(p))), 1)) for p in permutations("abcd"))
+        need(not all(any(rule(v) for rule, _, _ in groups[:i] for v in as_named(w)) for w in words), "superfluous", f"{what}: a part: {head}")
 
 
 class Second(places.Run):
@@ -93,6 +114,7 @@ def check_list(disc: Disc, some: list, left: set, lemmas: dict, what: str) -> di
     run = Second(disc, lemmas)
     n = {"steps": 0, "on places": 0, "parts": 0, "by parts": 0}
     rule, waiting = None, False                     # waiting: a part without a word yet
+    groups: list = []                               # the parts and the words of each
     for head, body in some:
         t = f"{what}: {head}"
         need(not waiting or ENTRY.fullmatch(head), "format", f"{what}: a part without words")
@@ -113,6 +135,7 @@ def check_list(disc: Disc, some: list, left: set, lemmas: dict, what: str) -> di
             else:
                 run.used.add(by)
             n["parts"], waiting = n["parts"] + 1, True
+            groups.append((rule, head, []))
         else:
             need(m := ENTRY.fullmatch(head), "format", t)
             number, w, fitted, split, helper = m.groups()
@@ -131,6 +154,7 @@ def check_list(disc: Disc, some: list, left: set, lemmas: dict, what: str) -> di
                 need(is_ring_colouring(v, disc.q) and standard(v) == w and fitted != w, "word", t)
                 need(rule(dict(enumerate(v, 1))), "colours", t)
                 n["by parts"] += 1
+                groups[-1][2].append(w)
             waiting = False
             run.entries[number] = w
             run.known[f"step {number}"] = {w}
@@ -139,6 +163,7 @@ def check_list(disc: Disc, some: list, left: set, lemmas: dict, what: str) -> di
     done = left & set(run.entries.values())
     need(done == left, "words", f"{what}: not settled: {sorted(left - done)}")
     need(all(w in left or f"entry {i}" in run.used for i, w in run.entries.items()), "superfluous", f"{what}: a helper")
+    check_parts_needed(groups, what)
     need(set(run.lines) <= run.used, "superfluous", f"{what}: a line on a place {sorted(set(run.lines) - run.used)}")
     need({m for p, _ in run.lines.values() for m, q in run.places.items() if p is q} | {
         m for head, _ in some for m in re.findall(r" R in place (\d+) ", head)} == set(run.places), "superfluous", f"{what}: a place")
@@ -149,7 +174,7 @@ def check_file(c: Config, text: str, lemmas: dict) -> dict:
     """One derivation. Returns its numbers; "stay": the allowed words that do not extend."""
     p = A.read_proof(text, blocks)
     need("by symmetry" not in p.sections, "format", f"{c.index}: by symmetry")
-    front = A.check_front(c, p, sides.check_paths)
+    front = A.check_front(c, p, check_paths)
     left = front["left"]
     x = check_list(front["disc"], p.entries, set(left), lemmas, str(c.index))
     pairs, colourings, extending = len(p.sections["paths"]), front["colourings"], front["extending"]

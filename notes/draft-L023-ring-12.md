@@ -591,10 +591,15 @@ and by the reader's; the one accepted by both is true (in entry 14 of 236 a bloc
 
 ## 11. A second search: four shorter derivations
 
-*Added later, 2026-12-28.* A second search used places and Rule R of L018 together with parts, case steps and tables of sides: for some
-configurations of ring size 12, and for those of ring sizes 9 to 11 that had a list above or near the limit. It gave four derivations within
-60 that are shorter by List than the known ones. **No configuration is new within 60.** That a derivation is shortest is not claimed, and
-nothing here is coverage. The other sections are left as they were; the table at the head and section 6 have 236 as the first search found it.
+*Added later, 2026-12-28.* A second search used places and Rule R of L018 together with parts, case steps and tables of sides, for some
+configurations of ring size 12 and some of ring sizes 9 to 11. It gave four derivations within 60 that are shorter by List than the known
+ones. **No configuration is new within 60.** That a derivation is shortest is not claimed, and nothing here is coverage. The other
+sections are left as they were; the table at the head and section 6 have 236 as the first search found it.
+
+**What was not tried.** At ring sizes 9 to 11 it tried 35 configurations. **It did not try 56 of the 84 there whose shortest list is above
+60;** these 56 have ring size 11 and at least 104 by List. Nor did it try 25 whose list is within 60, among them some near the limit: 7
+(59), 30 (54), 325 (54), 6 (51), 72 (50); nor 12, 36, 116 and 334, which have no list of this form. For ring size 12 see "What was tried
+without gain".
 
 <!-- BEGIN SECOND -->
 | Configuration | Ring | Merge; added edges | List | Word by word | Before | Places (lines on them) | Rule R | Rule R into a larger place | Case steps in the list | Case steps on a place |
@@ -610,9 +615,12 @@ reducer. **236** went from 58 to 56, **326** went from 53 to 51, **368** went fr
 gain more than two. By Word by word 567 stays the same. 326 also has a proof for a whole family by tables, Theorem 12 of
 [L022](draft-L022-more-rows-of-fives.md).
 
-**Reading.** One reader for 236 and one for the other three followed every line and both counts with a program written separately; no line
-and no count of the four was refuted. 368 was also followed by pencil, but for 12 of its 14 paths and the 97 words that extend. **Nobody has
-followed 236, 326 or 567 by pencil.** This section and its programs have been read by nobody but the writer.
+**Reading.** One reader for 236 and one for the other three followed every line and both counts with a program written separately. A third
+did so for all four, with another program that uses nothing of this repository, and read this section and most of its programs. No line
+and no count of the four was refuted. *By pencil:* the third reader followed 567 from beginning to end, but that its 34 extending words
+and the 20 left over are pairwise different he left to his program; 368 was followed but for 12 of its 14 paths and the 97 words that
+extend. **Nobody has followed 236 or 326 by pencil.** What the third reader found is listed at the end. **The corrections made after that
+have been read by nobody but the writer.**
 
 **The files.** `results/case_steps_second/configuration-236.txt` and so on, in the form of section 2. The two searches had a library each;
 here `results/case_steps_second/parts.txt` has 4 shapes with 6 lemmas and 14 lines for all four. For this two lemmas of 236 got new
@@ -745,9 +753,34 @@ these drafts.
 7. For a short time three compute processes ran at once, against the rule of two. One queue of searches was lost without a message, and wide
    searches planned for 115, 130, 333, 363 and 572 were not made.
 
-**Programs.** `python -m src.check_second_search` (with `src/second_lists.py`) checks every line of the four files, both counts, that nothing
-in them is without use, that no settled word lies in M, the tables of this section but for the numbers named above as unchecked, and the
-sentence on the four in L018. `python -m src.test_second_search` follows the files by the program of `src/test_ring11.py`, which shares no
-code with the checker, and the paths by the tools of `src/foundation_lists.py`, and changes single places of the files and of this section:
-1869 changes on 2026-12-28, all refused, 14 of them aimed at the lines on places and refused by both ways.
-`src/test_foundation_lists.py` makes 657 changes for these files; all are refused.
+**Programs.** `python -m src.check_second_search` (with `src/second_lists.py`) checks every line of the four files and both counts; that
+no row of paths, lemma, helper, place or line on a place is without use, and that no part settles only words that parts before it settle;
+that no settled word lies in M; the table of the four, what is said above on what was not tried and on the gains, and the sentence on the
+four in L018. Of the 17 candidates it compares the ring size and the column "Known", and that the reducer (for 242 the first one) stands
+in a table of L015 or L018; of the last table the first two counts. The table of the sets J is checked by `src/check_foundation_lists.py`.
+**Read by no program** are the rest of the prose, the account of Q3 of 368 and the number of changes below among it, and the numbers named
+above as unchecked.
+
+`python -m src.test_second_search` follows the files by the program of `src/test_ring11.py`, which shares no code with the checker, and
+the paths by the tools of `src/foundation_lists.py`, and changes single places of the files and of this section: 2048 changes on
+2026-12-28, all refused, 14 of them aimed at the lines on places and refused by both ways. Two of them add something true but useless, a
+row of paths and a part printed twice; the second way does not look for this and accepts them. `src/test_foundation_lists.py` makes 657
+changes for these files; all are refused.
+
+**What the third reader found, 2026-12-28,** none of it in a derivation, a line or a count; each was tested, and each was right.
+
+1. The second search was said to have covered "those of ring sizes 9 to 11 that had a list above or near the limit". This was false: 56 of
+   the 84 above the limit were not tried, nor were 6, 7, 30, 72 and 325 near it.
+2. The checker was said to test "that nothing in them is without use". It accepted a true but useless row of paths in 326, and a part
+   printed twice. It refuses both now; the four files have nothing of the kind.
+3. It was said to check all tables of this section but for the numbers named as unchecked. The columns "Ring" and "Merge; added edges" of
+   the 17 candidates were read by no program, and the table of the sets J is read by another one. The printed values were right; the two
+   columns are compared now, but for the second reducer of 242.
+4. The overview said that 368 had been followed by pencil, without the exceptions, and named 326 as if it were new there.
+5. `notes/cloud-briefs.md` gave this work the number of an earlier branch.
+6. False forms of three true statements in the prose were accepted: the number of changes in the test, "Only for 368 is the gain more than
+   two", and the account of Q3 of 368. The second is compared now, the other two are not.
+
+*What this reader did not check:* Lemmas 1 to 12 of L021 and L021b, the searches and every total without a text, the texts of the 17
+candidates, and the new programs line by line. Of his 1555 random changes of one sign in the files both programs refused 1531 and accepted
+15, all true lines; 9 were accepted by his only, 8 of them in the word "configuration" and one a row C1 that his program does not ask for.

@@ -580,7 +580,7 @@ def steps(rows, rest) -> list[list[str]]:
         ("**Lists within 60 by List only**: L012, L015, L018, L023", ["L012, by L021b", "L015, by L021b", "L018, by L021b", "L023, by L021b"], lambda r: r.short,
          "up to 60 by List, more word by word",
          f"the same foundation; whether List is enough has to be decided first. {names(i for i, r in rows.items() if r.short and r.best[2] == 'L023' and not r.adopted and all(p.draft == 'L024' for p in r.proofs))} "
-         "come from L023 (326, 368 and 567 from its section 11, which shortens 236 too); by pencil readers followed 109, 368 and the older list of 236, nobody the others; they can stand apart"),
+         "come from L023 (368 and 567 from its section 11, which also has shorter lists for 236 and 326); of the lists of L023 readers followed 109, 567 and the older one of 236 by pencil, and 368 but for 12 of its 14 paths and the 97 words that extend, nobody the others; they can stand apart"),
         ("**L020**, and **L019, Theorems 2 to 5**", ["L020", "L019"],
          lambda r: of("L020", CASES)(r) or title("L019", *(f"Theorem {n}" for n in range(2, 6)))(r),
          f"L020: {cases[0]} rows, {cases[1]} lines; L019: {tables('2', '3', '4', '5')}",
@@ -732,7 +732,7 @@ def page_text(rows, hand) -> str:
         it brings only 344. **L009 is as strong as Theorem 1:** it needs no draft and is shorter than both, but it has had one reader, gives
         definitions of RSST from memory, and brings only 100; it can stand anywhere among the three.
         **For steps 1 and 3 there is one text in the form of a lemma,** `notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; two readers of its first form, a third of the mended one).
-        **For what steps 4 to 7 bring there is another,** `notes/proposed-lemma-short-walks.md` (a proposal, not adopted; two readers of its first form, a third of sections 1 to 8 and 15 of the mended one): the 20 configurations of these steps, and 344 of step 3, in three parts, the first of which stands alone.""")]
+        **For what steps 4 to 7 bring there is another,** `notes/proposed-lemma-short-walks.md` (a proposal, not adopted; two readers of its first form, a third of sections 1 to 8 and 15 of the mended one, a fourth of sections 9 to 14, with the lists partly by program only; the last corrections are unread): the 20 configurations of these steps, and 344 of step 3, in three parts, the first of which stands alone.""")]
     out += [""]
     for x in (
             """*Before any step:* compare (2.1), (3.3) and the definitions with the paper of RSST, once for all. And let someone read the passages that are
