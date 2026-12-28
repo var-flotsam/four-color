@@ -348,6 +348,12 @@ def collect(hand) -> dict[int, Row]:
             need(rows[i].ring == 12 and not any(y[2] == "L023" for y in rows[i].lists), "L023:", i)
             need((number(x["List"]) <= LIMIT) == few, "L023: in the wrong table:", i)
             listed(i, number(x["List"]), number(x["Word by word"]), "L023")
+    # and its section 11: shorter lists of a second search, for three ring sizes
+    for x in marked("L023", "SECOND", "Configuration", "Ring", "List", "Word by word", "Before"):
+        i, before = index_of(x["Configuration"]), tuple(int(y) for y in x["Before"].split(" / "))
+        need(int(x["Ring"]) == rows[i].ring and any(y[:2] == before for y in rows[i].lists), "L023, section 11: ring size or counts before of", i)
+        need(number(x["List"]) < min(y[0] for y in rows[i].lists), "L023, section 11: not shorter:", i)
+        listed(i, number(x["List"]), number(x["Word by word"]), "L023")
 
     # L019
     where = {}
@@ -574,7 +580,7 @@ def steps(rows, rest) -> list[list[str]]:
         ("**Lists within 60 by List only**: L012, L015, L018, L023", ["L012, by L021b", "L015, by L021b", "L018, by L021b", "L023, by L021b"], lambda r: r.short,
          "up to 60 by List, more word by word",
          f"the same foundation; whether List is enough has to be decided first. {names(i for i, r in rows.items() if r.short and r.best[2] == 'L023' and not r.adopted and all(p.draft == 'L024' for p in r.proofs))} "
-         "come from L023 (ring size 12), where a reader has followed 109 and 236 by pencil and nobody the others; they can stand apart"),
+         "come from L023 (326, 368 and 567 from its section 11, which shortens 236 too); by pencil readers followed 109, 368 and the older list of 236, nobody the others; they can stand apart"),
         ("**L020**, and **L019, Theorems 2 to 5**", ["L020", "L019"],
          lambda r: of("L020", CASES)(r) or title("L019", *(f"Theorem {n}" for n in range(2, 6)))(r),
          f"L020: {cases[0]} rows, {cases[1]} lines; L019: {tables('2', '3', '4', '5')}",
@@ -700,7 +706,7 @@ def page_text(rows, hand) -> str:
         for {len(copied)} configurations of ring size 11, the ones above and {names(r.index for r in copied if not r.only_candidate)}, for which section 3 gives the copied counts.""")
     out += item(f"""**Ring sizes 12 to 14:** {sum(r.ring > 11 for r in has["G"])} of {sum(r.ring > 11 for r in every)} configurations have only a long list, of at least {lines}
         lines, and at ring size 14 all have. At ring size 12 L023 has {sum(r.ring == 12 and r.short for r in every)} lists within {LIMIT} by List; its section 7 says for 13 configurations what its
-        means cannot do. Its searches go on, so more may come. For {len(outside)} of the {len(has["G"])} in column G the list itself is not in the repository, only its row in
+        means cannot do. A second search (section 11) found none new within the limit. For {len(outside)} of the {len(has["G"])} in column G the list itself is not in the repository, only its row in
         the table. (That each is reducible is confirmed apart from this by our own checker, `results/stage1.csv`.)""")
     out += item(f"""**Resting on one kind only:** {names(only_b)} have a proof in words but neither a short list nor an adopted lemma; {names(only_e)} have
         only a family by cases (and for some a candidate).""")

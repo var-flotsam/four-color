@@ -157,14 +157,14 @@ def follow_step(plane: Plane, words, body, target, library: dict, turns: bool = 
     return len(pairs)
 
 
-def follow_swaps(plane: Plane, w: str, split: str, k: int, body, target) -> int:
-    """A window, fan or tail family: for every pattern one of the swaps must be a union of blocks."""
+def follow_swaps(plane: Plane, w: str, split: str, k: int, body, target, turns: bool = True) -> int:
+    """A window, fan or tail family: for every pattern one of the swaps must be a union of blocks. turns: may a word be read through a symmetry?"""
     names = str.maketrans(SPLITS[split], "abcd")
     back = str.maketrans("abcd", SPLITS[split])
     x = w.translate(names)
     swaps = []
     for ln in body:
-        m = re.fullmatch(r" {5}(\d+(?: \d+)*) +([abcd]+)  (E [abcd]+|(?:entry \d+|P\d+)(?: \(as .*\))?)", ln)
+        m = re.fullmatch(r" {5}(\d+(?: \d+)*) +([abcd]+)  (E [abcd]+|(?:entry \d+|[PQ]\d+)(?: \(as .*\))?)", ln)
         right(m, "swap", ln)
         places = [int(y) for y in m[1].split()]
         right(places == sorted(set(places)) and 1 <= places[0] and places[-1] <= plane.q, "positions", ln)
@@ -174,6 +174,7 @@ def follow_swaps(plane: Plane, w: str, split: str, k: int, body, target) -> int:
             right(plane.fits(m[2], m[3][2:]), "colours", ln)
         else:
             name, _, how = m[3].partition(" (")
+            right(turns or "read" not in how, "a reading inside a place", ln)
             right(reading(plane, m[2] + (how and f" ({how}")) in target(name), "earlier", ln)
         swaps.append(set(places))
     right(len(swaps) == k and len({frozenset(y) for y in swaps}) == k, "k", w)
@@ -363,10 +364,79 @@ def follow_file(cfgs, text: str, library: dict) -> dict:
         if name[0] == "P":
             lemmas.update(library[name]["uses"])
 
+    planes: dict = {}
+
+    def on_place(head: str, body: list) -> bool:
+        """A line "place k" or "Qn in place k". They stand in "steps", in L023, section 11, also in "list"."""
+        nonlocal lines
+        if m := re.fullmatch(r"place (\d+): ([\d ]+), ring ([\d ]+)", head):
+            some, ring = ([int(x) for x in t.split()] for t in m.groups()[1:])
+            right(not body and int(m[1]) == len(spots["places"]) + 1 and set(some) <= set(lists) and len(set(ring)) == len(ring)
+                  and {y for x in some for y in lists[x]} - set(some) == set(ring), head)
+            number = {y: i for i, y in enumerate(ring, 1)}
+            inner = {x: [y if y in some else number[y] for y in lists[x]] for x in some}
+            # vertices of the part get names, positions numbers
+            inner = {f"v{x}": [f"v{lists[x][i]}" if lists[x][i] in some else y for i, y in enumerate(r)] for x, r in inner.items()}
+            steps = {(row[i] - row[i - 1]) % len(ring) for row in inner.values() for i in range(len(row))
+                     if isinstance(row[i], int) and isinstance(row[i - 1], int)}
+            right(steps in ({1}, {len(ring) - 1}, set()), "the ring in order", head)
+            spots["places"][m[1]], planes[m[1]] = (tuple(some), ring), Plane(len(ring), inner)
+        elif m := re.fullmatch(r"(Q\d+) in place (\d+)\. ([abcd]+)(?:  (part|R) (.+)|  split (.+), (?:k = (\d+), "
+                                r"(?:window|fan|tail family)|cases))?", head):
+            right(m[2] in planes and m[1] not in spots["lines"] and (m[4] is None) == bool(body), head)
+            here, (some, ring), u = planes[m[2]], spots["places"][m[2]], m[3]
+            right(len(u) == here.q and not here.extends(u), head)
+            if m[4] == "part":
+                sub = {x: [y for y in lists[x]] for x in some}
+                part, colour, around, word, name = follow_part(plane, m[5], library, spots)
+                have = {**dict(zip(ring, u)), **colour}
+                right(name[0] == "P" and part | set(colour) == set(sub) and "".join(have.get(y, "?") for y in around) == word
+                      and all(have.get(y) != colour[x] for x in colour for y in lists[x]), head)
+                lemmas.update(library[name]["uses"])
+                lines += 1
+            elif m[4] == "R":
+                z = re.fullmatch(r"(?:in place (\d+) )?gives (.+)", m[5])
+                right(z and (z[1] is None or z[1] in planes and z[1] != m[2]), head)
+                large = spots["places"][z[1]] if z[1] else (tuple(lists), list(range(1, q + 1)))
+                big = planes[z[1]] if z[1] else plane
+                wanted = above(plane, (some, ring), large, u)
+                found = []
+                for x in z[2].split(" and "):
+                    if e := re.fullmatch(r"E ([abcd]+) ([abcd]+)", x):
+                        right(big.fits(e[2], e[1]), "colours", x)
+                        found.append(form(e[2]))
+                    else:
+                        e = re.fullmatch(r"(Q\d+|part \d+|step \d+|entry \d+) ([abcd]+(?: \(as .+\))?)", x)
+                        right(e, "word above", x)
+                        w, v = second_references(big, e[2])[0]
+                        if e[1][0] == "Q":
+                            right(z[1] and "read" not in x and spots["lines"].get(e[1]) == (z[1], v), "earlier", x)
+                        else:
+                            right(not z[1] and v in target(e[1]), "earlier", x)
+                        found.append(form(w))
+                right(sorted(found) == sorted(wanted), "the words above", u, sorted(wanted))
+                lines += len(found)
+            else:
+                def to(name):
+                    if name[0] == "P":
+                        lemmas.update(library[name]["uses"])
+                        return {library[name]["word"]}
+                    right(spots["lines"].get(name, ("",))[0] == m[2], "earlier", name)
+                    return {spots["lines"][name][1]}
+                lines += follow_swaps(here, u, m[6], int(m[7]), body, to, False) if m[7] else \
+                    follow_step(here, [u], body, to, library, False, m[6] or "ab | cd")
+            spots["lines"][m[1]] = m[2], form(u)
+        else:
+            return False
+        return True
+
     rule = None
     for head, body in grouped(s.get("list", [])):
+        if on_place(head, body):
+            rule = None
+            continue
         if head.startswith("part "):
-            rule, parts = follow_part(plane, head[5:], library), parts + 1
+            rule, parts = follow_part(plane, head[5:], library, spots), parts + 1
             continue
         m = re.fullmatch(r" ?(\d+)\. ([abcd]+)(?:  as ([abcd]+)|  split (.+), (?:k = (\d+), (?:window|fan|tail family)|cases))?( \(helper\))?", head)
         right(m and int(m[1]) == len(known) + 1, head)
@@ -386,64 +456,8 @@ def follow_file(cfgs, text: str, library: dict) -> dict:
             part_words += 1
         known[f"entry {m[1]}"] = {w}
 
-    planes: dict = {}
     for head, body in grouped(s.get("steps", [])):
-        if m := re.fullmatch(r"place (\d+): ([\d ]+), ring ([\d ]+)", head):
-            some, ring = ([int(x) for x in t.split()] for t in m.groups()[1:])
-            right(not body and int(m[1]) == len(spots["places"]) + 1 and set(some) <= set(lists) and len(set(ring)) == len(ring)
-                  and {y for x in some for y in lists[x]} - set(some) == set(ring), head)
-            number = {y: i for i, y in enumerate(ring, 1)}
-            inner = {x: [y if y in some else number[y] for y in lists[x]] for x in some}
-            # vertices of the part get names, positions numbers
-            inner = {f"v{x}": [f"v{lists[x][i]}" if lists[x][i] in some else y for i, y in enumerate(r)] for x, r in inner.items()}
-            steps = {(row[i] - row[i - 1]) % len(ring) for row in inner.values() for i in range(len(row))
-                     if isinstance(row[i], int) and isinstance(row[i - 1], int)}
-            right(steps in ({1}, {len(ring) - 1}, set()), "the ring in order", head)
-            spots["places"][m[1]], planes[m[1]] = (tuple(some), ring), Plane(len(ring), inner)
-        elif m := re.fullmatch(r"(Q\d+) in place (\d+)\. ([abcd]+)(?:  (part|R) (.+))?", head):
-            right(m[2] in planes and m[1] not in spots["lines"] and (m[4] is None) == bool(body), head)
-            here, (some, ring), u = planes[m[2]], spots["places"][m[2]], m[3]
-            right(len(u) == here.q and not here.extends(u), head)
-            if m[4] == "part":
-                sub = {x: [y for y in lists[x]] for x in some}
-                part, colour, around, word, name = follow_part(plane, m[5], library, spots)
-                have = {**dict(zip(ring, u)), **colour}
-                right(name[0] == "P" and part | set(colour) == set(sub) and "".join(have.get(y, "?") for y in around) == word
-                      and all(have.get(y) != colour[x] for x in colour for y in lists[x]), head)
-                lemmas |= library[name]["uses"]
-                lines += 1
-            elif m[4] == "R":
-                z = re.fullmatch(r"(?:in place (\d+) )?gives (.+)", m[5])
-                right(z and (z[1] is None or z[1] in planes and z[1] != m[2]), head)
-                large = spots["places"][z[1]] if z[1] else (tuple(lists), list(range(1, q + 1)))
-                big = planes[z[1]] if z[1] else plane
-                wanted = above(plane, (some, ring), large, u)
-                found = []
-                for x in z[2].split(" and "):
-                    if e := re.fullmatch(r"E ([abcd]+) ([abcd]+)", x):
-                        right(big.fits(e[2], e[1]), "colours", x)
-                        found.append(form(e[2]))
-                    else:
-                        e = re.fullmatch(r"(Q\d+|part \d+|step \d+) ([abcd]+(?: \(as .+\))?)", x)
-                        right(e, "word above", x)
-                        w, v = second_references(big, e[2])[0]
-                        if e[1][0] == "Q":
-                            right(z[1] and "read" not in x and spots["lines"].get(e[1]) == (z[1], v), "earlier", x)
-                        else:
-                            right(not z[1] and v in target(e[1]), "earlier", x)
-                        found.append(form(w))
-                right(sorted(found) == sorted(wanted), "the words above", u, sorted(wanted))
-                lines += len(found)
-            else:
-                def to(name):
-                    if name[0] == "P":
-                        lemmas.update(library[name]["uses"])
-                        return {library[name]["word"]}
-                    right(spots["lines"].get(name, ("",))[0] == m[2], "earlier", name)
-                    return {spots["lines"][name][1]}
-                lines += follow_step(here, [u], body, to, library, False)
-            spots["lines"][m[1]] = m[2], form(u)
-        else:
+        if not on_place(head, body):
             m = re.fullmatch(r"((part|step) (\d+))\. (.+)", head)
             right(m and int(m[3]) == 1 + sum(x.startswith(m[2]) for x in known), head)
             if m[2] == "part":
@@ -620,7 +634,7 @@ def damages(section: str, ln: str, rng):
         yield ln.split(" and ")[0] if " and " in ln else re.sub(r"  R .*", "", ln), {"Rule R", "case", "format"}, "word above left out"
         for m in list(re.finditer(r"\b[abcd]{2,}\b", ln)):
             yield put(ln, m, changed(m[0], rng)), {"Rule R", "colouring", "word", "reading", "earlier"}, "letter"
-        if m := re.search(r"(step|part|gives Q|and Q) ?(\d+)", ln):
+        if m := re.search(r"(step|part|entry|gives Q|and Q) ?(\d+)", ln):
             yield put(ln, m, str(int(m[2]) + 90), 2), {"earlier"}, "reference to nothing"
     elif ln.startswith("place"):
         a, b = ln.split(", ring ")

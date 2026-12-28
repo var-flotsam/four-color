@@ -1,0 +1,113 @@
+configuration 236
+ring 12
+merge {1, 5, 7, 9, 11}
+added edges 2-4
+neighbours
+13: 17 18 14 15 16
+14: 1 15 13 18 21
+15: 16 13 14 1 19
+16: 4 5 17 13 15 19 3
+17: 5 6 7 20 18 13 16
+18: 14 13 17 20 22 21
+19: 16 15 1 2 3
+20: 7 8 9 22 18 17
+21: 12 1 14 18 22 11
+22: 21 18 20 9 10 11
+paths
+| 1, 5 merged (C4) | 1, 15, 16, 5 | 19; 13 |
+| 1, 7 merged (C4) | 1, 14, 13, 17, 7 | 15, 16; 18, 20 |
+| 1, 9 merged (C4) | 1, 21, 22, 9 | 13; ring 11 |
+| 1, 11 merged (C4) | 1, 21, 11 | 13; ring 12 |
+| 5, 7 merged (C4) | 5, 17, 7 | ring 6; 13 |
+| 5, 9 merged (C4) | 5, 17, 20, 9 | ring 7; 13 |
+| 5, 11 merged (C4) | 5, 17, 18, 21, 11 | 20, 22; 13, 14 |
+| 7, 9 merged (C4) | 7, 20, 9 | ring 8; 13 |
+| 7, 11 merged (C4) | 7, 20, 22, 11 | ring 9; 13 |
+| 9, 11 merged (C4) | 9, 22, 11 | ring 10; 13 |
+| 2, 4 different (C3) | 2, 19, 16, 4 | ring 3; 13 |
+| 2, 5 different (C3) | 2, 19, 16, 5 | ring 3; 13 |
+| 2, 7 different (C3) | 2, 19, 16, 17, 7 | ring 3; 13 |
+| 2, 9 different (C3) | 2, 19, 16, 17, 20, 9 | ring 7 and 8; 13, 14 |
+| 2, 11 different (C3) | 2, 19, 15, 14, 21, 11 | 13, 16; ring 1 and 12 |
+condition (b)
+2-4 and {1, 5, 7, 9, 11}: 2
+words
+abcbcdaaac  allows d bcd cd acd ad abd bd bcd bd abd bd bcd
+   dbdadbdbdbdb dbdcdbdbdbdc dbdadbdbdbdc dbdadbdbdadb dbdadbdbdadc dbdcdbdbdadb dbdcdbdbdadc dbdcdbdcdbdb dbdcdbdcdbdc dbdcdbdcdadb
+   dbdcdbdcdadc dbdadbdcdbdb dbdadbdcdbdc dbdadbdcdadb dbdadbdcdadc dbdadadbdbdb dbdadadbdbdc dbdadadbdadb dbdadadbdadc dcdadadcdbdc
+   dcdadadcdbdb dbdadadcdbdb dbdadadcdbdc dbdadadcdadb dbdadadcdadc dcdadadbdbdc dcdadadbdbdb dbdcdadbdbdb dbdcdadbdbdc dcdadbdcdadc
+   dcdadbdcdadb dbdcdadbdadb dbdcdadbdadc dcdadbdcdbdb dbdcdadcdbdb dbdcdadcdbdc dbdcdadcdadb dbdcdadcdadc dcdadbdbdadc dcdadbdbdadb
+   dcdadbdbdbdc dcdadbdbdbdb dbcadbdbdbdb dbcadbdbdbdc dbcadbdbdadb dbcadbdbdadc dbcadbdcdbdb dbcadbdcdbdc dbcadbdcdadb dbcadbdcdadc
+   dbcadadbdbdb dbcadadbdbdc dbcadadbdadb dbcadadbdadc dbcadadcdbdb dbcadadcdbdc dbcadadcdadb dbcadadcdadc
+abcbcdaacb  allows d bcd cd acd ad abd bd bcd cd acd ad abd
+   dbdadbdbdada dbdcdbdbdada dbdcdbdcdcdb dbdcdbdcdcda dbdcdbdcdada dbdadbdcdada dbdadbdcdcdb dbdadbdcdcda dcdadadcdcda dbdadadbdada
+   dbdadadbdcda dcdadadbdcda dbdadadcdada dbdadadcdcda dcdadbdcdcdb dcdadbdcdada dbdcdadcdcdb dbdcdadcdcda dbdcdadcdada dcdadbdbdcda
+   dcdadbdbdcdb dcdadbdbdada dbcadbdbdcdb dbcadbdbdcda dbcadbdbdada dbcadbdcdcdb dbcadbdcdcda dbcadbdcdada dbcadadbdcdb dbcadadbdcda
+   dbcadadbdada dbcadadcdcdb dbcadadcdcda dbcadadcdada
+abcbcdabac  allows d bcd cd acd ad abd ad acd ad abd bd bcd
+   dbdadbdadbdc dbdcdbdadbdc dbdadadadbdb dbdadadadbdc dbdadadadadb dbdadadadadc dcdadadadbdc dcdadadadbdb dbdcdadadbdb dbdcdadadadc
+   dbcadbdadbdb dbcadbdadbdc dbcadbdadadb dbcadbdadadc dbcadadadbdb dbcadadadbdc dbcadadadadb dbcadadadadc
+abcbcdaaab  allows d bcd cd acd ad abd bd bcd cd acd cd bcd
+   dbdcdbdcdcdc dbdadbdcdcdc dbdcdadcdcdc dbcadbdbdcdc dbcadbdcdcdc dbcadadbdcdc dbcadadcdcdc
+abcbcdabca  allows d bcd cd acd ad abd ad acd cd bcd bd abd
+   dbdadadadbda dbdadadadcda dbdcdadcdbda dbcadbdcdbda dbcadbdadbda dbcadbdadcdb dbcadbdadcda dbcadadcdbda dbcadadadbda dbcadadadcdb
+   dbcadadadcda
+abcdbdbccb  allows ad acd ac abc ac acd ad abd ad acd ad abd
+   adcbadadadab adcbacadadad adcbacadadab adcbacadacad adcbacadacab adcbacabadad adcbacabadab adcbacabacad adcbacabacab
+abcdbcbddb  allows a acd ac abc ac acd ac abc ac acd ac abc
+   adacacacacac adcbadabacac adcbacacadac adcbacacadab adcbacacacac adcbacacacab adcbacabadac adcbacabacac
+left over
+   abcdabadadad abcdacababac abcdacabacac abcdacabadab abcdacabadac abcdacabadad abcdacacabab abcdacacacab abcdacacadab abcdacacadac
+   abcdacacadad abcdacadadab abcdacadadac abcdacadadad abcdadababad abcdadadacac abcdadadadad
+list
+part 14 15 16 19, colours 13 = c, 17 = a, 18 = b, 20 = c, 21 = c, 22 = d, ring 17 5 4 3 2 1 21 18 13 shows abacdbcbc: P5
+ 1. abcdabadadad  as bdcabdbababa
+ 2. abcdacabadab  as bdcabcbdbabd
+ 3. abcdacadadad  as bdcabcbababa
+part 14 15 16 19, colours 13 = d, 17 = a, 18 = b, 20 = d, 21 = d, 22 = c, ring 17 5 4 3 2 1 21 18 13 shows abcdabdbd: P6
+ 4. abcdadababad  as badcbcbababc
+ 5. abcdacababac  split ab | cd, k = 3, window
+     3 4                      abdcacababac  entry 4 (as abcdadababad)
+     5                        abcdbcababac  E bdcadadcbd
+     6                        abcdadababac  E dbcbcadddc
+ 6. abcdacabacac  split ab | cd, k = 4, tail family
+     5                        abcdbcabacac  E bdcadadcbd
+     6 10 12                  abcdadabadad  E dbcbcaddcb
+     6 10                     abcdadabadac  E dbcbcadddb
+     6                        abcdadabacac  E dbcbcadddb
+ 7. abcdacabadac  split ac | bd, k = 4, fan
+     2 3 4 5 6 7 8 9 10       adabcacdcbac  E adbdbccabd
+     4 5 6 7 8 9 10           abcbcacdcbac  E bdcadadbbd
+     8 9 10                   abcdacadcbac  E adcbdcdbbd
+     10                       abcdacababac  entry 5
+part 14 15 16 19, colours 13 = d, 17 = a, 18 = b, 20 = d, 21 = d, 22 = a, ring 17 5 4 3 2 1 21 18 13 shows abcdabdbd: P6
+ 8. abcdacabadad  as badcbdbabcbc
+ 9. abcdacadadab  as badcbdbcbcba
+10. abcdadadadad  as badcbcbcbcbc
+part 14 15 16 19, colours 13 = c, 17 = a, 18 = b, 20 = d, 21 = c, 22 = a, ring 17 5 4 3 2 1 21 18 13 shows abacdbcbc: P5
+11. abcdacacabab  as bdcabcbcbdbd
+part 14 15 16 19, colours 13 = d, 17 = a, 18 = b, 20 = c, 21 = d, 22 = a, ring 17 5 4 3 2 1 21 18 13 shows abcdabdbd: P6
+12. abcdacacacab  as badcbdbdbdba
+13. abcdacacadab  as badcbdbdbcba
+14. abcdacacadad  as badcbdbdbcbc
+15. abcdadadacac  split ac | bd, cases
+     if 4 ~ 6: swap D(5)
+        E cdbabadcbd: abcdcdadacac
+     if 2 ~ 6: swap D(3) u D(4)
+        E cdbdbaccbd: ababcdadacac
+     otherwise: swap D(6)
+        E adcbdcdbbd: abcdabadacac
+        E dbcbcadddb: abcdababacac
+place 1: 13 14 15 16 17 18 19 21 22, ring 9 10 11 12 1 2 3 4 5 6 7 20
+Q1 in place 1. ababacbdadac  R gives E dbcbcadddb abcdadacacac and entry 15 abcdadadacac
+Q2 in place 1. abacadcbacad  split ad | bc, k = 4, tail family
+     9                        abacadcbdcad  E cbdababdc
+     2 4 10                   acabadcbabad  E bdcdcabcb
+     2 10                     acacadcbabad  Q1 (as ababacbdadac)
+     10                       abacadcbabad  E bdcdcabbc
+part 13 14 15 16 17 18 19 21 22, colours 20 = d, ring 9 10 11 12 1 2 3 4 5 6 7 20 shows abacadcbacad: Q2
+16. abcdacacadac  as adcbacacabac
+17. abcdacadadac  as adcbacababac
+count
+15 pairs, 7 colourings, 1 (no word is missing), 27 lines, 6 lines of P5, P6: 56
+word by word: 201

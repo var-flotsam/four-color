@@ -67,8 +67,8 @@ table of sides settles some of them. "Long list" is the smallest number of lines
 - For 383 nothing shorter than the list of L012 was found; this one has the same two counts.
 - 7 more have complete derivations that are too long, **candidates** (section 5).
 - For 13 configurations no merge with added edges, safe or not, can lead to a proof by the rules used here (section 7).
-- **More may follow.** A second search at this ring size, with places and Rule R of L018, was running when this was written. Its results
-  are not in this text.
+- *Added:* a second search, with places and Rule R of L018, is in **section 11**. It brought 236 to 56 / 201 and, of ring sizes 10 and 11,
+  326 to 51 / 106, 368 to 53 / 148 and 567 to 57 / 93. It found nothing new within 60. Sections 1 to 10 are about the first search.
 
 ## 1. The method
 
@@ -588,3 +588,166 @@ mended.
 the smallest, and the unchecked numbers of searches. For 48,162,486 the log that is left lacks the configurations 236, 383 and 390, so this
 sum could not be confirmed; 48,219,100 is the sum in its log. Of 25 damaged derivations and libraries 24 were refused by the program here
 and by the reader's; the one accepted by both is true (in entry 14 of 236 a block may be named by another of its positions).
+
+## 11. A second search: four shorter derivations
+
+*Added later, 2026-12-28.* A second search used places and Rule R of L018 together with parts, case steps and tables of sides: for some
+configurations of ring size 12, and for those of ring sizes 9 to 11 that had a list above or near the limit. It gave four derivations within
+60 that are shorter by List than the known ones. **No configuration is new within 60.** That a derivation is shortest is not claimed, and
+nothing here is coverage. The other sections are left as they were; the table at the head and section 6 have 236 as the first search found it.
+
+<!-- BEGIN SECOND -->
+| Configuration | Ring | Merge; added edges | List | Word by word | Before | Places (lines on them) | Rule R | Rule R into a larger place | Case steps in the list | Case steps on a place |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 236 | 12 | {1, 5, 7, 9, 11}; 2–4 | **56** | 201 | 58 / 202 | 1 (2) | 1 |  | 1 |  |
+| 326 | 10 | {1, 5, 7}; 2–4, 7–9 | **51** | 106 | 53 / 107 | 1 (3) | 1 |  | 2 |  |
+| 368 | 11 | {1, 3, 8, 10}; 3–5, 3–6 | **53** | 148 | 60 / 154 | 3 (4) |  | 1 | 1 | 1 |
+| 567 | 10 | {1, 3, 9}, {4, 7}; none | **57** | 93 | 59 / 93 | 1 (3) |  |  | 2 |  |
+<!-- END SECOND -->
+
+"Before" is the shortest derivation of this draft (236) or of [L018](draft-L018-ring-11-and-shorter.md) (the other three), with the same
+reducer. **236** went from 58 to 56, **326** went from 53 to 51, **368** went from 60 to 53, **567** went from 59 to 57. Only for 368 is the
+gain more than two. By Word by word 567 stays the same. 326 also has a proof for a whole family by tables, Theorem 12 of
+[L022](draft-L022-more-rows-of-fives.md).
+
+**Reading.** One reader for 236 and one for the other three followed every line and both counts with a program written separately; no line
+and no count of the four was refuted. 368 was also followed by pencil, but for 12 of its 14 paths and the 97 words that extend. **Nobody has
+followed 236, 326 or 567 by pencil.** This section and its programs have been read by nobody but the writer.
+
+**The files.** `results/case_steps_second/configuration-236.txt` and so on, in the form of section 2. The two searches had a library each;
+here `results/case_steps_second/parts.txt` has 4 shapes with 6 lemmas and 14 lines for all four. For this two lemmas of 236 got new
+numbers, and nothing else was changed.
+
+**The forms, and why they are right.** Case steps as entries of the list are those of section 2. New is that places stand in the section
+"list", between the entries, that a line on a place can be a window, fan or tail family or a case step of any split (in the files of L018 it
+is a case step of ab | cd, a part or Rule R), and that places and Rule R are used at ring size 12. "Bad", "bad
+at μ", "above" and the cases (E), (K), (P), (T), (R) are those of Lemma 10 of [L021b](draft-L021b-foundation-for-lists.md); S₀ is K with
+its ring.
+
+- `place n: L, ring …` names a part L of K and the vertices around it in order. They may be ring vertices or vertices of K. This is a shape
+  Σₙ with a placing μₙ in S₀: position i goes to the i-th name. In 236 the place is K without one vertex, 20, and its ring again has 12
+  positions.
+- `Qm in place n. w …` says: w is bad at μₙ. A later line on the same place may use it. The proof is one of the next three.
+- *Swaps or cases on the ring of the place.* This is (K) for the shape Σₙ, with (E) for the words behind "E", whose colours are those of the
+  vertices of L in the order of their numbers. That a window, fan or tail family serves every pattern is Lemma 6 of L021; for cases see
+  Lemma 11 (a). All three splits occur.
+- `part …: Pk` *on a place.* This is (P) with Σₙ for Σ: the lemma holds at every placing.
+- `R gives … and …` is (R) with S₀ for Σ. The words named are *all* words above w on the ring of K; each extends or is an earlier entry.
+- `R in place j gives … and …` is (R) with Σⱼ for Σ. The part of place n must lie in that of place j; the words named are all words above w
+  on the ring of place j, and each extends to Σⱼ or is an earlier line on place j. L018 states Rule R for any larger piece, and so does
+  (R); its files for 26, 33 and 325 use it so already.
+- `part …: Qm` in the list is (P) with S₀ for Σ and a word that is bad at μₙ. So the part and its ring must be those of the place.
+- *No symmetry on a place.* A symmetry of Σₙ would change μₙ, and the line says something about μₙ only. Only a symmetry of the whole of
+  S₀ could be used, by (T); none is used here. Colours may be renamed everywhere.
+
+*The one use of a larger place,* Q3 of 368: place 2 is place 3 without 14. The word abacababdab gives the ring vertices 5 and 7 the colour a
+and 14 the colour b. The ring vertex 6 is a neighbour of all three and on the ring of place 3 only, so it is c or d. These are the two words
+named, and each extends to place 3.
+
+**Counts.** As in L018: a line on a place counts like a line on the ring of K, that is, one for each swap, for each result of a case step and
+for each word above with Rule R, and one for a part.
+
+**The conditions of Lemma 8 of L021b.** The sets J, as in section 3:
+
+<!-- BEGIN SETS SECOND -->
+| Configuration | Merge; added edges | Lists (draft, List) | Sets J of Lemma 8 |
+|---|---|---|---|
+| 236 | {1, 5, 7, 9, 11}; 2–4 | L023 56 | {1, 5, 7, 9, 11}: 14, 17, 18, 22; 2: 16, 19 |
+| 326 | {1, 5, 7}; 2–4, 7–9 | L023 51 | {1, 5, 7}: 11, 14, 16, 18; 2: 12, 13 |
+| 368 | {1, 3, 8, 10}; 3–5, 3–6 | L023 53 | {1, 3, 8, 10}: 12, 14, 16, 19 |
+| 567 | {1, 3, 9}, {4, 7}; none | L023 57 | {1, 3, 9}: 11, 16; {4, 7}: 12, 13, 14 |
+<!-- END SETS SECOND -->
+
+`src/check_foundation_lists.py` counts the 4 files of this section apart: 47 rows of paths, 2 tests for two unmerged ends, 396 allowed words,
+and 19 different parts for Rule P, each line an instance of Lemma 10 or 11. Lemmas 7 to 9 were also tested on 48 random triangulations, 24
+of them with ring vertices that share an image; these are tests, not proofs.
+
+**Seventeen shorter candidates that are not here.** For these the second search also found derivations that are shorter by List, all above
+60. **Their texts are not in the repository, and nothing here checks the last column;** it is copied by hand. The column "Known" is compared
+with the overview. Programs outside accepted the texts, a reader's program among them. The derivation of 242 with 79 / 169 was found after
+that reading; no person but the writer has read it.
+
+<!-- BEGIN ONLY COPIED -->
+| Configuration | Ring | Merge; added edges | Known: List / Word by word | Second search |
+|---|---|---|---|---|
+| 78 | 11 | {3, 5, 7, 9, 11}; none | 65 / 131 | 64 / 131 |
+| 333 | 11 | {1, 3, 6, 8}; 8–10 | 72 / 164 | 68 / 160 |
+| 363 | 11 | {1, 3, 8, 10}; 3–6, 4–6 | 84 / 174 | 72 / 163 |
+| 115 | 11 | {1, 3}, {6, 8}, {9, 11}; 3–5, 3–8 | 80 / 164 | 77 / 160 |
+| 28 | 10 | {1, 3, 9}; 3–5, 3–6, 3–7 | 80 / 138 | 79 / 138 |
+| 242 | 11 | {1, 6, 8, 10}; 1–3, 1–4 (second: {1, 6, 8, 10}, {3, 5}; none) | 92 / 180 | 79 / 169; 84 / 145 |
+| 569 | 11 | {1, 3, 6, 8}; 8–10 | 91 / 177 | 84 / 170 |
+| 9 | 10 | {4, 6, 8}; 1–3, 1–8, 1–9 | 102 / 140 | 93 / 130 |
+| 10 | 10 | {1, 9}, {4, 6}; 1–3, 1–6, 6–8 | 111 / 150 | 97 / 138 |
+| 34 | 10 | {1, 9}, {5, 7}; 1–7, 2–7, 3–7 | 119 / 171 | 103 / 160 |
+| 37 | 10 | {1, 3, 5, 9}; 6–8 | 129 / 155 | 111 / 144 |
+| 327 | 10 | {4, 7, 9}; 1–9, 2–9 | 140 / 187 | 115 / 165 |
+| 111 | 10 | {1, 3, 5}, {6, 8, 10}; none | 129 / 161 | 128 / 159 |
+| 35 | 10 | {5, 7, 9}; 1–9, 2–9, 3–9 | 141 / 200 | 129 / 190 |
+| 112 | 10 | {1, 3, 5}; 5–7, 5–8, 5–9 | 217 / 273 | 199 / 259 |
+| 328 | 10 | {4, 6}, {8, 10}; 2–6, 2–7, 2–10 | 210 / 254 | 204 / 245 |
+| 32 | 10 | {1, 6, 9}, {3, 5}; none | 266 / 279 | 238 / 253 |
+<!-- END ONLY COPIED -->
+
+By Word by word 28 and 78 only equal the known number. The reducer of 28 is that of [L015](draft-L015-ring-10.md), not the one of L018. In 9
+and 569 some words go back to the table of sides; how such a word counts is a rule made for the second search, not one of
+these drafts.
+
+**What was tried without gain.** The numbers are totals of a search program, which **nothing here checks**; they can be too low.
+
+<!-- BEGIN NOT IMPROVED -->
+| Configuration | First search | Its text | Second search |
+|---|---|---|---|
+| 177 | 56 | 57 / 193 | 55 |
+| 391 | 61 | 60 / 200 | 61 |
+| 393 | 61 | 60 / 200 | 65 |
+| 491 | 65 | 65 / 268 | 66 |
+| 98 | 72 | 72 / 178 | 72 |
+| 69 | 86 | 86 / 273 | 84 |
+| 508 | 96 | 96 / 295 | 102 |
+| 176 | 98 | 100 / 229 | 98 |
+| 376 | 98 | 98 / 233 | 99 |
+| 375 | 100 | 100 / 232 | 99 |
+| 175 | 101 |  | 102 |
+| 94 | 105 |  | 106 |
+| 389 | 108 |  | 108 |
+| 409 | 118 |  | 110 |
+| 388 | 111 |  | 112 |
+| 592 | not tried |  | 156 |
+| 407 | not tried |  | 196 |
+| 360 | not tried |  | 287 |
+| 451 | not tried |  | 489 |
+| 600 | not tried |  | 654 |
+| 577 | not tried |  | 853 |
+<!-- END NOT IMPROVED -->
+
+- 177 stays at 57 / 193: the 55 leaves out one pair of the paths and one line for a word that goes back to the table. Totals above those of
+  the first search mean only that the older derivation was not found again.
+- 69, 375 and 409 have a smaller total, still far above 60; no text was written.
+- The last six had a cheap search only. For 84 of the 104 configurations not tried in section 5, these six included, there are estimates,
+  for the other 20 not even these. None was searched to the end.
+- At ring sizes 9 to 11 the best totals without gain were: 583 49, 71 59, 329 59, 70 62, 26 67, 11 71, 572 71, 33 72, 117 81, 130 76, 13 83,
+  29 85; for 11, 13, 29 and 117 this is worse than what L018 has. For 202 (52, known 55), 622 (89) and 568 (110) the totals are smaller than
+  the known counts, but there is no text, and in the total for 202 pairs are missing that a text needs.
+
+**Failures on record.**
+
+1. The search used at ring size 12 failed a test: for 326 it found 58, where L018 has 53, and for 33 it found 80 at best, where L018 has 72. It was
+   then improved, and gave 51 and 72, but only for ring sizes 9 to 11. **So a total above 60 in the last table does not show that 60 is out
+   of reach.** For most configurations only the best known reducer was searched.
+2. The first runs let a result on a place that contradicts its surroundings count as settled. Checkers refuse such a line. The run that gave
+   236 came after this was mended.
+3. 177 was first given as 56 / 193. Two programs of the writer accepted it, because both had the same fault in counting; a reader found it.
+4. The first search for 242 had not used the best known reducer; this too was found by a reader.
+5. An integer program, tried on five configurations, improved nothing.
+6. The symmetries of K were handled wrongly twice at ring sizes 10 and 11: with them the totals for 326 were too low for any text, and
+   without them those for 11, 13 and 29 were far too high. Each was run again in the other way.
+7. For a short time three compute processes ran at once, against the rule of two. One queue of searches was lost without a message, and wide
+   searches planned for 115, 130, 333, 363 and 572 were not made.
+
+**Programs.** `python -m src.check_second_search` (with `src/second_lists.py`) checks every line of the four files, both counts, that nothing
+in them is without use, that no settled word lies in M, the tables of this section but for the numbers named above as unchecked, and the
+sentence on the four in L018. `python -m src.test_second_search` follows the files by the program of `src/test_ring11.py`, which shares no
+code with the checker, and the paths by the tools of `src/foundation_lists.py`, and changes single places of the files and of this section:
+1869 changes on 2026-12-28, all refused, 14 of them aimed at the lines on places and refused by both ways.
+`src/test_foundation_lists.py` makes 657 changes for these files; all are refused.

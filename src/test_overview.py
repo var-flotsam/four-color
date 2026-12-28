@@ -21,7 +21,7 @@ from collections import Counter
 from . import make_overview as mo
 from .make_overview import Rejected, collect, marked, need, numbers, table
 
-FOLDERS = ("added_edges", "case_steps", "case_steps_11", "case_steps_12", "case_tables")
+FOLDERS = ("added_edges", "case_steps", "case_steps_11", "case_steps_12", "case_steps_second", "case_tables")
 DISK = mo.read
 
 
@@ -69,11 +69,12 @@ def second_ways(rows) -> None:
             fans += 1
     need(fans == 6, "fans in L017:", fans)
 
-    # L018, third row of its head table: which configurations of ring size 10 are within the limit, and the smallest count
+    # L018, third row of its head table: which configurations of ring size 10 are within the limit, and the smallest count (L023 is later)
     row = marked("L018", "HEAD", "Which (List / Word by word)")[2]
     text = " ".join(row.values())
     said = {(int(i), int(n)) for i, n in re.findall(r"(\d+) \((\d+)\)", text)}
-    ten = {(r.index, n) for r in rows.values() if r.ring == 10 and r.lists for n in (r.best[0], r.best_word[1]) if n <= mo.LIMIT}
+    older = {r.index: [y for y in r.lists if y[2] != "L023"] for r in rows.values() if r.ring == 10}
+    ten = {(i, n) for i, some in older.items() if some for n in (min(y[0] for y in some), min(y[1] for y in some)) if n <= mo.LIMIT}
     need(said == ten, "L018, ring size 10:", sorted(said ^ ten))
 
     long = 0
@@ -133,7 +134,8 @@ def damage_tables(truth) -> None:
              ("L022", "COUNTS LONG", ("Theorem", "Members among the 633", "Lemmas")),
              ("L024", "COUNTS WORDS", ("Theorem", "Members among the 633", "Lemmas")),
              ("L024", "COUNTS LONG", ("Theorem", "Members among the 633", "Lemmas")),
-             ("L023", "HEAD", ("Configuration", "List", "Word by word")), ("L023", "NEAR", ("Configuration", "List", "Word by word")))
+             ("L023", "HEAD", ("Configuration", "List", "Word by word")), ("L023", "NEAR", ("Configuration", "List", "Word by word")),
+             ("L023", "SECOND", ("Configuration", "Ring", "List", "Word by word", "Before")))
     for name, mark, columns in reads:
         path = mo.draft_path(name)
         text = DISK(path)

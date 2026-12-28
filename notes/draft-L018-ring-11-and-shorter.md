@@ -59,6 +59,8 @@ L012 to L015; the two numbers of one configuration can belong to different deriv
 - **622** has here only a candidate with 100 / 156, but it is Fan(7): **the hand proof of the draft [L016](draft-L016-odd-fans.md) (Theorem
   O, for all odd fans) covers it.** That proof has no list, so neither count applies to it.
   (L016 is a draft too; this is not coverage in the sense of `lemmas/`.)
+- **Shorter since:** a second search, in section 11 of the later draft [L023](draft-L023-ring-12.md), has shorter derivations with the same
+  reducers for three configurations: 326 (51 / 106), 368 (53 / 148), 567 (57 / 93). The tables here keep the older ones.
 
 ## 1. The method
 

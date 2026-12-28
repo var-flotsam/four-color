@@ -1,19 +1,20 @@
 """Check the finite steps of the draft L021b (notes/draft-L021b-foundation-for-lists.md): the lists of L012, L015 and L018, the case
-tables of L014 and the lists of L023 (ring size 12, results/case_steps_12) rest on L021 and L021b.
+tables of L014 and the lists of L023 (ring size 12, results/case_steps_12, and the four of its section 11, results/case_steps_second)
+rest on L021 and L021b.
 
 Usage:
   python -m src.check_foundation_lists [part ...]     under a minute; without a name all parts in this order:
 
   lists      (K1) to (K5) for the 633 free completions, and each is a shape; all 125 files of L012, L014, L015 and L018 with a complete list or
-             case table, and then the 19 of L023: the rows of paths, the conditions of Lemma 7, the smallest sets J of Lemma 8, and every
+             case table, then the 19 of L023, then the 4 of its section 11: the rows of paths, the conditions of Lemma 7, the smallest sets J of Lemma 8, and every
              line and every allowed word by Lemmas 10 and 11
-  real       Lemmas 7, 8 and 9 on 480 random triangulations in which these configurations appear, and on 144 for L023 (tests, not proofs)
+  real       Lemmas 7, 8 and 9 on 480 random triangulations in which these configurations appear, on 144 for L023 and on 48 for its section 11 (tests, not proofs)
   passages   section 5: every quotation stands in the draft named, and no paragraph that names an old base is missing
   credit     the paragraph "Prior work": members of families of the outside repository, from notes/outside-families.md
-  text       the tables of the draft between the marks BEGIN and END, and the numbers in it; in L023 the table SETS and the numbers of
-             this program
+  text       the tables of the draft between the marks BEGIN and END, and the numbers in it; in L023 the tables SETS and SETS SECOND and the
+             numbers of this program
 
-The two groups are counted apart, so L021b keeps its numbers. Exit code 0 only if all is right. The tools are in src/foundation_lists.py. Only the generator of triangulations and the reader of the
+The three groups are counted apart, so L021b and sections 1 to 10 of L023 keep their numbers. Exit code 0 only if all is right. The tools are in src/foundation_lists.py. Only the generator of triangulations and the reader of the
 note are taken from src/foundation.py and src/check_foundation.py. The prose of the draft is read by no program, and Lemmas 7 to 12 are
 hand proofs.
 """
@@ -39,9 +40,12 @@ FOLDERS = (("added_edges", "added"), ("case_steps", "steps10"), ("case_steps_11"
            ("case_steps_11/steps", "steps11"))
 # the files of L023, counted apart; a further folder of lists of ring size 12 belongs here
 FOLDERS_12 = (("case_steps_12", "ring12"), ("case_steps_12/near", "near12"))
+# the four files of L023, section 11, with rings of size 10, 11 and 12, counted apart again
+FOLDERS_SECOND = (("case_steps_second", "second"),)
 TEXT_12 = REPO / "notes" / "draft-L023-ring-12.md"
 DRAFT = {"added_edges": "L012", "case_steps": "L015", "case_steps_11": "L018", "case_steps_11/near": "L018",
-         "case_steps_11/steps": "L018", "case_tables": "L014", "case_steps_12": "L023", "case_steps_12/near": "L023"}
+         "case_steps_11/steps": "L018", "case_tables": "L014", "case_steps_12": "L023", "case_steps_12/near": "L023",
+         "case_steps_second": "L023"}
 DRAFTS = ("L012", "L014", "L015", "L018")
 FOUND: dict = {}                    # what the parts compute for the draft; part_text compares
 
@@ -49,7 +53,7 @@ FOUND: dict = {}                    # what the parts compute for the draft; part
 # ------------------------------------------------------------------------------------------------ the files of the lists
 def libraries():
     out = {}
-    for d, k in FOLDERS + FOLDERS_12:
+    for d, k in FOLDERS + FOLDERS_12 + FOLDERS_SECOND:
         out[k] = T.read_library((RES / d / "parts.txt").read_text(encoding="utf-8"))[0]
     out["L013"] = T.read_library((RES / "added_edges/L013-parts.txt").read_text(encoding="utf-8"), out["added"])[0]
     return out
@@ -64,8 +68,8 @@ def files():
         yield "case_tables", None, f
 
 
-def files_12():
-    for d, k in FOLDERS_12:
+def files_12(folders=FOLDERS_12):
+    for d, k in folders:
         for f in sorted((RES / d).glob("configuration-*.txt")):
             yield d, k, f
 
@@ -241,8 +245,18 @@ def part_lists(C):
     FOUND["numbers 12"] = [f"all {total['files']} files", f"{total['rows']} rows of paths", f"{total['short']} files with at most {LIMIT} by List",
                            f"{total['short rows']} rows", f"{total['tests']} tests for two unmerged ends", f"{total['words']} allowed words",
                            f"{len(y['own'])} different parts", f"{total['short case steps']} case steps"]
-    # both groups against the overview
-    both = {i: have.get(i, []) + new.get(i, []) for i in {*have, *new}}
+    print("-- the files of L023, section 11")
+    z = survey(C, libs, files_12(FOLDERS_SECOND))
+    total, second = z["total"], z["have"]
+    need(total["sets J"] == total["files"] == total["short"] and not total["asks for more"] and not z["turns"] and not z["other"],
+         "L023, section 11: the sets J")
+    print(f"files, every line and every allowed word: {total['files']}, all with at most {LIMIT} by List, {total['rows']} rows, {total['tests']} tests for "
+          f"two unmerged ends, {total['words']} allowed words, {total['case steps']} case steps in a list")
+    FOUND["table SECOND"] = sets_table(z["table"])
+    FOUND["numbers SECOND"] = [f"the {total['files']} files of this section", f"{total['rows']} rows", f"{total['tests']} tests for two unmerged ends",
+                               f"{total['words']} allowed words", f"{len(z['own'])} different parts"]
+    # the groups against the overview
+    both = {i: have.get(i, []) + new.get(i, []) + second.get(i, []) for i in {*have, *new, *second}}
     need(set(both) == set(listed), f"the configurations of column D of the overview and of the files: {sorted(set(both) ^ set(listed))}")
     for number, z in listed.items():
         need(min(both[number])[0] == z[0] and z in both[number], f"the overview and the files differ for {number}")
@@ -459,6 +473,8 @@ def tests_on_triangulations(C, some):
 def part_real(C):
     tests_on_triangulations(C, files_12())
     FOUND["real 12"] = [f"on {N['triangulations']} random triangulations", f"{N['with a shared image']} of them with ring vertices that share an image"]
+    tests_on_triangulations(C, files_12(FOLDERS_SECOND))
+    FOUND["real SECOND"] = [f"on {N['triangulations']} random triangulations", f"{N['with a shared image']} of them with ring vertices that share an image"]
     tests_on_triangulations(C, files())
     FOUND["real"] = [f"on {N['triangulations']} random triangulations", f"{N['with a shared image']} of them with ring vertices that share an image",
                      f"for {N['parts placed']} placed parts, {N['parts with a shared image']} of them with a shared image",
@@ -545,7 +561,7 @@ def part_credit(_):
 
 
 def compare_text(text, found):
-    for name in ("SETS", "CREDIT"):
+    for name in ("SETS", "CREDIT", "SETS SECOND"):
         if name in found:
             need(marked(text, name) == found[name], f"text: the table {name}")
     t = flat(text)
@@ -562,13 +578,26 @@ def found_12():
     return {k.removesuffix(" 12"): v for k, v in FOUND.items() if k.endswith(" 12")}
 
 
+def found_second():
+    """The table stands between the marks SETS SECOND, since L023 has a table SETS already."""
+    return {"SETS SECOND" if k == "table SECOND" else k.removesuffix(" SECOND"): v for k, v in FOUND.items() if k.endswith(" SECOND")}
+
+
+def section_second(text):
+    """Section 11 of L023: its numbers are looked for there only."""
+    parts = re.split(r"^## 11\. .*$", text, flags=re.M)
+    need(len(parts) == 2, "text: section 11 of L023")
+    return re.split(r"^## ", parts[1], flags=re.M)[0]
+
+
 def part_text(C):
     for need_of, part in (("SETS", part_lists), ("real", part_real), ("CREDIT", part_credit)):
         if need_of not in FOUND:
             part(C)
     compare_text(TEXT.read_text(encoding="utf-8"), FOUND)
     compare_text(TEXT_12.read_text(encoding="utf-8"), found_12())
-    print("text: the tables SETS and CREDIT, the numbers and the names of files agree; in L023 the table SETS and the numbers")
+    compare_text(section_second(TEXT_12.read_text(encoding="utf-8")), found_second())
+    print("text: the tables SETS and CREDIT, the numbers and the names of files agree; in L023 the tables SETS and SETS SECOND and the numbers")
 
 
 PARTS = {"lists": part_lists, "real": part_real, "passages": part_passages, "credit": part_credit, "text": part_text}

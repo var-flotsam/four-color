@@ -336,8 +336,9 @@ them, and `src/check_foundation_lists.py` now covers them too. Two readers, the 
 went through all derivations with separate programs and refuted no derivation and no count; the second also
 followed those of 109 and 236 by pencil, and nobody has followed the other ten so. The corrections after
 that have been read by nobody but the writer. In `notes/overview-of-proofs.md` the seven join
-step 9; the order of the steps is the same. A second search at this ring size, with places and Rule R, was
-still running and may add lists. Nothing here is adopted or counted as coverage.
+step 9; the order of the steps is the same. A second search at this ring size, with places and Rule R, has
+ended since: it shortened 236 and found no other configuration within the limit (see `brief-33`). Nothing
+here is adopted or counted as coverage.
 
 It also adds the draft `notes/draft-L024-hub-takes-the-label.md`, a continuation of L022 with two new
 means: the hub may take the colour that all labels have (case R_L, with a hand proof), and a line may swap
@@ -355,6 +356,22 @@ no theorem and no table. The first, for an earlier form, found a hole in the cro
 the second read sections 1 to 3 and the lemmas of Theorems 1 to 5 by hand. The small corrections after that
 have been read by nobody but the writer, and nobody has followed a long table. In `notes/overview-of-proofs.md` the tables join step 12. Nothing here is adopted or counted as
 coverage.
+
+`brief-33` (2026-12-28, no brief was written) adds section 11 to `notes/draft-L023-ring-12.md`: the result
+of a second search, with places, Rule R, case steps, parts and tables of sides together. Four derivations
+are shorter by List than before: 236 (56 / 201, before 58 / 202), 326 (51 / 106, before 53 / 107), 368
+(53 / 148, before 60 / 154) and 567 (57 / 93, before 59 / 93). No configuration is new within 60. The files
+are in `results/case_steps_second/`; `notes/draft-L018-ring-11-and-shorter.md` points to them. The section
+ties each form of line to Lemma 10 of L021b. `src/check_second_search.py` with `src/second_lists.py` checks
+the files and the section, `src/test_second_search.py` follows them a second way and damages them, and
+`src/check_foundation_lists.py` covers them as a third group, counted apart. One reader each went through
+the four with a separate program and refuted no line and no count; 368 was followed by pencil for the most
+part, the other three were not. The section and the programs have been read by nobody but the writer. For 17
+candidates above 60 the section has only the counts of shorter derivations: their texts are not in the
+repository, and nothing here checks them. The same holds for the totals of the search where it gave
+no gain. The search failed a test at ring size 12, so these totals do not show that 60 is out of reach. In
+`notes/overview-of-proofs.md` the counts of the four are new; the configurations in each column and the
+order of the steps are the same. Nothing here is adopted or counted as coverage.
 
 ## Which kind of session
 

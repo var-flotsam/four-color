@@ -1,0 +1,23 @@
+shape S1, ring 6, A: 1 2 3 B 6; B: A 3 4 5 6
+P1. abacdb  split ad | bc, k = 3, window
+     3                        abdcdb  E ca
+     4                        ababdb  E dc
+     5                        abacab  E cd
+shape S2, ring 7, A: 1 2 3 B 7; B: A 3 4 C 7; C: B 4 5 6 7
+P2. ababcbc  part B C, colours A = d, ring A 3 4 5 6 7 shows dabcbc: P1 (as cbcdab, read 4 5 6 1 2 3)
+P3. abacadb  split ab | cd, k = 2, window
+     4                        abadadb  P2 (as dadabab, read 6 5 4 3 2 1 7)
+     5                        abacbdb  E cda
+shape S3, ring 8, A: 1 2 3 4 B 8; B: A 4 5 C 8; C: B 5 6 7 8
+P4. abcdbdbd  split ac | bd, k = 2, window
+     2                        adcdbdbd  E bac
+     3                        abadbdbd  E cac
+shape S4, ring 9, A: 1 2 3 4 B C 9; B: A 4 5 6 C; C: A B 6 D 9; D: C 6 7 8 9
+P5. abacdbcbc  split ac | bd, k = 3, window
+     2                        adacdbcbc  E bada
+     3 4                      abcadbcbc  E dcad
+     5 6                      abacbdcbc  E daba
+P6. abcdabdbd  split ac | bd, k = 3, fan
+     2                        adcdabdbd  E bcac
+     2 3 4                    adababdbd  E cdac
+     2 3 4 5 6 7 8 9          adabcdbdb  P5 (as abacdbcbc)

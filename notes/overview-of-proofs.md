@@ -97,10 +97,10 @@ the order of this page, from words to tables, and no verdict. Bold: at most 60.
 | 113 | 10 | D |  | L019 Theorem 3 | **47** (L015) | 89 (L015) |
 | 117 | 10 | E |  | L022 Theorem 13 | 76 (L018) | 140 (L018) |
 | 325 | 10 | D |  |  | **54** (L018) | 80 (L018) |
-| 326 | 10 | D |  | L022 Theorem 12 | **53** (L018) | 107 (L018) |
+| 326 | 10 | D |  | L022 Theorem 12 | **51** (L023) | 106 (L023) |
 | 329 | 10 | D |  | L019 Theorem 4 | **59** (L018) | 100 (L018) |
 | 344 | 10 | B | L019 Theorem 1 | L010 Theorem D [55] | **34** (L015) | 74 (L015) |
-| 567 | 10 | D |  |  | **59** (L018) | 93 (L018) |
+| 567 | 10 | D |  |  | **57** (L023) | 93 (L023) |
 | 17 | 11 | E |  | L022 Theorem 15 | 120 (L018) | 238 (L018) |
 | 18 | 11 | E |  | L022 Theorem 18 | 173 (L018) | 270 (L018) |
 | 21 | 11 | B | L010 Theorem A [17] |  | **32** (L018) | 98 (L018) |
@@ -118,7 +118,7 @@ the order of this page, from words to tables, and no verdict. Bold: at most 60.
 | 350 | 11 | B | L012 section 4 [26]; L024 Theorem 4 | L010 section 7 [58] | **34** (L018) | 99 (L018) |
 | 355 | 11 | D |  |  | **45** (L018) | 111 (L018) |
 | 363 | 11 | E |  | L024 Theorem 8 | 84 (L018) | 174 (L018) |
-| 368 | 11 | D |  |  | **60** (L018) | 154 (L018) |
+| 368 | 11 | D |  |  | **53** (L023) | 148 (L023) |
 | 405 | 11 | E |  | L019 Theorem 6 | 104 (L018) | 224 (L018) |
 | 424 | 11 | E |  | L022 Theorem 16 | 107 (L018) | 199 (L018) |
 | 425 | 11 | E |  | L022 Theorem 19 | 169 (L018) | 221 (L018) |
@@ -134,7 +134,7 @@ the order of this page, from words to tables, and no verdict. Bold: at most 60.
 | 173 | 12 | E |  | L024 Theorem 6 |  |  |
 | 174 | 12 | E |  | L024 Theorem 7 |  |  |
 | 177 | 12 | D |  |  | **57** (L023) | 193 (L023) |
-| 236 | 12 | D |  |  | **58** (L023) | 202 (L023) |
+| 236 | 12 | D |  |  | **56** (L023) | 201 (L023) |
 | 366 | 12 | E |  | L022 Theorem 14; L024 Theorem 14 |  |  |
 | 367 | 12 | E |  | L024 Theorem 15 |  |  |
 | 383 | 12 | C |  | L010 Theorem D [59] | **38** (L012) | 181 (L012) |
@@ -177,9 +177,9 @@ the order of this page, from words to tables, and no verdict. Bold: at most 60.
   of L018 had it). That is so for 57 configurations of ring size 11, the ones above and 17, 18, 405, 424, 425, for which section 3 gives
   the copied counts.
 - **Ring sizes 12 to 14:** 471 of 506 configurations have only a long list, of at least 224 lines, and at ring size 14 all have. At ring
-  size 12 L023 has 12 lists within 60 by List; its section 7 says for 13 configurations what its means cannot do. Its searches go on, so
-  more may come. For 457 of the 474 in column G the list itself is not in the repository, only its row in the table. (That each is
-  reducible is confirmed apart from this by our own checker, `results/stage1.csv`.)
+  size 12 L023 has 12 lists within 60 by List; its section 7 says for 13 configurations what its means cannot do. A second search (section
+  11) found none new within the limit. For 457 of the 474 in column G the list itself is not in the repository, only its row in the table.
+  (That each is reducible is confirmed apart from this by our own checker, `results/stage1.csv`.)
 - **Resting on one kind only:** 70, 107, 108, 396, 622 have a proof in words but neither a short list nor an adopted lemma; 13, 17, 18,
   78, 94, 117, 130, 173, 174, 220, 333, 363, 366, 367, 385, 386, 405, 409, 424, 425, 482, 485, 491, 492, 572, 633 have only a family by
   cases (and for some a candidate).
@@ -220,7 +220,7 @@ Readers are counted besides the writer; the column is shortened by hand from the
 | L021b | L021 | L021 | (2.1) | continues L021 for the lists of L012, L015 and L018 and the case tables of L014 | Two, line by line, with programs of their own for the lists within 60; the second read the proof of Lemma 7 as mended and followed three lists by pencil. The five corrections after that are unread. |
 | L022, Theorems 1 and 4 to 6 | L021 | L021 | (2.1) |  | Two, the first for an earlier form. The second read the general sections and Theorems 1 to 6 with all their lemmas by hand, and left the long lists of fronts and part of the colourings and paths to programs of his own. The seven corrections after that are unread. What L024 changed there is unread as well. The tables of Theorems 12 to 19 have been followed by nobody. |
 | L022, Theorems 2, 3 and 12 to 19 | L021b, L021 | L021, L021b | (2.1) | Lemmas 7 and 8 of L021b | see above |
-| L023, by L021b | L021b, L021, L012, L015, L018, L010 | L010, L012, L015, L018, L021, L021b | (2.1) | the derivations; of L012, L015 and L018 the terms, the form of the files and the ways to count, of L010 the terms. Sections 4 and 7 keep L004 and section 8 of L015 | Two, the first for an earlier form, both with separate programs for all derivations; the second followed 109 and 236 by pencil, nobody the other ten. The corrections after that are unread. |
+| L023, by L021b | L021b, L021, L012, L015, L018, L010 | L010, L012, L015, L018, L021, L021b | (2.1) | the derivations; of L012, L015 and L018 the terms, the form of the files and the ways to count, of L010 the terms. Sections 4 and 7 keep L004 and section 8 of L015 | Two, the first for an earlier form, both with separate programs for all derivations; the second followed 109 and 236 by pencil, nobody the other ten. The corrections after that are unread. Of the four lists of section 11 one reader each, with a program; 368 mostly by pencil. |
 | L024 | L021b, L021, L022 | L021, L021b, L022 | (2.1) | the rows, Row Lemma, Lemma P, Lemma N on a new vertex, lines and crossing test of L022; Lemma 7 of L021b | Two, the first for an earlier form; the hole that this reader found in the crossing test is mended. The second read sections 1 to 3 and all lemmas of Theorems 1 to 5 by hand, but left the fronts that always extend, and part of the repeated results and pairs, to programs. The corrections after that are unread. The tables of Theorems 6 to 19 have been followed by nobody. |
 
 ## 6. A proposal for the order of adoption
@@ -239,7 +239,7 @@ step before has, which would have to be read and adopted first.
 | 6 | **L014, Theorem T**: a seven with a triangle behind it | 70, 71, 72, 107, 108 | none | 34 to 50 things to check, by the rule of L011 | one argument for 9 configurations. By this count it is shorter than L010 for 45, 46, and *not* shorter than L010 and L011 for 92, 93, 107, 108 |
 | 7 | **L011, Theorems E, F, G** | 105, 396 | none | 22 to 46 things to check, by its own count | F is needed only if Theorem T is not taken |
 | 8 | **L012**: section 4 in words, and lists within 60 word by word | 3, 4, 25, 349 | L021b | 22 to 26 things to check, by its own count; L021b: 6 lemmas, 29 thousand characters | the first step with added edges and parts. L021b, the continuation of L021, stands in place of L004, L007, L008 and (3.3); two readers. Neither proved the arguments in words of L012 again |
-| 9 | **Lists within 60 by List only**: L012, L015, L018, L023 | 6, 7, 14, 30, 31, 109, 113, 134, 177, 202, 236, 325, 326, 329, 355, 368, 390, 391, 392, 393, 567, 583 | none | up to 60 by List, more word by word | the same foundation; whether List is enough has to be decided first. 109, 177, 236, 390, 391, 392, 393 come from L023 (ring size 12), where a reader has followed 109 and 236 by pencil and nobody the others; they can stand apart |
+| 9 | **Lists within 60 by List only**: L012, L015, L018, L023 | 6, 7, 14, 30, 31, 109, 113, 134, 177, 202, 236, 325, 326, 329, 355, 368, 390, 391, 392, 393, 567, 583 | none | up to 60 by List, more word by word | the same foundation; whether List is enough has to be decided first. 109, 177, 236, 368, 390, 391, 392, 393, 567 come from L023 (326, 368 and 567 from its section 11, which shortens 236 too); by pencil readers followed 109, 368 and the older list of 236, nobody the others; they can stand apart |
 | 10 | **L020**, and **L019, Theorems 2 to 5** | 572, 633 | none | L020: 34 rows, 264 lines; L019: 116 lemmas with 243 lines | they rest on little (L016, L004), but no person has gone through all the cases; L020 rather than L017, because it has fewer cases (476 lines there) |
 | 11 | **L019, Theorem 6** | 405 | none | 171 lemmas with 366 lines | very long for one configuration |
 | 12 | **L022, Theorems 12 to 19**, and **L024, Theorems 6 to 19** | 13, 17, 18, 78, 94, 117, 130, 173, 174, 220, 333, 363, 366, 367, 385, 386, 409, 424, 425, 482, 485, 491, 492 | none | L022: 1082 lemmas with 2611 lines; L024: 1078 lemmas with 2621 lines | the only tables for these; nobody has followed one, not even the writer. They can be left aside until somebody finds shorter ones |

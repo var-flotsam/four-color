@@ -438,11 +438,8 @@ def check_words(disc: Disc, words: list[str], lines, left) -> tuple[int, int]:
     return len(done), colourings
 
 
-def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool | None = None, paths=check_paths,
-                step=check_step) -> dict:
-    """Everything in a file. Returns the numbers for the table. candidate: is it said to have more than LIMIT things to
-    check? If this is not given, the lists CANDIDATES of L012 decide. paths: the check of the section "paths". step: the check
-    of one Kempe step of the list."""
+def check_front(c: Config, p: Proof, paths=check_paths) -> dict:
+    """Everything in a file before the list: neighbours, merge, paths, conditions, words. Used by src/second_lists.py too."""
     r, s = c.r, p.sections
     need(p.ring == r >= 6, "ring", str(p.index))
     lists = read_lists(s["neighbours"])
@@ -459,6 +456,17 @@ def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool |
     words = sorted(allowed_words(r, p.merge, p.edges))
     left = [w for ln in s["left over"] for w in ln.split()]
     extending, colourings = check_words(disc, words, s["words"], left)
+    return {"disc": disc, "tests_b": tests_b, "words": words, "left": left, "extending": extending, "colourings": colourings}
+
+
+def check_proof(c: Config, p: Proof, lemmas: dict[str, Lemma], candidate: bool | None = None, paths=check_paths,
+                step=check_step) -> dict:
+    """Everything in a file. Returns the numbers for the table. candidate: is it said to have more than LIMIT things to
+    check? If this is not given, the lists CANDIDATES of L012 decide. paths: the check of the section "paths". step: the check
+    of one Kempe step of the list."""
+    r, s = c.r, p.sections
+    front = check_front(c, p, paths)
+    disc, tests_b, words, left, extending, colourings = (front[k] for k in ("disc", "tests_b", "words", "left", "extending", "colourings"))
 
     earlier: dict[str, str] = {}
     settled, used = set(), set()

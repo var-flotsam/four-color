@@ -6,7 +6,8 @@ Usage: python -m src.test_foundation_lists [show]       (under a minute; exit co
 Rule R, turned places, lines by symmetry, tables of sides. 2. The sets J, the shapes, sets of vertices with two walks around them. 3. Single
 conditions of the tools, for paths, places and readings, that no change of a file shows. 4. The quotations in section 5 of the draft L021b.
 5. Its tables and numbers. The files on disk are not touched. Twelve changes of a list are true and are accepted; with "show" they are printed.
-6. The same for the files, the libraries, the table and the numbers of L023, counted apart; three changes there are true.
+6. The same for the files, the libraries, the table and the numbers of L023, counted apart; three changes there are true. 7. The same for the
+four files of L023, section 11, again apart, with the swaps and case steps on places.
 """
 from __future__ import annotations
 
@@ -28,6 +29,9 @@ MAY = {"row left out": 10, "two unmerged ends: the other end": 2, "passages: a q
 # The lists of L023: one such row (177: 5, 8) and one such end (392: 8-12), and one colour outside a part that can be another one as well
 # (93: 21 = d in place of c; its neighbours in K have the colours a and b, and those on the ring too).
 MAY_12 = {"row left out": 1, "two unmerged ends: the other end": 1, "Rule P: a colour": 1}
+
+# The four of section 11.
+MAY_SECOND: dict = {}
 
 
 def refused(kind, where, f, wanted=None):
@@ -288,17 +292,16 @@ def text(C, rng):
                                                                            Ch.FOUND), "does not exist")
 
 
-def text_12(rng):
-    """The table and the numbers of L023, section 3."""
-    whole, found = Ch.TEXT_12.read_text(encoding="utf-8"), Ch.found_12()
-    part = Ch.marked(whole, "SETS")
+def text_12(rng, whole, found, name="SETS"):
+    """The table and the numbers of L023, section 3 or section 11."""
+    part = Ch.marked(whole, name)
     rows = part.split("\n")
     for i, row in enumerate(rows):
         put = lambda new: whole.replace(part, "\n".join(rows[:i] + new + rows[i + 1:]))
-        refused("text: a row less", row, lambda: Ch.compare_text(put([]), found), "SETS")
+        refused("text: a row less", row, lambda: Ch.compare_text(put([]), found), name)
         for m in rng.sample(there := list(re.finditer(r"\d", row)), min(3, len(there))):
             new = row[:m.start()] + str((int(m[0]) + 1) % 10) + row[m.end():]
-            refused("text: a digit", row, lambda: Ch.compare_text(put([new]), found), "SETS")
+            refused("text: a digit", row, lambda: Ch.compare_text(put([new]), found), name)
     t = Ch.flat(whole)
     for kind in ("numbers", "real"):
         for want in found[kind]:
@@ -323,8 +326,9 @@ def outcome(may, show):
 def main(show):
     C, rng = T.configurations(), random.Random(7)
     every = Ch.libraries()
-    new = {k for _, k in Ch.FOLDERS_12}
-    libs, libs_12 = ({k: v for k, v in every.items() if (k in new) == b} for b in (False, True))
+    ours = [{k for _, k in x} for x in (Ch.FOLDERS_12, Ch.FOLDERS_SECOND)]
+    libs_12, libs_second = ({k: v for k, v in every.items() if k in x} for x in ours)
+    libs = {k: v for k, v in every.items() if k not in ours[0] | ours[1]}
     try:
         files = list(Ch.files())
         lists(C, every, rng, files), conditions(C, every, files), shapes(C, libs, rng), walks(C), passages(), text(C, rng)
@@ -336,15 +340,24 @@ def main(show):
             bad = True
         done.clear(), accepted.clear()
         files = list(Ch.files_12())
-        lists(C, every, rng, files), foreign_facts(C, every, files), shapes(C, libs_12, rng), text_12(rng)
+        lists(C, every, rng, files), foreign_facts(C, every, files), shapes(C, libs_12, rng)
+        whole = Ch.TEXT_12.read_text(encoding="utf-8")
+        text_12(rng, whole, Ch.found_12())
         print("== L023")
         bad |= outcome(MAY_12, show)
+        n_12, tests_12 = sum(map(len, accepted.values())), sum(done.values())
+        done.clear(), accepted.clear()
+        files = list(Ch.files_12(Ch.FOLDERS_SECOND))
+        lists(C, every, rng, files), foreign_facts(C, every, files), shapes(C, libs_second, rng)
+        text_12(rng, Ch.section_second(whole), Ch.found_second(), "SETS SECOND")
+        print("== L023, section 11")
+        bad |= outcome(MAY_SECOND, show)
     except Refused as e:
         print("FAILED:", e)
         return 1
-    n_12 = sum(map(len, accepted.values()))
-    print(f"{tests} tests and {sum(done.values())} for L023, " +
-          ("NOT all as expected" if bad else f"all as expected; {n} and {n_12} changes accepted, as listed in MAY and MAY_12"))
+    n_2 = sum(map(len, accepted.values()))
+    print(f"{tests} tests, {tests_12} for L023 and {sum(done.values())} for its section 11, " + ("NOT all as expected" if bad else
+          f"all as expected; {n}, {n_12} and {n_2} changes accepted, as listed in MAY, MAY_12 and MAY_SECOND"))
     return int(bad)
 
 

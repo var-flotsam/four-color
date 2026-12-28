@@ -675,7 +675,7 @@ def check_reason(book, where, w, reason, renamed=None, read=None):
 SWAP = r" {5}(\d+(?: \d+)*) +([abcd]+)  " + REASON + r"(?: \(as ([abcd]+)(?:, read ([\d ]+))?\))?"
 
 
-def check_list_step(book, w, split, k, lines):
+def check_list_step(book, w, split, k, lines, where=None):
     """A split and swaps (window, fan, tail family): for every pattern one of them is at a union of blocks."""
     need(split in SPLITS, f"split {split}")
     first = SPLITS[split]
@@ -687,7 +687,7 @@ def check_list_step(book, w, split, k, lines):
         need(m, f"format: {line!r}")
         places = frozenset(numbers(m[1]))
         need(swap(w, first, places) == m[2], f"{w}: the swap at {m[1]} does not give {m[2]}")
-        check_reason(book, None, m[2], m[3], m[4], numbers(m[5]))
+        check_reason(book, where, m[2], m[3], m[4], numbers(m[5]))
         swaps.append(places)
     for b in blocks(w, first):
         need(any(all(x <= s or not x & s for x in b) for s in swaps), f"{w}: a pattern without a swap")
@@ -963,6 +963,32 @@ def settle_by_cells(book, cut, sides, w, cache):
     return False
 
 
+def on_place(book, S, line, body):
+    """A line "place k" or "Qn in place k", with the indented lines under it. False for any other line."""
+    if m := re.fullmatch(r"place (\d+): ([\d ]+), ring ([\d ]+)", line):
+        need(int(m[1]) not in book.places and not body, line)
+        book.places[int(m[1])] = own_shape(S, m[2].split(), [token(S, x) for x in m[3].split()])
+    elif m := re.fullmatch(r"([PQ]\d+) in place (\d+)\. ([abcd]+)(?:  (.*))?", line):
+        k = int(m[2])
+        shape, mu = book.places[k]
+        need(m[1] not in book.local, line)
+        if m[4] and m[4].startswith("R "):
+            need(is_word(m[3]) and len(m[3]) == shape.q and not body, line)
+            check_R(book, k, m[3], m[4])
+        elif m[4] and m[4].startswith("part "):
+            need(not body, line)
+            apply_part(shape, read_part(book, m[4], shape, mu), m[3])
+        elif n := re.fullmatch(r"split (.. \| ..), (?:k = (\d+), (?:window|fan|tail family)|cases)", m[4] or "split ab | cd, cases"):
+            if n[2]:
+                check_list_step(book, m[3], n[1], n[2], body, k)
+            else:
+                check_case_step(book, k, [m[3]], body, n[1])
+        book.local[m[1]] = (k, standard(m[3]))
+    else:
+        return False
+    return True
+
+
 def check_file(text, c, library):
     """The whole list.  Returns (book, number of allowed words); every allowed word is shown to be bad for S0."""
     sec = sections(text)
@@ -992,8 +1018,21 @@ def check_file(text, c, library):
                 check_case_step(book, None, [w], body, split)
                 book.cases += 1
             book.main[name] = {standard(w)}
+    listed, spots = [], []                          # the lines on places can stand in the list too (L023, section 11)
     for line in sec.get("list", []):
-        if line.startswith("part "):
+        if line.startswith("place ") or re.match(r"Q\d+ in place ", line):
+            listed.append((line, []))
+            spots.append(listed[-1])
+        elif spots and listed[-1] is spots[-1] and line.startswith("     "):
+            listed[-1][1].append(line)
+        else:
+            listed.append((line, None))
+    for line, body in listed:
+        if body is not None:
+            finish()
+            pending = rule = None
+            need(on_place(book, S, line, body), f"format: {line!r}")
+        elif line.startswith("part "):
             finish()
             pending = None
             rule = read_part(book, line, S, same)
@@ -1022,23 +1061,9 @@ def check_file(text, c, library):
         while i < len(lines) and lines[i].startswith("     "):
             body.append(lines[i])
             i += 1
-        if m := re.fullmatch(r"place (\d+): ([\d ]+), ring ([\d ]+)", line):
-            need(int(m[1]) not in book.places and not body, line)
-            book.places[int(m[1])] = own_shape(S, m[2].split(), [token(S, x) for x in m[3].split()])
-        elif m := re.fullmatch(r"([PQ]\d+) in place (\d+)\. ([abcd]+)(?:  (.*))?", line):
-            k = int(m[2])
-            shape, mu = book.places[k]
-            need(m[1] not in book.local, line)
-            if m[4] and m[4].startswith("R "):
-                need(is_word(m[3]) and len(m[3]) == shape.q and not body, line)
-                check_R(book, k, m[3], m[4])
-            elif m[4]:
-                need(not body, line)
-                apply_part(shape, read_part(book, m[4], shape, mu), m[3])
-            else:
-                check_case_step(book, k, [m[3]], body)
-            book.local[m[1]] = (k, standard(m[3]))
-        elif m := re.fullmatch(r"(part \d+)\. (.*)", line):
+        if on_place(book, S, line, body):
+            continue
+        if m := re.fullmatch(r"(part \d+)\. (.*)", line):
             need(m[1] not in book.main, line)
             rule = read_part(book, "part " + m[2], S, same)
             words = set()
