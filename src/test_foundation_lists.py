@@ -20,6 +20,7 @@ from itertools import combinations
 from src import check_foundation_lists as Ch
 from src import foundation_lists as T
 from src.foundation import Refused, need
+from src.test_foundation import SEPARATED
 
 done, accepted = Counter(), {}
 
@@ -167,6 +168,7 @@ def one_list(C, libs, rng, d, k, name, text):
 
 def conditions(C, libs, files):
     """Conditions of the tools that no file shows, each by itself, on the first cases that there are."""
+    refused("completion: a triangle of K with vertices inside", 0, lambda: T.check_completion(T.Conf(0, 6, SEPARATED)), r"K3: the triangle \(7, 8, 9\)")
     # paths: a ring vertex whose image differs from that of one end only (C4); two ring vertices without a common neighbour (both)
     for kind, edges, name, limit in (("C4", 3, "path: a ring vertex that differs from one end only", 200),
                                      ("C4", 4, "path: two ring vertices without a common neighbour, C4", 100),

@@ -188,15 +188,16 @@ the order of this page, from words to tables, and no verdict. Bold: at most 60.
 
 L004 is the only adopted lemma that the drafts use as a foundation. "All behind" is computed from the drafts named. (2.1): a minimal
 counterexample is an internally 6-connected triangulation; (3.3): a configuration that appears has a projection. Both are statements of
-RSST, as L004 quotes them. **No draft opened the paper**, so one comparison of these statements and of the definitions with it serves all.
-Readers are counted besides the writer; the column is shortened by hand from the paragraphs "Reading".
+RSST, as L004 quotes them. **No draft opened the paper** when it was written. Automated readers compared these statements and the
+definitions with it on 2026-12-28; no person has, as far as we know. Readers are counted besides the writer; the column is shortened by
+hand from the paragraphs "Reading".
 
 | Draft | Names | All drafts behind | RSST | Remark | Readers, and what is unread |
 |---|---|---|---|---|---|
 | L007 | L004 | none | (2.1) (3.3) |  | Two for the first version, one for the new parts, others for the certificates. Later additions (ring size 14, numbers) are not reviewed. |
 | L008 | L007 | L007 | (2.1) (3.3) |  | Three, then once more, then a further one for the repairs. Four insertions were left unread; by L012 its second reader has read them since. |
-| L009 | L004 | none | (2.1) (3.3) | definitions of RSST from memory | One. The definitions of RSST, given from memory, have to be compared with the paper. |
-| L010 | L004, L007 | L007 | (2.1) (3.3) | definitions of RSST from memory | One for an earlier version, a second for the whole text. The proofs for odd d after Theorems A and B are newer; the wording of the corrections is unread. Section 9 is by the second reader. |
+| L009 | L004 | none | (2.1) (3.3) | definitions of RSST written out | One. |
+| L010 | L004, L007 | L007 | (2.1) (3.3) | definitions of RSST written out | One for an earlier version, a second for the whole text. The proofs for odd d after Theorems A and B are newer; the wording of the corrections is unread. Section 9 is by the second reader. |
 | L010, by its section 9 | L004, L009 | L009 | (2.1) (3.3) | the proofs of section 9 are by hand and checked by no program | see above |
 | L010, by L021 | L021 | L021 | (2.1) | sections 2 to 7 of L010 stay word for word | see above |
 | L011 | L004, L007, L010 | L007, L010 | (2.1) (3.3) | section 1 of L010 only | One for an earlier version, a second for the whole text. The wording of the corrections is unread. |
@@ -233,7 +234,7 @@ step before has, which would have to be read and adopted first.
 |---|---|---|---|---|---|
 | 1 | **L016, Theorem O**: all odd fans | 324, 622 | none | 14 lemmas; 33 thousand characters | rests on least: one statement of RSST and no other text; two readers for its source, a third for all |
 | 2 | **L009**: wheels of sixes and pairs of fives | 100 | none | one Kempe step; 26 thousand characters | no draft behind it, and a short text; one reader |
-| 3 | **L019, Theorem 1**: HexTail, even hub | 344 | none | 5 lemmas with 11 lines; 28 thousand characters | 7 of these thousand are the theorem itself, the rest are general sections that step 10 needs too; the second reader of L019 did all of it by hand |
+| 3 | **L019, Theorem 1**: HexTail, even hub | 344 | none | 5 lemmas with 11 lines; 29 thousand characters | 7 of these thousand are the theorem itself, the rest are general sections that step 10 needs too; the second reader of L019 did all of it by hand |
 | 4 | **L010 in words**: Theorems A, B, C without lists | 21, 82, 92, 93 | L021 | 17 to 30 things to check, by its own count; L021: 6 lemmas, 24 thousand characters | with L021 in place of L004, L007 and (3.3). **L021 is the foundation of steps 4 to 9,** so it has to be read first; two readers, the second for the present wording |
 | 5 | **L010 with short lists** | 12, 24, 27, 38, 45, 46, 48, 350, 383 | none | 27 to 59 things to check, by its own count | the same foundation; the lists are tables |
 | 6 | **L014, Theorem T**: a seven with a triangle behind it | 70, 71, 72, 107, 108 | none | 34 to 50 things to check, by the rule of L011 | one argument for 9 configurations. By this count it is shorter than L010 for 45, 46, and *not* shorter than L010 and L011 for 92, 93, 107, 108 |
@@ -246,16 +247,15 @@ step before has, which would have to be read and adopted first.
 
 **Are L016 and Theorem 1 of L019 the strongest?** L016: yes, by what it rests on (neither L004 nor (3.3); so do L017 and L020 through it,
 and steps 4 to 9 with L021 and L021b) and by its readers. Theorem 1 of L019: only after L016. Its Lemma K is Lemma 3 of L016, and it
-brings only 344. **L009 is as strong as Theorem 1:** it needs no draft and is shorter than both, but it has had one reader, gives
-definitions of RSST from memory, and brings only 100; it can stand anywhere among the three. **For steps 1 and 3 there is one text in the
-form of a lemma,** `notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; two readers of its first form, a third
-of the mended one). **For what steps 4 to 7 bring there is another,** `notes/proposed-lemma-short-walks.md` (a proposal, not adopted; two
-readers of its first form, a third of sections 1 to 8 and 15 of the mended one, a fourth of sections 9 to 14, with the lists partly by
-program only; the last corrections are unread): the 20 configurations of these steps, and 344 of step 3, in three parts, the first of
-which stands alone.
+brings only 344. **L009 is as strong as Theorem 1:** it needs no draft and is shorter than both, but it has had one reader and brings only
+100; it can stand anywhere among the three. **For steps 1 and 3 there is one text in the form of a lemma,**
+`notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; two readers of its first form, two of the mended one; the
+last corrections are unread). **For what steps 4 to 7 bring there is another,** `notes/proposed-lemma-short-walks.md` (a proposal, not
+adopted; two readers of its first form, three for parts of the mended one, the lists partly by program only; the last corrections are
+unread): the 20 configurations of these steps, and 344 of step 3, in three parts, the first of which stands alone.
 
-- *Before any step:* compare (2.1), (3.3) and the definitions with the paper of RSST, once for all. And let someone read the passages that
-  are unread since the last corrections (section 5).
+- *Before any step:* a person should compare (2.1), (3.3), (3.4) and the definitions with the paper of RSST, once for all, and read what
+  is unread since the last corrections (section 5).
 - *What L021 and L021b change.* Steps 4 to 9 rest on (2.1), L021 and, for 8 and 9, L021b, besides the drafts named there; so does step 12.
   **So no step needs L007 or L008,** and (3.3) is needed only at 2, 3, 10 and 11, through L004. L013, which is in no step, still names
   L007 and L008. Without the two texts the ways of section 5 remain: section 9 of L010 for steps 4 and 5, L007 for 6 and 7, L007 and L008

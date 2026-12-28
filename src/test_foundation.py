@@ -21,6 +21,13 @@ from src.foundation import (Conf, Extends, Refused, Sphere, all_blocks, arcs, bl
 
 DONE = {}
 
+# An icosahedron with one region, 7 8 9, taken as the outer one, and a ring of six around it. (K1), (K2), (K4) and (K5) hold, but the
+# triangle 7 8 9 has the other nine vertices inside, so (K3) is false.
+SEPARATED = {1: [2, 7, 9, 6], 2: [3, 7, 1], 3: [4, 8, 7, 2], 4: [5, 8, 3], 5: [6, 9, 8, 4], 6: [1, 9, 5], 7: [1, 2, 3, 8, 12, 11, 10, 9],
+             8: [17, 12, 7, 3, 4, 5, 9, 13], 9: [5, 6, 1, 7, 10, 14, 13, 8], 10: [11, 15, 14, 9, 7], 11: [12, 16, 15, 10, 7], 12: [8, 17, 16, 11, 7],
+             13: [14, 18, 17, 8, 9], 14: [10, 15, 18, 13, 9], 15: [11, 16, 18, 14, 10], 16: [12, 17, 18, 15, 11], 17: [8, 13, 18, 16, 12],
+             18: [15, 16, 17, 13, 14]}
+
 
 def refused(kind, words, f, *args):
     try:
@@ -39,6 +46,7 @@ def damaged(c, change):
 
 
 def completions(D):
+    refused("completion: a triangle of K with vertices inside", "K3: the triangle 7 8 9", check_completion, Conf(6, SEPARATED))
     for i in F.COVERED:
         c = D[i]
         for x in c.K:

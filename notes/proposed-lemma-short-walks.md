@@ -10,12 +10,16 @@ formalized). The mathematics was read in earlier texts, see "Record". Two reader
 this text and found no false step; it was mended after that, see "Corrected after two readings". A third has gone
 through sections 1 to 8 and 15 of the mended form and found no false theorem; it was mended again, see "Corrected after
 a third reading". A fourth has gone through sections 9 to 14, the lists partly by program only, and found no false
-theorem, rule or line; five wordings were mended, see "Corrected after a fourth reading". The last corrections have been
-read by nobody but their writer.
+theorem, rule or line; five wordings were mended, see "Corrected after a fourth reading". Since then a fifth has gone
+through Part I again, and others have compared the definitions and (2.1) with RSST's paper, see "Corrected after a fifth
+reading and a comparison with the paper". No theorem and no case had to be changed. The last corrections have been read
+by nobody but their writer. **All these readers were automated. No person has read this text yet, as far as we know.**
 
 **What it rests on.** The statement (2.1) of Robertson, Sanders, Seymour and Thomas (RSST), *The Four-Colour Theorem*,
-J. Combin. Theory Ser. B 70 (1997), quoted as (∗) in section 1; their definitions, as sections 1 and 2 give them; and
-the usual facts about curves in the plane. Everything else is proved here.
+J. Combin. Theory Ser. B 70 (1997), 2–44, quoted as (∗) in section 1; their definitions, as sections 1 and 2 give them;
+and the usual facts about curves in the plane. Everything else is proved here. Page numbers are those printed in the
+authors' copy, 1 to 42, not those of the journal. (2.1) stands on p. 4 without a full proof: the paper refers to the
+literature and to its own (6.5).
 
 **Three parts.** Part I is the foundation, one configuration in full, and one theorem that settles nine. It can be read
 and adopted by itself. Parts II and III use Part I only, not each other.
@@ -38,10 +42,12 @@ drawn so. A *minimal counterexample* T is a plane graph without *loops* (edges f
 4-colouring and has as few vertices plus edges as possible. The Four Colour Theorem says that there is none.
 
 A *configuration* is a small plane graph with a degree given for each of its vertices, and it *appears* in T if T
-contains it with these degrees. Section 2 says this exactly. The numbers are those of RSST's list of 633. In Theorems 2
-to 4 a *row of m vertices* consists of m consecutive neighbours of one vertex h; they are sixes and *pairs* of
-neighbouring fives, in any order, and a pair counts as two vertices. Theorem 2 speaks of two kinds of configurations,
-both described in section 8.
+contains it with these degrees. Section 2 says this exactly. The numbers are the places in RSST's file of the 633,
+`data/rsst/unavoidable.conf`. (The paper names a configuration by page, row and column of its Appendix, p. 5, and says
+on p. 12 that one may take the file as the definition and the Appendix as an illustration.) In Theorems 2 to 4 a *row of
+m vertices* consists of m consecutive neighbours of one vertex h; they are sixes and *pairs* of neighbouring fives, in
+any order, and a pair counts as two vertices. Theorem 2 speaks of two kinds of configurations, both described in section
+8.
 
 **Theorem 1.** *Configuration 21 does not appear in a minimal counterexample.*
 
@@ -101,7 +107,7 @@ Configuration 21 is the example all the way through sections 2 to 6, and section
 
 A *path* is a row of different vertices, each adjacent to the next. A *circuit* is a closed path, and a *triangle* is a
 circuit of 3 edges. A circuit cuts the sphere into two *sides*. The *regions* of a plane graph are the pieces into which
-its whole drawing cuts the sphere. RSST's (2.1), with their definition written out, says:
+its whole drawing cuts the sphere. RSST's (2.1) (p. 4), with their definitions (pp. 3 and 4) written out, says:
 
 > **(∗)** T is a *triangulation*: every region is bounded by a triangle. If a circuit of T has at most 4 edges, one of
 > its sides contains no vertex. If it has 5 edges, one of its sides contains at most one vertex.
@@ -120,20 +126,35 @@ Because T is minimal, *every planar graph without loops that has fewer vertices 
 
 A *configuration* K is a connected graph drawn in the plane, with at least two vertices and with a degree, at least 5,
 given for each vertex. Its infinite region is called the *outer* region, the others are the *inner* regions; we keep
-these names when K is drawn on the sphere, where no region is infinite. The *free completion* S₀ of K is K drawn in a
-disc, with a circuit around it, the *ring*, and edges between K and the ring. The ring vertices are 1, …, r in this
-order. We use of S₀:
+these names when K is drawn on the sphere, where no region is infinite. (RSST draw on the sphere from the start and
+name one region of K infinite, p. 4.) The *free completion* S₀ of K is K drawn in a disc, with a circuit around it, the
+*ring*, and edges between K and the ring. The ring vertices are 1, …, r in this order. We use the following of S₀.
+These are conditions on K; that they hold is said for each configuration below, and a program has tested them for all
+633:
 
 - **(K1)** S₀ has no loops and no two edges with the same ends; two ring vertices are adjacent only if they follow each
   other on the ring; all other edges have an end in K, and those with both ends in K are the edges of K.
 - **(K2)** All regions inside the ring are bounded by triangles.
-- **(K3)** A triangle of S₀ with all three corners in K is the boundary of an inner region of K.
+- **(K3)** A triangle of S₀ with all three corners in K is the boundary of an inner region of K. (No proof here needs
+  this; the program tests it.)
 - **(K4)** Every x in K has its given degree in S₀. Go round x and look at the *runs*, the longest stretches of
   consecutive neighbours that are ring vertices. Either there is at most one run (it may be long), or there are several
   and each of them has only one member.
 - **(K5)** Every ring vertex has a neighbour in K. (This follows from (K1) and (K2): the region inside the ring at the
   edge from i to i+1 has a third corner. If this were a ring vertex, r would be 3 by (K1), and the region would be all
   of the inside; but K lies there.)
+
+*How this agrees with RSST.* Their configuration (p. 4) is a connected plane graph without loops, with at least one
+vertex, each inner region a triangle, and with a degree γ(v) for each vertex v. Let d(v) be the number of edges of K at
+v. They ask: (i) K without v has at most two components, and if two, γ(v) = d(v) + 2; (ii) γ(v) ≥ 5, and γ(v) = d(v) if
+v is not at the outer region, γ(v) > d(v) if it is; (iii) the ring size, a sum that is the length of the ring (p. 9), is
+at least 2. In their free completion (pp. 8 and 9) the ring has no other edges between its vertices; the regions inside
+it are triangles; without the ring it is K, and every inner region of K is one of its regions; and each v in K has
+degree γ(v) in it. From this follow (K2), (K5), and (K4), where (i) says even more: there are at most two runs. So does
+what (K1) says of loops, of adjacent ring vertices, and of the edges with an end in K. *Three things do not follow:*
+that r ≥ 3, for RSST allow 2; that no two edges have the same ends, for they allow such edges, in K and between K and
+the ring; and (K3), for they allow that a triangle of K has other vertices of K inside. These three are seen from the
+lists and tables of the configurations. "At least two vertices" is asked here and not by RSST; each of the 633 has them.
 
 *Example: configuration 21.* K has the seven vertices 12, …, 18, the ring has eleven. 12 is a six without a ring
 neighbour; around it lie a five, 13, and five sixes, 14 to 18. The picture is cut open at 13, which is drawn twice.
@@ -167,8 +188,11 @@ Ring: 1 to 11
 
 **K appears in T** if K is a part of the drawing of T (perhaps of its mirror image), every edge of T between two
 vertices of K is an edge of K, every inner region of K is a region of T, and every x in K has its given degree in T.
-(RSST's definitions are said from memory here, and have to be compared with the paper.) We suppose from now on that K
-appears in T. **H** is T without the vertices of K.
+(This is RSST's definition, p. 5, but for the mirror image, which is not in it. They call two configurations
+*isomorphic* if a homeomorphism of the sphere takes one to the other with the degrees; it may be a reflection. Their
+(2.2) says that nothing isomorphic to one of the 633 appears in a minimal counterexample. So "K appears" here means that
+a configuration isomorphic to K appears in their sense.) We suppose from now on that K appears in T. **H** is T without
+the vertices of K.
 
 The ring vertices are not vertices of T, for S₀ is a drawing of its own. But each has a natural *image* in T:
 
@@ -203,10 +227,11 @@ K. So this region lies in O and its boundary is in K. As O is connected, the reg
 are regions of T, and T = K. But a neighbour in K of a ring vertex has more edges in S₀, so also in T, than in K.
 Contradiction.
 
-*Each corner contains an edge of S₀ that is not in K.* Otherwise a region of S₀ lies in the corner, so in O, and its
-boundary is a triangle with all corners in K. By (K3) the other side of this triangle is an inner region of K. So the
-two sides of the triangle contain no vertex, and there is no place for the ring. Contradiction. So the runs around x
-correspond to the corners at x.
+*Each corner contains an edge of S₀ that is not in K.* If x has only one edge in K, this is clear again, as its degree
+in S₀ is at least 5 by (K4). Otherwise suppose there is none between the edges xy and xy′ at the corner. Then a region
+of S₀ lies in the corner, so in O. By (K2) its boundary is the triangle x y y′, and by (K1) yy′ is an edge of K. So the
+boundary is in K and does not meet O. As O is connected, the region is all of O. But the ring lies in O. Contradiction.
+So the runs around x correspond to the corners at x.
 
 *Matching the edges.* The number of edges at x that are not in K is the same in S₀ and in T, because x has the same
 degree in both. If there is at most one corner, all of them lie there. If there are several, S₀ has exactly one in each,
@@ -223,7 +248,9 @@ vertices of K is in K.
 This proves the main statement. As T has no two edges with the same ends, the neighbours of x in T are all different;
 this is (a). For (b): the region of S₀ inside the ring at the edge from i to i+1 has a third corner x, which is in K, as
 was said at (K5). So i and i+1 follow each other around x, and ℓ(i) and ℓ(i+1) follow each other around x in T. The
-region between them is bounded by a triangle, so they are joined. ∎ (RSST's (3.3) says the same and more.)
+region between them is bounded by a triangle, so they are joined. ∎ (RSST's (3.3), p. 10, gives such a map for every
+configuration that appears in any triangulation, and for edges and regions too; they omit the proof. It does not speak
+of the order around x, and (a) needs also that T has no two edges with the same ends. Nothing here rests on (3.3).)
 
 **Two ring vertices may have the same image,** if nothing excludes it. So "ring vertex i" and "its image ℓ(i)" are kept
 apart in all proofs.
@@ -390,7 +417,8 @@ All its arcs have one type. Ring vertices with the same image are in one class.
 
 > **(S3)** There is a pattern such that swapping any union of its blocks gives a word of S again.
 
-(If k = 0, a swap only renames colours.)
+(If k = 0, there are no change edges; we count the whole ring as one arc and one block, and its swap only renames
+colours.)
 
 *Proof.* Let f be a 4-colouring of H that shows the word.
 
@@ -951,19 +979,20 @@ Take ac ∣ bd. By A0 we may assume 2 ≁ 4. All labels stand on the ring betwee
 *B1.* The new word is an a-word with n₁ = n_m, so (1) fails for it and it is settled by A0 and A2 to A6. *B2.* No label
 is in D(2): if n_m ~ 4, all labels up to n_m lie between 4 and n_m, and 2 does not, so by Lemma 6 (d) 2 is in one block
 with none of them; if n_m ~ n₁, the same holds with n₁ in place of 4. So the labels are unchanged, and by (2) there is a
-walk. *B3.* The only vertex of type bd between 2 and n₁ is 4, and 4 ≁ 2; so {4} is a block. The labels are unchanged,
-and by (2) there is a walk. *B4, B5.* The only arc between n_m and 2 is {1}, so it is a block. After its swap 1 = c.
-*B4.* Now n₁ = d, n_m = b. In (1) x_m = n₁ = d; it sees n_m = b, 1 = c and h = a. And x₁ = c differs from f = b. *B5.*
-Now n₁ = b and n_m = d, and n_m becomes b, while n₁ is unchanged. The first step from b is free, so by Lemma 9 (a) a
-walk along n₁, …, n_{m−1} can end in a colour other than d. Then x_m = d sees b, c and a.
+walk. *B3.* Between 2 and n₁ lie the arcs {3}, {4} and {5, o}, and 4 ≁ 2; so {4} is a block by Lemma 6 (c). The labels
+are unchanged, and by (2) there is a walk. *B4, B5.* The only arc between n_m and 2 is {1}, so it is a block. After its
+swap 1 = c. *B4.* Now n₁ = d, n_m = b. In (1) x_m = n₁ = d; it sees n_m = b, 1 = c and h = a. And x₁ = c differs from f
+= b. *B5.* Now n₁ = b and n_m = d, and n_m becomes b, while n₁ is unchanged. The first step from b is free, so by Lemma
+9 (a) a walk along n₁, …, n_{m−1} can end in a colour other than d. Then x_m = d sees b, c and a.
 
 *There is no circle:* A6 and A4 lead to A1 or a c-word, B1 to A0 and A2 to A6, and c-words lead only to c-words with 5 =
 d, which lead nowhere further. So no word that is constant on the merge is in S, against (S2). This proves Theorem 2. ∎
 
 **The nine configurations.** "K" gives the vertices h; f; y₁, y₂, y₃; x₁, …, x_m, and "Ring" the ring vertices that play
 the parts of 1, 2, …, r. With these numbers the table of the front becomes the lists of neighbours, as was done for 45
-above; so the reader can write down the others, and compare them with RSST's file. (The printed lists go round in the
-opposite sense to the tables of the fronts, which only turns the picture over.)
+above; so the reader can write down the others, and compare them with RSST's file. (The list printed for 45 goes round
+in the opposite sense to the table of the front, and so do the lists of the others in RSST's file but for 70 and 92;
+this only turns the picture over.)
 
 <!-- BEGIN MEMBERS 2 -->
 | Configuration | Kind | Row | K | Ring |
@@ -2385,16 +2414,18 @@ tests:
   one number, letter, name or sign, or of a whole line, in this text 14554 are refused; the other 85 leave a true
   statement, for instance another vertex that counts in Lemma 3, and the reason is given for each.
 
-**Not checked by any program,** so by hand only: (∗) is quoted; the definitions, and that they are RSST's; Lemmas 1 to
-10 as general statements; the wording of (S1), (S2) and (S3); the reasons given in the cases; the examples in words; the
-two families of their own in section 15 as an argument, with their two small tables (that the swaps serve for every
-pattern is checked); the pictures in sections 2 to 6 but that of 21, and the sketch of a six and a pair in section 8;
-Theorems 2, 3 and 4 for more ring vertices. A false change there is accepted.
+**Not checked by any program,** so by hand only: (∗) is quoted; the definitions, and that they are RSST's (automated
+readers compared them with page images of the paper, pages 3 to 5 and 8 to 11 of the authors' copy, on 2026-12-28; no
+person has, as far as we know); what is said in section 2 on how they agree with RSST's; Lemmas 1 to 10 as general
+statements; the wording of (S1), (S2) and (S3); the reasons given in the cases; the examples in words; the two families
+of their own in section 15 as an argument, with their two small tables (that the swaps serve for every pattern is
+checked); the pictures in sections 2 to 6 but that of 21, and the sketch of a six and a pair in section 8; Theorems 2, 3
+and 4 for more ring vertices. A false change there is accepted.
 
 (For a reader of this file alone: "Stage 1", "D-reducible" and "Lemma C of L004" are names from other texts of this
 repository and of RSST. They occur only in this section and are not needed for the proofs.)
 
-Result: passed, 2026-12-25.
+Result: passed, 2026-12-28.
 
 ## Record
 
@@ -2513,8 +2544,30 @@ path, rule or line. What was said badly, and is mended:
 those of sections 10 and 11 and of 24 and 27 he only looked. By program only: the printed paths of sections 13 and 14,
 the entries not read by hand, and, but for 12 and 24, which words the rules leave over.
 
-**Length.** Part I has about 57 thousand characters, Part II 15 and Part III 43, with pictures, tables and lists; the
-other proposal has 61 in all. Sections 1 to 7 are meant for one sitting, section 8 for another; the reader who worked as
+**Corrected after a fifth reading and a comparison with the paper,** 2026-12-28. Four automated readers. One went
+through Part I by hand, every proof line by line, and with separate programs through Lemmas 6, 7 and 9, the list of 21,
+and Theorem 2 up to 15 ring vertices, and found no false statement. A second compared the definitions with the sources
+in this repository, a third compared them and (2.1) with page images of the paper, and a fourth tried to refute that
+comparison. Until then nobody had opened the paper for this text; the definitions were said from memory. *They agree
+with the paper* but for what section 2 names now: the mirror image, "at least two vertices", and three things that RSST
+do not ask and that are seen from the lists (r ≥ 3 and no two edges with the same ends, both in (K1), and (K3)). What
+was mended:
+
+- *Lemma 1.* The argument for the corners of S₀ left out a vertex with only one edge in K. It used (K3); now it does
+  without, and (K3) is needed nowhere.
+- *(S3)* spoke of blocks for k = 0, where none were defined. *B3* gave half of its reason. That the printed lists go
+  round in the opposite sense is not true of 70 and 92 in RSST's file.
+- *Section 2* says now what is RSST's in the definitions and what is not.
+- *Said more than is true:* that RSST's (3.3) "says the same" as Lemma 1.
+- *Program.* The test of (K3) counted the regions of K. A triangle with vertices inside is not noticed so; now every
+  triangle in K is looked at. All 633 pass, and so do the members of Theorems 2 to 4 that are followed. An example that
+  the old test let through is in `src/test_foundation.py`.
+
+*Not checked by them:* the proofs of (2.1) and (3.3), which the paper does not give in full; the journal's edition; that
+the file agrees with the Appendix of the paper beyond a sample.
+
+**Length.** Part I has about 59 thousand characters, Part II 15 and Part III 43, with pictures, tables and lists; the
+other proposal has 64 in all. Sections 1 to 7 are meant for one sitting, section 8 for another; the reader who worked as
 a student found Theorem 2 the heaviest part. Part II is easier after it, and the lists of Part III are long but not
 hard. Theorems 2, 3 and 4 and the cases D1 to D4 are proofs in words for tables of cases; the lists have 288 lines
 together, 19 of them in Part I.
@@ -2524,8 +2577,9 @@ together, 19 of them in Part I.
 
 This section and the box at the head go when the file is adopted. The collaborator would have to
 
-1. read the text, or Part I alone, and compare with RSST's paper what is quoted: (2.1), and the words "configuration",
-   "free completion" and "appears" in section 2 (nobody here opened the paper for this text);
+1. read the text, or Part I alone, and compare with RSST's paper what is quoted: (2.1) (p. 4), and the words
+   "configuration" (p. 4), "free completion" (pp. 8 and 9) and "appears" (p. 5) in section 2 (automated readers did this
+   on 2026-12-28; no person has, as far as we know);
 2. move the file to `lemmas/L…-short-walks.md` with the next number that no lemma and no draft in `notes/` has (the
    program finds any `lemmas/L*-short-walks.md`), put the number into the title, set the status to "checked",
    delete this section and the box, and mend what "Status" and "Record" say about adoption and about who has read it. In

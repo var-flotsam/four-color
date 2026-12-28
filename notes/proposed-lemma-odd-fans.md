@@ -8,20 +8,24 @@
 **Status:** draft (hand proofs for every size; the finite steps are read from this text and followed by a program, see
 "Check"; not formalized). Two readers went through the first form of this text and refuted nothing. It was mended and
 arranged anew after their reports. A third has gone through the new form and refuted nothing either; what was mended
-after that, see the end of "Record", has been read by nobody but its writer.
+after that has been read once more. A fourth has gone through the whole text and refuted nothing, and others have
+compared what is quoted of RSST with the paper. The corrections after these last readings, see the end of "Record", have
+been read by nobody but their writer. **All these readers were automated. No person has read this text yet, as far as we
+know.**
 
 **What it rests on.** The statement (2.1) of Robertson, Sanders, Seymour and Thomas (RSST), *The Four-Colour Theorem*,
-J. Combin. Theory Ser. B 70 (1997), quoted as (∗) in section 1, and the usual facts about curves in the plane.
+J. Combin. Theory Ser. B 70 (1997), 2–44, quoted as (∗) in section 1, and the usual facts about curves in the plane.
 Everything else in the proofs of the two theorems is proved here. Only the last step of "Covers", from HexTail to the
-numbers 8 and 344 of RSST, uses their (3.3) as well.
+numbers 8 and 344 of RSST, uses their (3.3) as well, which they state without proof. Page numbers are those printed in
+the authors' copy, 1 to 42, not those of the journal.
 
 ## Statement
 
-A *graph* has vertices and edges; an edge joins two vertices, which are then *adjacent*, or *neighbours*. The *degree*
-of a vertex is the number of edges at it. A *five* is a vertex of degree 5. A *4-colouring* gives each vertex one of the
-colours a, b, c, d so that neighbours have different colours. A *plane* graph is drawn in the plane without crossings, a
-*planar* graph can be drawn so. A *minimal counterexample* T is a plane graph without *loops* (edges from a vertex to
-itself) that has no 4-colouring and has as few vertices plus edges as possible.
+A *graph* has finitely many vertices and edges; an edge joins two vertices, which are then *adjacent*, or *neighbours*.
+The *degree* of a vertex is the number of edges at it. A *five* is a vertex of degree 5. A *4-colouring* gives each
+vertex one of the colours a, b, c, d so that neighbours have different colours. A *plane* graph is drawn in the plane
+without crossings, a *planar* graph can be drawn so. A *minimal counterexample* T is a plane graph without *loops*
+(edges from a vertex to itself) that has no 4-colouring and has as few vertices plus edges as possible.
 
 **Theorem A.** *Let k ≥ 3 be odd. No minimal counterexample has a vertex h of degree k + 3 with k consecutive neighbours
 of degree 5.*
@@ -40,18 +44,25 @@ RSST configuration numbers: 2, 324, 622 (Theorem A, k = 3, 5, 7) and 8, 344 (The
 
 (While this file is in `notes/` it covers nothing. 2 and 8 are covered already, by L003 and L005.)
 
-*Why the theorems say this about RSST's configurations.* In RSST a configuration K is a plane graph with a degree for
-each of its vertices. It *appears* in T if it, or its mirror image, is a part of the drawing of T such that every edge
-of T between two vertices of K is in K, every finite region of K is a region of T, and every vertex of K has the given
-degree in T. (This is said from memory, as in the draft L009, and has to be compared with the paper.)
+*Why the theorems say this about RSST's configurations.* The numbers are the places in RSST's file of the 633. In RSST a
+configuration K is a connected plane graph, each finite region a triangle, with a degree for each of its vertices, and
+with three more conditions (p. 4), which each of the 633 satisfies; (3.3) below is about such K only. It *appears* in T
+if it is a part of the drawing of T such that every edge of T between two vertices of K is in K, every finite region of
+K is a region of T, and every vertex of K has the given degree in T (p. 5). Their (2.2) is about the 633 and all
+configurations *isomorphic* to them, that is, images under a homeomorphism of the sphere (p. 5). This may be a
+reflection. So the mirror image of K has to be excluded too, and we say that K appears in T also if its mirror image
+does.
 
 - *2, 324, 622.* K is a vertex h of degree k + 3 with k fives v₁, …, v_k, and its finite regions are the triangles
   h vᵢ vᵢ₊₁. If they are regions of T, then vᵢ and vᵢ₊₁ follow each other around h in T. So T has a vertex h as in
   Theorem A.
-- *8, 344.* RSST's (3.3), as [L004](../lemmas/L004-counting-relations.md) quotes it, says that when a configuration K
-  appears in T, the drawing of K with its ring can be laid over T, such that around each vertex of K the neighbours in T
-  are those in the drawing, in the same order (if need be, for the mirror image of T), and no ring vertex falls on a
-  vertex of K. (L004, section on Lemma C, writes out why.) So T contains HexTail in the sense of section 10.
+- *8, 344.* RSST's (3.3) (p. 10) says that when a configuration K appears in T, there is a map from the vertices, edges
+  and finite regions of K with its ring to those of T that is the identity on K, keeps incidence, and gives two
+  vertices, two edges or two regions the same image only if they are two ring vertices or two ring edges. They call this
+  folklore and omit the proof. It follows that no ring vertex falls on a vertex of K, and that around each vertex of K
+  the neighbours in T are those in the drawing, in the same order or everywhere in the opposite one
+  ([L004](../lemmas/L004-counting-relations.md), section on Lemma C, writes out why). If the mirror image of K appears,
+  the same holds for it. So T contains HexTail in the sense of section 10, where T may be replaced by its mirror image.
 
 ## Part I. Proof of Theorem A
 
@@ -72,7 +83,8 @@ and section 9 is the proof.
 ### 1. What is known about T
 
 A *circuit* is a closed path without repeated vertices. It cuts the plane into two *sides*, an inner and an outer one. A
-*region* is a piece into which the whole drawing cuts the plane. RSST's (2.1), with their definition written out, says:
+*region* is a piece into which the whole drawing cuts the plane. (RSST draw on the sphere, where no region is the outer
+one; this makes no difference.) RSST's (2.1) (p. 4), with their definitions (pp. 3 and 4) written out, says:
 
 > **(∗)** T is a *triangulation*: every region, the outer one too, is bounded by a circuit of 3 edges. If a circuit of T
 > has at most 4 edges, one of its sides contains no vertex. If it has 5 edges, one of its sides contains at most one
@@ -160,7 +172,8 @@ different vertices outside K: p, q, t are neighbours of h, and the xᵢ are not,
 
 > **(K)** The ring vertices are different and not in K. Two that follow each other on the ring are adjacent, and form a
 > region with a vertex of K. So the ring is a circuit of T. Every edge of T at a vertex of K goes to a vertex in its
-> list. K is connected, and every ring vertex has a neighbour in K.
+> list, and two ring vertices that follow each other in such a list also follow each other on the ring. K is connected,
+> and every ring vertex has a neighbour in K.
 
 Sections 4 and 5 use of K and the ring only what (K) says. So they are true for HexTail too, once (K) is proved for it
 in section 11.
@@ -412,7 +425,8 @@ e, …, where e is a colour other than a and p.*
 - *Or it goes on up to x_{2j−1} = e, where j ≥ 2; then x_{2j} has a colour g other than a and e, and behind it stands a,
   label, a, …, a.*
 
-*If with the colour a for h one can colour v₁ and v₂ so that v₂ ≠ g, the word extends.*
+*If with the colour a for h one can give v₁ and v₂ colours that differ from those of their neighbours (v₃ is not looked
+at), and v₂ ≠ g, the word extends.*
 
 *Proof.* Let g′ be the fourth colour, besides a, e and g. v₂ is e or g′, and v₃ sees only a, e and v₂. So v₃ = g is
 possible. As long as the alternation goes, the fives see on the ring only a and e. Colour them g, g′, g, …, so that odd
@@ -430,7 +444,8 @@ pattern which blocks to swap. It is written in short form:
 - *The arcs* are given by the names of their vertices; "…" means that the arc may go on, and then follow the arcs
   behind, which are not listed. **The last arc of the list and the first can be one arc,** because the row of letters is
   a ring. For example dcbdcda, ad ∣ bc, in F2 has the list p · qt · x₀ · x₁ · x₂x₃…. For k = 3 this is four arcs and not
-  five: x₂, x₃ and p are together. If a label b or c follows, there is a change behind x₃, and they are two arcs.
+  five: x₂, x₃ and p are together. If one of the labels is b or c, there is a change somewhere behind x₃, and they are
+  two arcs.
 - *The cases.* **For each pattern take the first case that applies.** So in case (3) one knows that (1) and (2) do not
   apply. "x₁ not with p", "x₁ alone" are said of the arcs of these vertices.
 - *The swap.* "Swap x₁" means: swap the block of x₁. "Swap x₁ and L" means: swap the block or the blocks that contain x₁
@@ -729,8 +744,8 @@ settled by Lemma 1). The pairs of 4, 5, 6, 7 with 9, …, r are the second table
 ∎
 
 **So (K) of section 3 is true for HexTail:** the ring vertices are different; two that follow each other on the ring
-follow each other in the list of a vertex of K; K is connected. Hence (S1), Lemma 2 and Lemma 3 hold. Words are written
-in the order 1 2 … r.
+follow each other in the list of a vertex of K, and the other way round; K is connected. Hence (S1), Lemma 2 and Lemma 3
+hold. Words are written in the order 1 2 … r.
 
 ### 12. Words of the special form
 
@@ -874,12 +889,13 @@ results.
   lemmas, 2388 of the tables and 86 of the statements, numbers and picture; 12 changes that leave the text true are
   accepted and listed there.
 
-**Not checked by any program,** so by hand only: (∗) and (3.3) are quoted; the paragraph under "Covers" on RSST's words;
-the definitions; Lemmas 1 to 7 as general statements; the wording of (K), (S1), (S2) and (S2′); the reasons given in the
-cases and in the examples; all pictures but that of HexTail; everything for larger sizes but the crossing test. A false
-change there is accepted.
+**Not checked by any program,** so by hand only: (∗) and (3.3) are quoted; the paragraph under "Covers" on RSST's words
+(automated readers compared these with page images of the paper, pages 3 to 5 and 8 to 11 of the authors' copy, on
+2026-12-28; no person has, as far as we know); the definitions; Lemmas 1 to 7 as general statements; the wording of (K),
+(S1), (S2) and (S2′); the reasons given in the cases and in the examples; all pictures but that of HexTail; everything
+for larger sizes but the crossing test. A false change there is accepted.
 
-Result: passed, 2026-12-25.
+Result: passed, 2026-12-28.
 
 ## Record
 
@@ -918,10 +934,10 @@ Theorem B needed L004. Mended after their reports:
 - *Theorem B* was stated with words of RSST that were not explained. It is stated by lists of neighbours now, and what
   is needed for RSST's words is under "Covers". For the fans that paragraph had no reason.
 
-New since then, and read besides the writer only by the third reader: the order in two parts; section 8 with its table
-for k = 7 (instead of one for k = 5); section 13 with its table; the picture in Lemma 3; the proofs of (P1), Lemma 3
-(ii) and (iii), and Lemma 4 in more words; the statement of Theorem B and the paragraph under "Covers"; the names of
-Lemmas 2 to 7.
+New since then, and read besides the writer by the third and the fourth reader: the order in two parts; section 8 with
+its table for k = 7 (instead of one for k = 5); section 13 with its table; the picture in Lemma 3; the proofs of (P1),
+Lemma 3 (ii) and (iii), and Lemma 4 in more words; the statement of Theorem B and the paragraph under "Covers"; the
+names of Lemmas 2 to 7.
 
 **A third reader,** independent of the first two, went through this form: by hand section 1, Lemmas 1 to 7, the 14
 lemmas F and the 5 lemmas T with every case, and the tables RING, ARMS and BLOCKS; with programs of his own the other
@@ -931,6 +947,21 @@ file is adopted before the proposal on short walks, and left out some links; the
 was called (S3), which is the name of the Kempe step in that proposal, and is (S2′) now. The number (S2) and
 those of the lemmas still have other meanings there, so they have to be cited with the file.
 
+**A fourth reader, and a comparison with the paper,** 2026-12-28. The fourth, automated like the others, went through
+the whole text by hand and with separate programs, the lemmas F for k up to 11 and the lemmas T for m up to 3, and found
+no false step, case, table entry or colouring. Another compared (2.1), (3.3) and the definitions with page images of the
+paper, and one more tried to refute that comparison. Until then nobody had opened the paper for this text; "appears" was
+said from memory. *They agree with the paper* but for the mirror image, which comes from "isomorphic" there, as is said
+under "Covers" now. What was mended:
+
+- *(K)* did not say that two ring vertices that follow each other in the list of a vertex of K follow each other on the
+  ring, though step (i) of Lemma 3 uses it. It is seen from the lists of Fan(k) and of HexTail.
+- *Said wrongly:* what RSST's (3.3) says. That the order around a vertex is kept is a consequence of it, and it may be
+  reversed.
+- *Wording* in Lemma 5 and in the example for the list of arcs in section 8.
+
+*Not checked by them:* the proofs of (2.1) and (3.3), which the paper does not give in full.
+
 **Length.** Both are proofs in words for whole families. They have no list, so no value in the columns "List" and "Word
 by word" of the draft L012.
 
@@ -939,8 +970,9 @@ by word" of the draft L012.
 
 This section and the box at the head go when the file is adopted. The collaborator would have to
 
-1. read the text, and compare what is quoted of RSST with the paper: (2.1), (3.3), and the words "configuration" and
-   "appears" under "Covers" (nobody here opened it for this text);
+1. read the text, and compare what is quoted of RSST with the paper: (2.1) (p. 4), (3.3) (p. 10), and the words
+   "configuration" (p. 4) and "appears" (p. 5) under "Covers" (automated readers did this on 2026-12-28; no person has,
+   as far as we know);
 2. move the file to `lemmas/L…-odd-fans.md` with the next number that no lemma and no draft in `notes/` has (the
    program finds any `lemmas/L*-odd-fans.md`), put the number into the title, set the status to "checked", delete this section, the box,
    and the sentence in brackets under "Covers", and mend what "Status" and "Record" say about who has read it;

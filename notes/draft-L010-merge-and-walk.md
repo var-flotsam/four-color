@@ -13,10 +13,11 @@ reader and gone through once more by hand when it was put into this file.
 **What it rests on.** The adopted L004 (Lemma C) and the **draft** L007 (Lemmas 1 and 5 and Theorem 1 for all
 proofs; Lemmas 8 and 10 for the lists), and through them two statements, (2.1) and (3.3), and the definitions of
 configuration, "appears", free completion and minimal counterexample of Robertson, Sanders, Seymour and Thomas
-(RSST), *The Four-Colour Theorem*, J. Combin. Theory Ser. B 70 (1997). The paper was not opened for this draft:
-the statements are taken as L004 quotes them, the definitions are given from memory and have to be compared with
-the paper before adoption. Section 9 shows how L007 can be replaced by two facts of the draft L009 and a page of
-proof. Everything else that is used is proved here. The words used in the table are explained in section 1.
+(RSST), *The Four-Colour Theorem*, J. Combin. Theory Ser. B 70 (1997). The paper was not opened when this draft was
+written: the statements are taken as L004 quotes them, the definitions were given from memory. Automated readers
+compared them with the paper on 2026-12-28 and found no difference that a proof depends on; no person has, as far
+as we know. Section 9 shows how L007 can be replaced by two facts of the draft L009 and a page of proof. Everything
+else that is used is proved here. The words used in the table are explained in section 1.
 
 **It may rest on L021 instead.** The later draft [L021](draft-L021-one-foundation.md) proves (S1), (S2), (S3), Lemma
 C and what is said below on windows and fans from (2.1) alone. With it neither L004 nor L007 nor (3.3) is needed, nor

@@ -42,7 +42,7 @@ Each claim is marked with how it was checked.
 | Proof | Year | Configurations | Kinds used | Largest ring | Discharging rules |
 |---|---|---|---|---|---|
 | Appel, Haken (with Koch) | 1976–77 | 1,482 in the published version | D and C | 14 | 487 |
-| Robertson, Sanders, Seymour, Thomas | 1997 | 633 | D and C | 14 | 32 |
+| Robertson, Sanders, Seymour, Thomas | 1997 | 633 | D and contracts of at most 4 edges | 14 | 32 |
 | Steinberger | 2010 | 2,822 | D only | 16 | 42 |
 | Inoue, Kawarabayashi, Miyashita, Mohar, Thomassen, Thorup | 2026 | 8,202 | D only | 18 | 84 (built on Steinberger's) |
 
@@ -139,9 +139,10 @@ Relevant to later stages, not to ring size.
 - **Block-count reducibility.** A stronger closure than the one we compute.
   RSST "advertised an alternate unavoidable set of only 591 configurations
   containing some block-count reducible configurations" (Steinberger
-  **[read]**). The source is cited as a manuscript by D. I. A. Cohen
-  **[second-hand]**. This could shorten the *list*; I do not know whether it
-  shortens certificates.
+  **[read]**). RSST say it themselves on p. 21 of the authors' copy of the 1997
+  paper; for the method they cite a manuscript by D. I. A. Cohen, among others
+  **[read]**. This could shorten the *list*; I do not know whether it shortens
+  certificates.
 - **Reducibility without Kempe chains.** Baldridge and McCarty, "A new way to
   prove configuration reducibility using gauge theory" (arXiv:2412.18558, 2024)
   **[read]**. They prove the Birkhoff diamond reducible with a "state system"

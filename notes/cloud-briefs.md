@@ -378,6 +378,29 @@ coverage. The same branch mends `notes/proposed-lemma-short-walks.md` after a fo
 to 14: five wordings, no proof. (An earlier form of this entry called the branch `brief-33`, which is an
 older one.)
 
+`brief-34`, continued (2026-12-28), mends the two proposals and the drafts again, before one of the
+proposals is adopted. The collaborator has left it to us which comes first. The adoption is to be a commit
+of its own on the same branch; it counts when the collaborator merges it, and this mending changes no
+coverage. The definitions, (2.1) and (3.3) were compared with page images of RSST's paper (the authors'
+copy); (2.1) and (3.3) had been read there for L004 on 2026-12-07, and for the definitions of
+"configuration", "appears" and "free completion" no reading was on record. Automated readers did this; no
+person has, as far as we know. One compared the two proposals, one the other texts, and a third tried to
+refute both. No theorem and no proof fell. What they found: r ≥ 3, "no two edges with the same ends" and
+(K3) are not in RSST's definitions but are seen from the lists; the mirror image comes from their word
+"isomorphic", not from "appears"; (3.3) does not speak of the order around a vertex. Eight sentences
+proposed by the first two were themselves false, ambiguous or misleading, and the third replaced them.
+Three more automated readers went through Part I of the text on short walks, its definitions, and the text
+on odd fans, and refuted nothing; five small gaps and inexact reasons are mended (the vertex with one edge
+in K in Lemma 1, there and in L021; k = 0 at (S3); the reason of case B3; the converse half of (K) in the
+text on odd fans; the sense of the lists of 70 and 92). Lemma 1 of the text on short walks needs (K3) no
+longer. Two programs said more than they tested. The test of (K3) in `src/foundation.py` and
+`src/foundation_lists.py` only counted regions, so that a triangle with vertices inside passed; and
+`validate` in `src/rsst_format.py` let through a second component and double edges. Both are mended, with
+damage tests, and all 633 pass. On the sub-configurations of the 633 and on those with one degree lowered
+the new conditions of `validate` change nothing (tried once, not kept as a test). The corrections to the
+adopted lemmas that the comparison asks for are not in this patch; they are for the collaborator to
+decide. The corrections made here have been read by nobody but the writer.
+
 ## Which kind of session
 
 Say in the first line of a brief which kind it is. The model and the effort

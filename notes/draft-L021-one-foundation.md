@@ -119,8 +119,9 @@ this region lies in O and its boundary is in K. As O is connected, the region is
 regions of T, and T = K. But a neighbour in K of a ring vertex has more edges in S₀, so also in T, than in K.
 Contradiction.
 
-*Each corner contains an edge of S₀ that is not in K.* Otherwise the triangle of S₀ in the corner would have all its
-corners in K without being a finite region of K, against (K3). So the runs around x correspond to the corners at x.
+*Each corner contains an edge of S₀ that is not in K.* This is clear again if x has only one edge in K. Otherwise, if
+there were none, the triangle of S₀ in the corner would have all its corners in K without being a finite region of K,
+against (K3). So the runs around x correspond to the corners at x.
 
 *Matching the edges.* The number of edges at x that are not in K is the same in S₀ and in T, because x has the same
 degree in both. If there is at most one corner, all of them lie there. If there are several, S₀ has exactly one in
@@ -138,8 +139,10 @@ this is (a). For (b): the region of S₀ at the ring edge from i to i+1 is a tri
 and i+1 follow each other around x, and ℓ(i) and ℓ(i+1) follow each other around x in T. The region between them is a
 triangle, so they are joined. ∎
 
-(RSST's (3.3) says the same and more.) **Two ring vertices may have the same image,** and two ring edges may go to one
-edge of H. Section 8 has examples. So "ring vertex i" and "its image ℓ(i)" are kept apart in all proofs.
+(RSST's (3.3) gives such a map, for edges and regions too. It does not speak of the order around x, and (a) needs
+also that T has no two edges with the same ends.) **Two ring vertices may have the same image,** and two ring edges
+may go to one edge of H. Section 8 has examples. So "ring vertex i" and "its image ℓ(i)" are kept apart in all
+proofs.
 
 **Words.** A *word* gives each ring vertex a colour so that neighbours on the ring have different colours. It
 *extends* if it is part of a 4-colouring of S₀. A 4-colouring f of H *shows* the word that gives i the colour f(ℓ(i));
@@ -600,9 +603,11 @@ of RSST are as given here.
 
 All of them rest on the definitions of a minimal counterexample, of "configuration", "appears" and "free completion";
 on (∗); on Lemmas 1 to 6; and on two facts from topology: a circuit cuts the sphere into two sides, and deleting and
-contracting edges keep a graph planar. RSST's paper was not opened. (∗) is taken as L004 quotes it, the definitions as
-the drafts L009 and L010 give them, and they have to be compared with the paper before adoption. None of them rests on
-L007, L009, (3.3), contracts, or a largest consistent set. Besides this each rests on its own section, and on this:
+contracting edges keep a graph planar. RSST's paper was not opened for this text. (∗) is taken as L004 quotes it, the
+definitions as the drafts L009 and L010 give them; automated readers compared them with the paper on 2026-12-28, no
+person has, as far as we know. That r ≥ 6, that no two edges have the same ends, and (K3) do not follow from RSST's
+definitions; they are seen from the lists. None of them rests on L007, L009, (3.3), contracts, or a largest
+consistent set. Besides this each rests on its own section, and on this:
 
 <!-- BEGIN RESTS -->
 | Theorem | Configurations | Lemmas used | Besides |
