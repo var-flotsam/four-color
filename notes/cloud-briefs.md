@@ -1,5 +1,9 @@
 # Briefs for cloud sessions
 
+> **Open (2026-12-28).** The rules below let a cloud session read the public GitHub
+> repository when its prompt gives the address. A cloud session wrote that; the
+> collaborator has not confirmed it. Until then `CLAUDE.md` stands: the bundle is the source.
+
 Written 2026-12-15; briefs added until 2026-12-18; the rules and the two
 prompts below revised 2026-12-23.
 

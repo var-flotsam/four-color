@@ -15,8 +15,6 @@ Research project: shrink the computer-checked part of the Four Color Theorem
 - Keep a clear line between what is **proven and checked**, what is **conjectured**,
   and what is **known from the literature**. Cite sources for literature claims.
 - Log every working session in `notes/log.md`, including failures and dead ends.
-  A cloud session writes its account in its own note instead; the log entry is
-  written when its patch is merged.
 - The collaborator has an undergraduate mathematics background. Write proofs at the
   level of a careful graduate text, and define graph-theory terms the first time they
   are used.
@@ -25,7 +23,6 @@ Research project: shrink the computer-checked part of the Four Color Theorem
 - Python is the default language for `src/`.
 - **No computation on the local machine** (decided 2026-12-15: it has too little
   memory). Searches, surveys and solver runs are written up as briefs in
-  `notes/cloud-briefs.md` and run in a cloud session, which never pushes: it gets
-  the repository as a git bundle (or, if its prompt gives the address, reads the
-  public `main`) and returns `git format-patch` files.
+  `notes/cloud-briefs.md` and run in a cloud session, which has no GitHub access:
+  it receives the repository as a git bundle and returns `git format-patch` files.
   Patches are applied on a branch and checked before they are merged.

@@ -3,6 +3,55 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-28 — Cloud bundle "cloud-11-to-33": ring 13 complete, drafts L007 to L024, two lemmas proposed for adoption
+
+**What came back.** `cloud-11-to-33.bundle`, 59 commits on b05c212: 377 files, about
+123,000 lines, no written brief. Exact ring-13 rows, a rewritten `notes/cloud-briefs.md`,
+drafts L007 to L024 with checkers, two proposals in the form of a lemma, and an overview.
+
+**Checked here.**
+- `results/stage3_exact_z_r13.csv`: 194 rows, 194 different configurations, all exact; 49
+  with a merge identity, two of them (395, 396) alone. No vector file came with it.
+- Every new checker (`check_*`) accepts its draft, but for one item below.
+- All new damage tests (`test_*`) pass, but for `test_foundation_lists` (below); so do
+  `test_reducibility` and `make_overview check`.
+- Read by hand: `notes/proposed-lemma-odd-fans.md`, sections 1 to 9 (Theorem A). No false
+  step found. Part II was not read, nor was any other draft in full.
+- Added lines scanned: no private details; no network calls. `merge_chain_search.py`
+  compiles and runs a C++ search program; it was not run here.
+
+**Not in order.**
+- `check_foundation_lists`, and `test_foundation_lists` with it, refuse the text of L021b:
+  it says that 233 of 480 random triangulations have ring vertices that share an image;
+  here it is 242, for each of five runs with different hash seeds. The checks on the lists
+  and on the triangulations themselves pass. Cause not found. The damage tests of that
+  file therefore did not run here.
+- `check_odd_fans` needs `PYTHONUTF8=1` on Windows when its output goes to a file.
+- `merge-chains-rings-12-14.zip` (484 certificates of L007) and
+  `merge-chains-ring-14-before.zip` are named in the notes but were not in the bundle.
+- The bundle changed `CLAUDE.md`: cloud sessions may read the public `main`, and write
+  their account in a note of their own. Not taken over; the collaborator decides.
+- The repository is public on GitHub; earlier notes and sessions took it to be private.
+
+**Correction: the machine-checked tally is 80, not 24.** The entry of 2026-12-21 (later)
+said that configurations with a merge identity are settled only with a further reducer
+argument. That is wrong: in Theorem B(c) of L004 the safe merge is the reducer. Counted
+now: a safe merge with all targets in the exact Z, or none needed; vector file here; not
+covered. Rings 8 to 12: 1, 6, 16, 48, 9.
+
+**The ring-13 remark of 2026-12-23** (none of the first 35 has a merge identity) did not
+carry over to the ring: 49 of 194 have one.
+
+**Coverage.** Unchanged, 7 of 633. The drafts are not adopted.
+
+**Related work.** The public repository `github.com/jepatti/four-color` reports proofs,
+checked by Lean, of the fan and wheel families that several drafts treat. Its statements
+came first and are credited in the drafts. It was not built or checked here.
+
+**Open.** (1) Adoption of the two proposals: the text has to be read by the collaborator,
+and (2.1), (3.3) and the definitions compared with the RSST paper, which no session has
+opened for them. (2) Vector files of rings 12 (165) and 13 (194). (3) The count in L021b.
+
 ## 2026-12-23 — Cloud patch "brief-10" (no brief written): 35 ring-13 rows, a second checker, nine side tasks
 
 **What came back.** First a `brief-10.patch` cut off at exactly 1,000,000 bytes (in
