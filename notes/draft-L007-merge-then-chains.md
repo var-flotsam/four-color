@@ -189,9 +189,9 @@ of H⁺. Its new edges do not cross: φ̂ is one-to-one on the interior of Δ. T
 meet H only in the ends ℓ(i) of the edges zᵢℓ(i): the interior is mapped off H.
 The image of the inside of Γ₀ contains nothing but h and its edges. ∎
 
-This is the property "(H, ℓ) is disc-planar" of L004, which L004 takes from RSST's
-description. It allows equal vertices ℓ(i) = ℓ(j): then two new edges end at the same
-vertex of H.
+This is the property "(H, ℓ) is disc-planar" of L004, which L004 derives from
+RSST's (3.4) and (2.1); (3.4) is not used here. The property allows equal vertices
+ℓ(i) = ℓ(j): then two new edges end at the same vertex of H.
 
 ## Splits, chains, patterns and swaps
 

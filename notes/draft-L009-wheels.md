@@ -168,8 +168,8 @@ are x and ℓ(y), with the colours g(x) and f(ℓ(y)) = g(y) ≠ g(x). So T has 
 **Fact 2.** Add to H new vertices z₁, …, z_r and z and the edges zᵢℓ(i), zᵢzᵢ₊₁ and zzᵢ for all i (mod r). The
 graph H⁺ obtained is planar.
 
-(L004 says this in its Setting, with a sketch: K leaves a hole in T, and the new vertices are drawn in the hole.
-Here is a proof.)
+(L004 derives this from RSST's (3.4), whose proof the paper omits, and (2.1); see "What is relied on" there.
+Here is a proof that does not use (3.4).)
 
 *Proof.* Draw S₀ in a round closed disc Δ whose boundary is the ring, and T on the sphere. We build a continuous
 map Φ from Δ to the sphere. On vertices Φ = φ, and every edge of S₀ is mapped homeomorphically onto its image
@@ -461,7 +461,7 @@ Here Fact 5 replaces the list of the 121 colourings, and Fact 4 replaces the lis
 
 | Used | Where | For what |
 |---|---|---|
-| L004, Setting | Facts 1 to 4 | the outside H, the map ℓ, repeated ring vertices allowed. That H⁺ is planar is stated there; Fact 2 proves it |
+| L004, Setting | Facts 1 to 4 | the outside H, the map ℓ, repeated ring vertices allowed. That H⁺ is planar is derived in L004 from RSST's (3.4); Fact 2 proves it without (3.4) |
 | L004, start of Lemma C (from RSST (2.1) and (3.3)) | Facts 1, 2 | T has no loops, no parallel edges; the projection φ; edges at a vertex of K correspond one-to-one |
 | L004, C0 | Fact 1 | ring vertices go outside K |
 | L004, C1 | Fact 1, Claim 2 | ring vertices with a common neighbour in K have different images |

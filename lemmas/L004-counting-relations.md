@@ -386,9 +386,9 @@ not re-proved here (page numbers are those of the authors' copy):
 - for (b), in addition, the legitimacy of contracts. This is the same
   dependence as in the Stage 1 check of C-reducibility.
 
-Part (c) does not use contracts. It uses disc-planarity twice: for Theorem A,
-and to draw H′ in the plane. The second use remains when no identity is needed
-(L006). Lemma C uses (2.1) and (3.3) only.
+Part (c) does not use contracts. It uses disc-planarity twice: to apply
+Theorem A, and to draw H′ in the plane. The second use remains when no identity
+is needed (L006). Lemma C uses (2.1) and (3.3) only.
 
 RSST omit the proofs of (3.3) and (3.4). For (2.1) they refer to the literature
 and to their own (6.5).
@@ -403,7 +403,9 @@ fᵢ₋₁ ≠ fᵢ, these two edges have only one common end, because T has no 
 edges (from (2.1), see the start of Lemma C); both vᵢ and ℓ(i) are a common end,
 so vᵢ = ℓ(i). There is such an i, because the walk passes an edge at most twice
 and r ≥ 3. From vᵢ = ℓ(i) follows vᵢ₊₁ = ℓ(i+1), since both are the other end of
-fᵢ; and so on around the ring. So ℓ(0), …, ℓ(r−1) lie in this order on the
+fᵢ; and so on around the ring. (The proof of C1 assumes more: that the ring is a
+circuit of length r ≥ 6 with no other edges between its vertices. This holds for
+all 633 configurations.) So ℓ(0), …, ℓ(r−1) lie in this order on the
 boundary of one region. This region is an open disc, because H is connected.
 Draw in it a circle close to its boundary, with z₀, …, z_{r−1} on the circle, each
 zᵢ joined to the walk at its i-th place, and h inside the circle. This is a drawing of
@@ -415,11 +417,12 @@ configurations with r ≥ 6 whose ring is an induced circuit (all 633), and Fact
 of `notes/draft-L009-wheels.md`, for the wheels treated there. They are drafts and
 not adopted; so the reference here is to (3.4).
 
-*Record.* The dependence on (3.4) was found missing here, and was added together
-with the argument above on 2026-12-28, after a comparison with page images of the
-paper by automated readers. No person has made this comparison, as far as we
-know, and the argument is checked by reading only. No theorem and no certificate
-was changed.
+*Record.* The reference to (3.4) and the argument above were added on 2026-12-28,
+after a comparison with page images of the paper by automated readers. Before, the
+text named for (a) and (b) only "RSST's description of how a free completion projects
+into T (their section 3)", and for (c) only (2.1) and (3.3). No person has made this
+comparison, as far as we know, and the argument is checked by reading only. No
+theorem and no certificate was changed.
 
 **No Kempe chains are used anywhere.** A certificate y is checked by |NCP(r)|
 additions and a look at signs. There are no rounds: nothing depends on
