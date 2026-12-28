@@ -3,6 +3,34 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-28 (late night) — Cloud bundle "cloud-39-shorter": L003 and L005 counted, second proofs for 2, 5 and 8, draft L028; held
+
+**What came back.** `cloud-39-shorter.bundle`, two commits on top of bundle 38. It builds on
+L027, so it is on the local branch `adopt-L027` and not merged. No configuration is new:
+with that branch coverage would still be 57 of 633 and the machine-checked tally 48.
+
+**What was learned.**
+1. *L003 and L005 are above the limit of 60 by List:* 97 things to check for 2, 81 for 5, 95 for
+   8. For the identities of L005 the count needed an interpretation.
+2. *2, 5 and 8 have short lists* in L027: 14, 21 and 14 by List, 18, 33 and 35 word by word.
+3. *For the 26 configurations with only long tables for whole families* the search found no list
+   within 60 as lists are counted now; the nearest is 491 with 62.
+4. *Draft L028, not adopted:* two shorter ways to write a list. If a row "centre" counts as one
+   thing, 11, 26, 78, 98, 333, 491 and 572 are within 60; if each leg counts, only 78, 98, 491.
+5. A proof in words for a whole family was hardly looked for (the cloud session says so).
+
+**Checked here, on that branch:** `count_older_lemmas`, `check_lemma_L027`, `test_lemma_L027`,
+`write_lemma_L027 check`, `lemma_identities check`, `check_third_search`, `test_third_search`,
+`check_nets`, `test_nets`, `check_ring12`, `make_overview check` and `test_overview` pass.
+Read by the assistant, not by a person: L028, sections 1 to 3 with the proofs of Lemmas 17 to
+19, and the page of 5; no false step found.
+
+**Coverage.** Unchanged, 7 of 633.
+
+**Open.** (1) Does the limit of 60 hold, and for L003 and L005 too? With L027 no coverage would
+depend on those two. (2) Does a row "centre" of L028 count as one thing, or one for each leg?
+(3) Do long tables for whole families count as readable (26 configurations)?
+
 ## 2026-12-28 (night) — Cloud bundle "cloud-38-L027": a lemma with 27 short lists, held for the collaborator
 
 **What came back.** `cloud-38-L027.bundle`, four new commits on top of bundles 35 to 37:
