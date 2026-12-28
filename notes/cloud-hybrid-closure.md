@@ -38,11 +38,12 @@ S = {κ : n(κ) > 0}.
    n(κ) = 0. (This is the step inside the proof of Theorem B of L004.)
 4. S is consistent. This is the fact from Robertson, Sanders, Seymour and
    Thomas, *The Four-Colour Theorem*, J. Combin. Theory Ser. B 70 (1997),
-   section 3 (the fact behind D-reducibility; the statement number was not
-   looked up for this note), in the vertex language of L001. It is **taken from the literature**, not proved in this
-   repository; the repository's Setting for L004 lets two ring positions be
-   the same vertex of H, and that the statement is used correctly in that
-   case would have to be written out before this became a lemma.
+   (3.1), p. 8, with (3.4), p. 10 and 11 of the authors' copy, which allow
+   repeated ring positions, in the vertex language of L001. It is **taken from
+   the literature**, not proved in this repository; the repository's Setting
+   for L004 lets two ring positions be the same vertex of H, and that the
+   statement is used correctly in that case would have to be written out before
+   this became a lemma.
 5. So S lies in M_Z, and M_Z is not empty.
 6. If τ is a safe merge (L004, Theorem B(c) and Lemma C), H with the blocks
    of τ merged has a 4-colouring, so S contains a colouring constant on τ.

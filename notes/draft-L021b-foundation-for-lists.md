@@ -551,7 +551,7 @@ of configurations in the credit; in section 1 the unmerged carriers and the coun
 section the numbers of files, rows, tests, allowed words, parts and symmetries in the part `lists`, and the five of the
 part `real`. **Other numbers in the prose are compared with nothing.**
 
-`python -m src.test_foundation_lists` (9114 tests, under a minute) makes one change at a time: in rows of paths, added
+`python -m src.test_foundation_lists` (9115 tests, under a minute) makes one change at a time: in rows of paths, added
 edges, colours, letters, rings, names of lemmas, cases, swaps, Rule R, turned places, lines by symmetry, tables of
 sides, sets J, shapes, quotations, tables and numbers. Of the changes in a list, a set J or a shape all are refused but
 12, and these 12 changes are true: 10 rows that serve only the count of another path, which the program finds again, and

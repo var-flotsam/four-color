@@ -19,5 +19,5 @@ arXiv as 1401.6481 (reducibility) and 1401.6485 (discharging).
 
 | Paper | Where | Used for |
 |---|---|---|
-| Robertson, Sanders, Seymour, Thomas, *The Four-Colour Theorem*, JCTB 70 (1997) 2-44 | `https://thomas.math.gatech.edu/PAP/fc.pdf` | Definitions of consistent set, contract, sparse, triad; theorems (3.1)-(3.7) |
+| Robertson, Sanders, Seymour, Thomas, *The Four-Colour Theorem*, JCTB 70 (1997) 2-44 | `https://thomas.math.gatech.edu/PAP/fc.pdf` | Definitions of minimal counterexample, short circuit, configuration, appears, sparse, consistent set, free completion, contract, projection, triad (p. 3-11 of this copy, which is numbered 1-42); theorems (2.1), (2.5), (3.1)-(3.7) |
 | Same authors, *A new proof of the four-colour theorem*, ERA-AMS 2 (1996) | `https://people.math.gatech.edu/~thomas/PAP/npfc.pdf` | Overview |

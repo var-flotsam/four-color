@@ -134,11 +134,12 @@ Configuration 344 (m = 1, N = 8), a ring with 10 vertices:
 <!-- END FIGURE 344 -->
 
 **All members are configurations in the sense of RSST,** also those that are not among the 633. This is needed because
-their (3.3) is used. What has to be seen is: every vertex of K has at least five neighbours; its ring neighbours follow
-each other around it; and K stays connected when one vertex v is taken out. (RSST ask a little less in the last point.)
-For m = 0 these are finite checks, made by program. The size does not matter: the degrees in the end piece do not depend
-on m, a five of the row has degree 5, and h has degree N ≥ 5. If v is not h, the rest of the row hangs on h, and what is
-left of the end piece is as for m = 0. If v is h, the row is a path that begins at u, and the end piece is as for m = 0.
+their (3.3) is used. The regions inside the ring are triangles, the ring has no chord, and r ≥ 6. What else has to be
+seen is: every vertex of K has at least five neighbours; its ring neighbours follow each other around it; and K stays
+connected when one vertex v is taken out. (RSST ask a little less in the last point.) For m = 0 these are finite checks,
+made by program. The size does not matter: the degrees in the end piece do not depend on m, a five of the row has degree
+5, and h has degree N ≥ 5. If v is not h, the rest of the row hangs on h, and what is left of the end piece is as for m
+= 0. If v is h, the row is a path that begins at u, and the end piece is as for m = 0.
 
 **Words.** T is a *minimal counterexample*: a plane graph without loops that has no 4-colouring, with as few vertices plus
 edges as possible. Suppose that one of our configurations *appears* in T, in the sense of RSST. H is T without K. A *word*

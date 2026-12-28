@@ -713,8 +713,8 @@ def page_text(rows, hand) -> str:
 
     out += ["", "## 5. What rests on what, and who has read what", "", *wrap("""L004 is the only adopted lemma that the drafts use as a foundation. "All behind" is
         computed from the drafts named. (2.1): a minimal counterexample is an internally 6-connected triangulation; (3.3): a configuration that appears has
-        a projection. Both are statements of RSST, as L004 quotes them. **No draft opened the paper**, so one comparison of these statements and of
-        the definitions with it serves all. Readers are counted besides the writer; the column is shortened by hand from the paragraphs "Reading"."""), ""]
+        a projection. Both are statements of RSST, as L004 quotes them. **No draft opened the paper** when it was written. Automated readers
+        compared these statements and the definitions with it on 2026-12-28; no person has, as far as we know. Readers are counted besides the writer; the column is shortened by hand from the paragraphs "Reading"."""), ""]
     body = []
     for k, x in rest.items():
         first = not any(draft_of(b[0]) == draft_of(k) for b in body)
@@ -729,14 +729,14 @@ def page_text(rows, hand) -> str:
     out += markdown(["Step", "What", "New", "Needs", "Length", "Why here"], plan)
     out += ["", *wrap("""**Are L016 and Theorem 1 of L019 the strongest?** L016: yes, by what it rests on (neither L004 nor (3.3); so do L017 and L020 through it, and steps 4 to 9 with L021 and L021b) and by
         its readers. Theorem 1 of L019: only after L016. Its Lemma K is Lemma 3 of L016, and
-        it brings only 344. **L009 is as strong as Theorem 1:** it needs no draft and is shorter than both, but it has had one reader, gives
-        definitions of RSST from memory, and brings only 100; it can stand anywhere among the three.
-        **For steps 1 and 3 there is one text in the form of a lemma,** `notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; two readers of its first form, a third of the mended one).
-        **For what steps 4 to 7 bring there is another,** `notes/proposed-lemma-short-walks.md` (a proposal, not adopted; two readers of its first form, a third of sections 1 to 8 and 15 of the mended one, a fourth of sections 9 to 14, with the lists partly by program only; the last corrections are unread): the 20 configurations of these steps, and 344 of step 3, in three parts, the first of which stands alone.""")]
+        it brings only 344. **L009 is as strong as Theorem 1:** it needs no draft and is shorter than both, but it has had one reader
+        and brings only 100; it can stand anywhere among the three.
+        **For steps 1 and 3 there is one text in the form of a lemma,** `notes/proposed-lemma-odd-fans.md`, on one foundation (a proposal, not adopted; two readers of its first form, two of the mended one; the last corrections are unread).
+        **For what steps 4 to 7 bring there is another,** `notes/proposed-lemma-short-walks.md` (a proposal, not adopted; two readers of its first form, three for parts of the mended one, the lists partly by program only; the last corrections are unread): the 20 configurations of these steps, and 344 of step 3, in three parts, the first of which stands alone.""")]
     out += [""]
     for x in (
-            """*Before any step:* compare (2.1), (3.3) and the definitions with the paper of RSST, once for all. And let someone read the passages that are
-            unread since the last corrections (section 5).""",
+            """*Before any step:* a person should compare (2.1), (3.3), (3.4) and the definitions with the paper of RSST, once for all, and read what is unread
+            since the last corrections (section 5).""",
             """*What L021 and L021b change.* Steps 4 to 9 rest on (2.1), L021 and, for 8 and 9, L021b, besides the drafts named there; so does step 12. **So no step needs L007 or L008,** and (3.3) is
             needed only at 2, 3, 10 and 11, through L004. L013, which is in no step, still names L007 and L008. Without the two texts the ways of section 5 remain: section 9 of L010 for
             steps 4 and 5, L007 for 6 and 7, L007 and L008 for 8 and 9. The steps, their order and what they bring are as before. Section 5 of L021 and of L021b names the passages that would change.""",

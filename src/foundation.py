@@ -113,11 +113,13 @@ def check_completion(c):
     # Euler: V - E + F = 1 for a triangulated disc with ring r
     e = sum(len(x) for x in c.rot.values()) // 2
     need(e == 3 * c.n - 3 - r, "K2: number of edges of a triangulated disc")
-    # triangles with all corners in K are exactly the finite regions of K (Euler), so the ring lies in one region of K
+    # the regions with all corners in K are exactly the finite regions of K (Euler), so the ring lies in one region of K
     tri = {frozenset((x, y, z)) for x in c.K for y, z in zip(c.rot[x], c.rot[x][1:] + c.rot[x][:1]) if y > r and z > r}
     inner = sum(len([y for y in c.rot[x] if y > r]) for x in c.K) // 2
     need(connected(c.K, nb), "K3: K connected")
     need(len(tri) == inner - len(c.K) + 1, "K3: finite regions of K")
+    for x, y, z in combinations(c.K, 3):                # every triangle, also one with vertices inside, which the count does not see
+        need(not (y in nb[x] and z in nb[x] and z in nb[y]) or frozenset((x, y, z)) in tri, f"K3: the triangle {x} {y} {z} is no region")
     for x in c.K:
         parts = corners(c, x)
         cut = not connected([v for v in c.K if v != x], nb) if len(c.K) > 1 else False

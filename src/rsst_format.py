@@ -68,11 +68,16 @@ def parse(path: Path = DATA) -> list[Config]:
 
 
 def validate(c: Config) -> list[str]:
-    """Check conditions (1)-(7) of reduce.tex section 1.
+    """Check conditions (1)-(7) of reduce.tex section 1, and two that are not there:
 
-    Together they guarantee that the matrix describes the free completion of
-    a configuration: a near-triangulation of the plane whose outer face is the
-    ring. Returns a list of problems; empty means valid.
+    (8) the entries of a row are different, and none is the row's own number;
+    (9) the graph is connected.
+
+    (1)-(7) alone let through a configuration with a separate torus beside it,
+    and a graph with two edges between the same ends (src/test_reducibility.py
+    has both). Returns a list of problems; empty means that (1)-(9) hold, and no
+    more is claimed. In particular (1)-(9) do not say that every triangle in the
+    configuration bounds a region: see (K3) in src/foundation.py.
     """
     n, r, adj = c.n, c.r, c.adj
     bad: list[str] = []
@@ -86,6 +91,8 @@ def validate(c: Config) -> list[str]:
             bad.append(f"(2) degree of {i} out of range")
         if any(not (1 <= v <= n) for v in adj[i]):
             bad.append(f"(3) neighbor of {i} out of range")
+        if len(set(adj[i])) < d[i] or i in adj[i]:
+            bad.append(f"(8) row {i} has an entry twice, or its own number")
     for i in range(1, r + 1):
         nxt = i + 1 if i < r else 1
         prv = i - 1 if i > 1 else r
@@ -120,6 +127,13 @@ def validate(c: Config) -> list[str]:
                         break
             if not ok:
                 bad.append(f"(7) rotation mismatch at vertex {i}, position {j + 1}")
+    seen, todo = {1}, [1]
+    while todo:
+        new = set(adj[todo.pop()]) - seen
+        seen |= new
+        todo += new
+    if len(seen) < n:
+        bad.append(f"(9) not connected: {n - len(seen)} vertices cannot be reached from 1")
     return bad
 
 

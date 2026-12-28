@@ -134,7 +134,7 @@ pair has a line. (Ring vertices that are not merged are in no block and need no 
 
 ## When a contract is allowed
 
-RSST's conditions on X, all of them:
+RSST's conditions on X that make the shrunk graph loopless (their condition on colourings is replaced by the lists):
 
 1. X has one to four edges, all edges of the free completion and none a ring edge.
 2. X is *sparse*: no triangular region has two edges of X.

@@ -75,10 +75,11 @@ of L010, and it starts from the colour of the front vertex before x1. That verte
 convenient.
 
 **These are configurations.** Every vertex of a configuration has degree at least 5, the hub too; so a row must not
-be too short, and the bound on m stands at each theorem. RSST's other conditions, as L004 and L010 quote them, hold
-in the three families: K without one vertex is connected, except for the vertex s in Theorem F. There K without s
-has two components, and s has five neighbours in K and degree 7, two more, as is required. In all members the ring
-has at least 6 vertices, and two ring vertices are adjacent only if they are neighbours on the ring.
+be too short, and the bound on m stands at each theorem. RSST's other conditions (p. 4 of the authors' copy of the
+paper; quoted in L009) hold in the three families: K without one vertex is connected, except for the vertex s in
+Theorem F. There K without s has two components, and s has five neighbours in K and degree 7, two more, as is
+required. In all members the ring has at least 6 vertices, and two ring vertices are adjacent only if they are
+neighbours on the ring.
 
 **Forced walks.** If the walk from α is forced and ends in β, all its steps are determined. For a split that pairs
 a with a colour γ, P and Q denote the first and the last label, in the order n1, …, n_m, whose colour is neither a

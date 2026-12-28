@@ -36,8 +36,8 @@ after Lemma 11 on k = 7, on prime k and on the number of least families; the ent
 of these things and the longer range k ≤ 7 of the older ones; the section Check. The reviews saw only the certificates
 of ring sizes 6 to 13 as they were before. Lemmas, theorems and their proofs are unchanged.
 Also the definition of a minimal counterexample in the Setting: it was the property that every loopless planar
-graph with fewer vertices and no more edges has a 4-colouring. That is a consequence of RSST's definition (given
-here from memory) and weaker than it, so that (2.1) could not be quoted for it. The proofs use only this consequence and (2.1).
+graph with fewer vertices and no more edges has a 4-colouring. That is a consequence of RSST's definition (p. 3 of
+the authors' copy of the paper) and weaker than it, so that (2.1) could not be quoted for it. The proofs use only this consequence and (2.1).
 
 The defects found in the first round were in remarks, wording and records too; their mending was not
 reviewed as such. The programs of the reviews are not in the repository; tests of the same kind are in
@@ -576,7 +576,7 @@ own reducer. It is needed where no merge is available: for configuration 4 every
 that passes Lemma C (there are 90) has a constant colouring in C′
 (`notes/cloud-hybrid-closure.md`; computed again in `src/test_merge_chain_lemmas.py`).
 
-**Hypotheses on X** (RSST, section 3; as recorded in `contract_problems` in
+**Hypotheses on X** (RSST, p. 6, 9, 10 and 11 of the authors' copy; as recorded in `contract_problems` in
 `src/reducibility.py`). X is a set of edges of S₀, none of them a ring edge, and
 
 - (X1) 1 ≤ |X| ≤ 4;
@@ -592,9 +592,10 @@ of each edge in X, and with different colours at the ends of every other edge of
 **Lemma 6.** Let K appear in a minimal counterexample T, let X satisfy (X1) to (X3), and let
 Y = φ(X). Then T has no circuit C with exactly one edge outside Y.
 
-RSST prove this fact on the way to their Theorem (3.7), and L004 cites it. The proof
-below is written out from (2.1) and (3.3) so that nothing else is cited; I have not
-compared it with theirs.
+This fact is RSST's (3.5), p. 11, together with (2.1), and L004 cites it. The proof below
+is written out from (2.1) and (3.3) so that nothing else is cited. Compared by an
+automated reader with theirs on 2026-12-28: the idea is the same, and cases are written
+out that they leave to the reader.
 
 *Proof.* Two preparations.
 
@@ -816,7 +817,8 @@ The derivation stored in `results/merge_chains/` may use another family of the s
   Kempe steps is L006.
 - The combination "a merge, then chains" first appeared in this repository as a by-product
   in `notes/cloud-hybrid-closure.md` (steps 1 to 6 and section 2). That note left open
-  whether RSST's fact may be used when ring positions coincide in H.
+  whether RSST's fact may be used when ring positions coincide in H. It may: see "wraps" on p. 7 of the
+  authors' copy, (3.1) on p. 8 and (3.4) on p. 10 and 11.
 - That the partner of a change edge lies an odd number of steps away, and that a non-crossing
   pairing joins two neighbours, are elementary facts.
 - That windows suffice (part of Lemma 10) and that k is least (Lemma 11) are known in another language: C. Keller
@@ -832,7 +834,7 @@ points elsewhere, but the likely places (Birkhoff 1913, Bernhart 1948, Whitney a
 
 - The use of a blocker as one Kempe step (Rule K with a sufficient family; Lemmas 8 and 9).
 - A complete proof of Theorem 1 in vertex language that allows equal ring positions
-  and a ring edge walked twice. This settles the open point just mentioned.
+  and a ring edge walked twice. RSST's (3.1) and (3.4) allow this too.
 - The proof of Lemma 2 (the outside is disc-planar) from the projection; the planarity of
   H′ in Lemma 5 read off this drawing, without Whitney's theorem; and the proof of Lemma
   6 from (2.1) and (3.3).

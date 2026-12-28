@@ -1,7 +1,7 @@
 # Toward a Human-Checkable Proof of the Four Color Theorem
 
 Every known proof of the Four Color Theorem leans on a computer. The standard one,
-by Robertson, Sanders, Seymour and Thomas (1996, "RSST"), works like this:
+by Robertson, Sanders, Seymour and Thomas (1997, announced 1996; "RSST"), works like this:
 
 1. Assume a minimal counterexample exists: a planar triangulation that is not 4-colorable
    and is as small as possible.
@@ -49,7 +49,7 @@ in 1890), so no argument counts until it has been checked.
 
 - [x] **Stage 1 — Baseline.** Get the RSST data and write our own reducibility checker
       that confirms all 633 configurations independently. Done 2026-12-07: all 633
-      confirmed (249 D-reducible, 384 C-reducible), with counts matching RSST exactly,
+      confirmed (249 D-reducible, 384 C-reducible), with counts matching RSST's data file exactly,
       and all 384 contracts meet the paper's side conditions. Lemma L001 proves that
       our vertex-colouring computation is the one RSST define. See `notes/log.md`.
 - [x] **Stage 2 — Structure.** Classify the configurations by boundary size, by the

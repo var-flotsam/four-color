@@ -13,9 +13,12 @@ configuration. (The words used here are defined below.)
 **What it rests on.** Only adopted statements: from L004 the Setting, the consequences of RSST's (2.1) and (3.3)
 stated at the start of its Lemma C, and Lemma C itself (through its parts C0, C1 and C4). No draft is cited. The
 section "What is used, exactly" gives the list. RSST is Robertson, Sanders, Seymour and Thomas, *The Four-Colour
-Theorem*, J. Combin. Theory Ser. B 70 (1997); the paper was not opened for this draft. Its statements are taken
-as L004 quotes them. Three of its definitions, *configuration*, *appears* and *minimal counterexample*, are not
-written out in L004; they are given below from memory and have to be compared with the paper before adoption.
+Theorem*, J. Combin. Theory Ser. B 70 (1997); the paper was not opened when this draft was written. Its
+statements are taken as L004 quotes them. Three of its definitions, *configuration*, *appears* and *minimal
+counterexample*, are not written out in L004; they are given below. Automated readers compared them with the
+paper on 2026-12-28 (pages 3 to 5 of the authors' copy); no person has, as far as we know. The mirror image is
+not in RSST's word *appears*; it comes in because their (2.2) is about all configurations isomorphic to one of
+the 633, and an isomorphism may be a reflection (p. 5).
 
 **Relation to the literature.** According to summaries of secondary sources (no paper was opened), Birkhoff
 proved in 1913 that a vertex all of whose neighbours have degree 5, and a vertex of even degree all of whose
@@ -56,12 +59,13 @@ which the number of vertices plus the number of edges is as small as possible.
 - every finite region of K is a region of T;
 - every vertex of K has in T exactly as many edges as its prescribed degree says.
 
-(RSST ask three more things of a configuration. Again from memory: deleting a vertex leaves at most two
-components, and if it leaves two, the prescribed degree is the number of its edges in K plus 2; the prescribed
-degree is at least 5, equal to the number of edges in K for a vertex not on the boundary of the infinite region,
-and larger for the others; the ring size (the number of ring vertices, next section) is at least 2. The wheels
-below satisfy this: deleting one vertex leaves a connected graph; the hub has d ≥ 5 edges, all in K; a rim
-vertex has 3 edges in K and prescribed degree 5 or 6; and the ring size is at least 6.)
+(RSST, p. 4, ask four more things of a configuration: every finite region is a triangle; deleting a vertex
+leaves at most two components, and if it leaves two, the prescribed degree is the number of its edges in K plus
+2; the prescribed degree is at least 5, equal to the number of edges in K for a vertex not on the boundary of
+the infinite region, and larger for the others; the ring size (the number of ring vertices, next section) is at
+least 2. The wheels below satisfy this: their finite regions are triangles; deleting one vertex leaves a
+connected graph; the hub has d ≥ 5 edges, all in K; a rim vertex has 3 edges in K and prescribed degree 5 or 6;
+and the ring size is at least 6.)
 
 Let d ≥ 5. The *wheel* K consists of a vertex h of degree d, the *hub*, and its d neighbours v₁, …, v_d,
 numbered in their order around h (indices mod d), the *rim*. The edges of K are the d edges hvᵢ and the d edges
@@ -130,7 +134,7 @@ Let T be a minimal counterexample in which K appears. What we use of it, as in L
 
 - *every planar graph without loops that has fewer vertices than T and no more edges has a 4-colouring*, because
   its number of vertices plus edges is smaller. (This is a consequence of the definition and could not replace
-  it: the next statement is proved by RSST for their definition only);
+  it: the next statement is made by RSST for their definition only);
 - by (2.1), T is a triangulation without *short circuits*, that is, without circuits of at most 5 edges that
   have a vertex of T on each side, at least two on each side if the length is 5. It has no loops and no parallel
   edges;
@@ -464,7 +468,7 @@ Here Fact 5 replaces the list of the 121 colourings, and Fact 4 replaces the lis
 | L004, C4 (its proof uses C2; C3 is not needed) | Claim 2 | the merge makes no loop |
 | L004, Theorem B(c), proof | Fact 3 | proved here for one block, so only the idea is taken |
 | L006, Corollary | nowhere necessarily | for even d it can be cited instead of Facts 1 to 4 |
-| RSST, the definitions of configuration, "appears" and minimal counterexample | Statement; Four facts | given from memory; to be compared with the paper |
+| RSST, the definitions of configuration, "appears" and minimal counterexample | Statement; Four facts | pp. 3 to 5 of the authors' copy; compared by automated readers on 2026-12-28 |
 | RSST (2.1) | through L004 | a minimal counterexample is an internally 6-connected triangulation |
 | RSST (3.3) | through L004 | a configuration that appears has a projection; RSST call this folklore and omit the proof |
 | RSST, uniqueness of the free completion | The free completion | the S₀ described is the one (3.3) speaks about |

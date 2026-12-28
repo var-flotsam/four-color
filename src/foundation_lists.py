@@ -236,16 +236,19 @@ def check_completion(c):
         need({w for w in nb[i] if w <= r} == {i % r + 1, (i - 2) % r + 1}, f"K1: ring edges at {i}")
         need(any(w > r for w in nb[i]), f"K5: {i}")
     need(connected(c.K, nb), "K3: connected")
-    faces = 0
+    faces, regions = 0, set()
     for x in c.K:
         row = c.rot[x]
+        regions |= {frozenset((x, y, z)) for y, z in zip(row, row[1:] + row[:1])}
         need(len(row) >= 5, f"K4: degree of {x}")
         runs = [i for i in range(len(row)) if row[i] <= r and row[i - 1] > r]
         lone = [i for i in runs if row[(i + 1) % len(row)] > r]
         need(len(runs) <= 1 or len(lone) == len(runs), f"K4: runs at {x}")
         faces += sum(y > r and z > r for y, z in zip(row, row[1:] + row[:1]))
     edges = sum(y > r for x in c.K for y in c.rot[x]) // 2
-    need(faces % 3 == 0 and len(c.K) - edges + faces // 3 == 1, "K3: a triangle in K that is no region of K")
+    need(faces % 3 == 0 and len(c.K) - edges + faces // 3 == 1, "K3: finite regions of K")
+    for t in combinations(c.K, 3):
+        need(any(y not in nb[x] for x, y in combinations(t, 2)) or frozenset(t) in regions, f"K3: the triangle {t} is no region of K")
 
 
 # ---------------------------------------------------------------- Lemma 7: the conditions, from the printed rows

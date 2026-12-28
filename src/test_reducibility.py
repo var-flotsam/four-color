@@ -5,14 +5,42 @@ from .certificate import generate, verify
 from .reducibility import (canonical_colorings, contract_extends, contract_problems, extendable_ids,
                            kempe_orbits, maximal_consistent)
 from .free_completion import build, interior_rotation, sub_configurations
-from .rsst_format import parse, validate
+from .rsst_format import Config, parse, validate
 from .stage2_features import appears_in, config_code
+from .test_foundation import SEPARATED
+
+
+def damaged_matrices(c) -> None:
+    """validate() refuses what conditions (1)-(7) of reduce.tex let through, each for the condition meant."""
+    def said(n, r, rows):
+        return {x.split()[0] for x in validate(Config(0, "", n, r, 0, 0, [], [[]] + rows, [0] * n))}
+
+    # configuration 1, and beside it a triangulation of the torus with 7 vertices
+    torus = [[c.n + 1 + (i + m) % 7 for m in (1, 3, 2, 6, 4, 5)] for i in range(7)]
+    assert said(c.n + 7, c.r, c.adj[1:] + torus) == {"(9)"}
+    # an icosahedron with the edge 5 6 doubled, in a ring of 4
+    double = [[2, 5, 6, 4], [3, 5, 1], [4, 6, 5, 2], [1, 6, 3], [6, 7, 8, 9, 10, 6, 1, 2, 3], [5, 10, 15, 11, 7, 5, 3, 4, 1],
+              [5, 6, 11, 12, 8], [5, 7, 12, 13, 9], [5, 8, 13, 14, 10], [5, 9, 14, 15, 6], [7, 6, 15, 16, 12], [7, 11, 16, 13, 8],
+              [8, 12, 16, 14, 9], [9, 13, 16, 15, 10], [10, 14, 16, 11, 6], [12, 11, 15, 14, 13]]
+    assert said(16, 4, double) == {"(8)"}
+    # not claimed by validate(): a triangle of the configuration with vertices inside passes ((K3) is another check)
+    assert said(18, 6, [SEPARATED[i] for i in range(1, 19)]) == set()
+    # two neighbours exchanged
+    for i in range(c.r + 1, c.n + 1):
+        rows = [list(x) for x in c.adj[1:]]
+        rows[i - 1][0], rows[i - 1][1] = rows[i - 1][1], rows[i - 1][0]
+        assert "(7)" in said(c.n, c.r, rows)
 
 
 def main() -> None:
     cfgs = parse()
     assert len(cfgs) == 633
     assert not any(validate(c) for c in cfgs)
+    # each is a configuration in RSST's sense: build() asks for their conditions (i) to (iii)
+    for c in cfgs:
+        d = build(*interior_rotation(c))
+        assert d is not None and (d.n, d.r) == (c.n, c.r), c.index
+    damaged_matrices(cfgs[0])
     # number of proper 4-colorings of the r-cycle up to renaming colors
     assert [len(canonical_colorings(r)) for r in (6, 7, 8)] == [31, 91, 274]
     # the Birkhoff diamond: 16 of 31 ring colorings extend; Kempe swaps kill the rest

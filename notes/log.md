@@ -3,6 +3,28 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-28 (later) — Cloud bundle "cloud-34-L025": proposals mended against the RSST paper; the adoption of L025 held for the collaborator
+
+**What came back.** `cloud-34-L025.bundle`, four commits. The first mends the two
+proposals and several drafts after a comparison with page images of RSST's paper. The
+other three make the proposal on short walks the lemma L025 (coverage 7 to 28).
+
+**Merged: the first commit only.** Coverage stays 7 of 633. The adoption is on the branch
+`adopt-L025`, checked and ready. The bundle's notes say that adoption is the
+collaborator's decision, and nobody has recorded one.
+
+**Checked here.** With the mends: `check_proposed_walks`, `check_proposed_lemmas`,
+`check_foundation`, `check_ring12`, `check_merge_chains`, `check_wheels`,
+`check_merge_walk`, `check_odd_fans`, `make_overview check`, `test_reducibility`,
+`test_foundation`, `test_proposed_walks`, `test_proposed_lemmas` and `test_overview` pass.
+`check_foundation_lists` still refuses one count in L021b (242 here, 233 in the text).
+Read here (by the assistant, not by a person): sections 1 to 6 of the text on short walks,
+that is, the foundation with Lemmas 1 to 9; no false step found.
+
+**Reported, not checked here.** That (2.1), (3.3) and the definitions agree with the
+paper: automated readers of the cloud session compared them; no person has. They also ask
+for corrections to adopted lemmas, which are not in the bundle.
+
 ## 2026-12-28 — Cloud bundle "cloud-11-to-33": ring 13 complete, drafts L007 to L024, two lemmas proposed for adoption
 
 **What came back.** `cloud-11-to-33.bundle`, 59 commits on b05c212: 377 files, about
