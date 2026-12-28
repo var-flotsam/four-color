@@ -3,6 +3,48 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-28 (evening) — Cloud bundles 35 to 37: four lemmas corrected, L026 prepared, a zip with the second search
+
+**What came back.** `cloud-35-lemma-fixes` (2 commits), `cloud-36-L026` (3 commits),
+`cloud-37-log` (a log entry drafted by the cloud session), and `second-search-lists.zip`
+(26 files, SHA-256 `2d519326…fa7`).
+
+**Merged: the two commits of cloud-35.** L001, L004, L005 and L006 now say correctly what
+they take from RSST. L004 had used without a reference that the ring vertices lie in order
+round the hole; it names RSST's (3.4) now and shows the step from there. RSST omit the
+proofs of (3.3) and (3.4). No theorem, certificate or coverage changed.
+
+**Held for the collaborator: the adoption of L026** (odd fans and HexTail; new are 324 and
+622). It is on the branch `adopt-L026`, which contains the adoption of L025 too. With both,
+coverage would be 30 of 633 and the machine-checked tally 64. The cloud's draft says 15
+there: it counts by the older rule, corrected in the entry of 2026-12-28.
+
+**Checked here.** On the corrections: the `check` of L003 (`lemma_certificates`), L005 and
+L006, `check_lemma_L004`, `check_small_identities`, `make_overview check`,
+`test_reducibility` and `test_overview` pass. Read by the assistant, not by a person: the
+new argument in L004, and Part II of L026 (Theorem B); no false step found.
+
+**The zip.** It is the record of the second search of L023, section 11. Its derivations of
+326, 368 and 567 are the ones stored in `results/case_steps_second/`. It also has the full
+texts of 17 shorter candidates, all above 60 by List (the nearest is 78 with 64), and of 26
+and 33 with their known counts. All three checkers in it accept all three texts here, and
+the short damage test ran without an error. No configuration is new within 60, so nothing
+is counted. The zip is not in the repository and has to be kept.
+
+**Reported by the cloud session, not confirmed here.**
+- The collaborator let the cloud session choose which proposal is adopted first, and set the
+  limit for a readable list at 60 by the count "List" of L012. By "Word by word" only 9 of
+  the 47 lists found are within 60.
+- Dead ends: merges inherited from a smaller configuration (0 of 39 at ring size 11, 0 of 83
+  at 12, where one was needed); by the strict count no proof with one merge and added edges
+  can be within 60 at ring size 11 or above.
+- A lemma with the 27 other lists within the limit is being written in the cloud.
+
+**Coverage.** Unchanged, 7 of 633.
+
+**Open.** (1) A person has to read L025 and L026. (2) The two certificate zips of L007 have
+not been delivered. (3) The count in L021b.
+
 ## 2026-12-28 (later) — Cloud bundle "cloud-34-L025": proposals mended against the RSST paper; the adoption of L025 held for the collaborator
 
 **What came back.** `cloud-34-L025.bundle`, four commits. The first mends the two
