@@ -51,7 +51,9 @@ How this arises. Let a configuration K appear in a triangulation T, and let H
 be T with the vertices of K deleted. The ring of K's free completion maps to a
 closed walk in H around the hole left by K; let ℓ(i) be its i-th vertex. Then
 (H, ℓ) is disc-planar. The walk may visit a vertex of T twice, which is why ℓ
-is allowed not to be one-to-one.
+is allowed not to be one-to-one. That (H, ℓ) is disc-planar is not part of the
+definition of "appears". For a minimal counterexample T it follows from RSST's
+(3.4) and (2.1); see "What is relied on" after Lemma C.
 
 ## Theorem A (counting relations)
 
@@ -138,9 +140,11 @@ up to renaming, with
 
 Then K does not appear in a minimal counterexample.
 
-**(b) With a contract.** Let X be a contract for K in the sense of RSST
-(section 3: a sparse set of 1 to 4 edges of the free completion, not ring
-edges, with the triad condition when there are 4). Let Con be the set of ring
+**(b) With a contract.** Let X be a sparse set of 1 to 4 edges of the free
+completion, not ring edges, with a triad when there are 4 (RSST, p. 6, 10 and
+11 of the authors' copy). (Their word *contract*, p. 9, asks also that no
+colouring in the set C′(K) of L001 extends with X collapsed, which is not needed
+here; it does not include the bound 4 or the triad.) Let Con be the set of ring
 colourings that extend to a 4-colouring of the free completion with the edges
 of X collapsed. Suppose there is an integer vector y with
 
@@ -199,7 +203,8 @@ of vertices that become one vertex are exactly the sets {ℓ(i) : i ∈ block},
 one for each block. An edge of H would become a loop only if it joined two
 different vertices of one such set, which the first condition excludes.
 
-*H′ is planar.* Take a plane drawing of the graph H⁺ of the Setting. The hub
+*H′ is planar.* Take a plane drawing of the graph H⁺ of the Setting; there is
+one because (H, ℓ) is disc-planar, and here RSST's (3.4) is used. The hub
 h with the circuit z₀ z₁ … z_{r−1} is a wheel, and a wheel can be drawn in
 the plane in only one way (it is 3-connected; Whitney's theorem), so the
 edges hzᵢ leave h in the order z₀, z₁, …, z_{r−1}. Delete h. In the region
@@ -232,7 +237,8 @@ parallel edges: two edges with the same ends would form a circuit of length
 2, and since every region of T is a triangle neither disc bounded by it is a
 single region, so both contain a vertex and the circuit is short.
 
-**What is used about "K appears in T"** (RSST, section 3). Let S be the free
+**What is used about "K appears in T"** (RSST, section 2, p. 5, and section 3,
+p. 10 of the authors' copy). Let S be the free
 completion of K, drawn in a disc with the ring on its boundary. RSST define a
 *projection* of S into T as a map φ of the vertices, edges and finite regions
 of S to the vertices, edges and regions of T such that
@@ -367,12 +373,53 @@ P = 2, 7, 9, 5 (8 on one side, 10 on the other); 3 and 6 by C3 with
 P = 3, 8, 9, 10, 6 (d = 4; ring vertex 4, a neighbour of 8 and of 3, on one
 side, 7 on the other). So τ is safe.
 
-What is relied on and not re-proved here: for (a), that K appearing in T gives
-a disc-planar (H, ℓ), which is RSST's description of how a free completion
-projects into T (their section 3); for (b), in addition, the legitimacy of
-contracts. This is the same dependence as in the Stage 1 check of
-C-reducibility. For (c): RSST's (2.1) and (3.3), as quoted at the start of
-Lemma C. Part (c) does not use contracts.
+### What is relied on
+
+Theorem A is proved here in full, for every disc-planar (H, ℓ). Theorem B
+speaks of a minimal counterexample T, and rests on statements of RSST that are
+not re-proved here (page numbers are those of the authors' copy):
+
+- for (a), (b) and (c): (2.1), p. 4, and (3.3), p. 10, as quoted at the start
+  of Lemma C (they give the map ℓ, and that colourings of H and of K which
+  agree on the ring fit together); and that (H, ℓ) is disc-planar, which
+  follows from (3.4), p. 10 and 11, and (2.1), as shown below;
+- for (b), in addition, the legitimacy of contracts. This is the same
+  dependence as in the Stage 1 check of C-reducibility.
+
+Part (c) does not use contracts. It uses disc-planarity twice: for Theorem A,
+and to draw H′ in the plane. The second use remains when no identity is needed
+(L006). Lemma C uses (2.1) and (3.3) only.
+
+RSST omit the proofs of (3.3) and (3.4). For (2.1) they refer to the literature
+and to their own (6.5).
+
+*Why (H, ℓ) is disc-planar.* Let fᵢ be the image under φ of the ring edge that
+joins the positions i and i+1. By (3.4), H is connected, and f₀, f₁, …, f_{r−1}
+are, in this order, the edges of a closed walk v₀, f₀, v₁, f₁, …, f_{r−1}, v₀
+once along the boundary of one region of H, the region that contained K. This
+speaks of the ring edges only. For the vertices one more step is needed: vᵢ = ℓ(i)
+for every i. By C1, ℓ(i) ≠ ℓ(i+1), so these two are the ends of fᵢ. If
+fᵢ₋₁ ≠ fᵢ, these two edges have only one common end, because T has no parallel
+edges (from (2.1), see the start of Lemma C); both vᵢ and ℓ(i) are a common end,
+so vᵢ = ℓ(i). There is such an i, because the walk passes an edge at most twice
+and r ≥ 3. From vᵢ = ℓ(i) follows vᵢ₊₁ = ℓ(i+1), since both are the other end of
+fᵢ; and so on around the ring. So ℓ(0), …, ℓ(r−1) lie in this order on the
+boundary of one region. This region is an open disc, because H is connected.
+Draw in it a circle close to its boundary, with z₀, …, z_{r−1} on the circle, each
+zᵢ joined to the walk at its i-th place, and h inside the circle. This is a drawing of
+H⁺. ∎
+
+One can do without (3.4): two drafts prove the planarity of H⁺ from (3.3) and
+(2.1). They are Lemma 2 of `notes/draft-L007-merge-then-chains.md`, for
+configurations with r ≥ 6 whose ring is an induced circuit (all 633), and Fact 2
+of `notes/draft-L009-wheels.md`, for the wheels treated there. They are drafts and
+not adopted; so the reference here is to (3.4).
+
+*Record.* The dependence on (3.4) was found missing here, and was added together
+with the argument above on 2026-12-28, after a comparison with page images of the
+paper by automated readers. No person has made this comparison, as far as we
+know, and the argument is checked by reading only. No theorem and no certificate
+was changed.
 
 **No Kempe chains are used anywhere.** A certificate y is checked by |NCP(r)|
 additions and a look at signs. There are no rounds: nothing depends on

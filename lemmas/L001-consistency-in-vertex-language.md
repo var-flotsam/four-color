@@ -10,7 +10,8 @@ matchings. Every later lemma about reducibility can then be stated and checked i
 vertex language.
 
 Source for RSST's definitions: *The Four-Colour Theorem*, J. Combin. Theory Ser. B
-70 (1997), section 3, p. 7 (authors' copy: `https://thomas.math.gatech.edu/PAP/fc.pdf`).
+70 (1997), section 3, p. 7, and p. 9 for C′(K) (pages of the authors' copy:
+`https://thomas.math.gatech.edu/PAP/fc.pdf`).
 
 ## Setting
 
@@ -65,7 +66,8 @@ the cycle.
 **Fact 1 (Tait on a cycle).** τ(φ) = τ(φ′) if and only if φ′ = φ + t for a constant
 t. An edge-colouring κ equals τ(φ) for some vertex colouring φ if and only if
 Σₑ κ(e) = 0 in V. This holds if and only if the numbers of edges coloured a, b and
-c all have the same parity as r. (RSST call such κ *balanced*.)
+c all have the same parity as r. (Such κ are called *balanced* in the authors' notes
+on their program, `data/rsst/reduce.tex`, section 3; the word is not in the paper.)
 
 **Lemma L001.** Let φ be a vertex colouring of R, κ = τ(φ), and θ a nonzero colour.
 
