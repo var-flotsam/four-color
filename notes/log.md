@@ -3,6 +3,35 @@
 Newest entries at the top. Record what was tried, what was learned, and which
 approaches turned out to be dead ends, so no one repeats them.
 
+## 2026-12-28 (night) — Cloud bundle "cloud-38-L027": a lemma with 27 short lists, held for the collaborator
+
+**What came back.** `cloud-38-L027.bundle`, four new commits on top of bundles 35 to 37:
+the lemma L027 (short lists), one page for each of 27 configurations, a page of 45 lemmas on
+parts, a checker, a damage test, and the program that writes the pages.
+
+**Held, not merged.** It is on the local branch `adopt-L027`, which contains the adoption of
+L025 and L026 too, for L027 rests on L025. With all three, coverage would be 57 of 633 and
+the machine-checked tally 48. The cloud's text says 6 there: it counts by the older rule,
+corrected in the first entry of 2026-12-28.
+
+**The limit.** The 27 count as readable only by the rule "at most 60 things to check by the
+count List", which the cloud session reports as decided by the collaborator; not confirmed
+here. By the stricter count Word by word they have 35 to 238, and only 3, 4 and 25 are
+within 60.
+
+**Checked here, on that branch:** `check_lemma_L027`, `test_lemma_L027` (21475 changes to the
+pages, 401 accepted, all of them true texts by its second way), `write_lemma_L027 check`,
+`check_lemma_L025`, `test_lemma_L025`, `check_lemma_L026`, `test_lemma_L026`,
+`check_foundation`, `check_ring12`, the `check` of L005 and L006, `make_overview check` and
+`test_overview` pass.
+Read by the assistant, not by a person: sections 1 to 10 of L027 with the proofs of Lemmas
+11 to 16; no false step found. Of the 27 pages only that of configuration 3 was looked at.
+
+**Coverage.** Unchanged, 7 of 633.
+
+**Open.** (1) A person has to read L025, L026 and L027. (2) Does the limit of 60 hold, and
+does it apply to L003 and L005, which have tables that were never counted this way?
+
 ## 2026-12-28 (evening) — Cloud bundles 35 to 37: four lemmas corrected, L026 prepared, a zip with the second search
 
 **What came back.** `cloud-35-lemma-fixes` (2 commits), `cloud-36-L026` (3 commits),
